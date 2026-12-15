@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1717"><link rel="stylesheet" href="kazeos/os.css">
+<title>KazeOS · Wake the world</title>
+<meta name="description" content="Kadir Zeyrek (Kaze), Creative Technologist and MarTech AI Engineer.">
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.desk{touch-action:pinch-zoom;user-select:none;-webkit-user-select:none}
+.hero{position:absolute;left:clamp(16px,4vw,64px);top:clamp(28px,9vh,96px);width:min(420px,36vw)}
+h1{font:400 clamp(40px,4.4vw,68px)/.88 var(--display);text-wrap:balance}
+.who{font-weight:600;font-size:var(--t-lg);margin-bottom:8px}
+.role{margin-top:16px;max-width:40ch}
+.world{margin-top:24px;display:grid;gap:12px;justify-items:start}
+.pips{display:flex;align-items:center;gap:12px;font-weight:600}
+.pips span{display:flex;gap:4px}
+.pips i{width:16px;height:16px;border:2px solid var(--line);background:var(--deep);transition:background var(--mid)}
+.pips i.on{background:var(--amber);border-color:var(--amber)}
+.world .row{margin:0}
+.pins{position:absolute;left:44%;right:clamp(12px,3vw,48px);top:20px;height:min(56vh,520px)}
+.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.route path{fill:none;stroke:var(--amber);stroke-width:3;stroke-dasharray:3 9;vector-effect:non-scaling-stroke}
+.pin{position:absolute;left:var(--x);top:var(--y);display:flex;align-items:center;gap:8px;min-height:48px;padding:0 12px 0 8px;background:var(--deep);border:2px solid var(--line);font:400 24px/1 var(--display);animation:win-in var(--mid) var(--out) backwards;animation-delay:calc(var(--i)*45ms)}
+.pin .od-icon{--od-icon-size:30px;color:var(--amber)}
+@media(hover:hover){.pin:hover{border-color:var(--amber);background:var(--raised)}}
+.icons{position:absolute;right:clamp(12px,3vw,48px);bottom:60px;display:flex;align-items:flex-end;gap:16px}
+.icon{display:flex;flex-direction:column;align-items:center;gap:8px;width:76px;font-weight:600;text-align:center}
+.icon .tile{display:grid;place-items:center;width:60px;height:56px;background:var(--deep);border:2px solid var(--cyan);color:var(--cyan)}
+.icon .tile .od-icon{--od-icon-size:36px}.icon .lb{background:var(--deep);padding:0 8px;line-height:1.5}
+.icon canvas{width:76px;height:76px}
+.icon.fall{animation:fall 620ms cubic-bezier(.3,0,.7,1)}
+@keyframes fall{0%{translate:0 -70vh;rotate:-200deg}62%{translate:0 0;rotate:0deg}76%{translate:0 -46px;rotate:30deg}100%{translate:0 0;rotate:0deg}}
+@media(hover:hover){.icon:hover .tile{background:var(--cyan);color:#062020}}
+.ground{position:absolute;inset:auto 0 0 0;height:56px;background:var(--deep);border-top:4px solid var(--line);display:flex;align-items:center;padding:0 clamp(16px,4vw,64px);color:var(--dim);font-weight:600}
+@media(max-width:760px){
+ .desk{overflow-y:auto;touch-action:pan-y pinch-zoom}
+ .hero{position:static;width:auto;padding:20px 16px 0}h1{font-size:44px}.role{margin-top:12px}.world{margin-top:16px;gap:8px}
+ .pins{position:static;height:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px 16px 250px}.route{display:none}
+ .pin{position:static;font-size:21px;padding:0 6px;gap:6px}.pin .od-icon{--od-icon-size:24px}
+ .icons{position:fixed;left:12px;right:12px;bottom:calc(var(--bot) + 10px);gap:6px;justify-content:space-between;pointer-events:none}.icon{width:62px;font-size:14px;pointer-events:auto}.icon .tile{width:52px;height:48px}.icon canvas{width:56px;height:56px}.icon .lb{padding:0 4px}
+ .ground{position:fixed;bottom:var(--bot);height:8px;padding:0;font-size:0}
+}
+</style></head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main class="desk">
+ <div class="hero">
+  <p class="who">Kadir Zeyrek (Kaze)</p>
+  <h1>Product Brain, Developer Hands.</h1>
+  <p class="role">Creative Technologist &amp; MarTech AI Engineer. I build AI that makes ads, launches them and reads the results.</p>
+  <div class="world" data-quiet>
+   <p class="pips"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b role="status">The world is asleep</b></p>
+   <div class="row"><button class="btn" data-all>Open the whole world</button><button class="btn" data-calm aria-pressed="false">Keep it calm</button></div>
+  </div>
+ </div>
+ <nav class="pins" aria-label="Quest map" hidden></nav>
+ <div class="icons"></div>
+ <div class="ground"><p></p></div>
+</main>
+<script src="kazeos/content.js"></script><script src="kazeos/os.js"></script><script src="kazeos/sky.js"></script><script src="kazeos/alba.js"></script>
+<script>
+(()=>{
+ const $=s=>document.querySelector(s);
+ KOS.winSide=.62;KOS.chrome();const sky=KOS.sky($('#sky'),{level:0,moonX:.7,horizon:.8});
+ const pos=[[2,58],[16,16],[34,44],[50,8],[58,64],[70,32],[6,84],[72,84]];
+ /* route order follows the map, left to right */
+ const order=[0,1,2,3,5,4,7,6];
+ $('.pins').innerHTML=`<svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${order.map(i=>`${pos[i][0]+6} ${pos[i][1]+4}`).join('L')}"/></svg>`+KOS.quests.map((q,i)=>`<button class="pin" data-open="${q.id}" style="--x:${pos[i][0]}%;--y:${pos[i][1]}%;--i:${i}">${KOS.pix(q.icon)}<span>${q.name}</span></button>`).join('');
+ const ic=(id,n,icon,min)=>`<button class="icon" data-open="${id}" data-min="${min}" ${min?'hidden':''}><span class="tile">${KOS.pix(icon)}</span><span class="lb">${n}</span></button>`;
+ $('.icons').innerHTML=ic('quests','Quests','quests',0)+ic('cv','CV','cv',0)+`<button class="icon" data-die data-min="3" hidden><canvas width="152" height="152" aria-hidden="true"></canvas><span class="lb">Roll</span></button>`+ic('friend','Sealed','door',4)+ic('inventory','Loot','loot',4);
+ const hint=$('.ground p'),status=$('.pips b');
+ const names=['The world is asleep','Something stirs','A map appears','A die has been cast','There is a door','Wide awake'];
+ const tips=['Everything you need is in the bar above. The rest is up to you.','The moon noticed you. So did she.','Quests have places now. Pick one, or keep playing.','Throw it. It picks a quest for you.','A sealed folder and a bag for your loot. No key needed.','Second breakfast is available in the clock.'];
+ let level=0,calm=false;const did=new Set();
+ const stage=KOS.stage({unit:()=>KOS.small()?1.6:2,props:[...document.querySelectorAll('.icon')],floor:()=>innerHeight-(KOS.small()?72:56),at:KOS.small()?.6:.56,dir:-1,onEvent:n=>bump(n)});
+ const set=n=>{const was=level;level=n;sky.level(n);document.querySelectorAll('.pips i').forEach((p,i)=>p.classList.toggle('on',i<n));status.textContent=names[n];hint.textContent=tips[n];
+  $('.pins').hidden=n<2;document.querySelectorAll('.icon').forEach(b=>{const show=n>=+b.dataset.min;if(show&&b.hidden){b.hidden=false;b.classList.add('fall');setTimeout(()=>{b.classList.remove('fall');stage.layout()},700)}else if(!show)b.hidden=true});
+  KOS.state.showLoot=KOS.state.autoRoll=n>=3;$('[data-all]').hidden=n===5;stage.layout();
+  if(n===5&&was<5)stage.cat.sqv=6};
+ /* each new kind of interaction wakes the world by one step */
+ const counts=new Set(['wake','pounce','catch','bonk','pet','topple','quest','about','cv','contact','roll','friend','ship']);let lastBump=0;
+ const bump=k=>{if(calm||level>4||!counts.has(k)||did.has(k))return;const t=performance.now();if(t-lastBump<1800)return;lastBump=t;did.add(k);set(level+1)};
+ KOS.on('open',id=>bump(KOS.views[id].quest||id==='quests'?'quest':id));KOS.on('ship',()=>bump('ship'));
+ $('[data-all]').addEventListener('click',()=>{calm=false;$('[data-calm]').setAttribute('aria-pressed',false);$('[data-calm]').textContent='Keep it calm';stage.mode('laser');set(5);$('[data-calm]').focus({preventScroll:true})});
+ $('[data-calm]').addEventListener('click',e=>{calm=!calm;const b=e.currentTarget;b.setAttribute('aria-pressed',calm);b.textContent=calm?'Let it wake up':'Keep it calm';did.clear();stage.mode(calm?'nap':'laser');if(calm)set(0)});
+ const db=$('[data-die]'),die=KOS.die(db.querySelector('canvas'));let rolling=false;
+ db.addEventListener('click',()=>{if(rolling)return;rolling=true;const r=db.getBoundingClientRect();stage.lure(r.left+r.width/2,r.bottom-12,1500,{hide:true});
+  die.roll().then(n=>{const q=KOS.quests[(n-1)%KOS.quests.length];hint.textContent=`${n}. The die picks ${q.name}.`;bump('roll');setTimeout(()=>{rolling=false;KOS.open(q.id,db)},700)})});
+ set(0);setTimeout(()=>{if(!calm)stage.demo()},2200);window.stage=stage;
+})();
+</script></body></html>

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "direction-2-loot.html",
+  "entry": "direction-2-loot.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-12-15T19:06:44.905Z",
+  "updatedAt": "2026-12-15T19:06:44.905Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

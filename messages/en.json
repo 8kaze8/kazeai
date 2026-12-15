@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "siteName": "KazeOS",
+    "title": "Kadir Zeyrek (Kaze) — Creative Technologist & MarTech AI Engineer",
+    "description": "Product Brain, Developer Hands. AI pipelines from ad creative to campaign launch."
+  },
+  "boot": {
+    "motto": "Product Brain, Developer Hands.",
+    "booting": "KazeOS v2 is booting."
+  },
+  "notFound": {
+    "title": "You shall not pass.",
+    "body": "This path does not exist. Not even in Middle-earth.",
+    "home": "Back to the desk"
+  }
+}

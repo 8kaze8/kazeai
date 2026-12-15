@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1717"><link rel="stylesheet" href="kazeos/os.css">
+<title>KazeOS · Play with Alba</title>
+<meta name="description" content="Kadir Zeyrek (Kaze), Creative Technologist and MarTech AI Engineer.">
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.desk{touch-action:pinch-zoom;user-select:none;-webkit-user-select:none}
+.desk.laser{cursor:none}
+.hero{position:absolute;left:clamp(16px,4vw,64px);top:clamp(24px,7vh,72px);max-width:min(760px,62vw)}
+h1{font:400 clamp(60px,10.4vw,168px)/.78 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.who{font-weight:600;font-size:var(--t-lg)}
+.role{margin-top:var(--s5);max-width:46ch;font-size:var(--t-lg)}
+.toys{margin-top:var(--s5)}
+.icons{position:absolute;right:clamp(12px,3vw,48px);bottom:calc(56px + 4px);display:flex;gap:var(--s4)}
+.icon{display:flex;flex-direction:column;align-items:center;gap:var(--s2);width:76px;padding:var(--s2) 0 0;font-weight:600;text-align:center;will-change:transform}
+.icon .tile{display:grid;place-items:center;width:60px;height:56px;background:var(--deep);border:2px solid var(--cyan);color:var(--cyan)}
+.icon .tile .od-icon{--od-icon-size:36px}
+.icon .lb{background:var(--deep);padding:0 var(--s2);line-height:1.5}
+@media(hover:hover){.icon:hover .tile{background:var(--cyan);color:#062020}}
+.ground{position:absolute;inset:auto 0 0 0;height:56px;background:var(--deep);border-top:4px solid var(--line);display:flex;align-items:center;padding:0 clamp(16px,4vw,64px);color:var(--dim);font-weight:600}
+@media(max-width:760px){
+ .hero{left:16px;right:16px;top:24px;max-width:none}h1{font-size:clamp(60px,19vw,84px)}
+ .role,.who{font-size:16px}.role{margin-top:16px}.toys{margin-top:16px}
+ .ground{height:8px;font-size:0;padding:0}.icons{left:12px;right:12px;bottom:10px;gap:6px;justify-content:space-between}.icon{width:62px;font-size:14px}.icon .tile{width:52px;height:48px}.icon .lb{padding:0 4px}
+}
+</style></head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main class="desk laser">
+ <div class="hero">
+  <p class="who">Kadir Zeyrek (Kaze)</p>
+  <h1>Product Brain, Developer Hands.</h1>
+  <p class="role">Creative Technologist &amp; MarTech AI Engineer. I build AI pipelines that run from ad creative to campaign launch. The cat is Alba. She was here first.</p>
+  <div class="toys seg" data-quiet role="group" aria-label="Alba's toy"></div>
+ </div>
+ <div class="icons"></div>
+ <div class="ground"><p role="status"></p></div>
+</main>
+<script src="kazeos/content.js"></script><script src="kazeos/os.js"></script><script src="kazeos/sky.js"></script><script src="kazeos/alba.js"></script>
+<script>
+(()=>{
+ KOS.winSide=.36;KOS.chrome();KOS.sky(document.getElementById('sky'),{level:2,moonX:.74,horizon:.8});
+ const desk=document.querySelector('.desk'),icons=document.querySelector('.icons'),toys=document.querySelector('.toys'),hint=document.querySelector('.ground p');
+ icons.innerHTML=[['quests','Quests'],['about','About'],['cv','CV'],['contact','Contact'],['friend','Sealed','door']].map(([id,n,ic])=>`<button class="icon" data-open="${id}"><span class="tile">${KOS.pix(ic||id)}</span><span class="lb">${n}</span></button>`).join('');
+ const lines={wake:'One eye. That is all you get for now.',pounce:'Physics is doing its best.',catch:'She caught it. She has no idea what to do with it.',bonk:'The window was always there.',topple:'They spring back. She checked.',pet:'Approved.',angry:'Too much. You were warned.',laser:'Move the light. She does the rest.',yarn:'Grab the yarn and throw it. The thread catches on things.',nap:'Quiet hours. She will watch you read.'};
+ const say=k=>{if(lines[k]&&hint.textContent!==lines[k])hint.textContent=lines[k]};say('laser');
+ const stage=KOS.stage({unit:()=>KOS.small()?1.6:Math.min(2.3,Math.max(1.9,innerWidth/640)),props:[...icons.children],floor:()=>innerHeight-(KOS.small()?72:56),at:KOS.small()?.62:.6,dir:-1,onEvent:say});
+ toys.innerHTML=[['laser','Laser'],['yarn','Yarn'],['nap','Nap']].map(([m,n],i)=>`<button data-mode="${m}" aria-pressed="${!i}">${KOS.pix(m)}${n}</button>`).join('');
+ toys.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;[...toys.children].forEach(x=>x.setAttribute('aria-pressed',x===b));stage.mode(b.dataset.mode);desk.classList.toggle('laser',b.dataset.mode==='laser');say(b.dataset.mode)});
+ setTimeout(()=>stage.demo(),900);
+ window.stage=stage;
+})();
+</script></body></html>

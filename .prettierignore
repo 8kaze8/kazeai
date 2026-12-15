@@ -1,0 +1,5 @@
+docs/v2/prototype
+backups
+.next
+node_modules
+package-lock.json

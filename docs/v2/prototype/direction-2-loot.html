@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1717"><link rel="stylesheet" href="kazeos/os.css">
+<title>KazeOS · Explore and loot</title>
+<meta name="description" content="Kadir Zeyrek (Kaze), Creative Technologist and MarTech AI Engineer.">
+<link rel="stylesheet" href="kazeos/dungeon.css">
+<style>
+body{background:var(--deep)}
+</style></head>
+<body>
+<main class="app">
+ <section class="sheet" aria-label="Character sheet">
+  <div><p class="who">Kadir Zeyrek (Kaze)</p><p class="meta">Creative Technologist &amp; MarTech AI Engineer</p></div>
+  <h1>Product Brain, Developer Hands.</h1>
+  <ul class="cls"><li><span>Ad platforms</span><b>Meta, TikTok, Google</b></li><li><span>Companion</span><b>Alba, rogue</b></li><li><span>Since 2025</span><b>NativeMinds, kitUP</b></li></ul>
+  <button class="bag" data-open="inventory"><span class="cap"><span>Loot</span><span data-count></span></span><span class="slots"></span></button>
+  <div class="fate"><canvas width="208" height="208" aria-hidden="true"></canvas><div><p role="status">Eight quests, all unlocked.</p><button class="btn main" data-fate>Let the die choose</button></div></div>
+ </section>
+ <section class="map" aria-label="Quest map"></section>
+</main>
+<script src="kazeos/content.js"></script><script src="kazeos/os.js"></script><script src="kazeos/sky.js"></script><script src="kazeos/alba.js"></script>
+<script>
+(()=>{
+ KOS.winSide=.6;KOS.state.autoRoll=true;KOS.state.showLoot=true;KOS.chrome();
+ const map=document.querySelector('.map'),$=s=>document.querySelector(s);
+ const span={forge:'s7',dna:'s5',mcp:'s4',watch:'s4',leanbot:'s4',mimario:'s3',social:'s3',medi:'s3',friend:'s3'};
+ const rooms=[...KOS.quests,{id:'friend',icon:'door',name:'The Sealed Door',short:'It wants a friend.',num:'No key needed'}];
+ map.innerHTML=rooms.map(q=>`<article class="room ${span[q.id]}" data-room="${q.id}"><button class="enter">${q.name}</button><p>${q.short}</p><p class="num">${q.num}</p><span class="torch"></span>${KOS.pix(q.icon,'art')}</article>`).join('');
+ const els=[...map.children];
+ const stage=KOS.stage({start:'sit',unit:()=>KOS.small()?1.35:Math.min(1.6,Math.max(1.2,innerHeight/560)),floor:()=>innerHeight-(KOS.small()?68:28),at:.5,dir:1,
+  surfaces:()=>els.map(el=>{const r=el.getBoundingClientRect();return{key:el.dataset.room,x1:r.left,x2:r.right,y:r.bottom-10}})});
+ /* the whole room is clickable, unless the cat is in the way: then you pet the cat */
+ map.addEventListener('click',e=>{const r=e.target.closest('.room');if(!r)return;const b=stage.cat.box();if(e.detail>0&&e.clientX>b.x1&&e.clientX<b.x2&&e.clientY>b.y1&&e.clientY<b.y2)return;KOS.open(r.dataset.room,r.querySelector('.enter'))});
+ map.addEventListener('pointerdown',e=>{const b=stage.cat.box();if(e.target.closest('.enter')&&e.clientX>b.x1&&e.clientX<b.x2&&e.clientY>b.y1&&e.clientY<b.y2)stage.cat.pet()});
+ const bag=()=>{$('[data-count]').textContent=`${KOS.state.loot.size} / ${KOS.loot.length}`;$('.slots').innerHTML=KOS.loot.map(l=>{const got=KOS.state.loot.has(l.id),q=KOS.quests.find(q=>q.id===l.quest);return `<i class="${got?'got':''}">${got?KOS.pix(q?q.icon:'door'):''}</i>`}).join('')};bag();KOS.on('loot',bag);
+ KOS.on('open',id=>{const r=els.find(e=>e.dataset.room===id);if(r)r.classList.add('lit')});
+ const cv=$('.fate canvas'),die=KOS.die(cv),btn=$('[data-fate]'),say=$('.fate p');
+ btn.addEventListener('click',()=>{btn.disabled=true;say.textContent='Rolling…';const r=cv.getBoundingClientRect();stage.lure(r.left+60,r.bottom-10,1500,{hide:true});
+  die.roll().then(n=>{const q=KOS.quests[(n-1)%KOS.quests.length];say.textContent=`${n}. It points to ${q.name}.`;setTimeout(()=>{btn.disabled=false;KOS.open(q.id,btn)},650)})});
+ setTimeout(()=>stage.demo(),900);window.stage=stage;
+})();
+</script></body></html>

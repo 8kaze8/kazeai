@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "direction-3-mixed.html",
+  "entry": "direction-3-mixed.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-12-15T19:06:44.911Z",
+  "updatedAt": "2026-12-15T19:06:44.911Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

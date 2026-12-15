@@ -1,0 +1,43 @@
+/* The quest dungeon. Colours live here as tokens. */
+:root{--rock:#12282880;--slab:#3c6b66;--veil:#13282899;--mortar:#1d3a3a;--room-text:#bcd6d2;--torch-off:#24403f;--torch-wood:#6b5232;--lit-line:#8a6a35;--lit-slab:#a07a3c;--lit-room:#3a2e18;--glow-1:#ffc06122;--glow-2:#ffc06114;--glow-3:#ffc0610c;--glow-4:#ffc06126;--glow-5:#ffc06110;--glow-6:#ffc0610a}
+.app{position:fixed;inset:var(--bar) 0 var(--bot) 0;display:grid;grid-template-columns:304px minmax(0,1fr);gap:16px;padding:16px;
+ background:conic-gradient(var(--rock) 25%,transparent 0 50%,var(--rock) 0 75%,transparent 0) 0 0/8px 8px var(--deep)}
+.sheet{background:var(--surface);border:2px solid var(--line);padding:16px;overflow:auto;display:flex;flex-direction:column;gap:16px;min-height:0}
+.sheet h1{font:400 48px/.85 var(--display)}
+.sheet .who{font-weight:600}
+.cls{border-top:2px solid var(--line)}
+.cls li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.cls b{font:400 22px/1.2 var(--display);color:var(--amber);white-space:nowrap}
+.bag{display:block;width:100%}
+.bag .cap{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.slots i{aspect-ratio:1;display:grid;place-items:center;background:var(--deep);border:2px solid var(--line);color:var(--amber)}
+.slots i.got{border-color:var(--amber)}
+.slots .od-icon{--od-icon-size:26px}
+@media(hover:hover){.bag:hover .slots i{background:var(--raised)}}
+.fate{display:flex;align-items:center;gap:12px;margin-top:auto}
+.fate canvas{width:104px;height:104px;flex:none}
+.fate p{line-height:1.4;margin-bottom:8px}
+.map{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px;min-height:0}
+.room{position:relative;overflow:hidden;cursor:pointer;padding:14px 16px 24px;border:2px solid var(--line);border-bottom:10px solid var(--slab);
+ background:linear-gradient(var(--veil),var(--veil)),repeating-linear-gradient(0deg,var(--mortar) 0 2px,transparent 2px 22px),repeating-linear-gradient(90deg,var(--mortar) 0 2px,transparent 2px 46px),var(--bg);transition:background-color var(--mid),border-color var(--mid)}
+.room .enter{display:block;font:400 clamp(24px,2.2vw,34px)/.95 var(--display);min-height:28px;color:var(--ink);text-wrap:balance}
+.room .enter::before{content:"";position:absolute;inset:0;z-index:0}
+.room>*{position:relative}.room .enter{position:static}
+.room p{max-width:30ch;line-height:1.35;margin-top:6px;color:var(--room-text);pointer-events:none}
+.room .num{font:400 24px/1 var(--display);color:var(--amber);margin-top:8px}
+.room .art{position:absolute;right:14px;bottom:8px;--od-icon-size:clamp(52px,6vw,88px);color:var(--slab);pointer-events:none;transition:color var(--mid)}
+.room .torch{position:absolute;right:14px;top:14px;width:10px;height:22px;background:linear-gradient(var(--torch-off) 0 45%,var(--torch-wood) 45%);pointer-events:none}
+.room.lit{border-color:var(--lit-line);border-bottom-color:var(--lit-slab);background-color:var(--lit-room)}
+.room.lit .art{color:var(--amber)}
+.room.lit .torch{background:linear-gradient(var(--amber) 0 45%,var(--lit-line) 45%);box-shadow:0 0 0 6px var(--glow-1),0 0 0 18px var(--glow-2),0 0 0 40px var(--glow-3);animation:flick 1.4s steps(3) infinite}
+@keyframes flick{50%{box-shadow:0 0 0 4px var(--glow-4),0 0 0 22px var(--glow-5),0 0 0 46px var(--glow-6)}}
+@media(hover:hover){.room:hover{border-color:var(--cyan)}.room:hover .art{color:var(--cyan)}}
+.room:has(.enter:focus-visible){outline:3px solid var(--amber);outline-offset:2px}.room .enter:focus-visible{outline:none}
+.s7{grid-column:span 7}.s5{grid-column:span 5}.s4{grid-column:span 4}.s3{grid-column:span 3}
+@media(max-height:740px) and (min-width:1001px){.room p{display:none}}
+@media(max-width:1000px){
+ .app{display:block;overflow-y:auto;padding-bottom:140px}.sheet{overflow:visible;margin-bottom:12px}.fate{margin-top:0}
+ .map{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(210px,auto)}.map .room{grid-column:span 1}.map .s7{grid-column:span 2}
+}
+@media(max-width:560px){.app{padding:12px 12px 120px}.map{grid-template-columns:1fr;grid-auto-rows:minmax(196px,auto)}.map .room,.map .s7{grid-column:auto}.room .enter{font-size:30px}.slots{grid-template-columns:repeat(10,1fr)}.slots .od-icon{--od-icon-size:18px}}

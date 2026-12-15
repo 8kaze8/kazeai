@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "direction-1-play.html",
+  "entry": "direction-1-play.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-12-15T19:06:44.897Z",
+  "updatedAt": "2026-12-15T19:06:44.897Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

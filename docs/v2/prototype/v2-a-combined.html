@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1717"><link rel="stylesheet" href="kazeos/os.css"><link rel="stylesheet" href="kazeos/v2.css"><link rel="stylesheet" href="kazeos/terminal.css"><link rel="stylesheet" href="kazeos/mordor.css">
+<title>KazeOS · Kadir Zeyrek (Kaze)</title>
+<meta name="description" content="Kadir Zeyrek (Kaze), Creative Technologist and MarTech AI Engineer. Product Brain, Developer Hands.">
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.desk{touch-action:pinch-zoom;user-select:none;-webkit-user-select:none}
+.desk.laser{cursor:none}
+.hero{position:absolute;left:clamp(16px,4vw,64px);top:clamp(24px,7vh,72px);max-width:min(760px,62vw)}
+h1{font:400 clamp(60px,min(10.4vw,17.5vh),168px)/.78 var(--display);letter-spacing:-.01em}
+.who{font-weight:600;font-size:var(--t-lg)}
+.role{margin-top:24px;max-width:46ch;font-size:var(--t-lg)}
+.toys{margin-top:24px}
+.icons{position:absolute;right:clamp(12px,3vw,48px);bottom:8px;display:flex;gap:16px}
+.icon{display:flex;flex-direction:column;align-items:center;gap:8px;width:84px;font-weight:600;text-align:center;will-change:transform}
+.icon .tile{display:grid;place-items:center;width:60px;height:56px;background:var(--deep);border:2px solid var(--cyan);color:var(--cyan);--od-icon-size:36px}
+.icon .lb{background:var(--deep);padding:0 8px;white-space:nowrap}
+.icon.fall{animation:fall 620ms cubic-bezier(.3,0,.7,1)}
+@keyframes fall{0%{translate:0 -70vh;rotate:-200deg}62%{translate:0 0;rotate:0deg}76%{translate:0 -46px;rotate:20deg}100%{translate:0 0;rotate:0deg}}
+@media(hover:hover){.icon:hover .tile{background:var(--cyan);color:var(--on-cyan)}}
+.hint{position:absolute;left:clamp(16px,4vw,64px);bottom:14px;max-width:calc(100% - 420px);color:var(--dim);font-weight:600}
+@media(max-width:760px){
+ .hero{left:16px;right:16px;top:20px;max-width:none}h1{font-size:clamp(52px,min(17.6vw,9.4vh),84px)}
+ .role,.who{font-size:16px}.role{margin-top:12px}.toys{margin-top:14px;max-width:100%}.hero .world{margin-top:8px}
+ .icons,.hint{display:none}
+}
+</style></head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main class="desk laser">
+ <div class="hero">
+  <p class="who">Kadir Zeyrek (Kaze)</p>
+  <h1>Product Brain, Developer Hands.</h1>
+  <p class="role">Creative Technologist &amp; MarTech AI Engineer. I build AI pipelines that run from ad creative to campaign launch. The cat is Alba. She was here first.</p>
+  <div class="toys seg" data-quiet role="group" aria-label="Alba’s toy"></div>
+ </div>
+ <div class="icons"></div>
+ <p class="hint" role="status"></p>
+</main>
+<script src="kazeos/mordor.js"></script><script>KOS.mordorBoot(11)</script><script src="kazeos/content.js"></script><script src="kazeos/os.js"></script><script src="kazeos/sky.js"></script><script src="kazeos/alba.js"></script><script src="kazeos/wm.js"></script><script src="kazeos/play.js"></script><script src="kazeos/ad.js"></script><script src="kazeos/quests2.js"></script><script src="kazeos/ascii.js"></script><script src="kazeos/love.js"></script><script src="kazeos/terminal.js"></script>
+<script>
+(()=>{
+ const $=s=>document.querySelector(s);
+ KOS.winSide=.34;KOS.chrome();const strip=KOS.strip(),desk=$('.desk'),toys=$('.toys'),hint=$('.hint'),icons=$('.icons');
+ const SKY=[1,2,2,3,4,5],sky=KOS.sky($('#sky'),{level:1,moonX:.74,horizon:.82,clear:$('.hero')});
+ const say=t=>hint.textContent=t;
+ icons.innerHTML=[['quests','Quests','quests',0],['adforge','Ad Forge','adforge',2],['friend','Sealed','door',4]].map(([id,n,ic,m])=>`<button class="icon" data-open="${id}" data-min="${m}" ${m?'hidden':''}><span class="tile">${KOS.pix(ic)}</span><span class="lb">${n}</span></button>`).join('');
+ toys.innerHTML=[['laser','Laser'],['yarn','Yarn'],['nap','Nap']].map(([m,n],i)=>`<button data-mode="${m}" aria-pressed="${!i}">${KOS.pix(m)}${n}</button>`).join('');
+ const lines={wake:'One eye. That is all you get for now.',pounce:'Physics is doing its best.',catch:'She caught it. She has no idea what to do with it.',bonk:'The window was always there.',topple:'They spring back. She checked.',pet:'Approved.',angry:'Too much. You were warned.',laser:'Move the light. She does the rest.',yarn:'Grab the yarn and throw it.',nap:'Quiet hours. She will watch you read.'};
+ const bowl=KOS.makeBowl();let w;
+ const stage=KOS.stage1=KOS.stage({unit:()=>KOS.small()?1.6:Math.min(2.3,Math.max(1.8,Math.min(innerWidth/640,innerHeight/400))),props:[...icons.children],floor:()=>innerHeight-(KOS.small()?126:58),at:KOS.small()?.66:.6,dir:-1,bowl,bowlX:()=>KOS.small()?58:innerWidth*.4,onEvent:n=>{if(lines[n])say(lines[n]);w&&KOS.catEvent(w,n)}});
+ KOS.setToy=m=>{[...toys.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===m));stage.mode(m);desk.classList.toggle('laser',m==='laser');say(lines[m])};
+ toys.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b)KOS.setToy(b.dataset.mode)});
+ /* the world wakes one step per new kind of interaction */
+ const tips=['','The hills noticed you.','Ad Forge: make an ad in ten seconds.','Somebody lives on those hills.','The sealed folder likes friends.','Wide awake. The clock knows about second breakfast.'];
+ w=KOS.w=KOS.world({onLevel:(n,was)=>{sky.level(SKY[n]);[...icons.children].forEach(b=>{const on=n>=+b.dataset.min;if(on&&b.hidden){b.hidden=false;b.classList.add('fall');setTimeout(()=>{b.classList.remove('fall');stage.layout()},700)}else if(!on)b.hidden=true});stage.layout();if(tips[n]&&n>was)say(tips[n]);if(n===5&&was<5)stage.cat.trick()},onCalm:c=>KOS.setToy(c?'nap':'laser')});
+ const home=()=>{KOS.small()?$('.hero').append(w.el):strip.prepend(w.el)};home();dispatchEvent(new Event('resize'));addEventListener('resize',home);w.set(0);say(lines.laser);
+ KOS.on('say',say);KOS.on('moon',c=>{sky.project(c);say('Your ad is on the moon. Media cost: zero.')});KOS.on('rmrf',()=>stage.kickAll());
+ setTimeout(()=>{if(!w.calm&&!KOS.topWin())stage.demo()},900);
+})();
+</script></body></html>

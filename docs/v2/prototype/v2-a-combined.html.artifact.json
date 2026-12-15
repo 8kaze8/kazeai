@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "v2-a-combined.html",
+  "entry": "v2-a-combined.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-12-15T19:36:43.054Z",
+  "updatedAt": "2026-12-15T19:36:43.054Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

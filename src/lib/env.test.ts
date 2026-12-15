@@ -1,0 +1,33 @@
+import { describe, expect, it, vi } from "vitest";
+
+async function load(vars: Record<string, string | undefined>) {
+  vi.resetModules();
+  for (const [k, v] of Object.entries(vars)) vi.stubEnv(k, v as string);
+  return (await import("./env")).env;
+}
+
+const base = {
+  NEXT_PUBLIC_SUPABASE_URL: "https://x.supabase.co",
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: "a".repeat(40),
+};
+
+describe("env", () => {
+  it("falls back to the anon key when the publishable key is empty", async () => {
+    const env = await load({
+      ...base,
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "",
+      NEXT_PUBLIC_SITE_URL: "",
+    });
+    expect(env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY).toBe("a".repeat(40));
+    expect(env.NEXT_PUBLIC_SITE_URL).toBe("https://kazeai.dev");
+  });
+  it("rejects an ADMIN_HOST that is a URL instead of a hostname", async () => {
+    await expect(
+      load({ ...base, ADMIN_HOST: "https://admin.kazeai.dev" }),
+    ).rejects.toThrow();
+  });
+  it("lowercases ADMIN_HOST", async () => {
+    const env = await load({ ...base, ADMIN_HOST: "Admin.KazeAI.dev" });
+    expect(env.ADMIN_HOST).toBe("admin.kazeai.dev");
+  });
+});

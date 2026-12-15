@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1717"><link rel="stylesheet" href="kazeos/os.css"><link rel="stylesheet" href="kazeos/dungeon.css"><link rel="stylesheet" href="kazeos/v2.css"><link rel="stylesheet" href="kazeos/terminal.css"><link rel="stylesheet" href="kazeos/mordor.css"><link rel="stylesheet" href="kazeos/lab.css">
+<title>KazeOS · Kadir Zeyrek (Kaze)</title>
+<meta name="description" content="Kadir Zeyrek (Kaze), Creative Technologist and MarTech AI Engineer. Product Brain, Developer Hands.">
+<style>
+:root{--cam:820ms cubic-bezier(.6,0,.15,1);--sky-top:#0d1c1c;--tile-a:#173534;--tile-b:#0f2625;--tile-c:#3c6b66;--sun:#ffc061}
+body{background:var(--sky-top)}
+/* one tall world, one camera */
+#sky{position:fixed;left:0;top:-60vh;width:100%;height:160vh;image-rendering:pixelated;transition:transform var(--cam)}
+[data-scene="0"] #sky{transform:translateY(58vh)}[data-scene="2"] #sky{transform:translateY(-40vh)}
+.tower{position:fixed;inset:0;height:300vh;transform:translateY(-100vh);transition:transform var(--cam);pointer-events:none}
+[data-scene="0"] .tower{transform:none}[data-scene="2"] .tower{transform:translateY(-200vh)}
+.floor{position:absolute;left:0;right:0;height:100vh;padding:var(--bar) 0 var(--bot)}
+.floor :is(button,a,.seg,.world,.word),.floor .scroll{pointer-events:auto}
+.f0{top:0}.f1{top:100vh}.f2{top:200vh}
+[data-scene="1"].laser{cursor:crosshair}
+/* the moon is a die */
+.moon{--s:min(60vh,42vw);position:fixed;left:74vw;top:42vh;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);transition:transform var(--cam);touch-action:manipulation}
+.moon canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+[data-scene="0"] .moon{transform:translate(-4vw,0) scale(1.22)}[data-scene="2"] .moon{transform:translateY(-120vh)}
+.moon.hop canvas{animation:hop 900ms var(--out)}
+@keyframes hop{30%{transform:translateY(-9vh) scale(1.06)}}
+@media(hover:hover){.moon:hover canvas{filter:brightness(1.12)}}
+.mooncap{position:fixed;z-index:1040;left:74vw;top:calc(42vh + min(27vh,19vw));translate:-50% 0;width:min(400px,calc(100vw - 32px));padding:10px 16px;background:var(--deep);border:4px solid var(--cyan);animation:win-in var(--mid) var(--out);pointer-events:none}
+.mooncap b{font:400 36px/1 var(--display);color:var(--amber);margin-right:10px}
+/* desk */
+.hero{position:absolute;left:clamp(16px,4vw,64px);bottom:calc(var(--bot) + 40px);max-width:min(720px,56vw)}
+h1{font:400 clamp(56px,min(9.4vw,15.5vh),150px)/.78 var(--display);letter-spacing:-.01em;margin-bottom:24px}
+h1 .line{display:block;white-space:nowrap}h1 .word{display:inline-block;cursor:grab;will-change:transform}
+.who{font-weight:600;font-size:var(--t-lg)}.role{max-width:52ch}.toys{margin-top:16px}
+.side{position:absolute;right:20px;bottom:calc(var(--bot) + 12px);color:var(--dim);font-weight:600;max-width:44vw;text-align:right}
+/* roof */
+.roof{position:absolute;left:0;right:0;bottom:var(--bot);height:72px;background:repeating-linear-gradient(90deg,var(--tile-b) 0 4px,transparent 4px 32px) 0 0/auto 24px,linear-gradient(var(--tile-c) 0 6px,var(--tile-a) 6px)}
+.roof::before{content:"";position:absolute;left:12%;bottom:100%;width:56px;height:92px;background:linear-gradient(var(--tile-c) 0 10px,var(--tile-a) 10px)}
+.sign{position:absolute;left:clamp(16px,4vw,64px);top:calc(var(--bar) + 8vh);width:min(440px,38vw)}
+.sign h2,.boot h2{font:400 clamp(48px,6.4vw,96px)/.82 var(--display);margin-bottom:16px}
+.sign .lead{background:var(--sky-top)}
+/* dungeon */
+.f2{background:conic-gradient(var(--rock) 25%,transparent 0 50%,var(--rock) 0 75%,transparent 0) 0 0/8px 8px var(--deep)}
+.scroll{height:100%;padding:16px;overflow:hidden}
+.f2 .map{height:100%}
+/* lift */
+.lift{position:fixed;top:0;right:96px;height:var(--bar);z-index:1001;display:flex}
+.lift button{display:flex;align-items:center;gap:8px;min-width:48px;justify-content:center;padding:0 12px;height:46px;font-weight:600}
+.lift button[aria-current=true]{background:var(--cyan);color:var(--on-cyan)}
+@media(hover:hover){.lift button:not([aria-current=true]):hover{background:var(--raised)}}
+/* Alba pushes windows in with her own paw */
+.win.paw-in{animation:paw-in 520ms cubic-bezier(.2,.9,.25,1.08)}
+@keyframes paw-in{from{translate:105vw 0}}
+.arm{position:absolute;left:calc(100% - 26px);top:36%;width:min(620px,60vw);height:104px;pointer-events:none;animation:arm-out 360ms 520ms ease-in both}
+@keyframes arm-out{0%{transform:none}20%{transform:translateX(-10px)}100%{transform:translateX(110vw)}}
+/* eclipse */
+.eclipse{position:fixed;inset:0;z-index:1200;background:var(--night);display:grid;place-items:center;overflow:hidden;animation:dark 3.4s both;cursor:pointer}
+@keyframes dark{0%,100%{opacity:0}10%,90%{opacity:1}}
+.eclipse .ring{position:absolute;left:50%;top:40%;width:min(62vh,84vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--night);box-shadow:0 0 0 8px var(--ink),0 0 0 22px var(--sun),0 0 0 52px color-mix(in srgb,var(--sun) 45%,transparent),0 0 0 110px color-mix(in srgb,var(--sun) 16%,transparent);animation:corona 1.1s steps(4) infinite alternate}
+@keyframes corona{to{box-shadow:0 0 0 10px var(--ink),0 0 0 30px var(--sun),0 0 0 70px color-mix(in srgb,var(--sun) 40%,transparent),0 0 0 140px color-mix(in srgb,var(--sun) 14%,transparent)}}
+.eclipse canvas{position:absolute;left:50%;bottom:30%;height:min(50vh,70vw);translate:-50% 0;image-rendering:pixelated;animation:rise 900ms var(--out) both}
+@keyframes rise{from{transform:translateY(60vh)}}
+.eclipse p{position:absolute;bottom:5%;left:16px;right:16px;text-align:center;font:400 clamp(52px,min(9vw,14vh),130px)/.8 var(--display);color:var(--sun);text-shadow:6px 6px 0 var(--night)}
+.eclipse small{display:block;font-size:clamp(22px,2.4vw,34px);line-height:1.2;color:var(--ink);margin-top:14px}
+/* crash and reboot */
+.quake{animation:quake 460ms steps(8)}
+@keyframes quake{20%{transform:translate(-14px,6px)}40%{transform:translate(12px,-8px) skewX(3deg)}60%{transform:translate(-8px,4px)}80%{transform:translate(6px,-2px)}}
+.boot{position:fixed;inset:0;z-index:1290;background:var(--night);display:grid;place-content:center;justify-items:center;gap:24px;text-align:center;padding:24px;cursor:pointer}
+.boot h2{margin:0}.boot-md{width:min(420px,80vw)}.boot .pw{--od-icon-size:132px;color:var(--cyan);animation:press 480ms 2 alternate ease-in}
+.boot .od-icon{--od-icon-size:132px}
+@keyframes press{from{transform:translateY(-46px)}}
+@media(max-width:1180px){.lift span{display:none}.side{display:none}}
+@media(max-width:760px){
+ .lift{right:78px}.lift button{padding:0}
+ .hero{left:16px;right:16px;top:calc(var(--bar) + 18px);bottom:auto;max-width:none}h1{font-size:clamp(50px,min(16.6vw,9.2vh),80px);margin-bottom:14px}.toys{margin-top:12px}.hero .world{margin-top:6px}
+ .who,.role{font-size:16px}
+ .moon{--s:min(48vw,25vh);left:68vw;top:calc(100vh - var(--bot) - 17vh)}
+ [data-scene="0"] .moon{transform:translate(-18vw,-14vh) scale(1.45)}
+ .mooncap{left:50%;top:auto;bottom:calc(var(--bot) + 12px)}
+ .sign{width:auto;right:16px;top:calc(var(--bar) + 20px)}.roof::before{left:74%}
+ .scroll{overflow-y:auto;padding:12px 12px 140px}.f2 .map{height:auto}
+ .win.paw-in{animation-name:paw-up}@keyframes paw-up{from{translate:0 100vh}}
+ .arm{left:50%;top:calc(100% - 20px);transform-origin:0 0;rotate:90deg;translate:52px 0;width:60vh;animation-name:arm-down}@keyframes arm-down{to{transform:translateX(100vh)}}
+}
+@media(max-width:1000px) and (min-width:761px){.scroll{overflow-y:auto;padding-bottom:140px}.f2 .map{height:auto}}
+</style></head>
+<body data-scene="1" class="laser">
+<canvas id="sky" aria-hidden="true"></canvas>
+<button class="moon" aria-label="Throw the moon. It is a twenty-sided die."><canvas width="172" height="172" aria-hidden="true"></canvas></button>
+<main class="tower">
+ <section class="floor f0" aria-label="Roof"><div class="sign"><h2>The moon is a D20.</h2><p class="lead" style="margin-bottom:20px">Go on, throw it. It always lands on something true, except when it lands on a one.</p><div class="row"><button class="btn main" data-do="roll">Throw the moon</button><button class="btn" data-open="adforge">Project an ad on it</button></div></div><div class="roof"></div></section>
+ <section class="floor f1" aria-label="Desk"><div class="hero"><h1 aria-label="Product Brain, Developer Hands."></h1><p class="who">Kadir Zeyrek (Kaze)</p><p class="role">Creative Technologist &amp; MarTech AI Engineer. I build AI pipelines that run from ad creative to campaign launch. The cat is Alba. She was here first.</p><div class="toys seg" data-quiet role="group" aria-label="Alba’s toy"></div></div><p class="side" role="status"></p></section>
+ <section class="floor f2" aria-label="Dungeon of quests"><div class="scroll"><div class="map"></div></div></section>
+ <section class="floor f3" aria-label="Research Lab"><div class="scroll"></div></section>
+</main>
+<nav class="lift" aria-label="Floors" data-quiet></nav>
+<script src="kazeos/mordor.js"></script><script>KOS.mordorBoot(13)</script><script src="kazeos/content.js"></script><script src="kazeos/os.js"></script><script src="kazeos/sky.js"></script><script src="kazeos/alba.js"></script><script src="kazeos/wm.js"></script><script src="kazeos/play.js"></script><script src="kazeos/ad.js"></script><script src="kazeos/quests2.js"></script><script src="kazeos/posts.js"></script><script src="kazeos/lab.js"></script><script src="kazeos/ascii.js"></script><script src="kazeos/love.js"></script><script src="kazeos/terminal.js"></script>
+<script>
+(()=>{
+ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],B=document.body;
+ KOS.winSide=.4;KOS.chrome();const strip=KOS.strip(),toys=$('.toys'),side=$('.side');const say=t=>side.textContent=t;
+ let scene=1,w,stage;
+ /* the motto is made of things, and things fall */
+ $('h1').innerHTML=['Product Brain,','Developer','Hands.'].map(l=>`<span class="line" aria-hidden="true">${[...l].map(c=>c===' '?' ':`<span class="word">${c}</span>`).join('')}</span>`).join('');
+ const letters=$$('.word'),line1=$('.line');
+ toys.innerHTML=[['laser','Laser'],['yarn','Yarn'],['nap','Nap']].map(([m,n],i)=>`<button data-mode="${m}" aria-pressed="${!i}">${KOS.pix(m)}${n}</button>`).join('');
+ /* quests live downstairs */
+ const span={forge:'s7',dna:'s5',mcp:'s4',watch:'s4',leanbot:'s4',mimario:'s3',social:'s3',medi:'s3',friend:'s3'};
+ const map=$('.map');map.innerHTML=[...KOS.quests,{id:'friend',icon:'door',name:'The Sealed Door',short:'It wants a friend.',num:'No key needed'}].map(q=>`<article class="room ${span[q.id]}" data-room="${q.id}"><button class="enter" data-open="${q.id}">${q.name}</button><p>${q.short}</p><p class="num">${q.num}</p><span class="torch"></span>${KOS.pix(q.icon,'art')}</article>`).join('');
+ const rooms=[...map.children],lab=KOS.lab($('.f3 .scroll'));KOS.on('open',id=>{const r=rooms.find(e=>e.dataset.room===id);if(r)r.classList.add('lit')});
+
+ const SKY=[1,2,2,3,4,5],sky=KOS.sky($('#sky'),{level:1,moon:false,moonX:.74,horizon:.8875,clear:$('.hero')});
+ const bowl=KOS.makeBowl();
+ const small=()=>KOS.small(),bot=()=>small()?126:58;
+ stage=KOS.stage1=KOS.stage({props:letters,bowl,bowlX:()=>small()?58:innerWidth*(scene===2?.5:.56),bowlShow:()=>scene===1,at:.62,dir:-1,low:()=>scene===2,
+  unit:()=>small()?(scene===2?1.35:1.6):scene===2?Math.min(1.6,Math.max(1.2,innerHeight/600)):Math.min(2.2,Math.max(1.7,innerHeight/420)),
+  floor:()=>innerHeight-bot()-(scene===0?66:scene>1&&!small()?scene===3?18:26:0),
+  surfaces:()=>{if(scene===1){if(small())return[];const r=line1.getBoundingClientRect(),f=letters[0].getBoundingClientRect(),y=r.top+r.height*.1;return stage&&y>84*stage.cat.U+20?[{key:'line1',x1:f.left,x2:r.left+Math.min(r.width,line1.scrollWidth),y}]:[]}
+   /* only the far side of each room: the near side has words on it */
+   if(scene===2)return rooms.map(el=>{const r=el.getBoundingClientRect();return{key:el.dataset.room,x1:r.left+r.width*.42,x2:r.right,y:r.bottom-10}});
+   if(scene===3){const t=lab.top();if(!t)return[];const r=t.getBoundingClientRect();return[{key:'pile',x1:r.left+r.width*(small()?.3:.5),x2:r.right-10,y:r.top+4}]}return[]},
+  onEvent:n=>{const L={wake:'One eye. That is all you get for now.',pounce:'Physics is doing its best.',catch:'She caught it. She has no plan for this.',bonk:'The window was always there.',topple:'Load-bearing letter. Probably fine.',pet:'Approved.',angry:'Too much. You were warned.'};if(L[n])say(L[n]);w&&KOS.catEvent(w,n)}});
+ KOS.setToy=m=>{[...toys.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===m));stage.mode(m);B.classList.toggle('laser',m==='laser')};
+ toys.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b)KOS.setToy(b.dataset.mode)});
+ letters.forEach(l=>l.addEventListener('click',e=>stage.kick(l,(Math.random()-.5)*600,700)));
+
+ /* camera */
+ const lift=$('.lift');lift.innerHTML=[['Roof','moon'],['Desk','desk'],['Dungeon','quests'],['Lab','flask']].map(([n,i],k)=>`<button data-go="${k}" aria-label="${n}">${KOS.pix(i)}<span>${n}</span></button>`).join('');
+ const floors=$$('.floor');
+ const go=(n,quiet)=>{const was=scene;scene=n;B.dataset.scene=n;floors.forEach((f,i)=>f.inert=i!==n);[...lift.children].forEach((b,i)=>b.setAttribute('aria-current',i===n));
+  if(n!==was){if(!quiet&&KOS.topWin())KOS.close();stage.size();/* she lands on the pile once the floor has stopped moving */if(n===3){setTimeout(()=>{if(scene!==3)return;const r=lab.pile.getBoundingClientRect();stage.cat.x=r.left+r.width*.78;stage.enter(true)},KOS.still?0:700)}else stage.enter(n>was);setTimeout(()=>stage.layout(),KOS.still?30:860);if(n!==1)w&&w.bump('floor'+n)}};
+ lift.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});go(1);
+ let wheel=0;addEventListener('wheel',e=>{if(e.target.closest('.win,.panic,.dice'))return;const t=performance.now(),d=Math.sign(e.deltaY);if(Math.abs(e.deltaY)<12||t-wheel<1000)return;const s=floors[scene].querySelector('.scroll');if(s&&s.scrollHeight>s.clientHeight+4&&!(d<0&&s.scrollTop<4)&&!(d>0&&s.scrollTop+s.clientHeight>s.scrollHeight-4))return;const n=scene+d;if(n<0||n>3)return;wheel=t;go(n)},{passive:true});
+ addEventListener('keydown',e=>{if(KOS.topWin()||!['PageDown','PageUp'].includes(e.key))return;const n=scene+(e.key==='PageDown'?1:-1);if(n>=0&&n<4){e.preventDefault();go(n)}});
+ KOS.hooks.route=id=>{if(id==='lab'){if(KOS.topWin())KOS.close();go(3);setTimeout(()=>$('.pile li:not(.off) button,.none .btn')?.focus({preventScroll:true}),60);return true}if(id!=='quests')return false;if(KOS.topWin())KOS.close();go(2);const f=rooms[0].querySelector('.enter');setTimeout(()=>f.focus({preventScroll:true}),60);return true};
+
+ /* Alba's arm */
+ const ARM=`<svg class="arm" viewBox="0 0 310 52" preserveAspectRatio="xMinYMid slice" shape-rendering="crispEdges" aria-hidden="true"><path fill="#25f4f4" d="M10 4h16V0h284v52H26v-4H10v-4H4v-8H0V16h4V8h6z"/><path fill="#05090a" d="M12 6h16V2h282v48H28v-4H12v-4H6v-8H2V18h4v-8h6z"/><path fill="#7b5c34" d="M60 5h250v42H60z"/><path fill="#1c130c" d="M96 5h12v30H96zM130 5h12v22h-12zM164 5h12v34h-12zM198 5h12v24h-12zM232 5h12v34h-12zM266 5h12v26h-12z"/><path fill="#f4fbf6" d="M14 9h16V5h42v10h6v22h-6v10H30v-4H14v-4H8v-8H5V20h3v-8h6z"/><path fill="#1c130c" d="M8 19h14v2H8zM8 31h14v2H8z"/><path fill="#1fbfae" d="M30 43h280v4H30z"/></svg>`;
+ KOS.hooks.frame=W=>{if(KOS.still)return;W.classList.add('paw-in');W.insertAdjacentHTML('beforeend',ARM);setTimeout(()=>{W.classList.remove('paw-in');W.style.animation='none';const a=W.querySelector('.arm');a&&a.remove()},920)};
+
+ /* the moon */
+ const moon=$('.moon'),mc=moon.firstElementChild,hx=(a,b,t)=>`rgb(${a.map((v,i)=>v+(b[i]-v)*t|0)})`;let ad=null,cap=null,until=0;
+ const die=KOS.die(mc,{face:(l,hot)=>hot?'#f1fffb':hx([27,74,72],[143,240,230],Math.min(1,l*1.15)),line:'#12302f',thin:110,num:hot=>hot?'#06201f':'#12302f',hide:()=>!!ad&&!die.busy});
+ const skin=()=>{if(!ad)return;const x=mc.getContext('2d'),W=mc.width;x.setTransform(1,0,0,1,0,0);x.save();x.globalCompositeOperation='source-atop';x.globalAlpha=.9;x.imageSmoothingEnabled=false;const s=W*.66;x.drawImage(ad,(W-s)/2,(W-s)/2,s,s);x.restore()};
+ let lt=0;const spin=t=>{if(!document.hidden&&!die.busy&&t>until&&t-lt>90){lt=t;die.idle(KOS.still?0:t/1000);skin()}requestAnimationFrame(spin)};requestAnimationFrame(spin);
+ const throwMoon=f=>{if(die.busy||$('.eclipse'))return Promise.resolve(0);if(cap)cap.remove();moon.classList.remove('hop');void moon.offsetWidth;moon.classList.add('hop');until=1e15;
+  return die.roll(KOS.rollN(f)).then(n=>{until=performance.now()+4200;cap=document.createElement('div');cap.className='mooncap';cap.setAttribute('role','status');cap.innerHTML=`<b>${n}</b>${n===1?'Oh no.':KOS.noteFor(n)}`;const me=cap;if(n!==20)B.append(cap);setTimeout(()=>me.remove(),n===1?600:5200);KOS.emit('rolled',{n});return n})};
+ KOS.hooks.throwDie=f=>scene>1?null:throwMoon(f);moon.addEventListener('click',()=>KOS.throwDie());
+ KOS.on('moon',c=>{ad=c;go(0);say('Your ad is on the moon.')});
+
+ /* natural 20: an eclipse, and something very large sits down in front of it */
+ KOS.hooks.success=()=>{const s=KOS.ad.still('sit',2.2),c=document.createElement('canvas');c.width=s.w;c.height=s.h;const x=c.getContext('2d');x.drawImage(s.c,-s.x,-s.y);const im=x.getImageData(0,0,c.width,c.height),d=im.data;for(let i=0;i<d.length;i+=4)if(d[i+3]){const rim=d[i]===37&&d[i+1]===244,eye=d[i]===185&&d[i+1]===165;const q=rim?[255,192,97]:eye?[255,192,97]:[5,9,10];d[i]=q[0];d[i+1]=q[1];d[i+2]=q[2]}x.putImageData(im,0,0);
+  const e=document.createElement('div');e.className='eclipse';e.setAttribute('role','status');e.innerHTML='<span class="ring"></span><p>Critical success<small>Natural 20. She is usually smaller than this.</small></p>';e.insertBefore(c,e.lastChild);B.append(e);setTimeout(()=>KOS.party(220),700);const out=()=>{if(!e.isConnected)return;e.remove();stage.cat.trick()};e.addEventListener('click',out);setTimeout(out,3400)};
+ /* natural 1: the motto collapses first */
+ const quake=()=>{$('.tower').style.willChange='';$$('.f1 .hero,.pile,.moon canvas').forEach(e=>{e.classList.remove('quake');void e.offsetWidth;e.classList.add('quake')});if(scene===1)stage.kickAll(1.3)};
+ /* terminal art spills out of the window here: rain on the whole screen, and a train with no respect for typography */
+ KOS.hooks.wide=true;const hit=new Set();let flip=false;KOS.on('train',t=>{if(t.x>innerWidth-20){hit.clear();flip=false}if(scene===1)letters.forEach(l=>{if(hit.has(l))return;const r=l.getBoundingClientRect();if(r.left<t.x+40&&r.right>t.x-30&&t.x<innerWidth){hit.add(l);if(r.bottom>t.y-60||Math.random()<.4)stage.kick(l,-420,620)}});const c=stage.cat;if(!flip&&t.x<c.x+90){flip=true;c.trick()}});
+ KOS.on('rolled',d=>{if(d.n===1)quake()});KOS.on('router',quake);KOS.on('rmrf',quake);
+ KOS.on('reboot',()=>{if(KOS.still)return;const b=document.createElement('div');b.className='boot';b.innerHTML=`<span class="pw">${KOS.pix('paw')}</span><h2>Alba is holding<br>the power button.</h2><div class="boot-md"></div>`;B.append(b);KOS.mordor(b.lastChild,{pct:false,name:'Restarting'}).set(1);const off=()=>b.remove();b.addEventListener('click',off);setTimeout(off,1500)});
+
+ /* waking up */
+ const tips=['','Something stirs. It might be the letters.','There is a roof. And a basement.','Somebody lives on those hills.','The sealed door is in the basement.','Wide awake. Every torch is lit.'];
+ w=KOS.w=KOS.world({onLevel:(n,was)=>{sky.level(SKY[n]);if(tips[n]&&n>was)say(tips[n]);if(n===5&&was<5){rooms.forEach((r,i)=>setTimeout(()=>r.classList.add('lit'),i*90));stage.cat.trick()}if(n===0)rooms.forEach(r=>r.classList.remove('lit'))},onCalm:c=>KOS.setToy(c?'nap':'laser')});
+ const home=()=>{small()?$('.hero').append(w.el):strip.prepend(w.el)};home();dispatchEvent(new Event('resize'));addEventListener('resize',home);w.set(0);say('Letters are clickable. So is the moon.');KOS.on('say',say);KOS.labStart(go);/* the train needs a headline to run into */KOS.on('lab-run',c=>{if(c==='sl')go(1,true)});
+ setTimeout(()=>{if(!w.calm&&!KOS.topWin()&&scene===1)stage.demo()},1900);
+})();
+</script></body></html>

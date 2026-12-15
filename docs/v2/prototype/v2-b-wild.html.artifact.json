@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "v2-b-wild.html",
+  "entry": "v2-b-wild.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-12-15T19:39:04.968Z",
+  "updatedAt": "2026-12-15T19:39:04.968Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}
