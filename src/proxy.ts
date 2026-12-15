@@ -73,6 +73,12 @@ export async function proxy(request: NextRequest) {
     return handleAdmin(request, pathname, false);
   }
 
+  // Dev-only engine harnesses (src/app/dev) have no locale; their layout
+  // 404s in production unless built with ENABLE_DEV_HARNESS=1.
+  if (pathname === "/dev" || pathname.startsWith("/dev/")) {
+    return NextResponse.next();
+  }
+
   return handleLocale(request);
 }
 

@@ -1,0 +1,403 @@
+# KazeOS v2: engine API (P3)
+
+What P3 built and how the next phases plug into it. The contract is
+`architecture.md` §2–§3; this file is the concrete surface. Everything below is
+ported from the frozen prototype (`docs/v2/prototype/`) with the same numbers,
+timings, palettes and pixel art. Deviations are listed at the end.
+
+- Engines are framework-free (`src/engine`, `src/features/*/engine`; ESLint
+  blocks React/Next imports there).
+- React only mounts them (`useEngine`) and listens (`useBusEvent`, `useSignal`).
+- Copy (UI strings) is injected. Every module that needs text exports a
+  `PROTOTYPE_*` English default for dev/tests; production passes data-layer or
+  `messages/` strings.
+
+## 1. Core (`src/engine`)
+
+| Module         | Exports                                                                                  |
+| -------------- | ---------------------------------------------------------------------------------------- |
+| `lifecycle.ts` | `Engine { destroy() }`, `EngineFactory<O,E>`, `createScope(): Scope`                     |
+| `scheduler.ts` | `onFrame(cb, { priority?, element? }) → unsubscribe`, `schedulerStats()`                 |
+| `bus.ts`       | `createBus<M>() → { on(k, fn) → off, emit(k, p), count(k?) }`                            |
+| `signals.ts`   | `createSignal`, `reducedMotion`, `viewport`, `pageVisible`, `SMALL_MAX` (760)            |
+| `rects.ts`     | `measured(scope, measure) → { get(), invalidate(), watch(el) }`                          |
+| `rng.ts`       | `createRng(seed)`: the prototype's mulberry32 variant (ad.js)                            |
+| `math.ts`      | `clamp`, `lerp`, `rand`, `DEG`, `easeOutCubic`, `BAYER4`/`bayer`, `hexToRgb`, `packRgba` |
+| `canvas.ts`    | `cappedDpr()` (≤ 2), `ctx2d(canvas)`, `makeCanvas(w, h)`                                 |
+
+**Scope.** `listen(target, type, fn, opts)` registers with the scope's
+AbortSignal. `timeout`/`interval` return cancel functions and are cleared on
+destroy. `add(fn)` takes cleanups (unsubscribe functions included). `own(engine)`
+destroys a child engine with the scope. One `destroy()` releases everything.
+
+**Scheduler.** It is the only `requestAnimationFrame` owner.
+
+- Subscribers run in ascending `priority`. `dt` is in seconds, clamped to
+  [0, 0.05]. `now` is the rAF timestamp.
+- The loop stops while `document.visibilityState === "hidden"` and when there
+  are no subscribers.
+- A subscriber with `element` is skipped while that element is off screen
+  (one shared IntersectionObserver).
+- A throwing subscriber is reported (`reportError`) and the loop keeps running.
+- Engines that need the prototype's own `dt` clamp apply it on top (Alba:
+  0.001–0.034 s).
+
+**Signals.** They are lazy: the first `get`/`subscribe` in the browser attaches
+the single global listener; on the server they return `serverValue`.
+
+- `reducedMotion`: live `prefers-reduced-motion: reduce`. Every engine reads it
+  live.
+- `viewport`: `{ w, h, small }`, where `small = innerWidth <= 760`
+  (`KOS.small()`).
+- `pageVisible`.
+
+**Layout reads.** No engine calls `getBoundingClientRect` per frame. Lazy
+measurements (`measured`) re-run only after a window resize, any scroll, a font
+load, a watched element's ResizeObserver hit, or an explicit `invalidate()`
+(the bus `layout` event).
+
+## 2. App bus (`features/os/model/bus.ts`)
+
+`bus` is the singleton; `AppBus = Bus<AppEvents>`. Engines get it by injection.
+
+| Event              | Payload                                                     | Emitted by                                      | Typical listeners                                                                |
+| ------------------ | ----------------------------------------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------- |
+| `open`             | `{ id }`                                                    | window manager (P4)                             | world meter, Alba (laser goes quiet, demo lure cancelled), rooms, terminal shows |
+| `close`            | `{}`                                                        | window manager                                  | terminal shows, hash                                                             |
+| `loot`             | `{ keys }` (fresh only)                                     | `grantTrigger`                                  | toast, counter                                                                   |
+| `roll`             | `{ source }`                                                | moon (start of a throw)                         | —                                                                                |
+| `rolled`           | `{ n, source: moon\|popup\|terminal\|quest\|hack, forced }` | moon, popup die, (quest die, terminal)          | dice outcomes, world meter                                                       |
+| `crit`             | `{ n: 20 }`                                                 | dice outcomes                                   | —                                                                                |
+| `panic` / `reboot` | `{}`                                                        | dice outcomes / panic screen                    | terminal shows / reboot overlay                                                  |
+| `fed`              | `{ line }`                                                  | feeding                                         | world meter                                                                      |
+| `made` / `ship`    | `{}`                                                        | Ad Forge / Creative Factory                     | world meter                                                                      |
+| `say`              | `{ text }`                                                  | feeding, shell                                  | status line (`.side`)                                                            |
+| `moon`             | `{ image }`                                                 | Ad Forge "Put it on the moon"                   | moon skin (and painted moon if `moon !== false`)                                 |
+| `train`            | `{ x, y }`                                                  | wide `sl`                                       | shell (letter knocks, Alba backflip)                                             |
+| `router` / `rmrf`  | `{}`                                                        | terminal                                        | shell quake                                                                      |
+| `lab-run`          | `{ cmd }`                                                   | post page                                       | shell                                                                            |
+| `clock`            | `{ hobbit }`                                                | clock                                           | —                                                                                |
+| `cat`              | `{ name }`                                                  | Alba stage                                      | status line, world meter                                                         |
+| `world`            | `{ level, was }`                                            | world meter                                     | sky, pips, tips, torches, backflip at 5                                          |
+| `calm`             | `{ calm }`                                                  | world meter                                     | toy (calm → nap, else laser)                                                     |
+| `floor`            | `{ floor, was }`                                            | shell camera                                    | world meter                                                                      |
+| `toy`              | `{ mode }`                                                  | shell                                           | —                                                                                |
+| `coat`             | `{ coat }`                                                  | Alba stage                                      | —                                                                                |
+| `quake`            | `{}`                                                        | dice outcomes (nat 1)                           | moon (canvas shake), shell (hero/pile shake, `stage.kickAll(1.3)` on Desk)       |
+| `layout`           | `{}`                                                        | shell/WM after a transition, drag or DOM change | Alba (re-measure ledges and letters)                                             |
+| `alba:puff`        | `{ text, dx?, dy? }`                                        | anyone                                          | Alba speech puff (default offset −40, −96 cat units)                             |
+| `alba:trick`       | `{}`                                                        | eclipse dismiss, world 5, train                 | Alba backflip                                                                    |
+
+Cat event names: `wake pounce catch bonk topple pet angry land fed`, plus the
+P-DEC-01 names `mrrow hiss grab drop curious`. The world counts `wake pounce
+catch bonk pet topple`.
+
+The status-line copy per cat event (P-ALBA-30) is the shell's job: map
+`cat.name` to the data-layer line and emit `say`.
+
+The world meter performs its level-up in a microtask, so the status line shows
+the cat line first and then the level tip, as in the prototype.
+
+## 3. React bridge (`features/os/ui/hooks.ts`, `fonts.ts`)
+
+- `useEngine(factory, opts, deps?) → { hostRef, engineRef }`.
+  - Put `hostRef` on the host element.
+  - Read `engineRef.current` only in effects and handlers.
+  - The factory and opts are read at mount; `deps` remounts.
+  - It is Strict Mode safe (create → destroy → create).
+- `useSignal(signal)`: wraps `useSyncExternalStore`.
+- `useBusEvent(key, handler, bus?)`: always calls the freshest handler
+  (`useEffectEvent`).
+- `fonts.ts`: one `next/font/local` instance per woff2, with the prototype's
+  literal family names and `unicode-range`. Canvases draw with them
+  (`"Jersey 10"`).
+  - Only Jersey 10 latin is preloaded.
+  - Put `fontVariables` on `<html>`.
+
+## 4. Game store (`features/loot/model`)
+
+`useGame` (zustand v5, `persist`):
+
+- key `kazeos:game`, version 1, `skipHydration`;
+- **writes are ignored until hydration starts**, so nothing can overwrite saved
+  progress before `rehydrateGame()`;
+- tampered storage is sanitized with zod.
+
+```ts
+GameData = {
+  loot: string[];
+  world: 0..5;
+  worldSeen: string[];
+  calm: boolean;
+  secrets: string[];
+  door: boolean;
+  coat: "tabby" | "black";
+  fed: number;
+  rollsSinceCrit: number;
+}
+
+actions: grant(keys) → fresh[], has, setWorld, markSeen, setCalm, clearSeen,
+  addSecret, openDoor, setCoat, eat() → meal index,
+  rollD20(forced?, rnd?) → n (pity rule), reset()
+```
+
+Call `rehydrateGame()` once, in an effect after mount, then announce the level:
+`meter.set(useGame.getState().world)`.
+
+**World meter.** `createWorldMeter({ bus, isQuest, now? })` returns
+`{ level, calm, bump, set, wakeAll, toggleCalm, calmDown, destroy }`.
+
+- It listens to `open fed rolled made ship cat floor`.
+- Each new kind counts once, and level-ups are queued 2.2 s apart.
+- Calm resets to 0 and forgets counted keys.
+- It emits `world` and `calm`.
+- Pure rules: `world.ts` (`acceptsBump`, `bumpDelay`, `skyForWorld`,
+  `SKY_FOR_WORLD = [1,2,2,3,4,5]`, `openKey`, `floorKey`).
+
+**Loot.**
+
+- `grantTrigger(bus, trigger, catalog?)` grants every key whose `quest` equals
+  the trigger, once, and emits `loot`.
+- `CURIO_TRIGGERS` holds the prototype's curio map (c1 fed … c8 scholar).
+- The real catalog comes from the data layer.
+
+## 5. Alba (`features/alba`)
+
+### Stage engine: `createAlbaStage(host, opts) → AlbaStage`
+
+It appends `#fx` (the laser/yarn overlay, half resolution) and `#alba-layer`
+(her canvas and puffs) to `host`, and positions the bowl element you pass.
+
+| Option                                                              | Meaning (prototype source)                            |
+| ------------------------------------------------------------------- | ----------------------------------------------------- |
+| `unit()`                                                            | cat size, read live (`o.unit`)                        |
+| `floor()`                                                           | floor y (`o.floor`); default `vh − (small ? 68 : 56)` |
+| `bowl`, `bowlX()`, `bowlShow()`                                     | bowl element, floor x, visible on the floor (Desk)    |
+| `low()`                                                             | low ceiling: sit → loaf (Dungeon)                     |
+| `at` .62, `dir` −1, `start` "sleep", `mode` "laser", `coat` "tabby" | start                                                 |
+| `bus`                                                               | app bus (see §2)                                      |
+| `quietSelector`                                                     | default `.win,.topbar,.botnav,[data-quiet]`           |
+| `mrrowText`, `hissText`                                             | P-DEC-01 copy ("Mrrow?", "HISSSS! 😾")                |
+| `onEvent(name)`, `rnd()`                                            | hooks                                                 |
+
+`AlbaStage` members:
+
+- State and engines: `cat`, `surfaces`, `toyMode`.
+- Food and speech: `feed() → boolean`, `fx(text, x, y)`,
+  `puff(text, dx?, dy?)`.
+- Layout: `size()` and `layout()`. Both are automatic on resize, and `layout`
+  also runs on the bus `layout` event.
+- Letters: `setProps(elements)`, `kick(el, vx, vy)`, `kickAll(f)`.
+- Floors and toys: `enter(down)`, `mode(m)`, `lure(x, y, ms, extra?)`,
+  `demo()`.
+- Actions: `pet()`, `trick()`, `recoat(c)`, `destroy()`.
+
+**Surfaces.** These are for the window manager and the shell; Alba never
+measures windows.
+
+- `stage.surfaces.setWindow({ key, left, right, top, bottom, el? } | null)`.
+  - The WM passes its own numbers (frame position, not a DOM read).
+  - Call it again after every move or resize; pass null on close.
+  - `el` is shaken when she bonks into it.
+  - The window is a perch, the solid sides for bonks, and the layering line
+    (above it z 1050, behind it 15).
+  - The bowl is served on it.
+- `stage.surfaces.addLedge(key, measure, watchEls?) → unregister`.
+  - `measure()` returns `{ x1, x2, y }` or null, in page px. It runs lazily,
+    only after invalidation.
+  - Prototype ledges: headline line 1 on the Desk (desktop only, needs room
+    above), the far 58 % of each dungeon room's bottom edge, and the top
+    post on the Lab pile (right half desktop, from 30 % mobile).
+  - The ledge's `measure()` returns null when its floor is not current.
+- `stage.surfaces.invalidate()` / `list()`.
+- Filtering is the prototype's:
+  - ledges must lie between y 110 and floor − 30;
+  - ledges are dropped on mobile while a window is open;
+  - the window counts only when its top is > 60.
+
+**Cat (`stage.cat`, class `Cat`).**
+
+- Members other phases use: `state`, `x`, `y`, `U`, `dir`, `surf`, `meal`,
+  `coatName`, `petPose`.
+- Methods: `go(state, dur)`, `pet(puff?)`, `hiss(text, s)`, `wake()`,
+  `trick()`, `grab()`, `drop(vx, vy)`, `recoat()`, `box()`, `place()`,
+  `render()`.
+- For the love drawing (P6): `new Cat({ layer, unit })` gets the `STILL_ENV`;
+  set `p`, `state`, `tail` and call `render()` (as `love.js` does).
+
+**Still render (Ad Forge, eclipse, neofetch).** Use
+`renderAlbaStill({ pose, scale, coat? }) → { canvas, x, y, w, h }`. It is cached
+and pixel-identical to the prototype's `KOS.ad.still(pose, k)` (verified by
+hash, 6 poses × 3 scales).
+
+**Model.**
+
+- `createFeeding({ bus, stage, copy?, catalog? })`: `feed()` says "Alba heard
+  that.". On the `fed` cat event it grants Licked-Clean Bowl, says the next
+  line (puff after 0.5 s, `say "Alba: “…”"`) and emits `fed`.
+  `PROTOTYPE_FEEDING` holds the default copy.
+- `showCoat(stage, "black" | "tabby", copy?) → cancel`: lab.js `coat()`.
+- `registry.ts`: `getAlba()`, `feedAlba()` (the terminal's `feed alba`),
+  `setAlba()`, `subscribeAlba()`.
+
+**UI.**
+
+- `<Alba unit floor bowlX bowlShow low at dir … onStage>` mounts the stage, the
+  `<Bowl>`, feeding and the registry.
+- CSS lives in `styles/alba.css` (`#alba-layer`, `#fx`, `.puff`, `.bowl`,
+  `.alba-aura`, `.alba-moved`).
+
+**P-DEC-01 interactions.** They work on top of every prototype behaviour.
+
+- **Click/tap** pets on pointerdown, as in the prototype. Within 2 s of the
+  previous click, the 2nd click says "Mrrow?" (emits `mrrow`). The 3rd click
+  (each within 2 s of the previous one, old-site rule) starts angry mode: state
+  `hiss` for 5 s, the angry pose with the coral rim, "HISSSS! 😾" and a red
+  CSS aura (`.alba-aura`, which does not pulse under RM).
+- **Pet guard.** Clicks are ignored in air/prep/eat/tobowl/held/hiss.
+- **Angry after 6 pets.** More than 6 pets with gaps under 2.5 s still trigger
+  the prototype's angry state.
+- **Drag** (mouse and touch) starts after 5 px of movement. She hangs from the
+  chest, nose up, as a damped pendulum driven by the hand's acceleration, with
+  a small swing when picked up. On release she is thrown with the hand's
+  velocity and lands through the normal physics; under RM she is placed on the
+  surface below.
+  - While held she is z 1050, the laser is quiet, and the page does not pan on
+    touch.
+  - The click that ends a drag does not reach the page.
+- **Hover** (mouse, awake idle states, toy inactive) gives a curious look:
+  head tilt, ears up, big pupils, eyes on the pointer. It emits `curious`
+  (throttled to 3 s).
+
+### Shell wiring checklist (P4)
+
+1. Mount order (matches the prototype's stacking):
+   `#sky` → `.moon` → tower → lift → `<Alba>` → windows → `<DiceLayer>` →
+   `<RebootOverlay>` → `<BootOverlay>` → CRT.
+2. Import `styles/tokens.css`, `base.css`, `sky.css`, `dice.css`, `alba.css`,
+   `mordor.css` once.
+3. After mount:
+   - `rehydrateGame()` → `meter.set(level)`;
+   - `createDiceOutcomes({ bus })`;
+   - `setWindowProbe(() => tabs.length > 0)`;
+   - `stage.setProps(motto letters)` and `addLedge(...)` as above;
+   - a 1.9 s self-play timer: `stage.demo()` if not calm, no window, Desk.
+4. Camera `go(n)`:
+   - `stage.size()`, `stage.surfaces.invalidate()` and
+     `stage.enter(n > was)`;
+   - on the Lab floor, after 700 ms, set `stage.cat.x` to the pile at 78 %
+     before calling `enter(true)`;
+   - `bus.emit("floor")`, and `bus.emit("layout")` + `stage.layout()` after the
+     820 ms transition;
+   - give `<Moon active={floor <= 1}>`.
+5. Windows: emit `open`/`close`, call `stage.surfaces.setWindow(rect)` after
+   every open, move or resize, and emit `layout` after the paw-in animation.
+6. Status line: map `cat` events to copy; listen to `say` and to world tips.
+7. Toys: call `stage.mode(m)` and toggle `body.laser` (crosshair).
+
+## 6. Sky (`features/sky`)
+
+`createSky(canvas, { px=4, level=5, moon, moonX, moonUp, horizon, clear, rnd })
+→ { level, setLevel(n), project(img | null), size(), destroy }`.
+
+- It paints with the 4×4 Bayer matrix once per level, then draws only the
+  stars, the shooting star (level 5) and the water at ~10 fps.
+- Level changes dissolve through the same dither in about 900 ms.
+- It re-rasterizes on resize (ResizeObserver).
+- Under RM it draws one static frame and swaps levels instantly.
+
+`<Sky world clear moon={false} moonX={.74} horizon={.8875}>` follows the
+`world` event (`SKY_FOR_WORLD`). The B page uses `moon: false`.
+
+## 7. Dice (`features/dice`)
+
+- `engine/icosahedron.ts`: `VERTICES`, `FACES`, `FACE_NUMBERS`, `FRAMES`, `rot`,
+  `mm`, `mul`, `faceRotation(i)`, `faceOf(n)`, `REST`.
+- `engine/die.ts`: `createDie(canvas, { face?, line?, thin?, num?, hide? })
+→ { busy, draw(R, win?), idle(t), roll(n) → Promise<n>, destroy }`.
+  - A roll takes 900 ms (cubic out, random axis, 5π spin) and lands with the
+    winning face highlighted; RM lands instantly.
+  - The moon uses the prototype's pale-teal options.
+- `engine/party.ts`: `party(n = 150)`, the confetti (no-op under RM). Returns an
+  Engine.
+- `model/rolls.ts`: `pityRoll(dry, rnd, forced?)` (P-DICE-07/08),
+  `loadedFace(v)`, `noteFor(n, notes)`, `PROTOTYPE_NOTES`.
+- `model/dice.ts`:
+  - `throwDie(forced?) → Promise<n | 0>`: the moon when no window is open and
+    the moon accepts (Roof/Desk), otherwise the popup die.
+  - `registerMoon(fn)`, `setWindowProbe(fn)`.
+  - `createDiceOutcomes({ bus, catalog? })`:
+    - 20 → Golden Hairball, `crit`, eclipse;
+    - 1 → Reverted PR (when the panic opens), `quake`, the popup is shoved,
+      and the panic opens after 650 ms (popup) or 250 ms.
+  - `useDiceUi` (`popup`, `eclipse`, `panic` keys), plus `popupLanded`,
+    `dismissPopup`, `dismissEclipse`, `closePanic`.
+- `model/copy.ts`: `DiceCopy` / `PROTOTYPE_DICE_COPY` (notes, moon label,
+  "Oh no.", eclipse, panic texts, "Reboot").
+- UI:
+  - `<Moon active copy>`: the fixed `.moon` button with the 172 px die, idle
+    wobble, hop, caption, ad skin (`moon` event) and quake.
+  - `<DiceLayer copy>`: the popup die, `<Eclipse>` (giant silhouette from
+    `renderAlbaStill`, confetti at 0.7 s, dismissed by click or after 3.4 s,
+    then `alba:trick`) and `<PanicScreen>` (`alertdialog`, focus on Reboot,
+    any non-modifier key or click after 350 ms; focus is restored and
+    `reboot` follows).
+
+## 8. Mordor (`features/mordor`)
+
+- `engine/art.ts`: `MORDOR_COLORS`, `toArt(rows)`, `WALKER[3]`, `SHIRE`,
+  `DOOM`, `BIG_DOOM`, `FLAME`, `CAMP`, `EAGLE[2]`.
+- `engine/walker.ts`: `createMordor(el, { progress, label, eaglesCount,
+onArrive }) → MordorApi` with `progress`, `arrived`, `set(p, label?)`,
+  `label(t)`, `fly(p, label?)`, `down(on)`, `reset(label?)`, `destroy`.
+  It drives the markup rendered by the UI.
+- `<MordorBar size="full|mid|thin" camps pct name label progress eaglesCount
+onArrive ref>`: the `ref` is a `MordorHandle` (the same controls).
+- `model/text.ts`: `mordorQuip(p, quips?)`, `mordorText(p, n)`,
+  `mordorPlain(p, n)`, `mordorParts(p, n)` (for the terminal's coloured
+  variant), `PROTOTYPE_QUIPS`.
+- `<BootOverlay skip name label>`: server-rendered.
+  - It walks to 80 % on hydration and to 100 % when fonts are ready (or after
+    1.5 s).
+  - It fades out no earlier than 1350 ms after navigation start.
+  - Any pointerdown/keydown/wheel dismisses it, and it is always gone after
+    4 s. Under RM it is removed at once.
+  - The shell decides `skip` (deep links).
+- `<RebootOverlay line1 line2 name>`: listens to `reboot`. Under RM it shows
+  nothing.
+- CSS: `styles/mordor.css` (verbatim).
+
+## 9. Dev harness
+
+`/dev/engines` (`src/app/dev`) rebuilds the prototype's Desk on these engines,
+with a control panel (`?bare=1` hides it) and `window.__lab` for CDP.
+
+- It is available in `next dev`, and in a production build only when built with
+  `ENABLE_DEV_HARNESS=1`.
+- Otherwise the layout and the page both `notFound()` (a real 404, and no
+  harness chunk in the payload).
+- `proxy.ts` lets `/dev/*` bypass locale routing.
+
+## 10. Deviations from the prototype (deliberate)
+
+1. **P-DEC-01** interactions (§5), as decided.
+2. **World bumps are queued, not coalesced** (P-WORLD-04 says "queued, not
+   dropped"; the prototype's single timer dropped bursts).
+3. **Lure ending mid-wiggle.**
+   - Prototype: when the self-play lure expired during a wiggle, she pounced
+     at the never-seen pointer (−999, −999), a leap into the top-left corner
+     ending in a bonk. It was reproduced in CDP traces.
+   - Now: the dot "vanishes" where it was and she pounces there. `think()` is
+     unchanged.
+4. **Letter layout.** Letters are measured in one batch (all transforms off →
+   read → restore) instead of one forced layout per letter. Same result.
+5. **Layout reads.**
+   - The bowl's size and the ledge rects are cached and re-measured on
+     invalidation instead of every frame.
+   - Windows are registered as numbers by the WM.
+6. **Touch.** A press on Alba or the held yarn ball calls `preventDefault` on
+   `touchmove` (needed for touch drag; the prototype's yarn could be
+   interrupted by panning).
+7. **Boot progress.** The bar's 80 % step is "the page's scripts have run"
+   (hydration) instead of counting 13 `<script>` loads, which do not exist in
+   Next.

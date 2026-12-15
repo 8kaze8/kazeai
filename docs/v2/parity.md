@@ -10,7 +10,7 @@ Rule: everything below must exist and behave the same in the new site. Each item
 These override a literal copy. They are part of the parity contract.
 
 **Kaze's decisions**
-- [ ] P-DEC-01 **Old Alba interactions are added** to the new skeletal Alba, and every prototype behaviour stays:
+- [x] P-DEC-01 **Old Alba interactions are added** to the new skeletal Alba, and every prototype behaviour stays: — ✓ P3: prod CDP: hover→curious 1.0; click1 "mrrp", click2 "Mrrow?", click3 "HISSSS! 😾" + `.alba-aura` 5 s; mouse+touch drag held→air→land; sway oscillation measured (±0.43 rad, damped)
   - drag and drop, swinging on the spring physics
   - double click → "Mrrow?"
   - hover → curious look
@@ -85,35 +85,35 @@ These override a literal copy. They are part of the parity contract.
 
 ## 1. BOOT — first load and reboot
 
-- [ ] P-BOOT-01 On first load a full-screen dark overlay (`--night` #081212, z 1280) shows a Mordor walk bar ("mid" size, 4px pixels, max 560px wide, centred) labelled **"Waking the cat"**, without a percentage. `kazeos/mordor.js` `KOS.mordorBoot`, `mordor.css .md-boot`
+- [x] P-BOOT-01 On first load a full-screen dark overlay (`--night` #081212, z 1280) shows a Mordor walk bar ("mid" size, 4px pixels, max 560px wide, centred) labelled **"Waking the cat"**, without a percentage. `kazeos/mordor.js` `KOS.mordorBoot`, `mordor.css .md-boot` — ✓ P3: prod CDP screenshot vs prototype at 800 ms (identical scene, "Waking the cat", no %)
 - [ ] P-BOOT-02 The boot bar is real progress: it advances to 80% as the 13 page scripts finish loading (`n/13*0.8`). `mordor.js mordorBoot tick` (`KOS.mordorBoot(13)` in `v2-b-wild.html`)
-- [ ] P-BOOT-03 After `DOMContentLoaded` + fonts ready (or 1.5 s, whichever first) the bar goes to 100% (ring-drop moment, see P-MDR-08) and the overlay fades out (200 ms opacity) no earlier than 1350 ms after boot start. `mordorBoot fin`
+- [x] P-BOOT-03 After `DOMContentLoaded` + fonts ready (or 1.5 s, whichever first) the bar goes to 100% (ring-drop moment, see P-MDR-08) and the overlay fades out (200 ms opacity) no earlier than 1350 ms after boot start. `mordorBoot fin` — ✓ P3: prod CDP: fade starts 1387 ms after nav (≥1350), removed 208 ms later
 - [ ] P-BOOT-04 Any `pointerdown`, `keydown` or `wheel` (captured) dismisses the boot overlay immediately. `mordorBoot off`
 - [ ] P-BOOT-05 Hard timeout: the boot overlay is always gone after 4 s. `mordorBoot setTimeout(off,4000)`
 - [ ] P-BOOT-06 Boot is skipped entirely when the URL hash starts with `#lab` (deep link to Research Lab / a post). `mordorBoot /^#lab/`
-- [ ] P-BOOT-07 Boot overlay is an ARIA `progressbar` named "Loading KazeOS" with `aria-valuenow`/`aria-valuetext` ("NN%. Waking the cat"). `KOS.mordor aria()`
+- [x] P-BOOT-07 Boot overlay is an ARIA `progressbar` named "Loading KazeOS" with `aria-valuenow`/`aria-valuetext` ("NN%. Waking the cat"). `KOS.mordor aria()` — ✓ P3: prod CDP: role=progressbar, aria-label "Loading KazeOS", valuetext "100%. Waking the cat"
 - [ ] P-BOOT-08 RM: boot never animates to 100%; overlay is removed instantly at "fin". `mordorBoot fin if(still)`
-- [ ] P-BOOT-09 Reboot overlay: after leaving a kernel panic (P-DICE-20) a full-screen overlay shows a cyan paw icon (132px) that "presses" twice, heading **"Alba is holding / the power button."** and a Mordor bar named "Restarting" (no %), set straight to 100%. `v2-b-wild.html KOS.on('reboot')`, `.boot`, `@keyframes press`
-- [ ] P-BOOT-10 Reboot overlay disappears after 1.5 s or on click; it is not shown at all under RM. `v2-b-wild.html KOS.on('reboot')`
+- [x] P-BOOT-09 Reboot overlay: after leaving a kernel panic (P-DICE-20) a full-screen overlay shows a cyan paw icon (132px) that "presses" twice, heading **"Alba is holding / the power button."** and a Mordor bar named "Restarting" (no %), set straight to 100%. `v2-b-wild.html KOS.on('reboot')`, `.boot`, `@keyframes press` — ✓ P3: prod CDP screenshot after panic exit (paw, two lines, "Restarting" bar)
+- [x] P-BOOT-10 Reboot overlay disappears after 1.5 s or on click; it is not shown at all under RM. `v2-b-wild.html KOS.on('reboot')` — ✓ P3: prod CDP: gone after 1.5 s, click dismisses, not shown under emulated RM
 - [ ] P-BOOT-11 Document `<title>` is "KazeOS · Kadir Zeyrek (Kaze)", `lang="en"`, meta description "Kadir Zeyrek (Kaze), Creative Technologist and MarTech AI Engineer. Product Brain, Developer Hands.", `theme-color` #0a1717, `viewport-fit=cover`. `v2-b-wild.html <head>`
 - [ ] P-BOOT-12 When the browser tab is hidden the title changes to **"Alba is judging your other tabs"** and is restored on return. `play.js visibilitychange`
 
 ## 2. MDR — the Mordor progress bar component ("the one progress bar KazeOS has")
 
-- [ ] P-MDR-01 Pixel-art scene: Shire hill with a door/window on the left, road with dashed track, a walker (hooded traveller with lantern/staff, 3 leg frames) and Mount Doom on the right; all sizes are multiples of `--px`. `mordor.js art/TOP/LEGS/SHIRE/DOOM/BIG`, `mordor.css`
-- [ ] P-MDR-02 Three sizes: `full` (4px, 5px > 760px, 3px ≤ 480px; dark sky band with 5 pixel stars; big 32px Jersey percentage), `mid` (3px), `thin` (2px, single line with amber label to the right, smaller volcano `DOOM`). `mordor.css .md-full/.md-thin`
-- [ ] P-MDR-03 Walker follows the target value on a "short lead" (spring/velocity capped), legs cycle frames 1-0-2-0 by distance walked, bobs 1px on steps, faces backwards (mirrored) when progress decreases. `mordor.js step`
-- [ ] P-MDR-04 Trail behind the walker turns cyan (dashed `md-done` clip); remaining track stays `--line`. `mordor.js put`
-- [ ] P-MDR-05 Optional campfires (`camps`): N−1 fires evenly along the road, unlit (grey wood) until the walker passes, then lit (amber flame). `mordor.js .md-camp.on`
+- [x] P-MDR-01 Pixel-art scene: Shire hill with a door/window on the left, road with dashed track, a walker (hooded traveller with lantern/staff, 3 leg frames) and Mount Doom on the right; all sizes are multiples of `--px`. `mordor.js art/TOP/LEGS/SHIRE/DOOM/BIG`, `mordor.css` — ✓ P3: SVG path data hash of the full bar identical to prototype `road` view
+- [x] P-MDR-02 Three sizes: `full` (4px, 5px > 760px, 3px ≤ 480px; dark sky band with 5 pixel stars; big 32px Jersey percentage), `mid` (3px), `thin` (2px, single line with amber label to the right, smaller volcano `DOOM`). `mordor.css .md-full/.md-thin` — ✓ P3: full and thin SVG hashes identical to prototype; mordor.css verbatim; mid in boot screenshot
+- [x] P-MDR-03 Walker follows the target value on a "short lead" (spring/velocity capped), legs cycle frames 1-0-2-0 by distance walked, bobs 1px on steps, faces backwards (mirrored) when progress decreases. `mordor.js step` — ✓ P3: unit (MordorBar.test: md-back walking back, frames) + CDP pose frames
+- [x] P-MDR-04 Trail behind the walker turns cyan (dashed `md-done` clip); remaining track stays `--line`. `mordor.js put` — ✓ P3: prod CDP screenshot vs prototype (cyan trail)
+- [x] P-MDR-05 Optional campfires (`camps`): N−1 fires evenly along the road, unlit (grey wood) until the walker passes, then lit (amber flame). `mordor.js .md-camp.on` — ✓ P3: unit + CDP: 4 of 4 fires `.on` at 100 % (5 camps)
 - [ ] P-MDR-06 Optional percentage text (`pct`) shows `NN%` in cyan tabular numerals; label text on the left; when both are empty the text row is hidden. `mordor.js say/put`, `.md-mute`
-- [ ] P-MDR-07 `fly()` = "the eagles": an eagle (2 flapping frames, 260 ms) appears above the walker, walker lifts 5px, moves faster (max .9) — arriving by eagle does NOT trigger arrival unless `eaglesCount`. `mordor.js fly/arrive`, `.md-air`
-- [ ] P-MDR-08 The "100% moment": once per real arrival a ring arcs from the walker into the crater (620 ms), the lava turns amber, a flame flares up (420 ms after 560 ms), 5 ash pixels fly out; `onArrive` fires 620 ms later. Going below 100% re-arms it. `mordor.css .md-fin`, `@keyframes md-ring/md-flame/md-ash`
-- [ ] P-MDR-09 `down(true)` = "lantern out": walker lies down rotated −90°, 75% opacity, lantern goes grey; `down(false)` restores. `mordor.css .md-down`
-- [ ] P-MDR-10 `reset()` jumps instantly back to the Shire (no walking), clears arrived/eagle/down states. `mordor.js reset`
-- [ ] P-MDR-11 Component is `role="progressbar"` with min 0/max 100, `aria-valuenow`, `aria-valuetext` "NN%. <label>", `aria-label` = option `name`. `mordor.js aria`
-- [ ] P-MDR-12 RM variant (`md-still`): bar jumps directly to value, no ring/flame/ash animation, still picture stays correct (lit lava at 100%). `mordor.js wake if(still)`, `.md-fin:not(.md-still)`
+- [x] P-MDR-07 `fly()` = "the eagles": an eagle (2 flapping frames, 260 ms) appears above the walker, walker lifts 5px, moves faster (max .9) — arriving by eagle does NOT trigger arrival unless `eaglesCount`. `mordor.js fly/arrive`, `.md-air` — ✓ P3: unit + CDP: `md-air` while flying, no `md-fin` without eaglesCount, arrival with it
+- [x] P-MDR-08 The "100% moment": once per real arrival a ring arcs from the walker into the crater (620 ms), the lava turns amber, a flame flares up (420 ms after 560 ms), 5 ash pixels fly out; `onArrive` fires 620 ms later. Going below 100% re-arms it. `mordor.css .md-fin`, `@keyframes md-ring/md-flame/md-ash` — ✓ P3: unit: md-fin + onArrive exactly 620 ms, once, re-armed below 100; CDP screenshot (lit lava, flame)
+- [x] P-MDR-09 `down(true)` = "lantern out": walker lies down rotated −90°, 75% opacity, lantern goes grey; `down(false)` restores. `mordor.css .md-down` — ✓ P3: unit + CDP: `md-down` toggled, CSS verbatim
+- [x] P-MDR-10 `reset()` jumps instantly back to the Shire (no walking), clears arrived/eagle/down states. `mordor.js reset` — ✓ P3: unit: reset clears fin/down/air, progress 0
+- [x] P-MDR-11 Component is `role="progressbar"` with min 0/max 100, `aria-valuenow`, `aria-valuetext` "NN%. <label>", `aria-label` = option `name`. `mordor.js aria` — ✓ P3: unit: role, min/max, valuenow, valuetext "NN%. label", aria-label
+- [x] P-MDR-12 RM variant (`md-still`): bar jumps directly to value, no ring/flame/ash animation, still picture stays correct (lit lava at 100%). `mordor.js wake if(still)`, `.md-fin:not(.md-still)` — ✓ P3: unit + live CDP: `md-still` follows RM, set() jumps (translateX 62 %)
 - [ ] P-MDR-13 Text variant for terminals: `[🧙‣‣‣···🌋] NN%` with `‣` cyan, `·` dim, emoji in colour font; volcano glows coral at 100%. `KOS.mordor.text/plain/html`, `.md-e/.md-on/.md-off/.md-hot`
-- [ ] P-MDR-14 Quips by threshold: 0 "Leaving the Shire. Forgot nothing, probably." · 16% "Second breakfast. Build cache is warm." · 36% "Avoiding the mines. Entering the mines." · 56% "One does not simply ship to prod." · 82% "99%. It has been 99% for a while." · 100% "Delivered. The ring is in, the build is green." `mordor.js QUIPS`
+- [x] P-MDR-14 Quips by threshold: 0 "Leaving the Shire. Forgot nothing, probably." · 16% "Second breakfast. Build cache is warm." · 36% "Avoiding the mines. Entering the mines." · 56% "One does not simply ship to prod." · 82% "99%. It has been 99% for a while." · 100% "Delivered. The ring is in, the build is green." `mordor.js QUIPS` — ✓ P3: unit (text.test: every threshold)
 - [ ] P-MDR-15 Every place the bar is used in B: boot (P-BOOT-01), reboot (P-BOOT-09), progress.bar window (P-VIEW-13..16), Ad Forge pipeline (P-AD-12), Creative Factory pipeline (P-QF-05), MCP "Servers called" (P-QM-06), post reading road (P-POST-09), terminal `walk` (P-TERM-33), hackkaze "walking to the mainframe" (P-HACK-04). Each must use the same component/art.
 
 ## 3. LAY — layout, floors, camera, chrome
@@ -150,12 +150,12 @@ These override a literal copy. They are part of the parity contract.
 
 - [ ] P-WORLD-01 World meter = 5 pips + status text + **Open the whole world** + **Keep it calm** (toggle, `aria-pressed`). Level names: 0 "The world is asleep", 1 "Something stirs", 2 "The desk fills up", 3 "Lights on the hills", 4 "There is a door", 5 "Wide awake". `play.js KOS.world names`
 - [ ] P-WORLD-02 Pips light amber up to the level; status text has `role=status`; status text hidden ≤ 1100px in the strip. `.world .pips`, `v2.css @media(max-width:1100px)`
-- [ ] P-WORLD-03 Each *new kind* of interaction raises the level by 1 (each key counts once): opening any quest (`quest`), opening any other view (by id), `fed`, `rolled`, `made` (Ad Forge), `ship` (pipeline finished), cat events `wake/pounce/catch/bonk/pet/topple`, floors `floor0/floor2/floor3`. `play.js bump`, `KOS.catEvent COUNT`
-- [ ] P-WORLD-04 Level-ups are spaced at least 2.2 s apart (queued, not dropped). `bump t-last>2200`
+- [x] P-WORLD-03 Each *new kind* of interaction raises the level by 1 (each key counts once): opening any quest (`quest`), opening any other view (by id), `fed`, `rolled`, `made` (Ad Forge), `ship` (pipeline finished), cat events `wake/pounce/catch/bonk/pet/topple`, floors `floor0/floor2/floor3`. `play.js bump`, `KOS.catEvent COUNT` — ✓ P3: unit (world.test)
+- [x] P-WORLD-04 Level-ups are spaced at least 2.2 s apart (queued, not dropped). `bump t-last>2200` — ✓ P3: unit: queued 2.2 s apart (see engine-api.md deviations)
 - [ ] P-WORLD-05 **Open the whole world**: jumps to level 5, turns calm off, moves focus to the calm button; the button hides at level 5. `[data-w=all]`
 - [ ] P-WORLD-06 **Keep it calm**: freezes bumps, resets to level 0, switches toy to Nap, label becomes **Let it wake up**; clicking again re-enables waking, sets toy Laser and clears the "already counted" set. `[data-w=calm]`, `onCalm`
 - [ ] P-WORLD-07 Status-line tips on level up (only when rising): 1 "Something stirs. It might be the letters." · 2 "There is a roof. And a basement." · 3 "Somebody lives on those hills." · 4 "The sealed door is in the basement." · 5 "Wide awake. Every torch is lit." `v2-b-wild.html tips`
-- [ ] P-WORLD-08 Sky per level: world 0→sky 1, 1→2, 2→2, 3→3, 4→4, 5→5, crossfaded with an ordered-dither dissolve (~900 ms). `SKY=[1,2,2,3,4,5]`, `sky.js level/draw fade`
+- [x] P-WORLD-08 Sky per level: world 0→sky 1, 1→2, 2→2, 3→3, 4→4, 5→5, crossfaded with an ordered-dither dissolve (~900 ms). `SKY=[1,2,2,3,4,5]`, `sky.js level/draw fade` — ✓ P3: per-level sky hash identical to prototype
 - [ ] P-WORLD-09 Level 5 reached: all dungeon torches light one after another (90 ms stagger) and Alba does a backflip. `onLevel n===5`
 - [ ] P-WORLD-10 Level 0: all dungeon rooms are unlit again. `onLevel n===0`
 - [ ] P-WORLD-11 Meter location: desktop = left part of the bottom strip; mobile = inside the Desk hero under the toys (re-homed on resize). `home()`
@@ -173,131 +173,131 @@ These override a literal copy. They are part of the parity contract.
 ## 4. HEAD — headline / motto
 
 - [ ] P-HEAD-01 Motto "Product Brain, / Developer / Hands." on three lines; every character is its own element (spaces kept); h1 keeps `aria-label="Product Brain, Developer Hands."` and letters are `aria-hidden`. `v2-b-wild.html $('h1').innerHTML`
-- [ ] P-HEAD-02 Clicking a letter kicks it: it flies off with random horizontal speed (±300), tumbles (rotation), falls with gravity, bounces on the floor (−0.38 restitution) and walls. `letters click → stage.kick`, `alba.js kick/propStep`
-- [ ] P-HEAD-03 Recovery: after ~1.7 s of free flight the letter springs back to its original place (damped spring), then re-locks (transform cleared). `propStep else-branch`
+- [x] P-HEAD-02 Clicking a letter kicks it: it flies off with random horizontal speed (±300), tumbles (rotation), falls with gravity, bounces on the floor (−0.38 restitution) and walls. `letters click → stage.kick`, `alba.js kick/propStep` — ✓ P3: CDP: clicked letter flies (translate + rotate)
+- [x] P-HEAD-03 Recovery: after ~1.7 s of free flight the letter springs back to its original place (damped spring), then re-locks (transform cleared). `propStep else-branch` — ✓ P3: CDP: transform back to ~0 after 2.6 s
 - [ ] P-HEAD-04 A kicked letter cannot be kicked again for 2.4 s (cooldown). `kick q.cool=2.4`
 - [ ] P-HEAD-05 Kicking a letter emits `topple` → status "Load-bearing letter. Probably fine." `onEvent L.topple`
-- [ ] P-HEAD-06 Alba running/jumping fast (>180 px/s) through letters knocks them over. `alba.js knock`
+- [x] P-HEAD-06 Alba running/jumping fast (>180 px/s) through letters knocks them over. `alba.js knock` — ✓ P3: CDP: letters knocked by Alba jumping through the motto
 - [ ] P-HEAD-07 Yarn ball moving fast (>320) knocks letters and bounces back; the yarn thread drapes over letters. `ballStep props`
 - [ ] P-HEAD-08 Train knock: wide `sl` train passing across Desk knocks each letter it reaches once per pass (letters below train height always, others 40% chance), kicked to the left. `KOS.on('train')`
 - [ ] P-HEAD-09 Alba backflips when the train reaches her. `KOS.on('train') c.trick()`
 - [ ] P-HEAD-10 Nat 1 / `rm -rf` / hackkaze nat 1 ("router"): quake — hero, post pile and moon shake (460 ms steps), and on Desk ALL letters are thrown (kickAll ×1.3). `quake()`
 - [ ] P-HEAD-11 The first motto line ("Product Brain,") is a surface Alba can jump onto and sit on (desktop only, only if there is room above it). `surfaces scene===1 line1`
-- [ ] P-HEAD-12 RM: letters cannot be kicked (no kick/kickAll). `alba.js kick if(still)return`
+- [x] P-HEAD-12 RM: letters cannot be kicked (no kick/kickAll). `alba.js kick if(still)return` — ✓ P3: CDP (RM): clicked letter keeps no transform
 
 ## 5. SKY — dithered night & moon
 
-- [ ] P-SKY-01 Full-viewport pixel sky canvas (4px pixels, ordered 4×4 Bayer dithering): night gradient, two layers of hills, water below the horizon (horizon at 88.75%). `sky.js paint`, `KOS.sky(...horizon:.8875)`
-- [ ] P-SKY-02 Twinkling stars (density W·H/420) avoid the moon and the hero text block. `sky.js stars filter opt.clear`
-- [ ] P-SKY-03 Sky level ≥ 1: halo around the moon position and moonlight reflection column on the water. `paint lv>0`
-- [ ] P-SKY-04 Sky level ≥ 2: horizontal stripes on the far hills. `paint lv>1`
-- [ ] P-SKY-05 Sky level 3: 12 lantern pixels on the near hills (amber, every 5th coral); level ≥ 4: 26 lanterns. `paint lv>2`
+- [x] P-SKY-01 Full-viewport pixel sky canvas (4px pixels, ordered 4×4 Bayer dithering): night gradient, two layers of hills, water below the horizon (horizon at 88.75%). `sky.js paint`, `KOS.sky(...horizon:.8875)` — ✓ P3: sky canvas hash (rows ≥ .8·horizon) identical to prototype at levels 0–5, desktop 1440×900 and mobile 390×844
+- [x] P-SKY-02 Twinkling stars (density W·H/420) avoid the moon and the hero text block. `sky.js stars filter opt.clear` — ✓ P3: same filter; screenshots show no stars in the moon disc or the hero box
+- [x] P-SKY-03 Sky level ≥ 1: halo around the moon position and moonlight reflection column on the water. `paint lv>0` — ✓ P3: per-level canvas hash identical (halo + reflection rows)
+- [x] P-SKY-04 Sky level ≥ 2: horizontal stripes on the far hills. `paint lv>1` — ✓ P3: per-level canvas hash identical (level 2)
+- [x] P-SKY-05 Sky level 3: 12 lantern pixels on the near hills (amber, every 5th coral); level ≥ 4: 26 lanterns. `paint lv>2` — ✓ P3: per-level canvas hash identical (levels 3 and 4)
 - [ ] P-SKY-06 Sky level 5: a periodic shooting star crosses the top. `draw level>=5`
-- [ ] P-SKY-07 In B the painted moon disc is OFF (`moon:false`): the moon is the DOM D20 instead; only a faint dithered disc/halo remains. `opt.moon===false`
-- [ ] P-SKY-08 Sky repaints on resize; animation runs ~11 fps and pauses when the tab is hidden; RM: one static frame. `sky.js loop`
-- [ ] P-SKY-09 Sky moves with the camera per floor (Roof shows more sky, lower floors push it up). `[data-scene] #sky`
+- [x] P-SKY-07 In B the painted moon disc is OFF (`moon:false`): the moon is the DOM D20 instead; only a faint dithered disc/halo remains. `opt.moon===false` — ✓ P3: moon:false; hashes identical; screenshots show only the D20
+- [x] P-SKY-08 Sky repaints on resize; animation runs ~11 fps and pauses when the tab is hidden; RM: one static frame. `sky.js loop` — ✓ P3: CDP: re-rasterized on resize (360→250 px), 20 draws / 2 s (~10 fps), loop stops when hidden, RM frames identical
+- [x] P-SKY-09 Sky moves with the camera per floor (Roof shows more sky, lower floors push it up). `[data-scene] #sky` — ✓ P3: CDP: Roof computed transform translateY(522px) = 58vh
 
 ### 5b. MOON — the moon is a D20
 
-- [ ] P-MOON-01 A fixed button at 74vw/42vh, size min(60vh,42vw), containing a real 3D icosahedron (20 faces numbered 1–20, `6.` and `9.` dotted) drawn on a 172px canvas; pale-teal faces lit by angle, dark edges. `v2-b-wild.html .moon`, `os.js KOS.die`
+- [x] P-MOON-01 A fixed button at 74vw/42vh, size min(60vh,42vw), containing a real 3D icosahedron (20 faces numbered 1–20, `6.` and `9.` dotted) drawn on a 172px canvas; pale-teal faces lit by angle, dark edges. `v2-b-wild.html .moon`, `os.js KOS.die` — ✓ P3: 172 px moon canvas hash identical to prototype at rest (RM)
 - [ ] P-MOON-02 `aria-label` "Throw the moon. It is a twenty-sided die." Hover brightens it (hover devices). `.moon:hover`
-- [ ] P-MOON-03 Idle: the die slowly wobbles (sin-based rotation), redrawn every ~90 ms; RM: static. `spin`, `die.idle`
-- [ ] P-MOON-04 Click/Roof button/strip Roll/terminal (when no window is open and camera on Roof or Desk) throws the moon: hop animation (900 ms), 900 ms cubic-out spin, lands on the rolled face, winning face highlighted. `throwMoon`, `die.roll`
+- [x] P-MOON-03 Idle: the die slowly wobbles (sin-based rotation), redrawn every ~90 ms; RM: static. `spin`, `die.idle` — ✓ P3: RM rest hash identical; wobble visible across timed screenshots
+- [x] P-MOON-04 Click/Roof button/strip Roll/terminal (when no window is open and camera on Roof or Desk) throws the moon: hop animation (900 ms), 900 ms cubic-out spin, lands on the rolled face, winning face highlighted. `throwMoon`, `die.roll` — ✓ P3: CDP: click → `.hop`; landed-on-14 canvas hash identical to prototype (highlight); RM instant
 - [ ] P-MOON-05 Result caption under the moon (`role=status`, max 400px, cyan border): big amber number + note text (P-DICE-05); for 1 it says **"Oh no."** and disappears after 600 ms; for 20 no caption (eclipse instead); otherwise visible 5.2 s. Idle wobble resumes 4.2 s after landing. `cap`
-- [ ] P-MOON-06 Cannot throw while it is already rolling or while an eclipse is on screen. `throwMoon guard`
-- [ ] P-MOON-07 On Dungeon/Lab the moon is moved out of view and rolls use the popup die instead. `KOS.hooks.throwDie scene>1?null`
+- [x] P-MOON-06 Cannot throw while it is already rolling or while an eclipse is on screen. `throwMoon guard` — ✓ P3: CDP: second throw while rolling → 0; throw during eclipse → 0
+- [x] P-MOON-07 On Dungeon/Lab the moon is moved out of view and rolls use the popup die instead. `KOS.hooks.throwDie scene>1?null` — ✓ P3: CDP: Dungeon moon transform -1080px (-120vh), roll used the popup die
 - [ ] P-MOON-08 Ad projected onto the moon: the generated 1:1 ad is painted onto the die faces (centre 66%, 90% opacity, pixelated) and the face numbers are hidden while it is skinned (numbers return during a roll). `skin()`, `hide:()=>!!ad&&!die.busy`
-- [ ] P-MOON-09 Eclipse (nat 20, see P-DICE-12).
+- [x] P-MOON-09 Eclipse (nat 20, see P-DICE-12). — ✓ P3: see P-DICE-12
 - [ ] P-MOON-10 Mobile: moon smaller (min(48vw,25vh)) at bottom-right above the bars; on Roof it grows ×1.45 and moves up-left; caption centred above the bottom bars. `@media(max-width:760px) .moon/.mooncap`
 
 ## 6. ALBA — the cat
 
 ### States, poses, coats
-- [ ] P-ALBA-01 Alba is a procedurally animated cat (skeleton + springs + IK) drawn every frame into a small canvas, snapped to a fixed palette, with a black outline and a 1px cyan rim (coral rim when angry). No sprite sheets. `alba.js KOS.Alba render`
-- [ ] P-ALBA-02 Poses: stand, run, sit, stalk, air, land, loaf, sleep, stretch, eat, angry. `alba.js POSE`
+- [x] P-ALBA-01 Alba is a procedurally animated cat (skeleton + springs + IK) drawn every frame into a small canvas, snapped to a fixed palette, with a black outline and a 1px cyan rim (coral rim when angry). No sprite sheets. `alba.js KOS.Alba render` — ✓ P3: renderAlbaStill hash identical to prototype `KOS.ad.still` for 6 poses × 3 scales (same render/palette/outline code as live)
+- [x] P-ALBA-02 Poses: stand, run, sit, stalk, air, land, loaf, sleep, stretch, eat, angry. `alba.js POSE` — ✓ P3: stills for all poses identical; live sleep/stretch/sit/loaf/stalk/run/air/land/eat/angry seen in CDP
 - [ ] P-ALBA-03 Behaviour states: sleep, peek, stretch, sit, loaf, groom, walk, chase, stalk, wiggle, prep, air, land, bat, dizzy, pet, angry, eat, tobowl. `think()`
-- [ ] P-ALBA-04 Coats: **tabby** (default: brown/warm/dark stripes, white chest & paws, turquoise collar, cyan bell, lilac hock mark) and **black**. `KOS.coats`
-- [ ] P-ALBA-05 Eye colours: calm lilac #b9a5ff, hunting mint #5ff0d8 (chase/stalk/wiggle/air/bat), angry orange #ff8a4d + angry brows and open mouth; eyes blink every 2–6 s; pupils dilate when hunting. `EYE`, `render eyes`
-- [ ] P-ALBA-06 Details animate: breathing, tail as a 10-segment spring chain, ear flattening, head tilt toward the toy, whiskers, bell swinging with speed, squash on landing. `animate`, `render`
-- [ ] P-ALBA-07 Starts asleep on the Desk floor at 62% width, facing left. `stage({at:.62,dir:-1})`, `start:'sleep'`
+- [x] P-ALBA-04 Coats: **tabby** (default: brown/warm/dark stripes, white chest & paws, turquoise collar, cyan bell, lilac hock mark) and **black**. `KOS.coats` — ✓ P3: CDP screenshots tabby + black
+- [x] P-ALBA-05 Eye colours: calm lilac #b9a5ff, hunting mint #5ff0d8 (chase/stalk/wiggle/air/bat), angry orange #ff8a4d + angry brows and open mouth; eyes blink every 2–6 s; pupils dilate when hunting. `EYE`, `render eyes` — ✓ P3: screenshots: lilac calm, mint hunting, orange + brows + open mouth angry
+- [x] P-ALBA-06 Details animate: breathing, tail as a 10-segment spring chain, ear flattening, head tilt toward the toy, whiskers, bell swinging with speed, squash on landing. `animate`, `render` — ✓ P3: same rig code; springs/tail/squash unit-tested (rig.test)
+- [x] P-ALBA-07 Starts asleep on the Desk floor at 62% width, facing left. `stage({at:.62,dir:-1})`, `start:'sleep'` — ✓ P3: CDP trace: sleep at x=893 (=.62×1440), facing left
 
 ### Idle cycle
-- [ ] P-ALBA-08 Sleeping: "z" puffs drift up every ~1.9 s. `case'sleep'`
-- [ ] P-ALBA-09 Wakes when an active toy is near (alert builds faster within 260 units): peek (0.6 s, one eye) → stretch (0.75 s) → sit; emits `wake` ("One eye. That is all you get for now."). `wake/peek/stretch`
+- [x] P-ALBA-08 Sleeping: "z" puffs drift up every ~1.9 s. `case'sleep'` — ✓ P3: CDP: "z" puff while sleeping
+- [x] P-ALBA-09 Wakes when an active toy is near (alert builds faster within 260 units): peek (0.6 s, one eye) → stretch (0.75 s) → sit; emits `wake` ("One eye. That is all you get for now."). `wake/peek/stretch` — ✓ P3: CDP trace sleep→peek(.6 s)→stretch(.75 s)→sit; status "One eye…"
 - [ ] P-ALBA-10 Idle loop when no toy: after each state's duration random choice — from loaf: 60% sleep else sit 2–4 s; from sit/groom/walk: 34% walk to a random spot ±200 units on the current surface (only if no window to perch on), 28% groom 1.6–3 s, else loaf 4–8 s. `think idle`
 - [ ] P-ALBA-11 On the Dungeon floor sitting becomes loafing (low ceiling); on a window top with no room above she loafs instead of sitting. `o.low`, `animate this.y<84*U`
 
 ### Reactions
-- [ ] P-ALBA-12 Click/tap on Alba (not on a button/link/input) = pet: sit (or loaf if she was lying) with closed eyes, purr puff "prrr" or "mrrp", tail sway; status "Approved." `pet()`
-- [ ] P-ALBA-13 More than 6 pets in a row (gaps < 2.5 s) = angry: arched/fluffed pose, coral rim, "hss" puff, status "Too much. You were warned."; returns to sit after 1.1 s. `pet() pets>6`
-- [ ] P-ALBA-14 Pet is ignored while she is in the air, preparing a jump, eating or walking to the bowl. `pet guard`
-- [ ] P-ALBA-15 No hover reaction and no drag-to-move exist in the prototype (decide, see Ambiguities).
+- [x] P-ALBA-12 Click/tap on Alba (not on a button/link/input) = pet: sit (or loaf if she was lying) with closed eyes, purr puff "prrr" or "mrrp", tail sway; status "Approved." `pet()` — ✓ P3: CDP: pet state, "mrrp"/"prrr" puff, status "Approved."
+- [x] P-ALBA-13 More than 6 pets in a row (gaps < 2.5 s) = angry: arched/fluffed pose, coral rim, "hss" puff, status "Too much. You were warned."; returns to sit after 1.1 s. `pet() pets>6` — ✓ P3: CDP: 7 pets 2.2 s apart → angry, "hss", "Too much. You were warned."
+- [x] P-ALBA-14 Pet is ignored while she is in the air, preparing a jump, eating or walking to the bowl. `pet guard` — ✓ P3: CDP: click while eating ignored (state stays eat); same guard for air/prep/tobowl
+- [x] P-ALBA-15 No hover reaction and no drag-to-move exist in the prototype (decide, see Ambiguities). — ✓ P3: decided: P-DEC-01 implemented
 - [ ] P-ALBA-16 Bonk: running into a window's side at speed (>250) or the screen edge mid-air → "bonk" puff, the window shakes (280 ms), she gets dizzy (head wobble) then grooms; status "The window was always there." `move/bonk`
-- [ ] P-ALBA-17 Backflip trick (`trick()`): straight-up jump with a full rotation; used on nat 20 eclipse end, world level 5, train passing. Not in RM. `trick`
+- [x] P-ALBA-17 Backflip trick (`trick()`): straight-up jump with a full rotation; used on nat 20 eclipse end, world level 5, train passing. Not in RM. `trick` — ✓ P3: CDP: eclipse dismiss → air with spinT 1; RM trick no-op
 
 ### Toys
 - [ ] P-ALBA-18 Toy switch on Desk: **Laser** (default, pressed), **Yarn**, **Nap** — segmented buttons with pixel icons, `aria-pressed`, `role=group` "Alba’s toy"; also set from terminal `laser/yarn/nap`. `toys`, `KOS.setToy`
 - [ ] P-ALBA-19 Laser: the pointer (mouse or finger) is a red laser dot drawn on an overlay with a short trail; active while the pointer moved in the last 4.2 s and is not over a "quiet" zone (windows, top bar, bottom nav, `[data-quiet]` elements: toys, lift, bowl, dice popup, world meter); leaving the page deactivates it. `stage toy() laser`, `quiet()`, `paint`
 - [ ] P-ALBA-20 Laser hunting: far → chase (run), medium & slow dot → stalk (crouch, slow creep), close → wiggle (butt wiggle) → pounce (ballistic jump at the dot; high dot = high leap up to 55% of screen), land → if caught "catch" else chase again; close & low → bat (paw swipes). After 4 catches she takes a 2.6 s break. `think chase/stalk/wiggle/land/bat`
-- [ ] P-ALBA-21 She hops onto a different surface (window top, headline, room, pile) if the dot is above it. `o.under(toy) hop`
-- [ ] P-ALBA-22 Pounce emits "Physics is doing its best."; catch emits "She caught it. She has no plan for this." `onEvent L`
-- [ ] P-ALBA-23 Yarn: a lilac yarn ball (with drawn stripes) and a 30-segment thread (verlet rope) appears near the pointer; gravity, bounces on floor/window tops/screen edges, rolls with friction. `ballStep`, `mode('yarn')`
+- [x] P-ALBA-21 She hops onto a different surface (window top, headline, room, pile) if the dot is above it. `o.under(toy) hop` — ✓ P3: CDP: hopped onto headline line 1 chasing the yarn
+- [x] P-ALBA-22 Pounce emits "Physics is doing its best."; catch emits "She caught it. She has no plan for this." `onEvent L` — ✓ P3: CDP status lines "Physics is doing its best." / "She caught it…"
+- [x] P-ALBA-23 Yarn: a lilac yarn ball (with drawn stripes) and a 30-segment thread (verlet rope) appears near the pointer; gravity, bounces on floor/window tops/screen edges, rolls with friction. `ballStep`, `mode('yarn')` — ✓ P3: CDP screenshot (ball + thread); rope unit-tested (yarn.test)
 - [ ] P-ALBA-24 Yarn interactions: press within 48px of the ball to grab and drag it, release to throw with drag velocity; clicking empty space flicks the ball toward the click (+ upward); Alba's bat swipes knock the ball away. `pointerdown`, `swat`
 - [ ] P-ALBA-25 Yarn is "active" for Alba only while no window is open and it moved in the last 5.2 s. `toy() yarn`
-- [ ] P-ALBA-26 Nap: no toy, any lure is cleared, she lies down (loaf) and the idle cycle continues. `mode('nap')`
+- [x] P-ALBA-26 Nap: no toy, any lure is cleared, she lies down (loaf) and the idle cycle continues. `mode('nap')` — ✓ P3: CDP: nap → lure cleared, loaf/sit/sleep only
 
 ### Windows, surfaces, layering
-- [ ] P-ALBA-27 When a window is open and she is idle/asleep and not eating, she hops onto the window's top edge (62–85% across on desktop, 42–60% on mobile) and sits there "like every cat" (1.5 s cooldown). `perch`
-- [ ] P-ALBA-28 Layering: on a window top (or above a window's top edge) she is drawn above windows; on the ground she walks *behind* open windows. `animate zi 1050/15`
+- [x] P-ALBA-27 When a window is open and she is idle/asleep and not eating, she hops onto the window's top edge (62–85% across on desktop, 42–60% on mobile) and sits there "like every cat" (1.5 s cooldown). `perch` — ✓ P3: CDP: perch at 80 %/63 % desktop, 55 % mobile
+- [x] P-ALBA-28 Layering: on a window top (or above a window's top edge) she is drawn above windows; on the ground she walks *behind* open windows. `animate zi 1050/15` — ✓ P3: CDP: z 15 on the floor with a window open, 1050 on the window
 - [ ] P-ALBA-29 Surfaces she can stand on: floor of the current floor, headline line 1 (Desk), far (right 58%) half of each dungeon room's bottom edge (the near half has text), top post on the Lab pile, top edges of the open window. On mobile with a window open only the floor and that window. `stage surfaces`, `v2-b-wild.html surfaces`
 - [ ] P-ALBA-30 Status-line messages per event: wake "One eye. That is all you get for now." · pounce "Physics is doing its best." · catch "She caught it. She has no plan for this." · bonk "The window was always there." · topple "Load-bearing letter. Probably fine." · pet "Approved." · angry "Too much. You were warned." `onEvent L`
-- [ ] P-ALBA-31 Speech puffs (Jersey 26px, cyan, float up 1.1 s; "z" 1.9 s drifting right): `z`, `prrr`, `mrrp`, `hss`, `nom`, `bonk`, `•` (kibble), feeding lines, `who is that?`, `No.`, `Correct.`, `You can read!`. `stage fx`
-- [ ] P-ALBA-32 Size scales with viewport (unit 1.7–2.2 desktop Desk, 1.2–1.6 Dungeon/Lab, 1.6 mobile, 1.35 mobile Dungeon); canvas is resized on resize; she is clamped inside the viewport. `unit()`, `size()`
+- [x] P-ALBA-31 Speech puffs (Jersey 26px, cyan, float up 1.1 s; "z" 1.9 s drifting right): `z`, `prrr`, `mrrp`, `hss`, `nom`, `bonk`, `•` (kibble), feeding lines, `who is that?`, `No.`, `Correct.`, `You can read!`. `stage fx` — ✓ P3: CDP: z, prrr, mrrp, hss, nom, bonk, •, who is that?, No., Correct. seen
+- [x] P-ALBA-32 Size scales with viewport (unit 1.7–2.2 desktop Desk, 1.2–1.6 Dungeon/Lab, 1.6 mobile, 1.35 mobile Dungeon); canvas is resized on resize; she is clamped inside the viewport. `unit()`, `size()` — ✓ P3: CDP: unit 2.14 (900 h), 1.7 (700 h), 1.5 Dungeon, 1.6 mobile; canvas resized on resize
 - [ ] P-ALBA-33 Alba is hidden (opacity 0) on the page while she is sitting on the love drawing (there is only one Alba). `.alba-moved #alba-layer`
 
 ### Coat change
-- [ ] P-ALBA-34 In the blog post, clicking the dotted phrase **"a black cat."** turns Alba black + puff "who is that?"; 2.2 s later she turns back to tabby, goes angry for 1 s (if calm state, not RM) and puffs **"No."** `lab.js coat('black')`
-- [ ] P-ALBA-35 Clicking **"brown tabby with a white chest and a turquoise collar"** keeps/sets tabby, puff **"Correct."** and a 2 s pet pose. `coat('tabby')`
+- [x] P-ALBA-34 In the blog post, clicking the dotted phrase **"a black cat."** turns Alba black + puff "who is that?"; 2.2 s later she turns back to tabby, goes angry for 1 s (if calm state, not RM) and puffs **"No."** `lab.js coat('black')` — ✓ P3: CDP: black + "who is that?" → 2.2 s → tabby, angry, "No."
+- [x] P-ALBA-35 Clicking **"brown tabby with a white chest and a turquoise collar"** keeps/sets tabby, puff **"Correct."** and a 2 s pet pose. `coat('tabby')` — ✓ P3: CDP: "Correct." + pet pose
 
 ### Mobile / RM
-- [ ] P-ALBA-36 Mobile: floor is above both bottom bars (126px); a finger acts as the laser; perch/bowl positions use mobile ratios. `bot()`, `KOS.small()`
+- [x] P-ALBA-36 Mobile: floor is above both bottom bars (126px); a finger acts as the laser; perch/bowl positions use mobile ratios. `bot()`, `KOS.small()` — ✓ P3: CDP mobile: floor y 718 (=844−126), finger laser → pounce, perch 55 %, bowl 30 %
 - [ ] P-ALBA-37 RM: toys never activate her, no random idle changes, perching/feeding place her instantly, no backflip, no letter kicks, re-entering a floor just places her on the floor, no demo laser. `KOS.still` checks in `alba.js`
 
 ## 7. FEED — feeding flow end to end
 
 - [ ] P-FEED-01 Feed triggers: strip **Feed Alba**, clicking the bowl, terminal `feed alba`, Loot card "Feed someone". `play.js KOS.feed`, `makeBowl`
-- [ ] P-FEED-02 Bowl = pixel SVG (teal bowl, rim, 4 kibble layers), 84×48 (68×39 mobile), `aria-label` "Fill Alba’s bowl", `data-quiet`; rim turns cyan on hover. `makeBowl`, `.bowl`
+- [x] P-FEED-02 Bowl = pixel SVG (teal bowl, rim, 4 kibble layers), 84×48 (68×39 mobile), `aria-label` "Fill Alba’s bowl", `data-quiet`; rim turns cyan on hover. `makeBowl`, `.bowl` — ✓ P3: markup + CDP: 68 px wide on mobile, aria-label, data-quiet
 - [ ] P-FEED-03 Bowl location: on the floor at 56% width (50% on Dungeon; x=58px on mobile); visible on the floor only on the Desk floor (or while a meal is in progress). `bowlX`, `bowlShow`
 - [ ] P-FEED-04 If a window is open when feeding, the bowl is **served on the window's top edge** (68% across desktop, 30% mobile) and drawn above the window; it returns to the floor 2.6 s after the meal ends. `bw.serve`, `bowlStep`
-- [ ] P-FEED-05 Feeding fills the bowl (all 4 kibble layers) and drops 5 "•" kibble puffs (70 ms apart); status "Alba heard that."; any active lure is cancelled. `feed()`, `KOS.feed`
-- [ ] P-FEED-06 Food beats everything: Alba walks (or hops between surfaces) to the bowl's side (45 units offset, side flipped if no room), faces it, and eats. `think meal`
-- [ ] P-FEED-07 Eating lasts 3.4 s: head bobs, "nom" puff every 0.55 s, kibble layers disappear progressively (4→0). `case'eat'`
-- [ ] P-FEED-08 After eating: purr pose 2.8 s with "prrr", loot **Licked-Clean Bowl** granted, a feeding line puffs above her 0.5 s later and appears in the status line as `Alba: “<line>”`. Lines cycle in order: "Acceptable." / "Same time in five minutes." / "This was breakfast. Second breakfast is next." / "You may continue hiring him." / "Four stars. The portions are small." `play.js LINES`, `KOS.onFed`
-- [ ] P-FEED-09 Feeding while she is already eating does nothing (terminal says "She is already eating. Give her a second."). `feed() return false`
-- [ ] P-FEED-10 Feeding counts as a world bump (`fed`). `KOS.on('fed')`
+- [x] P-FEED-05 Feeding fills the bowl (all 4 kibble layers) and drops 5 "•" kibble puffs (70 ms apart); status "Alba heard that."; any active lure is cancelled. `feed()`, `KOS.feed` — ✓ P3: CDP: data-fill 4, "•" puffs, say "Alba heard that."
+- [x] P-FEED-06 Food beats everything: Alba walks (or hops between surfaces) to the bowl's side (45 units offset, side flipped if no room), faces it, and eats. `think meal` — ✓ P3: CDP: tobowl → eat beside the bowl (desktop and served on window)
+- [x] P-FEED-07 Eating lasts 3.4 s: head bobs, "nom" puff every 0.55 s, kibble layers disappear progressively (4→0). `case'eat'` — ✓ P3: CDP: nom puffs, fill 4→0
+- [x] P-FEED-08 After eating: purr pose 2.8 s with "prrr", loot **Licked-Clean Bowl** granted, a feeding line puffs above her 0.5 s later and appears in the status line as `Alba: “<line>”`. Lines cycle in order: "Acceptable." / "Same time in five minutes." / "This was breakfast. Second breakfast is next." / "You may continue hiring him." / "Four stars. The portions are small." `play.js LINES`, `KOS.onFed` — ✓ P3: CDP: loot c1, say "Alba: “Acceptable.”"; line order unit-tested (eat index)
+- [x] P-FEED-09 Feeding while she is already eating does nothing (terminal says "She is already eating. Give her a second."). `feed() return false` — ✓ P3: CDP: feed() while eating → false
+- [x] P-FEED-10 Feeding counts as a world bump (`fed`). `KOS.on('fed')` — ✓ P3: unit (world.test)
 
 ## 8. DICE — D20, outcomes, crits
 
 - [ ] P-DICE-01 Roll triggers: moon click, Roof "Throw the moon", strip **Roll D20**, Loot curio cards (nat20/nat1), terminal `roll d20`, the bonus die at the end of every quest window. `KOS.throwDie`, `wm.js roller`
-- [ ] P-DICE-02 Where the throw happens: on Roof/Desk with no window open → the moon; otherwise → a popup die (bottom centre, 132px die, cyan border, "…" / "The die is in the air."). `play.js throwDie`
-- [ ] P-DICE-03 Popup die result: big amber number + note; for 1 "Oh no."; auto-removes after 0.9 s (1), 3.6 s (20), 5.2 s (other); click dismisses after landing; only one popup at a time; can't throw while one is rolling. `throwDie`
-- [ ] P-DICE-04 The die is a real projected icosahedron (no 3D library), lands on the face showing the rolled number with that face highlighted cyan; roll lasts 900 ms (cubic ease-out, random axis, 5π spin); RM: lands instantly. `os.js KOS.die roll`
-- [ ] P-DICE-05 Outcome notes (`n ≤ threshold`): 1 "Critical miss. Alba sat on the keyboard. The workflow resumed from its last checkpoint anyway." · 2–4 "218 overnight incidents walked into a triage agent. 16 jobs walked out." · 5–7 "More than 25 n8n workflows run in production. They add up to over 450 nodes." · 8–10 "“Storyboard to Video” was taught at İzmir’s first official n8n workshop, in May 2026." · 11–13 "Creative DNA reads a whole video for about $0.07." · 14–16 "Designers and UA managers produce, upload, analyse and publish ads without leaving the chat." · 17–19 "134 people registered for the n8n × fal Meetup in İzmir. Kaze was on stage." · 20 "Natural 20. You may now pet the cat. (You always could.)" `content.js KOS.notes/noteFor`
+- [x] P-DICE-02 Where the throw happens: on Roof/Desk with no window open → the moon; otherwise → a popup die (bottom centre, 132px die, cyan border, "…" / "The die is in the air."). `play.js throwDie` — ✓ P3: CDP: moon with no window on Desk; popup with a window open and on the Dungeon
+- [x] P-DICE-03 Popup die result: big amber number + note; for 1 "Oh no."; auto-removes after 0.9 s (1), 3.6 s (20), 5.2 s (other); click dismisses after landing; only one popup at a time; can't throw while one is rolling. `throwDie` — ✓ P3: CDP: number + note, 20 removed at 3.6 s, click dismisses after landing, one at a time
+- [x] P-DICE-04 The die is a real projected icosahedron (no 3D library), lands on the face showing the rolled number with that face highlighted cyan; roll lasts 900 ms (cubic ease-out, random axis, 5π spin); RM: lands instantly. `os.js KOS.die roll` — ✓ P3: landed-face canvas hash identical to prototype; RM instant
+- [x] P-DICE-05 Outcome notes (`n ≤ threshold`): 1 "Critical miss. Alba sat on the keyboard. The workflow resumed from its last checkpoint anyway." · 2–4 "218 overnight incidents walked into a triage agent. 16 jobs walked out." · 5–7 "More than 25 n8n workflows run in production. They add up to over 450 nodes." · 8–10 "“Storyboard to Video” was taught at İzmir’s first official n8n workshop, in May 2026." · 11–13 "Creative DNA reads a whole video for about $0.07." · 14–16 "Designers and UA managers produce, upload, analyse and publish ads without leaving the chat." · 17–19 "134 people registered for the n8n × fal Meetup in İzmir. Kaze was on stage." · 20 "Natural 20. You may now pet the cat. (You always could.)" `content.js KOS.notes/noteFor` — ✓ P3: unit (rolls.test) + CDP captions
 - [ ] P-DICE-06 Quest bonus die: 96px die + **Roll for a bonus note** + caption "Twenties are celebrated. Ones are remembered." (`aria-live=polite`); while rolling "Rolling…" and button disabled; then button **Roll again** and text `<n>. <note>`. `quests2.js roll`, `wm.js roller`
-- [ ] P-DICE-07 Pity rule: after 4 consecutive normal rolls (not 1/20) the 5th random roll is forced to a 1 or a 20 (50/50); any 1 or 20 resets the counter. `play.js KOS.rollN dry`
-- [ ] P-DICE-08 Forced rolls (`roll d20 N`, `KOS.throwDie(N)`) bypass randomness and the pity counter. `rollN(f)`
+- [x] P-DICE-07 Pity rule: after 4 consecutive normal rolls (not 1/20) the 5th random roll is forced to a 1 or a 20 (50/50); any 1 or 20 resets the counter. `play.js KOS.rollN dry` — ✓ P3: unit (rolls.test, game.test with persisted counter)
+- [x] P-DICE-08 Forced rolls (`roll d20 N`, `KOS.throwDie(N)`) bypass randomness and the pity counter. `rollN(f)` — ✓ P3: unit + CDP throwDie(N)
 - [ ] P-DICE-09 Terminal `roll d20 N` / `roll 20 N` (N 1–20) prints "A loaded die. Noted." and lands on N; result line `d20 → N. <note>` (20: ". Critical success!" amber, 1: ". Critical failure." coral). `terminal.js a==='roll'`
-- [ ] P-DICE-10 Every roll emits `rolled` → world bump. `KOS.on('rolled')`
-- [ ] P-DICE-11 Nat 20: grants **Golden Hairball**, then the eclipse. `play.js win`
-- [ ] P-DICE-12 Eclipse (B): full-screen night overlay fading in/out over 3.4 s, a black disc with a pulsing sun corona (4-step), a giant silhouette of Alba sitting (her sit pose at ×2.2, recoloured black with amber rim and eyes) rising from below, text **"Critical success"** + small **"Natural 20. She is usually smaller than this."**; confetti burst (220 particles) at 0.7 s; click to dismiss; on dismiss Alba backflips. `KOS.hooks.success`, `.eclipse`
+- [x] P-DICE-10 Every roll emits `rolled` → world bump. `KOS.on('rolled')` — ✓ P3: unit (world.test)
+- [x] P-DICE-11 Nat 20: grants **Golden Hairball**, then the eclipse. `play.js win` — ✓ P3: CDP: loot c3 + eclipse
+- [x] P-DICE-12 Eclipse (B): full-screen night overlay fading in/out over 3.4 s, a black disc with a pulsing sun corona (4-step), a giant silhouette of Alba sitting (her sit pose at ×2.2, recoloured black with amber rim and eyes) rising from below, text **"Critical success"** + small **"Natural 20. She is usually smaller than this."**; confetti burst (220 particles) at 0.7 s; click to dismiss; on dismiss Alba backflips. `KOS.hooks.success`, `.eclipse` — ✓ P3: CDP screenshot identical to prototype; dismiss → backflip
 - [ ] P-DICE-13 Confetti: pixel particles in cyan/amber/lilac/coral/mint/ink, gravity, 2.4 s; not under RM. `KOS.party`
-- [ ] P-DICE-14 Nat 1: grants **The Reverted PR**; quake (P-HEAD-10); popup die is "shoved" off screen (spins away 620 ms) and the kernel panic opens 650 ms later (250 ms when not from popup). `KOS.on('rolled') n===1`, `.dice.shoved`
-- [ ] P-DICE-15 Kernel panic screen: full-screen coral, `role=alertdialog`, `aria-modal`, label "Pretend crash. Press any key to go back."; ASCII cat `( x.x )`; headline cycling through: "You rolled a 1. Your PR was reverted." / "You rolled a 1. Alba deployed on a Friday." / "You rolled a 1. The bowl was null." / "You rolled a 1. Alba pushed the die off the table, and then pushed to main." `play.js OOPS`
-- [ ] P-DICE-16 Panic body text: `*** KazeOS KERNEL PANIC ***  critical_failure: 0x01` / `process   1 (alba)  state: smug` / `whiskers  0xCAFEBABE   tail 0x000PUFF   paws 4/4 on keyboard` / `stack     table → edge → floor → nobody saw anything`. `KOS.panic`
-- [ ] P-DICE-17 Panic counter: "Collecting hairballs… N%" rises every 110 ms by 3–11, ends "Collecting hairballs… done. Found 37." `KOS.panic setInterval`
-- [ ] P-DICE-18 Panic footer "Nothing was lost. Everything you opened is still open." + **Reboot** button (focused on open). `KOS.panic`
+- [x] P-DICE-14 Nat 1: grants **The Reverted PR**; quake (P-HEAD-10); popup die is "shoved" off screen (spins away 620 ms) and the kernel panic opens 650 ms later (250 ms when not from popup). `KOS.on('rolled') n===1`, `.dice.shoved` — ✓ P3: CDP: loot c4, letters thrown, popup `shoved`, panic opened
+- [x] P-DICE-15 Kernel panic screen: full-screen coral, `role=alertdialog`, `aria-modal`, label "Pretend crash. Press any key to go back."; ASCII cat `( x.x )`; headline cycling through: "You rolled a 1. Your PR was reverted." / "You rolled a 1. Alba deployed on a Friday." / "You rolled a 1. The bowl was null." / "You rolled a 1. Alba pushed the die off the table, and then pushed to main." `play.js OOPS` — ✓ P3: CDP: alertdialog, aria-modal, label, cat, first headline
+- [x] P-DICE-16 Panic body text: `*** KazeOS KERNEL PANIC ***  critical_failure: 0x01` / `process   1 (alba)  state: smug` / `whiskers  0xCAFEBABE   tail 0x000PUFF   paws 4/4 on keyboard` / `stack     table → edge → floor → nobody saw anything`. `KOS.panic` — ✓ P3: CDP screenshot
+- [x] P-DICE-17 Panic counter: "Collecting hairballs… N%" rises every 110 ms by 3–11, ends "Collecting hairballs… done. Found 37." `KOS.panic setInterval` — ✓ P3: CDP: "…66%" then "Collecting hairballs… done. Found 37."
+- [x] P-DICE-18 Panic footer "Nothing was lost. Everything you opened is still open." + **Reboot** button (focused on open). `KOS.panic` — ✓ P3: CDP: footer + Reboot focused on open
 - [ ] P-DICE-19 Exit panic: any key except Shift/Ctrl/Alt/Meta (captured, swallowed) or any click, ignored for the first 350 ms; focus returns to the previously focused element. Only one panic at a time. `KOS.panic out`
-- [ ] P-DICE-20 Exiting panic emits `reboot` → reboot overlay (P-BOOT-09). A running terminal show is stopped when panic opens. `KOS.emit('reboot')`, `ascii.js ['open','close','panic']`
+- [x] P-DICE-20 Exiting panic emits `reboot` → reboot overlay (P-BOOT-09). A running terminal show is stopped when panic opens. `KOS.emit('reboot')`, `ascii.js ['open','close','panic']` — ✓ P3: CDP: reboot overlay after exit
 
 ## 9. LOOT — 18 items
 
@@ -636,16 +636,16 @@ These override a literal copy. They are part of the parity contract.
 - [ ] P-A11Y-08 Keyboard paths: lift buttons, PageUp/PageDown, Esc closes window, moon is a button, MCP nodes Enter/Space, coat spans Enter/Space, terminal fully keyboard-driven, Sealed door Enter submits, `pre` blocks focusable (`tabindex=0`), terminal log focusable `role=log`.
 - [ ] P-A11Y-09 Motto h1 has a text `aria-label`; letters `aria-hidden`. Lift buttons have `aria-label`s; strip is `role=toolbar` "Tools"; nav landmarks "Main", "Floors"; floors are labelled sections (Roof, Desk, Dungeon of quests, Research Lab). `v2-b-wild.html`
 - [ ] P-A11Y-10 Focus management: window opener focus return; quests route focuses first room; lab route focuses first post; door opening focuses "Well met." heading; post TOC focuses section heading; world "Open the whole world" moves focus to calm button.
-- [ ] P-A11Y-11 Progress bars expose value/text (Mordor). `aria()`
+- [x] P-A11Y-11 Progress bars expose value/text (Mordor). `aria()` — ✓ P3: unit (Mordor aria)
 
 ## 19. RM — reduced-motion behaviour per feature
 
 - [ ] P-RM-01 Global CSS: all animations/transitions 1ms. `os.css @media(prefers-reduced-motion)`
 - [ ] P-RM-02 Boot: no walk, overlay removed at load (P-BOOT-08); reboot overlay not shown (P-BOOT-10).
-- [ ] P-RM-03 Mordor still picture (P-MDR-12).
+- [x] P-RM-03 Mordor still picture (P-MDR-12). — ✓ P3: unit + CDP
 - [ ] P-RM-04 Sky: one static frame, level changes swap instantly. `sky.js`
-- [ ] P-RM-05 Moon/dice: no idle wobble, rolls land instantly. `die.idle(0)`, `KOS.still`
-- [ ] P-RM-06 No confetti, no eclipse rise animation timing (overlay still shown), Alba no backflip.
+- [x] P-RM-05 Moon/dice: no idle wobble, rolls land instantly. `die.idle(0)`, `KOS.still` — ✓ P3: CDP: RM rest/landed hashes; instant roll
+- [x] P-RM-06 No confetti, no eclipse rise animation timing (overlay still shown), Alba no backflip. — ✓ P3: CDP (RM): eclipse shown, no #party, trick no-op
 - [ ] P-RM-07 Alba static-ish (P-ALBA-37); letters not kickable (P-HEAD-12); no demo laser.
 - [ ] P-RM-08 Window: no paw-in arm, close removes instantly, eyes don't blink.
 - [ ] P-RM-09 Terminal: waits shortened to 20 ms, reveals instant, shows render one still frame (warmed for each show's `still` seconds) until a key is pressed; no wide variants; lolcat, cursor, paw, cut glitch not animated.
@@ -669,8 +669,8 @@ These override a literal copy. They are part of the parity contract.
 - [ ] P-MOB-11 Ad Forge single column; variant thumbnails 120px; tag tap scrolls the ad into view.
 - [ ] P-MOB-12 Loot grid 2 columns. `.bagx`
 - [ ] P-MOB-13 Dice popup 104px die above the bars; toast smaller and higher. 
-- [ ] P-MOB-14 Bowl 68×39 at x=58px; served on window at 30%. 
-- [ ] P-MOB-15 Alba: perch 42–60%, finger = laser, only floor + window surfaces when a window is open.
+- [x] P-MOB-14 Bowl 68×39 at x=58px; served on window at 30%.  — ✓ P3: CDP mobile: 68 px bowl at x 58, served at 30 % of the window
+- [x] P-MOB-15 Alba: perch 42–60%, finger = laser, only floor + window surfaces when a window is open. — ✓ P3: CDP mobile: perch 55 %, finger laser
 - [ ] P-MOB-16 Lab/Post: TOC dropdown (≤ 1000px), horizontal filter scrollers, prev/next stacked, smaller type, bars layout two rows.
 - [ ] P-MOB-17 Facts, timeline, quest lists collapse to single column. `os.css`
 - [ ] P-MOB-18 Intermediate widths: ≤ 1180px lift labels & status line hidden; ≤ 1100px world status text hidden; 761–1100 strip buttons tighter; 761–1000 floors scroll with 140px bottom padding; 1001–1240 Lab two-column compact (tags hidden on items).

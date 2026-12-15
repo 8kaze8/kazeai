@@ -13,3 +13,4 @@ tasks/
 .claude/
 .mcp.json
 * 2.*
+.vercel

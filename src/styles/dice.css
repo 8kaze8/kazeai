@@ -1,0 +1,299 @@
+/* The moon die, the popup die, the eclipse, confetti, the kernel panic,
+   the reboot overlay and the quake (v2-b-wild.html, v2.css). */
+.moon {
+  --s: min(60vh, 42vw);
+  position: fixed;
+  left: 74vw;
+  top: 42vh;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2);
+  transition: transform var(--cam);
+  touch-action: manipulation;
+}
+.moon canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+[data-scene="0"] .moon {
+  transform: translate(-4vw, 0) scale(1.22);
+}
+[data-scene="2"] .moon,
+[data-scene="3"] .moon {
+  transform: translateY(-120vh);
+}
+.moon.hop canvas {
+  animation: hop 900ms var(--out);
+}
+@keyframes hop {
+  30% {
+    transform: translateY(-9vh) scale(1.06);
+  }
+}
+@media (hover: hover) {
+  .moon:hover canvas {
+    filter: brightness(1.12);
+  }
+}
+.mooncap {
+  position: fixed;
+  z-index: 1040;
+  left: 74vw;
+  top: calc(42vh + min(27vh, 19vw));
+  translate: -50% 0;
+  width: min(400px, calc(100vw - 32px));
+  padding: 10px 16px;
+  background: var(--deep);
+  border: 4px solid var(--cyan);
+  animation: win-in var(--mid) var(--out);
+  pointer-events: none;
+}
+.mooncap b {
+  font: 400 36px/1 var(--display);
+  color: var(--amber);
+  margin-right: 10px;
+}
+/* popup die */
+.dice {
+  position: fixed;
+  z-index: 1150;
+  left: 50%;
+  bottom: calc(var(--bot) + 24px);
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(520px, calc(100vw - 24px));
+  padding: 12px 16px 12px 12px;
+  background: var(--deep);
+  border: 4px solid var(--cyan);
+  animation: win-in var(--mid) var(--out);
+}
+.dice canvas {
+  width: 132px;
+  height: 132px;
+  flex: none;
+}
+.dice p {
+  flex: 1;
+}
+.dice .n {
+  display: block;
+  font: 400 44px/1 var(--display);
+  color: var(--amber);
+}
+.dice.shoved canvas {
+  animation: shove 620ms ease-in forwards;
+}
+@keyframes shove {
+  20% {
+    transform: translateX(-8px) rotate(-20deg);
+  }
+  100% {
+    transform: translate(40vw, 70vh) rotate(720deg);
+  }
+}
+#party {
+  position: fixed;
+  inset: 0;
+  z-index: 1155;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+/* natural 20: an eclipse */
+.eclipse {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: var(--night);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  animation: dark 3.4s both;
+  cursor: pointer;
+}
+@keyframes dark {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+}
+.eclipse .ring {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: min(62vh, 84vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--night);
+  box-shadow:
+    0 0 0 8px var(--ink),
+    0 0 0 22px var(--sun),
+    0 0 0 52px color-mix(in srgb, var(--sun) 45%, transparent),
+    0 0 0 110px color-mix(in srgb, var(--sun) 16%, transparent);
+  animation: corona 1.1s steps(4) infinite alternate;
+}
+@keyframes corona {
+  to {
+    box-shadow:
+      0 0 0 10px var(--ink),
+      0 0 0 30px var(--sun),
+      0 0 0 70px color-mix(in srgb, var(--sun) 40%, transparent),
+      0 0 0 140px color-mix(in srgb, var(--sun) 14%, transparent);
+  }
+}
+.eclipse canvas {
+  position: absolute;
+  left: 50%;
+  bottom: 30%;
+  height: min(50vh, 70vw);
+  translate: -50% 0;
+  image-rendering: pixelated;
+  animation: rise 900ms var(--out) both;
+}
+@keyframes rise {
+  from {
+    transform: translateY(60vh);
+  }
+}
+.eclipse p {
+  position: absolute;
+  bottom: 5%;
+  left: 16px;
+  right: 16px;
+  text-align: center;
+  font: 400 clamp(52px, min(9vw, 14vh), 130px) / 0.8 var(--display);
+  color: var(--sun);
+  text-shadow: 6px 6px 0 var(--night);
+}
+.eclipse small {
+  display: block;
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.2;
+  color: var(--ink);
+  margin-top: 14px;
+}
+/* natural 1: crash and reboot */
+.quake {
+  animation: quake 460ms steps(8);
+}
+@keyframes quake {
+  20% {
+    transform: translate(-14px, 6px);
+  }
+  40% {
+    transform: translate(12px, -8px) skewX(3deg);
+  }
+  60% {
+    transform: translate(-8px, 4px);
+  }
+  80% {
+    transform: translate(6px, -2px);
+  }
+}
+.panic {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background: var(--panic);
+  color: var(--panic-ink);
+  padding: clamp(20px, 6vw, 88px);
+  overflow: auto;
+  font: 500 clamp(15px, 1.5vw, 18px) / 1.55 var(--mono);
+}
+.panic h2 {
+  font: 400 clamp(44px, 8vw, 110px) / 0.85 var(--display);
+  margin: 16px 0 20px;
+  max-width: 14ch;
+}
+.panic pre {
+  margin: 0 0 16px;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.panic .cat {
+  font-size: clamp(20px, 3vw, 32px);
+  line-height: 1.1;
+  white-space: pre;
+}
+.panic .btn {
+  background: var(--panic-ink);
+  border-color: var(--panic-ink);
+  color: var(--panic);
+  font-family: var(--body);
+}
+@media (hover: hover) {
+  .panic .btn:hover {
+    background: var(--ink) !important;
+    color: var(--panic-ink) !important;
+    border-color: var(--panic-ink) !important;
+  }
+}
+.panic :focus-visible {
+  outline-color: var(--ink);
+}
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 1290;
+  background: var(--night);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  text-align: center;
+  padding: 24px;
+  cursor: pointer;
+}
+.boot h2 {
+  margin: 0;
+  font: 400 clamp(48px, 6.4vw, 96px) / 0.82 var(--display);
+}
+.boot-md {
+  width: min(420px, 80vw);
+}
+.boot .pw {
+  --od-icon-size: 132px;
+  color: var(--cyan);
+  animation: press 480ms 2 alternate ease-in;
+}
+.boot .od-icon {
+  --od-icon-size: 132px;
+}
+@keyframes press {
+  from {
+    transform: translateY(-46px);
+  }
+}
+@media (max-width: 760px) {
+  .moon {
+    --s: min(48vw, 25vh);
+    left: 68vw;
+    top: calc(100vh - var(--bot) - 17vh);
+  }
+  [data-scene="0"] .moon {
+    transform: translate(-18vw, -14vh) scale(1.45);
+  }
+  .mooncap {
+    left: 50%;
+    top: auto;
+    bottom: calc(var(--bot) + 12px);
+  }
+  .dice {
+    bottom: calc(var(--bot) + 12px);
+  }
+  .dice canvas {
+    width: 104px;
+    height: 104px;
+  }
+}

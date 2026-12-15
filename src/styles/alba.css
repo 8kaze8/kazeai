@@ -1,0 +1,93 @@
+/* Alba, her toys and her bowl (os.css, v2.css). */
+.alba-stage {
+  display: contents;
+}
+#alba-layer,
+#fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+#fx {
+  z-index: 890;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+#alba-layer {
+  z-index: 1050;
+  overflow: hidden;
+}
+#alba-layer canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+  will-change: transform;
+}
+.puff {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font: 400 26px/1 var(--display);
+  color: var(--cyan);
+  text-shadow: 2px 2px 0 var(--deep);
+  white-space: nowrap;
+}
+/* P-DEC-01: angry mode (triple click) — a red aura for 5 s */
+#alba-layer canvas.alba-aura {
+  filter: drop-shadow(0 0 4px var(--coral))
+    drop-shadow(0 0 12px rgb(255 117 102 / 0.75));
+  animation: alba-aura 520ms steps(2) infinite alternate;
+}
+@keyframes alba-aura {
+  to {
+    filter: drop-shadow(0 0 6px var(--coral))
+      drop-shadow(0 0 20px rgb(255 117 102 / 0.9));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #alba-layer canvas.alba-aura {
+    animation: none;
+  }
+}
+/* there is only one Alba: hidden while she sits on the love drawing */
+.alba-moved #alba-layer {
+  opacity: 0;
+}
+/* the bowl */
+.bowl {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 84px;
+  height: 48px;
+  padding: 0;
+  will-change: transform;
+  touch-action: manipulation;
+}
+.bowl svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.bowl .k {
+  opacity: 0;
+}
+.bowl[data-fill="1"] .k1,
+.bowl[data-fill="2"] :is(.k1, .k2),
+.bowl[data-fill="3"] :is(.k1, .k2, .k3),
+.bowl[data-fill="4"] .k {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .bowl:hover .rim {
+    fill: var(--cyan);
+  }
+}
+@media (max-width: 760px) {
+  .bowl {
+    width: 68px;
+    height: 39px;
+  }
+}
