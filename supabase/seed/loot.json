@@ -1,0 +1,434 @@
+[
+  {
+    "key": "l1",
+    "status": "published",
+    "sortOrder": 0,
+    "kind": "result",
+    "tier": "epic",
+    "trigger": "quest",
+    "questKey": "forge",
+    "icon": "forge",
+    "translations": {
+      "en": {
+        "name": "Hammer of Thirteen Pipelines",
+        "value": "13 pipelines, written solo",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "On Üç Pipeline'ın Çekici",
+        "value": "13 pipeline, tek başına yazıldı",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "l2",
+    "status": "published",
+    "sortOrder": 1,
+    "kind": "result",
+    "tier": "legendary",
+    "trigger": "quest",
+    "questKey": "dna",
+    "icon": "dna",
+    "translations": {
+      "en": {
+        "name": "Codex of 565 Runes",
+        "value": "1.42M tags on 50K+ creatives",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "565 Rünlü Kodeks",
+        "value": "50K+ kreatifte 1,42M etiket",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "l3",
+    "status": "published",
+    "sortOrder": 2,
+    "kind": "result",
+    "tier": "legendary",
+    "trigger": "quest",
+    "questKey": "mcp",
+    "icon": "mcp",
+    "translations": {
+      "en": {
+        "name": "Horn of Summoning",
+        "value": "~90K agent calls a month",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Çağırma Borusu",
+        "value": "Ayda ~90K agent çağrısı",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "l4",
+    "status": "published",
+    "sortOrder": 3,
+    "kind": "result",
+    "tier": "rare",
+    "trigger": "quest",
+    "questKey": "watch",
+    "icon": "watch",
+    "translations": {
+      "en": {
+        "name": "Boots of Haste",
+        "value": "Dashboard: 9 s to 0.7 s",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Çeviklik Çizmeleri",
+        "value": "Dashboard: 9 sn'den 0,7 sn'ye",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "l5",
+    "status": "published",
+    "sortOrder": 4,
+    "kind": "result",
+    "tier": "rare",
+    "trigger": "quest",
+    "questKey": "watch",
+    "icon": "watch",
+    "translations": {
+      "en": {
+        "name": "Ward against Failure",
+        "value": "Error rate: 5.7% to 1.8%",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Hataya Karşı Muska",
+        "value": "Hata oranı: %5,7'den %1,8'e",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "l6",
+    "status": "published",
+    "sortOrder": 5,
+    "kind": "result",
+    "tier": "epic",
+    "trigger": "quest",
+    "questKey": "leanbot",
+    "icon": "leanbot",
+    "translations": {
+      "en": {
+        "name": "Quickened Tongue",
+        "value": "Replies: 12 hours to 3 seconds",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Hızlanmış Dil",
+        "value": "Yanıtlar: 12 saatten 3 saniyeye",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "l7",
+    "status": "published",
+    "sortOrder": 6,
+    "kind": "result",
+    "tier": "uncommon",
+    "trigger": "quest",
+    "questKey": "mimario",
+    "icon": "mimario",
+    "translations": {
+      "en": {
+        "name": "Scroll of Regulations",
+        "value": "Building code, in plain answers",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Yönetmelik Parşömeni",
+        "value": "Yapı yönetmeliği, sade cevaplarla",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "l8",
+    "status": "published",
+    "sortOrder": 7,
+    "kind": "result",
+    "tier": "uncommon",
+    "trigger": "quest",
+    "questKey": "social",
+    "icon": "social",
+    "translations": {
+      "en": {
+        "name": "Paper Plane of Command",
+        "value": "A content crew run from Telegram",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Komuta Kâğıt Uçağı",
+        "value": "Telegram'dan yönetilen bir içerik ekibi",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "l9",
+    "status": "published",
+    "sortOrder": 8,
+    "kind": "result",
+    "tier": "uncommon",
+    "trigger": "quest",
+    "questKey": "medi",
+    "icon": "medi",
+    "translations": {
+      "en": {
+        "name": "Hourglass, Two Days",
+        "value": "48-hour Google ideathon",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Kum Saati, İki Gün",
+        "value": "48 saatlik Google ideathon",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "l10",
+    "status": "published",
+    "sortOrder": 9,
+    "kind": "result",
+    "tier": "mythic",
+    "trigger": "friend",
+    "questKey": null,
+    "icon": "door",
+    "translations": {
+      "en": {
+        "name": "Alba’s Trust",
+        "value": "Not a metric. Harder to earn.",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Alba'nın Güveni",
+        "value": "Bir metrik değil. Kazanması daha zor.",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "c1",
+    "status": "published",
+    "sortOrder": 10,
+    "kind": "curio",
+    "tier": "common",
+    "trigger": "fed",
+    "questKey": null,
+    "icon": "bowl",
+    "translations": {
+      "en": {
+        "name": "Licked-Clean Bowl",
+        "value": "Alba has eaten. Alba claims otherwise.",
+        "how": "Feed someone",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Yalanıp Parlatılmış Kap",
+        "value": "Alba yemeğini yedi. Alba aksini iddia ediyor.",
+        "how": "Birini besle",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "c2",
+    "status": "published",
+    "sortOrder": 11,
+    "kind": "curio",
+    "tier": "crafted",
+    "trigger": "made",
+    "questKey": null,
+    "icon": "adforge",
+    "translations": {
+      "en": {
+        "name": "Your First Creative",
+        "value": "Forged by you, starring a cat.",
+        "how": "Use the Ad Forge",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "İlk Kreatifin",
+        "value": "Senin elinden çıktı, başrolde bir kedi.",
+        "how": "Ad Forge'u kullan",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "c3",
+    "status": "published",
+    "sortOrder": 12,
+    "kind": "curio",
+    "tier": "rare",
+    "trigger": "nat20",
+    "questKey": null,
+    "icon": "d20",
+    "translations": {
+      "en": {
+        "name": "Golden Hairball",
+        "value": "Natural 20. Please do not touch it.",
+        "how": "Roll a 20",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Altın Tüy Yumağı",
+        "value": "Doğal 20. Lütfen dokunma.",
+        "how": "20 at",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "c4",
+    "status": "published",
+    "sortOrder": 13,
+    "kind": "curio",
+    "tier": "cursed",
+    "trigger": "nat1",
+    "questKey": null,
+    "icon": "x",
+    "translations": {
+      "en": {
+        "name": "The Reverted PR",
+        "value": "Natural 1. It had two approvals.",
+        "how": "Roll a 1",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Revert Edilen PR",
+        "value": "Doğal 1. İki onayı vardı.",
+        "how": "1 at",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "c5",
+    "status": "published",
+    "sortOrder": 14,
+    "kind": "curio",
+    "tier": "forbidden",
+    "trigger": "hacker",
+    "questKey": null,
+    "icon": "terminal",
+    "translations": {
+      "en": {
+        "name": "Root Access, Revoked",
+        "value": "Alba is the root user.",
+        "how": "Be rude in the terminal",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Root Erişimi, İptal Edildi",
+        "value": "Root kullanıcısı Alba.",
+        "how": "Terminalde kaba ol",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "c6",
+    "status": "published",
+    "sortOrder": 15,
+    "kind": "curio",
+    "tier": "legendary",
+    "trigger": "rootbadge",
+    "questKey": null,
+    "icon": "terminal",
+    "translations": {
+      "en": {
+        "name": "Root Access Badge",
+        "value": "You can’t hack Kaze. You can hire him.",
+        "how": "An unlisted command. Very cinematic.",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Root Erişim Rozeti",
+        "value": "Kaze'yi hack'leyemezsin. İşe alabilirsin.",
+        "how": "Listede olmayan bir komut. Epey sinematik.",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "c7",
+    "status": "published",
+    "sortOrder": 16,
+    "kind": "curio",
+    "tier": "priceless",
+    "trigger": "love",
+    "questKey": null,
+    "icon": "cv",
+    "translations": {
+      "en": {
+        "name": "Sheet A-01",
+        "value": "REV: forever.",
+        "how": "An unlisted command. Four letters.",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Pafta A-01",
+        "value": "REV: sonsuza dek.",
+        "how": "Listede olmayan bir komut. Dört harf.",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "c8",
+    "status": "published",
+    "sortOrder": 17,
+    "kind": "curio",
+    "tier": "learned",
+    "trigger": "scholar",
+    "questKey": null,
+    "icon": "flask",
+    "translations": {
+      "en": {
+        "name": "Scholar’s Bookmark",
+        "value": "Every chapter. Alba checked.",
+        "how": "Read a post, all of it",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Âlimin Ayracı",
+        "value": "Her bölüm. Alba kontrol etti.",
+        "how": "Bir yazıyı baştan sona oku",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  }
+]

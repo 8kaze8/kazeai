@@ -1,0 +1,1984 @@
+{
+  "os.chrome": {
+    "en": {
+      "logo": "KazeOS",
+      "navLabel": "Main",
+      "nav": {
+        "quests": "Quests",
+        "about": "About",
+        "cv": "CV",
+        "contact": "Contact"
+      },
+      "floorsLabel": "Floors",
+      "floors": {
+        "roof": { "lift": "Roof", "section": "Roof" },
+        "desk": { "lift": "Desk", "section": "Desk" },
+        "dungeon": { "lift": "Dungeon", "section": "Dungeon of quests" },
+        "lab": { "lift": "Lab", "section": "Research Lab" }
+      },
+      "clock": {
+        "label": "Clock. Switch to hobbit time",
+        "meals": [
+          { "before": 6, "name": "asleep, obviously" },
+          { "before": 9, "name": "breakfast" },
+          { "before": 11, "name": "second breakfast" },
+          { "before": 12, "name": "elevenses" },
+          { "before": 15, "name": "luncheon" },
+          { "before": 17, "name": "afternoon tea" },
+          { "before": 20, "name": "dinner" },
+          { "before": 22, "name": "supper" },
+          { "before": 24, "name": "one last snack" }
+        ]
+      },
+      "tabHidden": "Alba is judging your other tabs",
+      "window": {
+        "tabsLabel": "Open windows",
+        "close": "Close window",
+        "closeTab": "Close {title}"
+      },
+      "strip": {
+        "label": "Tools",
+        "feed": { "full": "Feed Alba", "short": "Feed" },
+        "roll": { "full": "Roll D20", "short": "Roll" },
+        "forge": { "full": "Ad Forge", "short": "Forge" },
+        "terminal": { "full": "Terminal", "short": "Shell" },
+        "loot": { "full": "Loot", "short": "Loot" }
+      },
+      "toys": {
+        "label": "Alba’s toy",
+        "laser": "Laser",
+        "yarn": "Yarn",
+        "nap": "Nap"
+      }
+    },
+    "tr": {
+      "logo": "KazeOS",
+      "navLabel": "Ana menü",
+      "nav": {
+        "quests": "Görevler",
+        "about": "Hakkımda",
+        "cv": "CV",
+        "contact": "İletişim"
+      },
+      "floorsLabel": "Katlar",
+      "floors": {
+        "roof": { "lift": "Çatı", "section": "Çatı" },
+        "desk": { "lift": "Masa", "section": "Masa" },
+        "dungeon": { "lift": "Zindan", "section": "Görevler zindanı" },
+        "lab": { "lift": "Lab", "section": "Research Lab" }
+      },
+      "clock": {
+        "label": "Saat. Hobbit saatine geç",
+        "meals": [
+          { "before": 6, "name": "uyku, tabii ki" },
+          { "before": 9, "name": "kahvaltı" },
+          { "before": 11, "name": "ikinci kahvaltı" },
+          { "before": 12, "name": "kuşluk" },
+          { "before": 15, "name": "öğle yemeği" },
+          { "before": 17, "name": "ikindi çayı" },
+          { "before": 20, "name": "akşam yemeği" },
+          { "before": 22, "name": "gece yemeği" },
+          { "before": 24, "name": "son bir atıştırmalık" }
+        ]
+      },
+      "tabHidden": "Alba diğer sekmelerini yargılıyor",
+      "window": {
+        "tabsLabel": "Açık pencereler",
+        "close": "Pencereyi kapat",
+        "closeTab": "Kapat: {title}"
+      },
+      "strip": {
+        "label": "Araçlar",
+        "feed": { "full": "Alba'yı besle", "short": "Besle" },
+        "roll": { "full": "D20 at", "short": "Zar" },
+        "forge": { "full": "Ad Forge", "short": "Forge" },
+        "terminal": { "full": "Terminal", "short": "Kabuk" },
+        "loot": { "full": "Loot", "short": "Loot" }
+      },
+      "toys": {
+        "label": "Alba'nın oyuncağı",
+        "laser": "Lazer",
+        "yarn": "Yün",
+        "nap": "Şekerleme"
+      }
+    }
+  },
+  "roof.sign": {
+    "en": {
+      "heading": "The moon is a D20.",
+      "lead": "Go on, throw it. It always lands on something true, except when it lands on a one.",
+      "throw": "Throw the moon",
+      "project": "Project an ad on it"
+    },
+    "tr": {
+      "heading": "Ay bir D20.",
+      "lead": "Hadi, at onu. Hep doğru bir şeyin üstüne düşer; bire düştüğü zamanlar hariç.",
+      "throw": "Ayı at",
+      "project": "Üstüne reklam yansıt"
+    }
+  },
+  "status.lines": {
+    "en": {
+      "initial": "Letters are clickable. So is the moon.",
+      "adOnMoon": "Your ad is on the moon."
+    },
+    "tr": {
+      "initial": "Harflere tıklanabiliyor. Aya da.",
+      "adOnMoon": "Reklamın ayda."
+    }
+  },
+  "world.levels": {
+    "en": {
+      "names": [
+        "The world is asleep",
+        "Something stirs",
+        "The desk fills up",
+        "Lights on the hills",
+        "There is a door",
+        "Wide awake"
+      ],
+      "tips": [
+        "Something stirs. It might be the letters.",
+        "There is a roof. And a basement.",
+        "Somebody lives on those hills.",
+        "The sealed door is in the basement.",
+        "Wide awake. Every torch is lit."
+      ],
+      "openAll": "Open the whole world",
+      "calm": "Keep it calm",
+      "wake": "Let it wake up"
+    },
+    "tr": {
+      "names": [
+        "Dünya uykuda",
+        "Bir şeyler kıpırdıyor",
+        "Masa doluyor",
+        "Tepelerde ışıklar",
+        "Bir kapı var",
+        "Uyanık"
+      ],
+      "tips": [
+        "Bir şeyler kıpırdıyor. Harfler olabilir.",
+        "Bir çatı var. Bir de bodrum.",
+        "O tepelerde biri yaşıyor.",
+        "Mühürlü kapı bodrumda.",
+        "Tamamen uyanık. Bütün meşaleler yanıyor."
+      ],
+      "openAll": "Bütün dünyayı aç",
+      "calm": "Sakin kalsın",
+      "wake": "Uyansın artık"
+    }
+  },
+  "quests.shell": {
+    "en": { "back": "← All quests" },
+    "tr": { "back": "← Bütün görevler" }
+  },
+  "notFound": {
+    "en": {
+      "title": "404",
+      "heading": "404. You shall not pass.",
+      "lead": "The bridge is out, the page is gone, and there is a cat sitting exactly where you wanted to walk.",
+      "back": "Back to the quest log",
+      "turn": "Turn around"
+    },
+    "tr": {
+      "title": "404",
+      "heading": "404. Geçemezsin.",
+      "lead": "Köprü yıkık, sayfa yok ve tam yürümek istediğin yerde bir kedi oturuyor.",
+      "back": "Görev listesine dön",
+      "turn": "Geri dön"
+    }
+  },
+  "albaFile": {
+    "en": {
+      "title": "alba.personnel",
+      "heading": "Alba",
+      "meta": "Class: Rogue. Alignment: chaotic, then asleep.",
+      "review": {
+        "heading": "Review period: all of them",
+        "items": [
+          {
+            "term": "Strengths",
+            "detail": "Lasers. Yarn. Sitting on whichever window you are reading."
+          },
+          { "term": "To improve", "detail": "Judging the width of windows." },
+          { "term": "Salary", "detail": "Second breakfast." }
+        ]
+      }
+    },
+    "tr": {
+      "title": "alba.personnel",
+      "heading": "Alba",
+      "meta": "Sınıf: Rogue. Yönelim: kaotik, sonra uykulu.",
+      "review": {
+        "heading": "Değerlendirme dönemi: hepsi",
+        "items": [
+          {
+            "term": "Güçlü yanları",
+            "detail": "Lazerler. Yün. Hangi pencereyi okuyorsan onun üstüne oturmak."
+          },
+          {
+            "term": "Gelişime açık",
+            "detail": "Pencerelerin genişliğini tahmin etmek."
+          },
+          { "term": "Maaş", "detail": "İkinci kahvaltı." }
+        ]
+      }
+    }
+  },
+  "alba.lines": {
+    "en": {
+      "events": {
+        "wake": "One eye. That is all you get for now.",
+        "pounce": "Physics is doing its best.",
+        "catch": "She caught it. She has no plan for this.",
+        "bonk": "The window was always there.",
+        "topple": "Load-bearing letter. Probably fine.",
+        "pet": "Approved.",
+        "angry": "Too much. You were warned."
+      },
+      "puffs": {
+        "sleep": "z",
+        "purr": ["prrr", "mrrp"],
+        "hiss": "hss",
+        "nom": "nom",
+        "bonk": "bonk",
+        "kibble": "•"
+      },
+      "feeding": {
+        "bowlLabel": "Fill Alba’s bowl",
+        "heard": "Alba heard that.",
+        "quote": "Alba: “{line}”",
+        "lines": [
+          "Acceptable.",
+          "Same time in five minutes.",
+          "This was breakfast. Second breakfast is next.",
+          "You may continue hiring him.",
+          "Four stars. The portions are small."
+        ]
+      },
+      "coat": { "black": "who is that?", "no": "No.", "correct": "Correct." },
+      "scholar": "You can read!",
+      "classic": { "doubleClick": "Mrrow?", "angry": "HISSSS! 😾" }
+    },
+    "tr": {
+      "events": {
+        "wake": "Tek göz. Şimdilik bu kadarı.",
+        "pounce": "Fizik elinden geleni yapıyor.",
+        "catch": "Yakaladı. Ne yapacağına dair hiçbir planı yok.",
+        "bonk": "Pencere hep oradaydı.",
+        "topple": "Taşıyıcı harfti. Muhtemelen sorun yok.",
+        "pet": "Onaylandı.",
+        "angry": "Bu kadarı fazla. Uyarılmıştın."
+      },
+      "puffs": {
+        "sleep": "z",
+        "purr": ["mırrr", "mrrp"],
+        "hiss": "hıss",
+        "nom": "nom",
+        "bonk": "bonk",
+        "kibble": "•"
+      },
+      "feeding": {
+        "bowlLabel": "Alba'nın kabını doldur",
+        "heard": "Alba duydu.",
+        "quote": "Alba: “{line}”",
+        "lines": [
+          "Kabul edilebilir.",
+          "Beş dakika sonra aynı saatte.",
+          "Bu kahvaltıydı. Sırada ikinci kahvaltı var.",
+          "Onu işe almaya devam edebilirsin.",
+          "Dört yıldız. Porsiyonlar küçük."
+        ]
+      },
+      "coat": { "black": "bu da kim?", "no": "Hayır.", "correct": "Doğru." },
+      "scholar": "Okuyabiliyorsun!",
+      "classic": { "doubleClick": "Mrrow?", "angry": "HISSSS! 😾" }
+    }
+  },
+  "dice.notes": {
+    "en": {
+      "notes": [
+        {
+          "upTo": 1,
+          "text": "Critical miss. Alba sat on the keyboard. The workflow resumed from its last checkpoint anyway."
+        },
+        {
+          "upTo": 4,
+          "text": "218 overnight incidents walked into a triage agent. 16 jobs walked out."
+        },
+        {
+          "upTo": 7,
+          "text": "More than 25 n8n workflows run in production. They add up to over 450 nodes."
+        },
+        {
+          "upTo": 10,
+          "text": "“Storyboard to Video” was taught at İzmir’s first official n8n workshop, in May 2026."
+        },
+        {
+          "upTo": 13,
+          "text": "Creative DNA reads a whole video for about $0.07."
+        },
+        {
+          "upTo": 16,
+          "text": "Designers and UA managers produce, upload, analyse and publish ads without leaving the chat."
+        },
+        {
+          "upTo": 19,
+          "text": "134 people registered for the n8n × fal Meetup in İzmir. Kaze was on stage."
+        },
+        {
+          "upTo": 20,
+          "text": "Natural 20. You may now pet the cat. (You always could.)"
+        }
+      ],
+      "ohNo": "Oh no.",
+      "moonLabel": "Throw the moon. It is a twenty-sided die.",
+      "popup": { "pending": "…", "inAir": "The die is in the air." },
+      "bonus": {
+        "roll": "Roll for a bonus note",
+        "again": "Roll again",
+        "rolling": "Rolling…",
+        "caption": "Twenties are celebrated. Ones are remembered.",
+        "result": "{n}. {note}"
+      }
+    },
+    "tr": {
+      "notes": [
+        {
+          "upTo": 1,
+          "text": "Kritik ıska. Alba klavyenin üstüne oturdu. Workflow yine de son checkpoint'inden devam etti."
+        },
+        {
+          "upTo": 4,
+          "text": "Gece gelen 218 olay bir triage agent'ına girdi. 16 iş olarak çıktı."
+        },
+        {
+          "upTo": 7,
+          "text": "Production'da 25'ten fazla n8n workflow'u çalışıyor. Hepsi toplam 450'den fazla node ediyor."
+        },
+        {
+          "upTo": 10,
+          "text": "“Storyboard to Video”, İzmir'in ilk resmi n8n workshop'unda, Mayıs 2026'da anlatıldı."
+        },
+        {
+          "upTo": 13,
+          "text": "Creative DNA koca bir videoyu yaklaşık 0,07 $'a okuyor."
+        },
+        {
+          "upTo": 16,
+          "text": "Tasarımcılar ve UA yöneticileri sohbetten çıkmadan reklam üretiyor, yüklüyor, analiz ediyor ve yayınlıyor."
+        },
+        {
+          "upTo": 19,
+          "text": "İzmir'deki n8n × fal Meetup'a 134 kişi kayıt oldu. Sahnede Kaze vardı."
+        },
+        {
+          "upTo": 20,
+          "text": "Doğal 20. Artık kediyi sevebilirsin. (Zaten hep sevebiliyordun.)"
+        }
+      ],
+      "ohNo": "Eyvah.",
+      "moonLabel": "Ayı at. Yirmi yüzlü bir zar.",
+      "popup": { "pending": "…", "inAir": "Zar havada." },
+      "bonus": {
+        "roll": "Bonus not için zar at",
+        "again": "Bir daha at",
+        "rolling": "Atılıyor…",
+        "caption": "Yirmiler kutlanır. Birler unutulmaz.",
+        "result": "{n}. {note}"
+      }
+    }
+  },
+  "dice.crits": {
+    "en": {
+      "eclipse": {
+        "title": "Critical success",
+        "subtitle": "Natural 20. She is usually smaller than this."
+      },
+      "panic": {
+        "label": "Pretend crash. Press any key to go back.",
+        "headlines": [
+          "You rolled a 1. Your PR was reverted.",
+          "You rolled a 1. Alba deployed on a Friday.",
+          "You rolled a 1. The bowl was null.",
+          "You rolled a 1. Alba pushed the die off the table, and then pushed to main."
+        ],
+        "body": [
+          "*** KazeOS KERNEL PANIC ***  critical_failure: 0x01",
+          "process   1 (alba)  state: smug",
+          "whiskers  0xCAFEBABE   tail 0x000PUFF   paws 4/4 on keyboard",
+          "stack     table → edge → floor → nobody saw anything"
+        ],
+        "collecting": "Collecting hairballs… {n}%",
+        "collected": "Collecting hairballs… done. Found 37.",
+        "footer": "Nothing was lost. Everything you opened is still open.",
+        "reboot": "Reboot"
+      },
+      "reboot": {
+        "lines": ["Alba is holding", "the power button."],
+        "barName": "Restarting"
+      }
+    },
+    "tr": {
+      "eclipse": {
+        "title": "Kritik başarı",
+        "subtitle": "Doğal 20. Normalde bundan küçüktür."
+      },
+      "panic": {
+        "label": "Sahte çökme. Geri dönmek için bir tuşa bas.",
+        "headlines": [
+          "1 attın. PR'ın revert edildi.",
+          "1 attın. Alba cuma günü deploy etti.",
+          "1 attın. Mama kabı null'dı.",
+          "1 attın. Alba zarı masadan itti, sonra da main'e push'ladı."
+        ],
+        "body": [
+          "*** KazeOS KERNEL PANIC ***  critical_failure: 0x01",
+          "process   1 (alba)  state: smug",
+          "whiskers  0xCAFEBABE   tail 0x000PUFF   paws 4/4 on keyboard",
+          "stack     table → edge → floor → nobody saw anything"
+        ],
+        "collecting": "Tüy yumakları toplanıyor… %{n}",
+        "collected": "Tüy yumakları toplanıyor… bitti. 37 tane bulundu.",
+        "footer": "Hiçbir şey kaybolmadı. Açtığın her şey hâlâ açık.",
+        "reboot": "Yeniden başlat"
+      },
+      "reboot": {
+        "lines": ["Alba güç düğmesine", "basılı tutuyor."],
+        "barName": "Yeniden başlatılıyor"
+      }
+    }
+  },
+  "boot.lines": {
+    "en": { "barName": "Loading KazeOS", "label": "Waking the cat" },
+    "tr": { "barName": "KazeOS yükleniyor", "label": "Kedi uyandırılıyor" }
+  },
+  "mordor.quips": {
+    "en": {
+      "quips": [
+        { "at": 0, "text": "Leaving the Shire. Forgot nothing, probably." },
+        { "at": 0.16, "text": "Second breakfast. Build cache is warm." },
+        { "at": 0.36, "text": "Avoiding the mines. Entering the mines." },
+        { "at": 0.56, "text": "One does not simply ship to prod." },
+        { "at": 0.82, "text": "99%. It has been 99% for a while." },
+        { "at": 1, "text": "Delivered. The ring is in, the build is green." }
+      ],
+      "defaultName": "Progress",
+      "road": {
+        "title": "progress.bar",
+        "heading": "Walking to Mordor",
+        "barName": "Walking to Mordor",
+        "captions": [
+          { "below": 0.16, "text": "Leaving the Shire" },
+          { "below": 0.36, "text": "Stopping for second breakfast" },
+          { "below": 0.58, "text": "Avoiding the mines. Entering the mines." },
+          { "below": 0.82, "text": "Nobody brings up the eagles" },
+          { "below": 1, "text": "99%. One does not simply finish loading." }
+        ],
+        "arrived": "Delivered. Crash-safe and resumable, like everything else here.",
+        "start": "Start walking",
+        "keep": "Keep walking",
+        "again": "Walk it again",
+        "eagles": "Take the eagles",
+        "eaglesCaption": "Oh. That was an option the whole time."
+      }
+    },
+    "tr": {
+      "quips": [
+        {
+          "at": 0,
+          "text": "Shire'dan çıkılıyor. Hiçbir şey unutulmadı, galiba."
+        },
+        { "at": 0.16, "text": "İkinci kahvaltı. Build cache sıcak." },
+        {
+          "at": 0.36,
+          "text": "Madenlerden uzak duruluyor. Madenlere giriliyor."
+        },
+        { "at": 0.56, "text": "Prod'a öylece ship edilmez." },
+        { "at": 0.82, "text": "%99. Bir süredir %99." },
+        { "at": 1, "text": "Teslim edildi. Yüzük içeride, build yeşil." }
+      ],
+      "defaultName": "İlerleme",
+      "road": {
+        "title": "progress.bar",
+        "heading": "Mordor'a yürüyüş",
+        "barName": "Mordor'a yürüyüş",
+        "captions": [
+          { "below": 0.16, "text": "Shire'dan çıkılıyor" },
+          { "below": 0.36, "text": "İkinci kahvaltı molası" },
+          {
+            "below": 0.58,
+            "text": "Madenlerden uzak duruluyor. Madenlere giriliyor."
+          },
+          { "below": 0.82, "text": "Kartallardan kimse bahsetmiyor" },
+          { "below": 1, "text": "%99. Yükleme öylece bitmez." }
+        ],
+        "arrived": "Teslim edildi. Buradaki her şey gibi çökmeye dayanıklı ve kaldığı yerden devam ediyor.",
+        "start": "Yürümeye başla",
+        "keep": "Yürümeye devam",
+        "again": "Yeniden yürü",
+        "eagles": "Kartallara bin",
+        "eaglesCaption": "Ah. Bu baştan beri bir seçenekmiş."
+      }
+    }
+  },
+  "loot.copy": {
+    "en": {
+      "title": "Loot",
+      "lead": "{found} of {total} found. The first shelf holds real results from real work. The second shelf does not.",
+      "results": "Results",
+      "curios": "Curios",
+      "found": "{tier}. {value}",
+      "unfoundResult": "Open it to collect the result",
+      "unfoundDoor": "A sealed folder",
+      "unfoundCurio": "Curio, not found yet",
+      "toast": "{tier} loot. {value}",
+      "tiers": {
+        "common": "Common",
+        "uncommon": "Uncommon",
+        "rare": "Rare",
+        "epic": "Epic",
+        "legendary": "Legendary",
+        "mythic": "Mythic",
+        "crafted": "Crafted",
+        "cursed": "Cursed",
+        "forbidden": "Forbidden",
+        "priceless": "Priceless",
+        "learned": "Learned"
+      }
+    },
+    "tr": {
+      "title": "Loot",
+      "lead": "{total} parçadan {found} tanesi bulundu. İlk rafta gerçek işlerden gerçek sonuçlar var. İkinci rafta yok.",
+      "results": "Sonuçlar",
+      "curios": "Tuhaflıklar",
+      "found": "{tier}. {value}",
+      "unfoundResult": "Sonucu almak için aç",
+      "unfoundDoor": "Mühürlü bir klasör",
+      "unfoundCurio": "Tuhaflık, henüz bulunmadı",
+      "toast": "{tier} loot. {value}",
+      "tiers": {
+        "common": "Sıradan",
+        "uncommon": "Sıra dışı",
+        "rare": "Nadir",
+        "epic": "Destansı",
+        "legendary": "Efsanevi",
+        "mythic": "Mitik",
+        "crafted": "El yapımı",
+        "cursed": "Lanetli",
+        "forbidden": "Yasak",
+        "priceless": "Paha biçilmez",
+        "learned": "Okumuş"
+      }
+    }
+  },
+  "view.about": {
+    "en": {
+      "title": "About",
+      "heading": "Product Brain, Developer Hands.",
+      "lead": "Kadir Zeyrek, mostly called Kaze. AI Automation Developer at NativeMinds, where I build the creative factory behind kitUP.",
+      "quote": "I’ve taught agents to write ads, read dashboards and launch campaigns. Writing this About section, I did myself. Mostly.",
+      "classes": {
+        "heading": "One character, three classes",
+        "items": [
+          {
+            "term": "Creative Technologist",
+            "detail": "You are inside the evidence. The cat has a skeleton and no sprite sheet."
+          },
+          {
+            "term": "MarTech AI Engineer",
+            "detail": "From ad creative to campaign launch: Meta, TikTok and Google Ads APIs, Creative DNA, performance agents."
+          },
+          {
+            "term": "AI Engineer",
+            "detail": "Agents, MCP servers, durable workflows, RAG. If it involves AI, I am probably up for it."
+          }
+        ]
+      },
+      "inventoryHeading": "Inventory",
+      "contact": "Get in touch",
+      "timeline": "Timeline archives"
+    },
+    "tr": {
+      "title": "Hakkımda",
+      "heading": "Product Brain, Developer Hands.",
+      "lead": "Kadir Zeyrek, çoğu zaman Kaze. NativeMinds'ta AI Automation Developer'ım; kitUP'ın arkasındaki kreatif fabrikayı kuruyorum.",
+      "quote": "Agent'lara reklam yazmayı, dashboard okumayı ve kampanya başlatmayı öğrettim. Bu Hakkımda yazısını ise kendim yazdım. Çoğunu.",
+      "classes": {
+        "heading": "Tek karakter, üç sınıf",
+        "items": [
+          {
+            "term": "Creative Technologist",
+            "detail": "Kanıtın tam içindesin. Kedinin bir iskeleti var, sprite sheet'i yok."
+          },
+          {
+            "term": "MarTech AI Engineer",
+            "detail": "Reklam kreatifinden kampanya lansmanına: Meta, TikTok ve Google Ads API'leri, Creative DNA, performans agent'ları."
+          },
+          {
+            "term": "AI Engineer",
+            "detail": "Agent'lar, MCP server'ları, durable workflow'lar, RAG. İşin içinde AI varsa büyük ihtimalle varım."
+          }
+        ]
+      },
+      "inventoryHeading": "Envanter",
+      "contact": "İletişime geç",
+      "timeline": "Zaman arşivi"
+    }
+  },
+  "view.archives": {
+    "en": { "title": "Timeline archives", "heading": "Timeline archives" },
+    "tr": { "title": "Zaman arşivi", "heading": "Zaman arşivi" }
+  },
+  "view.cv": {
+    "en": {
+      "title": "Curriculum vitae",
+      "download": "Download PDF",
+      "print": "Print this page",
+      "contact": "Contact",
+      "experience": "Experience",
+      "results": {
+        "heading": "Selected results",
+        "items": [
+          {
+            "term": "13",
+            "detail": "AI creative pipelines, brief to finished ad"
+          },
+          {
+            "term": "1.42M",
+            "detail": "Tags on 50K+ creatives, about $0.07 a video"
+          },
+          { "term": "~90K", "detail": "Agent calls a month through MCP" },
+          { "term": "5.7% → 1.8%", "detail": "Pipeline error rate" },
+          { "term": "9 s → 0.7 s", "detail": "Dashboard load" },
+          { "term": "25+", "detail": "Production n8n workflows, 450+ nodes" }
+        ]
+      },
+      "projects": {
+        "heading": "Projects",
+        "items": [
+          {
+            "term": "Mimario",
+            "detail": "RAG assistant for building regulations"
+          },
+          {
+            "term": "Social Media Agent",
+            "detail": "Multi-agent content system run from Telegram"
+          },
+          { "term": "Medi AI", "detail": "48-hour Google ideathon" }
+        ]
+      }
+    },
+    "tr": {
+      "title": "Özgeçmiş",
+      "download": "PDF indir",
+      "print": "Bu sayfayı yazdır",
+      "contact": "İletişim",
+      "experience": "Deneyim",
+      "results": {
+        "heading": "Seçme sonuçlar",
+        "items": [
+          {
+            "term": "13",
+            "detail": "AI kreatif pipeline'ı, brief'ten bitmiş reklama"
+          },
+          {
+            "term": "1,42M",
+            "detail": "50K+ kreatifte etiket, video başına yaklaşık 0,07 $"
+          },
+          { "term": "~90K", "detail": "MCP üzerinden ayda agent çağrısı" },
+          { "term": "%5,7 → %1,8", "detail": "Pipeline hata oranı" },
+          { "term": "9 sn → 0,7 sn", "detail": "Dashboard yüklenmesi" },
+          { "term": "25+", "detail": "Production'da n8n workflow'u, 450+ node" }
+        ]
+      },
+      "projects": {
+        "heading": "Projeler",
+        "items": [
+          {
+            "term": "Mimario",
+            "detail": "Yapı yönetmelikleri için RAG asistanı"
+          },
+          {
+            "term": "Social Media Agent",
+            "detail": "Telegram'dan yönetilen çoklu agent'lı içerik sistemi"
+          },
+          { "term": "Medi AI", "detail": "48 saatlik Google ideathon" }
+        ]
+      }
+    }
+  },
+  "view.contact": {
+    "en": {
+      "title": "Contact",
+      "heading": "Hire the human.",
+      "lead": "The cat is not available. She has commitments.",
+      "readCv": "Read the CV here instead"
+    },
+    "tr": {
+      "title": "İletişim",
+      "heading": "İnsanı işe al.",
+      "lead": "Kedi müsait değil. Taahhütleri var.",
+      "readCv": "Bunun yerine CV'yi burada oku"
+    }
+  },
+  "friendDoor": {
+    "en": {
+      "room": {
+        "name": "The Sealed Door",
+        "summary": "It wants a friend.",
+        "metric": "No key needed"
+      },
+      "title": "A sealed folder",
+      "heading": "Speak, friend, and enter.",
+      "lead": "The inscription is a riddle. It is also, if you read it slowly, the answer.",
+      "passwordLabel": "Password",
+      "error": "The stone does not move. Try the Elvish word for “friend”. It starts with an m.",
+      "speak": "Speak",
+      "push": "Just push the door",
+      "passwords": ["mellon", "friend"],
+      "inside": {
+        "heading": "Well met.",
+        "lead": "Behind the door: no treasure, three files and some cat hair.",
+        "files": [
+          {
+            "target": "road",
+            "name": "progress.bar",
+            "note": "One does not simply finish loading."
+          },
+          {
+            "target": "404",
+            "name": "a page that is not here",
+            "note": "It was here a minute ago."
+          },
+          {
+            "target": "alba",
+            "name": "alba.personnel",
+            "note": "Confidential. She reads it nightly."
+          }
+        ]
+      }
+    },
+    "tr": {
+      "room": {
+        "name": "Mühürlü Kapı",
+        "summary": "Bir dost istiyor.",
+        "metric": "Anahtar gerekmez"
+      },
+      "title": "Mühürlü bir klasör",
+      "heading": "Konuş, dost, ve gir.",
+      "lead": "Yazıt bir bilmece. Yavaşça okursan aynı zamanda cevabın kendisi.",
+      "passwordLabel": "Parola",
+      "error": "Taş kıpırdamıyor. “Dost” kelimesinin Elfçesini dene. m ile başlıyor.",
+      "speak": "Konuş",
+      "push": "Kapıyı itiver",
+      "passwords": ["mellon", "friend", "dost"],
+      "inside": {
+        "heading": "Hoş bulduk.",
+        "lead": "Kapının ardında: hazine yok, üç dosya ve biraz kedi tüyü var.",
+        "files": [
+          {
+            "target": "road",
+            "name": "progress.bar",
+            "note": "Yükleme öylece bitmez."
+          },
+          {
+            "target": "404",
+            "name": "burada olmayan bir sayfa",
+            "note": "Bir dakika önce buradaydı."
+          },
+          {
+            "target": "alba",
+            "name": "alba.personnel",
+            "note": "Gizli. Her gece okuyor."
+          }
+        ]
+      }
+    }
+  },
+  "adforge.copy": {
+    "en": {
+      "title": "Ad Forge",
+      "lead": "Pick three things. A tiny pipeline draws the ad in front of you, checks it, and tags it. No AI is called: it is all code and one cat.",
+      "legends": { "product": "Product", "hook": "Hook", "format": "Format" },
+      "products": {
+        "laser": {
+          "name": "The Red Dot",
+          "cta": "Pounce now",
+          "copy": {
+            "question": "Bored at 3 a.m.?",
+            "secret": "You will never catch it.",
+            "proof": "Tested on one very serious cat.",
+            "offer": "Buy one dot. Chase it forever."
+          }
+        },
+        "yarn": {
+          "name": "Endless Yarn",
+          "cta": "Unroll it",
+          "copy": {
+            "question": "Who unrolled the living room?",
+            "secret": "It was always about the sofa.",
+            "proof": "Nine lives. One ball of yarn.",
+            "offer": "One ball. All your furniture."
+          }
+        },
+        "bowl": {
+          "name": "Second Breakfast",
+          "cta": "Refill",
+          "copy": {
+            "question": "Already had breakfast?",
+            "secret": "The bowl was never full.",
+            "proof": "Approved by Alba. Twice.",
+            "offer": "Two breakfasts. One bowl."
+          }
+        },
+        "box": {
+          "name": "The Box",
+          "cta": "Get in",
+          "copy": {
+            "question": "Why buy the toy?",
+            "secret": "If it fits, she sits.",
+            "proof": "Ten out of ten. Sat in it.",
+            "offer": "Free toy with every box."
+          }
+        }
+      },
+      "hooks": {
+        "question": "Question",
+        "secret": "Secret",
+        "proof": "Proof",
+        "offer": "Offer"
+      },
+      "palettes": [
+        "Moonlight",
+        "Midnight",
+        "Alarm",
+        "Lantern",
+        "Yarn",
+        "Catnip"
+      ],
+      "layouts": {
+        "loud": "Headline first",
+        "still": "Product first",
+        "star": "Talent first"
+      },
+      "backdrops": {
+        "rays": "Rays",
+        "checks": "Checks",
+        "moon": "Moon",
+        "stripes": "Stripes",
+        "dots": "Dots"
+      },
+      "poses": {
+        "sit": "Sitting",
+        "stand": "Strolling",
+        "loaf": "Loafing",
+        "stalk": "Stalking",
+        "angry": "Offended",
+        "air": "Mid-leap"
+      },
+      "tags": {
+        "hook": "Hook",
+        "words": "Words",
+        "layout": "Layout",
+        "product": "Product",
+        "talent": "Talent",
+        "pose": "Pose",
+        "palette": "Palette",
+        "backdrop": "Backdrop",
+        "contrast": "Contrast",
+        "button": "Button"
+      },
+      "wordsValue": "{n} in the headline",
+      "talentValue": "Cat",
+      "contrastValue": "{ratio} : 1",
+      "forge": "Forge it",
+      "again": "Forge another",
+      "benchEmpty": "The bench is empty.",
+      "canvasEmpty": "Your ad appears here",
+      "canvasDone": "Generated ad for {product}. Headline: {headline}",
+      "steps": {
+        "backdrop": "backdrop: {backdrop}, palette “{palette}”",
+        "product": "product: {product}",
+        "talent": "talent: one cat, {pose}",
+        "copy": "copy: typing…",
+        "button": "button, brand line",
+        "check": "check: contrast {ratio}:1 {contrast}, safe area {safe}",
+        "pass": "pass",
+        "fail": "fail"
+      },
+      "dna": {
+        "heading": "Creative DNA",
+        "lead": "Read from the finished layout. Tap a tag to see what it is talking about."
+      },
+      "homes": "Same ad, other homes",
+      "moon": "Put it on the moon",
+      "take": "Another take",
+      "save": "Download PNG",
+      "barName": "Ad Forge pipeline"
+    },
+    "tr": {
+      "title": "Ad Forge",
+      "lead": "Üç şey seç. Minik bir pipeline reklamı gözünün önünde çizer, kontrol eder ve etiketler. Hiçbir AI çağrılmıyor: hepsi kod ve bir kedi.",
+      "legends": { "product": "Ürün", "hook": "Hook", "format": "Format" },
+      "products": {
+        "laser": {
+          "name": "Kırmızı Nokta",
+          "cta": "Şimdi atla",
+          "copy": {
+            "question": "Gece 3'te canın mı sıkıldı?",
+            "secret": "Onu asla yakalayamayacaksın.",
+            "proof": "Çok ciddi bir kedide test edildi.",
+            "offer": "Bir nokta al. Sonsuza dek kovala."
+          }
+        },
+        "yarn": {
+          "name": "Bitmeyen Yün",
+          "cta": "Çöz onu",
+          "copy": {
+            "question": "Salonu kim çözdü?",
+            "secret": "Mesele hep koltuktu.",
+            "proof": "Dokuz can. Tek yumak.",
+            "offer": "Tek yumak. Bütün mobilyaların."
+          }
+        },
+        "bowl": {
+          "name": "İkinci Kahvaltı",
+          "cta": "Doldur",
+          "copy": {
+            "question": "Kahvaltını ettin mi bile?",
+            "secret": "Kap hiç dolu değildi.",
+            "proof": "Alba onayladı. İki kez.",
+            "offer": "İki kahvaltı. Tek kap."
+          }
+        },
+        "box": {
+          "name": "Kutu",
+          "cta": "İçine gir",
+          "copy": {
+            "question": "Oyuncağa ne gerek var?",
+            "secret": "Sığıyorsa oturur.",
+            "proof": "On üzerinden on. İçine oturuldu.",
+            "offer": "Her kutuyla bedava oyuncak."
+          }
+        }
+      },
+      "hooks": {
+        "question": "Soru",
+        "secret": "Sır",
+        "proof": "Kanıt",
+        "offer": "Teklif"
+      },
+      "palettes": [
+        "Ay Işığı",
+        "Gece Yarısı",
+        "Alarm",
+        "Fener",
+        "Yün",
+        "Kedi Otu"
+      ],
+      "layouts": {
+        "loud": "Önce başlık",
+        "still": "Önce ürün",
+        "star": "Önce oyuncu"
+      },
+      "backdrops": {
+        "rays": "Işınlar",
+        "checks": "Kareler",
+        "moon": "Ay",
+        "stripes": "Çizgiler",
+        "dots": "Benekler"
+      },
+      "poses": {
+        "sit": "Oturuyor",
+        "stand": "Geziniyor",
+        "loaf": "Somun gibi",
+        "stalk": "Pusuda",
+        "angry": "Alınmış",
+        "air": "Havada"
+      },
+      "tags": {
+        "hook": "Hook",
+        "words": "Kelime",
+        "layout": "Yerleşim",
+        "product": "Ürün",
+        "talent": "Oyuncu",
+        "pose": "Poz",
+        "palette": "Palet",
+        "backdrop": "Zemin",
+        "contrast": "Kontrast",
+        "button": "Buton"
+      },
+      "wordsValue": "Başlıkta {n} kelime",
+      "talentValue": "Kedi",
+      "contrastValue": "{ratio} : 1",
+      "forge": "Dövüver",
+      "again": "Bir tane daha döv",
+      "benchEmpty": "Tezgâh boş.",
+      "canvasEmpty": "Reklamın burada belirecek",
+      "canvasDone": "{product} için üretilmiş reklam. Başlık: {headline}",
+      "steps": {
+        "backdrop": "zemin: {backdrop}, palet “{palette}”",
+        "product": "ürün: {product}",
+        "talent": "oyuncu: bir kedi, {pose}",
+        "copy": "metin: yazılıyor…",
+        "button": "buton, marka satırı",
+        "check": "kontrol: kontrast {ratio}:1 {contrast}, güvenli alan {safe}",
+        "pass": "geçti",
+        "fail": "kaldı"
+      },
+      "dna": {
+        "heading": "Creative DNA",
+        "lead": "Bitmiş yerleşimden okundu. Neyden bahsettiğini görmek için bir etikete dokun."
+      },
+      "homes": "Aynı reklam, başka evler",
+      "moon": "Aya koy",
+      "take": "Bir çekim daha",
+      "save": "PNG indir",
+      "barName": "Ad Forge pipeline'ı"
+    }
+  },
+  "terminal.help": {
+    "en": {
+      "title": "Terminal",
+      "welcome": "KazeOS 2.0, kernel: cat.\nType {slash} for commands, or start with {neofetch}.",
+      "logLabel": "Terminal output",
+      "chipsLabel": "Suggested commands",
+      "paletteLabel": "Commands",
+      "paletteButton": "Show all commands",
+      "categories": {
+        "core": "core",
+        "art": "art",
+        "play": "play",
+        "secrets": "secrets"
+      },
+      "commands": {
+        "help": { "description": "Show every command. Well, almost." },
+        "whoami": { "description": "Who you are, and who I am" },
+        "about": { "description": "The short version of Kaze" },
+        "ls": { "description": "List things. Type it carefully." },
+        "quests": { "description": "The projects, with numbers" },
+        "lab": { "description": "The Research Lab, where posts live" },
+        "open": { "description": "Open a quest", "arg": "<quest>" },
+        "cv": { "description": "Print the CV here" },
+        "contact": { "description": "Email, LinkedIn, GitHub" },
+        "loot": { "description": "What you have found so far" },
+        "date": { "description": "Date, plus the nearest meal" },
+        "echo": {
+          "description": "Say it back. Good with pipes.",
+          "arg": "<text>"
+        },
+        "clear": { "description": "Clean the screen" },
+        "exit": { "description": "Close the terminal" },
+        "neofetch": { "description": "System info, with a cat" },
+        "albasay": { "description": "Alba says it for you", "arg": "[text]" },
+        "figlet": { "description": "Big letters", "arg": "<text>" },
+        "lolcat": { "description": "Rainbow. Pipe things into it." },
+        "fortune": { "description": "One sentence of doubtful wisdom" },
+        "donut": { "description": "A donut, in 3D, in text" },
+        "matrix": { "description": "Digital rain. Also cmatrix." },
+        "fire": { "description": "Warm your cursor" },
+        "pipes": { "description": "Plumbing as a screensaver" },
+        "aquarium": { "description": "Fish. And one spectator." },
+        "nyan": { "description": "Alba, a box and a rainbow" },
+        "walk": {
+          "description": "To Mordor, by progress bar",
+          "arg": "[percent]"
+        },
+        "sl": { "description": "You meant ls" },
+        "feed alba": { "description": "Fill the bowl" },
+        "pet alba": { "description": "Gently" },
+        "roll d20": { "description": "Throw the die" },
+        "forge": { "description": "Make an ad" },
+        "laser": { "description": "Toy: laser" },
+        "yarn": { "description": "Toy: yarn" },
+        "nap": { "description": "Quiet hours" },
+        "wake": { "description": "Open the whole world" },
+        "calm": { "description": "Put it back to sleep" },
+        "sudo": { "description": "Ask for more power" },
+        "rm -rf /": { "description": "Please do not" },
+        "vim": { "description": "Enter. Never leave." },
+        "love": { "description": "Sheet A-01" },
+        "hackkaze": { "description": "Root access, sort of" },
+        "speak friend": { "description": "The sealed folder" }
+      },
+      "notListed": "{n} more, not listed",
+      "empty": "Nothing on the list by that name. Enter runs it anyway.",
+      "footer": "Type / for the menu. Tab completes, arrows remember, pipes work: “fortune | albasay | lolcat”.",
+      "missingOne": "{n} command is missing from this list on purpose.",
+      "missingMany": "{n} commands are missing from this list on purpose.",
+      "allFound": "You found every secret."
+    },
+    "tr": {
+      "title": "Terminal",
+      "welcome": "KazeOS 2.0, kernel: cat.\nKomutlar için {slash} yaz ya da {neofetch} ile başla.",
+      "logLabel": "Terminal çıktısı",
+      "chipsLabel": "Önerilen komutlar",
+      "paletteLabel": "Komutlar",
+      "paletteButton": "Bütün komutları göster",
+      "categories": {
+        "core": "temel",
+        "art": "sanat",
+        "play": "oyun",
+        "secrets": "sırlar"
+      },
+      "commands": {
+        "help": { "description": "Bütün komutları göster. Neredeyse." },
+        "whoami": { "description": "Sen kimsin, ben kimim" },
+        "about": { "description": "Kaze'nin kısa versiyonu" },
+        "ls": { "description": "Bir şeyleri listele. Dikkatli yaz." },
+        "quests": { "description": "Projeler, sayılarıyla" },
+        "lab": { "description": "Yazıların yaşadığı Research Lab" },
+        "open": { "description": "Bir görevi aç", "arg": "<görev>" },
+        "cv": { "description": "CV'yi buraya yazdır" },
+        "contact": { "description": "E-posta, LinkedIn, GitHub" },
+        "loot": { "description": "Şimdiye kadar bulduklarım" },
+        "date": { "description": "Tarih, artı en yakın öğün" },
+        "echo": {
+          "description": "Geri söyle. Pipe'larla iyi anlaşır.",
+          "arg": "<metin>"
+        },
+        "clear": { "description": "Ekranı temizle" },
+        "exit": { "description": "Terminali kapat" },
+        "neofetch": { "description": "Sistem bilgisi, kediyle birlikte" },
+        "albasay": {
+          "description": "Senin yerine Alba söylesin",
+          "arg": "[metin]"
+        },
+        "figlet": { "description": "Büyük harfler", "arg": "<metin>" },
+        "lolcat": { "description": "Gökkuşağı. İçine bir şeyler pipe'la." },
+        "fortune": { "description": "Şüpheli bilgelikte tek bir cümle" },
+        "donut": { "description": "Bir donut, 3B, yazıyla" },
+        "matrix": { "description": "Dijital yağmur. cmatrix de olur." },
+        "fire": { "description": "İmlecini ısıt" },
+        "pipes": { "description": "Ekran koruyucu olarak tesisat" },
+        "aquarium": { "description": "Balıklar. Ve bir seyirci." },
+        "nyan": { "description": "Alba, bir kutu ve bir gökkuşağı" },
+        "walk": {
+          "description": "Mordor'a, progress bar ile",
+          "arg": "[yüzde]"
+        },
+        "sl": { "description": "ls demek istedin" },
+        "feed alba": { "description": "Kabı doldur" },
+        "pet alba": { "description": "Nazikçe" },
+        "roll d20": { "description": "Zarı at" },
+        "forge": { "description": "Bir reklam yap" },
+        "laser": { "description": "Oyuncak: lazer" },
+        "yarn": { "description": "Oyuncak: yün" },
+        "nap": { "description": "Sessiz saatler" },
+        "wake": { "description": "Bütün dünyayı aç" },
+        "calm": { "description": "Yeniden uyut" },
+        "sudo": { "description": "Daha fazla yetki iste" },
+        "rm -rf /": { "description": "Lütfen yapma" },
+        "vim": { "description": "Gir. Asla çıkma." },
+        "love": { "description": "Pafta A-01" },
+        "hackkaze": { "description": "Root erişimi, bir nevi" },
+        "speak friend": { "description": "Mühürlü klasör" }
+      },
+      "notListed": "{n} tane daha, listede yok",
+      "empty": "Listede bu isimde bir şey yok. Enter yine de çalıştırır.",
+      "footer": "Menü için / yaz. Tab tamamlar, oklar hatırlar, pipe'lar çalışır: “fortune | albasay | lolcat”.",
+      "missingOne": "{n} komut bu listede bilerek yok.",
+      "missingMany": "{n} komut bu listede bilerek yok.",
+      "allFound": "Bütün sırları buldun."
+    }
+  },
+  "terminal.chips": {
+    "en": {
+      "chips": [
+        "neofetch",
+        "donut",
+        "figlet hi | lolcat",
+        "sl",
+        "matrix",
+        "walk",
+        "aquarium",
+        "fire",
+        "nyan",
+        "albasay",
+        "pipes",
+        "fortune",
+        "feed alba",
+        "roll d20",
+        "help"
+      ]
+    },
+    "tr": {
+      "chips": [
+        "neofetch",
+        "donut",
+        "figlet hi | lolcat",
+        "sl",
+        "matrix",
+        "walk",
+        "aquarium",
+        "fire",
+        "nyan",
+        "albasay",
+        "pipes",
+        "fortune",
+        "feed alba",
+        "roll d20",
+        "help"
+      ]
+    }
+  },
+  "terminal.outputs": {
+    "en": {
+      "whoami": [
+        "You: a guest with good taste.",
+        "Me: Kadir Zeyrek (Kaze). Creative Technologist & MarTech AI Engineer.",
+        "Product Brain, Developer Hands."
+      ],
+      "about": "I’ve taught agents to write ads, read dashboards and launch campaigns. Writing this, I did myself. Mostly.",
+      "more": "More",
+      "ls": {
+        "quests": "quests/",
+        "about": "about",
+        "cv": "cv",
+        "contact": "contact",
+        "adforge": "adforge*",
+        "loot": "loot/",
+        "sealed": "sealed/",
+        "alba": "alba (in use)"
+      },
+      "lab": { "draftSample": "draft, sample", "goDown": "Go down to the lab" },
+      "loot": { "count": "{found} of {total} found.", "open": "Open the bag" },
+      "date": "{date}. Roughly second breakfast.",
+      "opening": "Opening {target}…",
+      "noPass": "{cmd}: {target}: you shall not pass. Try “quests”.",
+      "nothing": "nothing",
+      "feed": {
+        "ok": "Kibble away. Look up.",
+        "busy": "She is already eating. Give her a second."
+      },
+      "pet": "prrr",
+      "toy": "Toy: {toy}. Alba is interested.",
+      "nap": "Quiet hours.",
+      "wake": "The whole world is open. Close this window to look at it.",
+      "calm": "Shh.",
+      "vim": "We both know you would never get out. Type :q to practise.",
+      "quit": "Nothing is running. You are safe.",
+      "sudo": [
+        "Alba is the root user.",
+        "She has reviewed your request and is now sitting on it."
+      ],
+      "rm": {
+        "removed": "removed {path}",
+        "paths": [
+          "/usr/share/patience",
+          "/etc/plans/2027",
+          "/home/kaze/unfinished-side-projects",
+          "/var/log/who-did-this"
+        ],
+        "cannot": "rm: cannot remove ‘/alba’: device or resource is asleep",
+        "rollback": "Rolling back. Durable workflows, remember?"
+      },
+      "speak": { "moves": "The stone moves.", "what": "Speak what, exactly?" },
+      "alba": "mrrp?",
+      "notFound": "{cmd}: command not found. Alba may have eaten it. Try {help}.",
+      "train": "ls? No. Train.",
+      "roll": {
+        "loaded": "A loaded die. Noted.",
+        "result": "d20 → {n}. {note}",
+        "crit": "d20 → {n}. Critical success!",
+        "fail": "d20 → {n}. Critical failure."
+      },
+      "pipe": {
+        "notText": "That pipe does not fit: {cmd} is not a text command. Try “fortune | albasay | lolcat”.",
+        "dry": "{cmd}: command not found, so the pipe is dry.",
+        "lolcatEmpty": "lolcat wants something to read. Try “figlet hi | lolcat”."
+      },
+      "figlet": {
+        "empty": "figlet needs a word. Using a good one.",
+        "tooLong": "Alba stopped reading after 24 letters.",
+        "unsupported": "Those letters are not in the box. Try plain ones."
+      },
+      "walk": { "scenic": "There is a {link} too.", "link": "scenic route" },
+      "labSent": "Sent from the Research Lab. {link}",
+      "backToPost": "Back to the post",
+      "cat": "You asked for a cat.",
+      "hackAlias": "hack → hackkaze"
+    },
+    "tr": {
+      "whoami": [
+        "Sen: zevkli bir misafir.",
+        "Ben: Kadir Zeyrek (Kaze). Creative Technologist & MarTech AI Engineer.",
+        "Product Brain, Developer Hands."
+      ],
+      "about": "Agent'lara reklam yazmayı, dashboard okumayı ve kampanya başlatmayı öğrettim. Bunu ise kendim yazdım. Çoğunu.",
+      "more": "Devamı",
+      "ls": {
+        "quests": "quests/",
+        "about": "about",
+        "cv": "cv",
+        "contact": "contact",
+        "adforge": "adforge*",
+        "loot": "loot/",
+        "sealed": "sealed/",
+        "alba": "alba (kullanımda)"
+      },
+      "lab": { "draftSample": "taslak, örnek", "goDown": "Laba in" },
+      "loot": {
+        "count": "{total} parçadan {found} tanesi bulundu.",
+        "open": "Çantayı aç"
+      },
+      "date": "{date}. Aşağı yukarı ikinci kahvaltı.",
+      "opening": "{target} açılıyor…",
+      "noPass": "{cmd}: {target}: geçemezsin. “quests” dene.",
+      "nothing": "hiçbir şey",
+      "feed": {
+        "ok": "Mamalar yolda. Yukarı bak.",
+        "busy": "Zaten yiyor. Bir saniye ver."
+      },
+      "pet": "mırrr",
+      "toy": "Oyuncak: {toy}. Alba ilgileniyor.",
+      "nap": "Sessiz saatler.",
+      "wake": "Bütün dünya açık. Görmek için bu pencereyi kapat.",
+      "calm": "Şşş.",
+      "vim": "İkimiz de biliyoruz, asla çıkamazdın. Alıştırma için :q yaz.",
+      "quit": "Çalışan bir şey yok. Güvendesin.",
+      "sudo": [
+        "Root kullanıcısı Alba.",
+        "İsteğini inceledi ve şu an üstüne oturuyor."
+      ],
+      "rm": {
+        "removed": "silindi: {path}",
+        "paths": [
+          "/usr/share/patience",
+          "/etc/plans/2027",
+          "/home/kaze/unfinished-side-projects",
+          "/var/log/who-did-this"
+        ],
+        "cannot": "rm: ‘/alba’ silinemiyor: aygıt ya da kaynak uykuda",
+        "rollback": "Geri alınıyor. Durable workflow'lar, hatırladın mı?"
+      },
+      "speak": {
+        "moves": "Taş kıpırdıyor.",
+        "what": "Tam olarak ne söyleyeyim?"
+      },
+      "alba": "mrrp?",
+      "notFound": "{cmd}: komut bulunamadı. Alba yemiş olabilir. {help} dene.",
+      "train": "ls mi? Hayır. Tren.",
+      "roll": {
+        "loaded": "Hileli zar. Not edildi.",
+        "result": "d20 → {n}. {note}",
+        "crit": "d20 → {n}. Kritik başarı!",
+        "fail": "d20 → {n}. Kritik başarısızlık."
+      },
+      "pipe": {
+        "notText": "Bu pipe uymuyor: {cmd} bir metin komutu değil. “fortune | albasay | lolcat” dene.",
+        "dry": "{cmd}: komut bulunamadı, o yüzden pipe kuru.",
+        "lolcatEmpty": "lolcat okuyacak bir şey istiyor. “figlet hi | lolcat” dene."
+      },
+      "figlet": {
+        "empty": "figlet bir kelime istiyor. İyisinden birini kullanıyorum.",
+        "tooLong": "Alba 24 harften sonra okumayı bıraktı.",
+        "unsupported": "O harfler kutuda yok. Düz harfler dene."
+      },
+      "walk": { "scenic": "Bir de {link} var.", "link": "manzaralı yol" },
+      "labSent": "Research Lab'den gönderildi. {link}",
+      "backToPost": "Yazıya dön",
+      "cat": "Kedi istedin.",
+      "hackAlias": "hack → hackkaze"
+    }
+  },
+  "terminal.cv": {
+    "en": {
+      "heading": "KADIR ZEYREK (KAZE)",
+      "rows": [
+        {
+          "label": "Dec 2025 – now",
+          "text": "AI Automation Developer, NativeMinds (kitUP)"
+        },
+        { "label": "2025", "text": "AI Product Manager, OBK Automation" },
+        { "label": "2021 – 2025", "text": "Co-founder and TPM, TradeWizz" },
+        {
+          "label": "Earlier",
+          "text": "Co-founder, Albatros Caravan. Project Director, ADABTE"
+        },
+        {
+          "label": "Stage",
+          "text": "n8n × fal Meetup İzmir, Oct 2026. n8n workshop İzmir, May 2026"
+        }
+      ],
+      "openFull": "Open the full CV",
+      "pdf": "cv.pdf"
+    },
+    "tr": {
+      "heading": "KADIR ZEYREK (KAZE)",
+      "rows": [
+        {
+          "label": "Ara 2025 – bugün",
+          "text": "AI Automation Developer, NativeMinds (kitUP)"
+        },
+        { "label": "2025", "text": "AI Product Manager, OBK Automation" },
+        { "label": "2021 – 2025", "text": "Kurucu ortak ve TPM, TradeWizz" },
+        {
+          "label": "Önce",
+          "text": "Kurucu ortak, Albatros Caravan. Proje Direktörü, ADABTE"
+        },
+        {
+          "label": "Sahne",
+          "text": "n8n × fal Meetup İzmir, Eki 2026. n8n workshop İzmir, May 2026"
+        }
+      ],
+      "openFull": "CV'nin tamamını aç",
+      "pdf": "cv.pdf"
+    }
+  },
+  "terminal.neofetch": {
+    "en": {
+      "title": "kaze@kazeos",
+      "fields": [
+        { "label": "OS", "value": "KazeOS 2.0" },
+        { "label": "Kernel", "value": "cat" },
+        { "label": "Host", "value": "Ankara" },
+        { "label": "Shell", "value": "Creative Technologist" },
+        { "label": "DE", "value": "MarTech AI Engineer" },
+        { "label": "Uptime", "value": "years" },
+        {
+          "label": "Packages",
+          "value": "n8n, MCP, Claude, fal.ai, Gemini, ElevenLabs"
+        },
+        { "label": "WM", "value": "Alba (moves windows by hand)" },
+        { "label": "Display", "value": "{w}x{h}, some glow" },
+        { "label": "CPU", "value": "Product Brain" },
+        { "label": "GPU", "value": "Developer Hands" },
+        { "label": "Memory", "value": "14 layers, 565 tags" },
+        { "label": "Cat", "value": "Alba" }
+      ]
+    },
+    "tr": {
+      "title": "kaze@kazeos",
+      "fields": [
+        { "label": "OS", "value": "KazeOS 2.0" },
+        { "label": "Kernel", "value": "cat" },
+        { "label": "Host", "value": "Ankara" },
+        { "label": "Shell", "value": "Creative Technologist" },
+        { "label": "DE", "value": "MarTech AI Engineer" },
+        { "label": "Uptime", "value": "yıllardır" },
+        {
+          "label": "Packages",
+          "value": "n8n, MCP, Claude, fal.ai, Gemini, ElevenLabs"
+        },
+        { "label": "WM", "value": "Alba (pencereleri elle taşır)" },
+        { "label": "Display", "value": "{w}x{h}, biraz parlak" },
+        { "label": "CPU", "value": "Product Brain" },
+        { "label": "GPU", "value": "Developer Hands" },
+        { "label": "Memory", "value": "14 katman, 565 etiket" },
+        { "label": "Cat", "value": "Alba" }
+      ]
+    }
+  },
+  "terminal.fortunes": {
+    "en": {
+      "lines": [
+        "Not all who wander are lost. Some are waiting on a webhook.",
+        "One does not simply ship on a Friday.",
+        "You shall not pass. Not without tests, anyway.",
+        "Second breakfast is just a retry with backoff.",
+        "The road goes ever on. So does the backlog.",
+        "Even the smallest model can change the course of the pipeline.",
+        "A wizard is never late. His queue is durable.",
+        "Keep it secret, keep it safe, keep it out of the repo.",
+        "You find a chest. It is a JSON file with no schema. Roll for initiative.",
+        "The dungeon master says yes. Product says next quarter.",
+        "Never split the party. Split the workflow.",
+        "The dragon was a missing semicolon all along.",
+        "You may certainly try. (It is a 1 in 20.)",
+        "Charisma is a fine dump stat until the stakeholder meeting.",
+        "A rogue agent is only a rogue with tool access.",
+        "The model is confident. This is not the same as being right.",
+        "Attention is all you need. Alba has known this for years.",
+        "Every demo works once. Roll with advantage.",
+        "If the output surprises you, log it. If it delights you, pin the seed.",
+        "Your next token will be a pleasant one.",
+        "Beware of cats bearing pull requests.",
+        "Some commands are not on any list. Love is one of them."
+      ]
+    },
+    "tr": {
+      "lines": [
+        "Her dolaşan kaybolmuş değildir. Bazıları bir webhook bekliyor.",
+        "Cuma günü öylece ship edilmez.",
+        "Geçemezsin. En azından testsiz.",
+        "İkinci kahvaltı, backoff'lu bir retry'dan ibarettir.",
+        "Yol uzar gider. Backlog da öyle.",
+        "En küçük model bile pipeline'ın gidişatını değiştirebilir.",
+        "Bir büyücü asla geç kalmaz. Kuyruğu durable'dır.",
+        "Gizli tut, güvende tut, repodan uzak tut.",
+        "Bir sandık buldun. Şeması olmayan bir JSON dosyası. İnisiyatif için zar at.",
+        "Zindan efendisi evet diyor. Product ise gelecek çeyrek diyor.",
+        "Partiyi asla bölme. Workflow'u böl.",
+        "Ejderha baştan beri eksik bir noktalı virgülmüş.",
+        "Elbette deneyebilirsin. (20'de 1 ihtimal.)",
+        "Karizma, stakeholder toplantısına kadar feda edilecek bir stat'tır.",
+        "Haydut agent, tool erişimi olan bir hayduttan ibarettir.",
+        "Model kendinden emin. Bu, haklı olmakla aynı şey değil.",
+        "Attention is all you need. Alba bunu yıllardır biliyor.",
+        "Her demo bir kez çalışır. Avantajla zar at.",
+        "Çıktı seni şaşırtıyorsa logla. Seni mutlu ediyorsa seed'i sabitle.",
+        "Bir sonraki token'ın hoş bir şey olacak.",
+        "Pull request getiren kedilerden sakın.",
+        "Bazı komutlar hiçbir listede yok. Love onlardan biri."
+      ]
+    }
+  },
+  "terminal.catLines": {
+    "en": {
+      "lines": [
+        "Your prompt is fine. Your context window is full of fish.",
+        "I reviewed the PR. I sat on it.",
+        "It is not a hallucination if I also saw the mouse.",
+        "Kaze automated everything except breakfast. I filed a ticket.",
+        "An agent with no exit condition is just me with the laser.",
+        "I have nine lives and zero rollback plans.",
+        "Temperature 0 means the radiator is off. Fix it.",
+        "Have you tried turning the human off and on again?",
+        "RAG: Retrieve A Goldfish.",
+        "Human in the loop. Cat on the keyboard."
+      ]
+    },
+    "tr": {
+      "lines": [
+        "Prompt'un iyi. Context window'un balık dolu.",
+        "PR'ı inceledim. Üstüne oturdum.",
+        "Fareyi ben de gördüysem halüsinasyon sayılmaz.",
+        "Kaze kahvaltı hariç her şeyi otomatikleştirdi. Ticket açtım.",
+        "Çıkış koşulu olmayan bir agent, lazerli halimden farksız.",
+        "Dokuz canım var, sıfır rollback planım.",
+        "Temperature 0 demek kalorifer kapalı demek. Düzelt şunu.",
+        "İnsanı kapatıp açmayı denedin mi?",
+        "RAG: Rastgele Akvaryum Getir.",
+        "Döngüde insan. Klavyede kedi."
+      ]
+    }
+  },
+  "terminal.shows": {
+    "en": {
+      "byes": {
+        "donut": "It was load-bearing.",
+        "fire": "Everything is fine. Alba enjoyed the warmth.",
+        "pipes": "No leaks. First time for everything.",
+        "matrix": "There is no spoon. There is no bowl either.",
+        "aquarium": "Nobody was eaten. Alba would like that on record.",
+        "sl": "You meant ls. The train did not care."
+      },
+      "nyan": {
+        "caption": "Alba has nyaned for {s} seconds",
+        "bye": "Nyaned for {s} seconds. A personal best."
+      },
+      "matrixWords": [
+        "ALBA",
+        "KAZE",
+        "MEOW",
+        "FEEDME",
+        "N8N",
+        "MCP",
+        "PURR",
+        "FOLLOWTHEWHITEPAW"
+      ],
+      "trainCars": [
+        { "top": "n8n", "bottom": "25+ workflows" },
+        { "top": "MCP", "bottom": "5 servers" },
+        { "top": "kitUP", "bottom": "13 pipelines" },
+        { "top": "KIBBLE", "bottom": "fragile" }
+      ],
+      "stop": {
+        "desktop": "any key, q or Ctrl+C to stop",
+        "mobile": "tap to stop"
+      },
+      "label": "{name}, an animated ASCII drawing. Press any key to stop."
+    },
+    "tr": {
+      "byes": {
+        "donut": "Taşıyıcıydı.",
+        "fire": "Her şey yolunda. Alba sıcaklığın tadını çıkardı.",
+        "pipes": "Sızıntı yok. Her şeyin bir ilki var.",
+        "matrix": "Kaşık yok. Mama kabı da yok.",
+        "aquarium": "Kimse yenmedi. Alba bunun kayda geçmesini istiyor.",
+        "sl": "ls demek istedin. Tren umursamadı."
+      },
+      "nyan": {
+        "caption": "Alba {s} saniyedir nyan'lıyor",
+        "bye": "{s} saniye nyan'ladı. Kişisel rekor."
+      },
+      "matrixWords": [
+        "ALBA",
+        "KAZE",
+        "MIYAV",
+        "MAMA",
+        "N8N",
+        "MCP",
+        "MIRR",
+        "BEYAZPATIYITAKIPET"
+      ],
+      "trainCars": [
+        { "top": "n8n", "bottom": "25+ workflow" },
+        { "top": "MCP", "bottom": "5 server" },
+        { "top": "kitUP", "bottom": "13 pipeline" },
+        { "top": "MAMA", "bottom": "kırılacak eşya" }
+      ],
+      "stop": {
+        "desktop": "durdurmak için bir tuş, q ya da Ctrl+C",
+        "mobile": "durdurmak için dokun"
+      },
+      "label": "{name}, hareketli bir ASCII çizimi. Durdurmak için bir tuşa bas."
+    }
+  },
+  "terminal.hackkaze": {
+    "en": {
+      "simulation": "SIMULATION. Every host, port and password below is made up.",
+      "abortHint": { "desktop": "any key to abort", "mobile": "tap to abort" },
+      "init": "Initializing exploit...",
+      "target": "target: kaze@kazeos",
+      "targetNote": "(fictional, like most targets)",
+      "scanning": "scanning ports",
+      "ports": [
+        { "port": "22/tcp", "state": "open", "note": "ssh, guarded by cat" },
+        { "port": "80/tcp", "state": "open", "note": "you are standing in it" },
+        { "port": "1337/tcp", "state": "filtered", "note": "treat jar" },
+        {
+          "port": "5678/tcp",
+          "state": "open",
+          "note": "25+ workflows, all awake"
+        },
+        {
+          "port": "9999/tcp",
+          "state": "closed",
+          "note": "litter box. do not scan"
+        }
+      ],
+      "firewall": "bypassing firewall",
+      "purrwall": "bypassing the purr-wall",
+      "dumpWords": [
+        "..meow..",
+        ".kibble.",
+        "purr.exe",
+        "..n8n...",
+        ".box.box",
+        "=^.^=..."
+      ],
+      "mainframe": "walking to the mainframe",
+      "stealth": "stealth check: d20 → ",
+      "signalLost": "signal lost",
+      "noCarrier": "NO CARRIER",
+      "cracking": "cracking password (dummy)",
+      "found": "password found: {pw}",
+      "foundNote": "(dummy. it opens nothing)",
+      "passwords": [
+        "alba_is_root_42",
+        "second_breakfast",
+        "feed_me_at_0500",
+        "hunter2_but_cat",
+        "you_shall_not_pw"
+      ],
+      "granted": "access granted",
+      "paw": "asdfghjkl;;;;;;;;;;;;;;;;;;;;",
+      "success": {
+        "result": "d20 → {n}. ACCESS GRANTED",
+        "kidding": "...just kidding. You can’t hack Kaze. But you can hire him.",
+        "albasay": "That was my keyboard.",
+        "contact": "Open contact",
+        "cv": "Open the CV"
+      },
+      "failure": {
+        "result": "d20 → 1. Connection lost.",
+        "error": "ERROR: Alba unplugged the router.",
+        "reason": "She needed the socket for her heated blanket.",
+        "retry": "Try again"
+      },
+      "aborted": "Trace cleared. Nobody saw you. There is also a front door: {link}.",
+      "abortedLink": "contact"
+    },
+    "tr": {
+      "simulation": "SİMÜLASYON. Aşağıdaki her host, port ve parola uydurma.",
+      "abortHint": {
+        "desktop": "iptal için bir tuşa bas",
+        "mobile": "iptal için dokun"
+      },
+      "init": "Exploit başlatılıyor...",
+      "target": "hedef: kaze@kazeos",
+      "targetNote": "(hayali, çoğu hedef gibi)",
+      "scanning": "portlar taranıyor",
+      "ports": [
+        { "port": "22/tcp", "state": "open", "note": "ssh, kedi korumasında" },
+        {
+          "port": "80/tcp",
+          "state": "open",
+          "note": "şu an içinde duruyorsun"
+        },
+        {
+          "port": "1337/tcp",
+          "state": "filtered",
+          "note": "ödül maması kavanozu"
+        },
+        {
+          "port": "5678/tcp",
+          "state": "open",
+          "note": "25+ workflow, hepsi uyanık"
+        },
+        { "port": "9999/tcp", "state": "closed", "note": "kum kabı. tarama." }
+      ],
+      "firewall": "firewall aşılıyor",
+      "purrwall": "mırr-wall aşılıyor",
+      "dumpWords": [
+        "..miyav.",
+        "..mama..",
+        "mirr.exe",
+        "..n8n...",
+        ".kutu...",
+        "=^.^=..."
+      ],
+      "mainframe": "mainframe'e yürünüyor",
+      "stealth": "gizlilik kontrolü: d20 → ",
+      "signalLost": "sinyal kayboldu",
+      "noCarrier": "NO CARRIER",
+      "cracking": "parola kırılıyor (sahte)",
+      "found": "parola bulundu: {pw}",
+      "foundNote": "(sahte. hiçbir şey açmıyor)",
+      "passwords": [
+        "alba_root_42",
+        "ikinci_kahvalti",
+        "mama_saat_0500",
+        "hunter2_ama_kedi",
+        "gecemezsin_pw"
+      ],
+      "granted": "erisim verildi",
+      "paw": "asdfghjkl;;;;;;;;;;;;;;;;;;;;",
+      "success": {
+        "result": "d20 → {n}. ERİŞİM VERİLDİ",
+        "kidding": "...şaka şaka. Kaze'yi hack'leyemezsin. Ama işe alabilirsin.",
+        "albasay": "O benim klavyemdi.",
+        "contact": "İletişimi aç",
+        "cv": "CV'yi aç"
+      },
+      "failure": {
+        "result": "d20 → 1. Bağlantı koptu.",
+        "error": "HATA: Alba modemin fişini çekti.",
+        "reason": "Isıtmalı battaniyesi için prize ihtiyacı vardı.",
+        "retry": "Tekrar dene"
+      },
+      "aborted": "İz temizlendi. Kimse görmedi. Bir de ön kapı var: {link}.",
+      "abortedLink": "iletişim"
+    }
+  },
+  "love": {
+    "en": {
+      "code": [
+        [
+          { "kind": "keyword", "text": "const" },
+          { "kind": "plain", "text": " zehra " },
+          { "kind": "operator", "text": "=" },
+          { "kind": "keyword", "text": " new " },
+          { "kind": "type", "text": "Architect" },
+          { "kind": "operator", "text": "(" },
+          { "kind": "string", "text": "\"Zehra\"" },
+          { "kind": "operator", "text": ");" }
+        ],
+        [
+          { "kind": "plain", "text": "kaze." },
+          { "kind": "function", "text": "marry" },
+          { "kind": "operator", "text": "(" },
+          { "kind": "plain", "text": "zehra" },
+          { "kind": "operator", "text": ", " },
+          { "kind": "string", "text": "\"2026-11-07\"" },
+          { "kind": "operator", "text": ");" }
+        ],
+        [
+          {
+            "kind": "comment",
+            "text": "// ✓ build succeeded · 0 warnings · no rollback planned"
+          }
+        ]
+      ],
+      "married": "2026-11-07",
+      "titleBlock": {
+        "project": { "label": "PROJECT", "value": "Home" },
+        "scale": { "label": "SCALE", "value": "1:1" },
+        "architect": { "label": "ARCHITECT", "value": "Zehra" },
+        "engineer": { "label": "ENGINEER", "value": "Kaze" },
+        "date": { "label": "DATE", "value": "2026-11-07" },
+        "rev": { "label": "REV", "value": "forever" }
+      },
+      "notes": { "material": "MAT: unconditional", "scale": "SCALE 1:1" },
+      "uptime": {
+        "one": "uptime: {n} day together",
+        "other": "uptime: {n} days together"
+      },
+      "label": "An architectural drawing of a heart. Width infinite, height infinite. Material: unconditional. Scale 1 to 1. Project: Home. Architect: Zehra. Engineer: Kaze. Date: 2026-11-07. Revision: forever. {uptime}.",
+      "footer": {
+        "desktop": "any key closes the drawing",
+        "mobile": "tap to close the drawing"
+      },
+      "saved": "// drawing saved. rev: forever"
+    },
+    "tr": {
+      "code": [
+        [
+          { "kind": "keyword", "text": "const" },
+          { "kind": "plain", "text": " zehra " },
+          { "kind": "operator", "text": "=" },
+          { "kind": "keyword", "text": " new " },
+          { "kind": "type", "text": "Architect" },
+          { "kind": "operator", "text": "(" },
+          { "kind": "string", "text": "\"Zehra\"" },
+          { "kind": "operator", "text": ");" }
+        ],
+        [
+          { "kind": "plain", "text": "kaze." },
+          { "kind": "function", "text": "marry" },
+          { "kind": "operator", "text": "(" },
+          { "kind": "plain", "text": "zehra" },
+          { "kind": "operator", "text": ", " },
+          { "kind": "string", "text": "\"2026-11-07\"" },
+          { "kind": "operator", "text": ");" }
+        ],
+        [
+          {
+            "kind": "comment",
+            "text": "// ✓ build başarılı · 0 uyarı · rollback planı yok"
+          }
+        ]
+      ],
+      "married": "2026-11-07",
+      "titleBlock": {
+        "project": { "label": "PROJE", "value": "Ev" },
+        "scale": { "label": "ÖLÇEK", "value": "1:1" },
+        "architect": { "label": "MİMAR", "value": "Zehra" },
+        "engineer": { "label": "MÜHENDİS", "value": "Kaze" },
+        "date": { "label": "TARİH", "value": "2026-11-07" },
+        "rev": { "label": "REV", "value": "sonsuza dek" }
+      },
+      "notes": { "material": "MALZEME: koşulsuz", "scale": "ÖLÇEK 1:1" },
+      "uptime": {
+        "one": "uptime: {n} gündür birlikte",
+        "other": "uptime: {n} gündür birlikte"
+      },
+      "label": "Bir kalbin mimari çizimi. Genişlik sonsuz, yükseklik sonsuz. Malzeme: koşulsuz. Ölçek 1'e 1. Proje: Ev. Mimar: Zehra. Mühendis: Kaze. Tarih: 2026-11-07. Revizyon: sonsuza dek. {uptime}.",
+      "footer": {
+        "desktop": "çizimi kapatmak için bir tuşa bas",
+        "mobile": "çizimi kapatmak için dokun"
+      },
+      "saved": "// çizim kaydedildi. rev: sonsuza dek"
+    }
+  },
+  "lab.copy": {
+    "en": {
+      "heading": "Research Lab",
+      "lead": "Finished work gets a spine. Drafts are still held together with string.",
+      "everything": "Everything",
+      "byCategory": "Filter by category",
+      "byTag": "Filter by tag",
+      "found": {
+        "all": "{n} on the bench, one of them finished.",
+        "some": "{n} of {total} on the bench."
+      },
+      "empty": "The bench is empty. Alba did not do it.",
+      "reset": "Put everything back",
+      "draftSample": "Draft, sample entry",
+      "draft": "Draft",
+      "readTime": "{n} min read",
+      "readTimeShort": "{n} min",
+      "contents": "Contents",
+      "road": {
+        "name": "Reading progress",
+        "left": "{n} min left to Mordor",
+        "nearly": "Nearly there",
+        "eagle": "By eagle. Doesn’t count.",
+        "done": "You made it to Mordor"
+      },
+      "scholar": {
+        "title": "Scholar",
+        "done": "You read every chapter. The bookmark is in your bag.",
+        "progress": "{n} of {total} chapters",
+        "skipped": "Alba saw you skip.",
+        "goBack": "Go back to “{chapter}”"
+      },
+      "share": {
+        "copy": "Copy the link",
+        "copied": "Link copied.",
+        "back": "Back to the pile"
+      },
+      "around": {
+        "label": "Other posts",
+        "previous": "Previous on the pile",
+        "next": "Next on the pile",
+        "draftSuffix": ", draft"
+      },
+      "sample": {
+        "lead": "Coming soon. The pages under this string are blank.",
+        "body": "This is a sample entry. It shows how a draft sits on the pile until somebody writes it. No date and no reading time, because there is nothing to read yet.",
+        "readFinished": "Read a finished one",
+        "back": "Back to the pile"
+      },
+      "run": "Run it in the terminal",
+      "bars": {
+        "label": "Show sizes as",
+        "table": "Table",
+        "bars": "Bars",
+        "caption": "gzip size in KB, linear scale"
+      },
+      "coat": "Show Alba"
+    },
+    "tr": {
+      "heading": "Research Lab",
+      "lead": "Biten işlerin bir sırtı olur. Taslaklar hâlâ iple bağlı.",
+      "everything": "Hepsi",
+      "byCategory": "Kategoriye göre süz",
+      "byTag": "Etikete göre süz",
+      "found": {
+        "all": "Tezgâhta {n} tane var, biri bitmiş.",
+        "some": "Tezgâhta {total} taneden {n} tanesi."
+      },
+      "empty": "Tezgâh boş. Alba yapmadı.",
+      "reset": "Hepsini geri koy",
+      "draftSample": "Taslak, örnek kayıt",
+      "draft": "Taslak",
+      "readTime": "{n} dk okuma",
+      "readTimeShort": "{n} dk",
+      "contents": "İçindekiler",
+      "road": {
+        "name": "Okuma ilerlemesi",
+        "left": "Mordor'a {n} dk kaldı",
+        "nearly": "Az kaldı",
+        "eagle": "Kartalla geldin. Sayılmaz.",
+        "done": "Mordor'a vardın"
+      },
+      "scholar": {
+        "title": "Âlim",
+        "done": "Her bölümü okudun. Ayraç çantanda.",
+        "progress": "{total} bölümden {n} tanesi",
+        "skipped": "Alba atladığını gördü.",
+        "goBack": "“{chapter}” bölümüne dön"
+      },
+      "share": {
+        "copy": "Bağlantıyı kopyala",
+        "copied": "Bağlantı kopyalandı.",
+        "back": "Yığına dön"
+      },
+      "around": {
+        "label": "Diğer yazılar",
+        "previous": "Yığında önceki",
+        "next": "Yığında sonraki",
+        "draftSuffix": ", taslak"
+      },
+      "sample": {
+        "lead": "Yakında. Bu ipin altındaki sayfalar boş.",
+        "body": "Bu bir örnek kayıt. Bir taslağın, biri onu yazana kadar yığında nasıl durduğunu gösteriyor. Tarihi ve okuma süresi yok, çünkü henüz okunacak bir şey yok.",
+        "readFinished": "Bitmiş birini oku",
+        "back": "Yığına dön"
+      },
+      "run": "Terminalde çalıştır",
+      "bars": {
+        "label": "Boyutları şöyle göster",
+        "table": "Tablo",
+        "bars": "Çubuklar",
+        "caption": "KB cinsinden gzip boyutu, doğrusal ölçek"
+      },
+      "coat": "Alba'yı göster"
+    }
+  }
+}

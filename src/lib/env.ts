@@ -15,6 +15,11 @@ const schema = z.object({
   // project's keys are rotated (P2).
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(20),
   ADMIN_HOST: optional(hostname.optional()),
+  /**
+   * Where public content is read from: the validated JSON in
+   * `supabase/seed` (local + preview default) or the database.
+   */
+  CONTENT_SOURCE: optional(z.enum(["seed", "supabase"]).default("seed")),
 });
 
 /** Validated environment. Public values are referenced explicitly so Next can inline them. */
@@ -25,4 +30,5 @@ export const env = schema.parse({
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
   ADMIN_HOST: process.env.ADMIN_HOST?.toLowerCase(),
+  CONTENT_SOURCE: process.env.CONTENT_SOURCE,
 });

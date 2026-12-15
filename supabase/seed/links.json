@@ -1,0 +1,82 @@
+[
+  {
+    "key": "email",
+    "kind": "email",
+    "url": "mailto:hey@kazeai.dev",
+    "icon": "contact",
+    "status": "published",
+    "sortOrder": 0,
+    "translations": {
+      "en": {
+        "label": "Email",
+        "text": "hey@kazeai.dev",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "label": "E-posta",
+        "text": "hey@kazeai.dev",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "linkedin",
+    "kind": "profile",
+    "url": "https://www.linkedin.com/in/kadir-zeyrek",
+    "icon": "about",
+    "status": "published",
+    "sortOrder": 1,
+    "translations": {
+      "en": {
+        "label": "LinkedIn",
+        "text": "linkedin.com/in/kadir-zeyrek",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "label": "LinkedIn",
+        "text": "linkedin.com/in/kadir-zeyrek",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "github",
+    "kind": "profile",
+    "url": "https://github.com/8kaze8",
+    "icon": "folder",
+    "status": "published",
+    "sortOrder": 2,
+    "translations": {
+      "en": {
+        "label": "GitHub",
+        "text": "github.com/8kaze8",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "label": "GitHub",
+        "text": "github.com/8kaze8",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "cv",
+    "kind": "document",
+    "url": "/cv.pdf",
+    "icon": "cv",
+    "status": "published",
+    "sortOrder": 3,
+    "translations": {
+      "en": {
+        "label": "CV as PDF",
+        "text": "cv.pdf",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "label": "PDF olarak CV",
+        "text": "cv.pdf",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  }
+]

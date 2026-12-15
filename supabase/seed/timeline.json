@@ -1,0 +1,122 @@
+[
+  {
+    "key": "nativeminds",
+    "kind": "work",
+    "status": "published",
+    "sortOrder": 0,
+    "translations": {
+      "en": {
+        "whenLabel": "Dec 2025 – now",
+        "title": "AI Automation Developer, NativeMinds (kitUP)",
+        "detail": "In-house creative factory and growth platform for an app with more than 37M users. Creative pipelines, Creative DNA, MCP servers, performance agents.",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "whenLabel": "Ara 2025 – bugün",
+        "title": "AI Automation Developer, NativeMinds (kitUP)",
+        "detail": "37 milyondan fazla kullanıcısı olan bir uygulama için şirket içi kreatif fabrika ve büyüme platformu. Kreatif pipeline'lar, Creative DNA, MCP server'ları, performans agent'ları.",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "obk-automation",
+    "kind": "work",
+    "status": "published",
+    "sortOrder": 1,
+    "translations": {
+      "en": {
+        "whenLabel": "2025",
+        "title": "AI Product Manager, OBK Automation",
+        "detail": "11 AI automation projects, including LeanBot.",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "whenLabel": "2025",
+        "title": "AI Product Manager, OBK Automation",
+        "detail": "LeanBot dahil 11 AI otomasyon projesi.",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "tradewizz",
+    "kind": "work",
+    "status": "published",
+    "sortOrder": 2,
+    "translations": {
+      "en": {
+        "whenLabel": "2021 – 2025",
+        "title": "Co-founder and TPM, TradeWizz",
+        "detail": "SaaS for Amazon sellers.",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "whenLabel": "2021 – 2025",
+        "title": "Kurucu ortak ve TPM, TradeWizz",
+        "detail": "Amazon satıcıları için SaaS.",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "earlier",
+    "kind": "work",
+    "status": "published",
+    "sortOrder": 3,
+    "translations": {
+      "en": {
+        "whenLabel": "Earlier quests",
+        "title": "Co-founder, Albatros Caravan. Project Director, ADABTE",
+        "detail": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "whenLabel": "Önceki görevler",
+        "title": "Kurucu ortak, Albatros Caravan. Proje Direktörü, ADABTE",
+        "detail": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "n8n-fal-meetup",
+    "kind": "stage",
+    "status": "published",
+    "sortOrder": 4,
+    "translations": {
+      "en": {
+        "whenLabel": "Oct 2026",
+        "title": "Speaker, n8n × fal Meetup İzmir",
+        "detail": "134 registrations.",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "whenLabel": "Eki 2026",
+        "title": "Konuşmacı, n8n × fal Meetup İzmir",
+        "detail": "134 kayıt.",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "storyboard-to-video",
+    "kind": "stage",
+    "status": "published",
+    "sortOrder": 5,
+    "translations": {
+      "en": {
+        "whenLabel": "May 2026",
+        "title": "Workshop: “Storyboard to Video”",
+        "detail": "At the first official n8n workshop in İzmir.",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "whenLabel": "May 2026",
+        "title": "Workshop: “Storyboard to Video”",
+        "detail": "İzmir'deki ilk resmi n8n workshop'unda.",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  }
+]

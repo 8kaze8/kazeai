@@ -1,0 +1,125 @@
+[
+  {
+    "key": "agentic-ai",
+    "status": "published",
+    "sortOrder": 0,
+    "translations": {
+      "en": { "name": "Agentic AI", "publishedAt": "2026-12-15T00:00:00Z" },
+      "tr": { "name": "Agentic AI", "publishedAt": "2026-12-15T00:00:00Z" }
+    }
+  },
+  {
+    "key": "llm-agents",
+    "status": "published",
+    "sortOrder": 1,
+    "translations": {
+      "en": { "name": "LLM agents", "publishedAt": "2026-12-15T00:00:00Z" },
+      "tr": { "name": "LLM agent'ları", "publishedAt": "2026-12-15T00:00:00Z" }
+    }
+  },
+  {
+    "key": "mcp-servers",
+    "status": "published",
+    "sortOrder": 2,
+    "translations": {
+      "en": { "name": "MCP servers", "publishedAt": "2026-12-15T00:00:00Z" },
+      "tr": { "name": "MCP server'ları", "publishedAt": "2026-12-15T00:00:00Z" }
+    }
+  },
+  {
+    "key": "durable-workflows",
+    "status": "published",
+    "sortOrder": 3,
+    "translations": {
+      "en": {
+        "name": "Durable workflows",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Durable workflow'lar",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "rag",
+    "status": "published",
+    "sortOrder": 4,
+    "translations": {
+      "en": { "name": "RAG", "publishedAt": "2026-12-15T00:00:00Z" },
+      "tr": { "name": "RAG", "publishedAt": "2026-12-15T00:00:00Z" }
+    }
+  },
+  {
+    "key": "n8n",
+    "status": "published",
+    "sortOrder": 5,
+    "translations": {
+      "en": { "name": "n8n", "publishedAt": "2026-12-15T00:00:00Z" },
+      "tr": { "name": "n8n", "publishedAt": "2026-12-15T00:00:00Z" }
+    }
+  },
+  {
+    "key": "fal-ai",
+    "status": "published",
+    "sortOrder": 6,
+    "translations": {
+      "en": { "name": "fal.ai", "publishedAt": "2026-12-15T00:00:00Z" },
+      "tr": { "name": "fal.ai", "publishedAt": "2026-12-15T00:00:00Z" }
+    }
+  },
+  {
+    "key": "gemini",
+    "status": "published",
+    "sortOrder": 7,
+    "translations": {
+      "en": { "name": "Gemini", "publishedAt": "2026-12-15T00:00:00Z" },
+      "tr": { "name": "Gemini", "publishedAt": "2026-12-15T00:00:00Z" }
+    }
+  },
+  {
+    "key": "elevenlabs",
+    "status": "published",
+    "sortOrder": 8,
+    "translations": {
+      "en": { "name": "ElevenLabs", "publishedAt": "2026-12-15T00:00:00Z" },
+      "tr": { "name": "ElevenLabs", "publishedAt": "2026-12-15T00:00:00Z" }
+    }
+  },
+  {
+    "key": "minimax",
+    "status": "published",
+    "sortOrder": 9,
+    "translations": {
+      "en": { "name": "MiniMax", "publishedAt": "2026-12-15T00:00:00Z" },
+      "tr": { "name": "MiniMax", "publishedAt": "2026-12-15T00:00:00Z" }
+    }
+  },
+  {
+    "key": "meta-ads-api",
+    "status": "published",
+    "sortOrder": 10,
+    "translations": {
+      "en": { "name": "Meta Ads API", "publishedAt": "2026-12-15T00:00:00Z" },
+      "tr": { "name": "Meta Ads API", "publishedAt": "2026-12-15T00:00:00Z" }
+    }
+  },
+  {
+    "key": "tiktok-ads-api",
+    "status": "published",
+    "sortOrder": 11,
+    "translations": {
+      "en": { "name": "TikTok Ads API", "publishedAt": "2026-12-15T00:00:00Z" },
+      "tr": { "name": "TikTok Ads API", "publishedAt": "2026-12-15T00:00:00Z" }
+    }
+  },
+  {
+    "key": "google-ads-api",
+    "status": "published",
+    "sortOrder": 12,
+    "translations": {
+      "en": { "name": "Google Ads API", "publishedAt": "2026-12-15T00:00:00Z" },
+      "tr": { "name": "Google Ads API", "publishedAt": "2026-12-15T00:00:00Z" }
+    }
+  }
+]

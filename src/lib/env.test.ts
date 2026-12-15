@@ -30,4 +30,14 @@ describe("env", () => {
     const env = await load({ ...base, ADMIN_HOST: "Admin.KazeAI.dev" });
     expect(env.ADMIN_HOST).toBe("admin.kazeai.dev");
   });
+  it("reads content from the seed unless told otherwise", async () => {
+    const vars = { ...base, ADMIN_HOST: "" };
+    expect((await load({ ...vars, CONTENT_SOURCE: "" })).CONTENT_SOURCE).toBe(
+      "seed",
+    );
+    expect(
+      (await load({ ...vars, CONTENT_SOURCE: "supabase" })).CONTENT_SOURCE,
+    ).toBe("supabase");
+    await expect(load({ ...vars, CONTENT_SOURCE: "sqlite" })).rejects.toThrow();
+  });
 });

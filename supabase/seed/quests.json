@@ -1,0 +1,1169 @@
+[
+  {
+    "key": "forge",
+    "status": "published",
+    "sortOrder": 0,
+    "icon": "forge",
+    "accent": "amber",
+    "roomSpan": 7,
+    "demoKey": "forge",
+    "isSecret": false,
+    "translations": {
+      "en": {
+        "slug": "creative-factory",
+        "name": "The Creative Factory",
+        "location": "NativeMinds, kitUP. Active since December 2025",
+        "summary": "A brief goes in. Finished ads come out.",
+        "headlineMetric": "13 pipelines",
+        "bodyMd": "kitUP has more than 37 million users, and it needs a lot of ads. I build the in-house platform that takes a brief and returns finished video and static creative, around the clock.",
+        "facts": {
+          "heading": "What is real",
+          "items": [
+            {
+              "term": "13 pipelines",
+              "detail": "All written by me, from brief to finished ad."
+            },
+            {
+              "term": "24/7",
+              "detail": "Durable workflows. Crash-safe and resumable, which is why pulling the plug is not dramatic."
+            },
+            {
+              "term": "3 platforms",
+              "detail": "Meta, TikTok and Google Ads, through their APIs."
+            },
+            {
+              "term": "25+ workflows",
+              "detail": "In production on n8n, with over 450 nodes."
+            }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": null,
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "pipeline": {
+            "heading": "Make one, step by step",
+            "stages": [
+              {
+                "name": "Brief",
+                "description": "A designer or a UA manager describes the ad in chat. That conversation is the interface.",
+                "result": "brief.md saved"
+              },
+              {
+                "name": "Create",
+                "description": "Pipelines turn the brief into finished video and static ads. fal.ai, Gemini, ElevenLabs, MiniMax and Pixabay each sit behind their own MCP server.",
+                "result": "creative rendered"
+              },
+              {
+                "name": "Check",
+                "description": "Brand rules and compliance are part of the pipeline, so an ad is inside the lines before anyone sees it.",
+                "result": "rules passed"
+              },
+              {
+                "name": "Tag",
+                "description": "Creative DNA labels the result across 14 layers, choosing from 565 tags, for about $0.07 a video.",
+                "result": "DNA attached"
+              },
+              {
+                "name": "Launch",
+                "description": "Upload and publish through the Meta, TikTok and Google Ads APIs, still from the same chat.",
+                "result": "three uploads confirmed"
+              },
+              {
+                "name": "Read",
+                "description": "Performance agents read campaign data, pick out winners and catch creative fatigue. Then it is time for the next brief.",
+                "result": "report posted"
+              }
+            ],
+            "log": {
+              "ready": "Ready. A toy model of the real thing.",
+              "running": "Step {n} of {total}: {stage}…",
+              "done": "✓ {result}. Checkpoint {n} written.",
+              "killed": "Process killed in step {n}.",
+              "resumed": "Awake again. Checkpoint {n} found, so steps 1 to {n} are not repeated.",
+              "resumedFresh": "Awake again. Nothing was lost.",
+              "newBrief": "A new brief. Ready."
+            },
+            "controls": {
+              "run": "Run step {n}",
+              "runRest": "Run the rest",
+              "pull": "Pull the plug",
+              "startOver": "Start over"
+            },
+            "canvas": {
+              "label": "The ad being built by the pipeline",
+              "briefTitle": "BRIEF",
+              "briefProduct": "Product: {product}",
+              "briefHook": "Hook: {hook}",
+              "briefTalent": "Talent: cat",
+              "briefMood": "Mood: confident",
+              "platforms": ["Meta", "TikTok", "Google"],
+              "noSignal": "no signal"
+            },
+            "roadName": "Creative pipeline"
+          },
+          "library": {
+            "heading": "A library you can question",
+            "text": "Once every ad has tags, “show me what we have” becomes a filter. These twelve are toys. The real library has more than 50K creatives.",
+            "count": "{n} of {total}",
+            "empty": "0 of {total}. Nobody has made that ad yet. That is also an answer.",
+            "adLabel": "Toy ad {n}: {product}, {hook} hook"
+          },
+          "beforeAfter": {
+            "heading": "Before and after",
+            "text": "Tap a number to change the year.",
+            "before": "Before",
+            "after": "After",
+            "captionFormat": "{state}. {caption}.",
+            "cards": [
+              {
+                "key": "err",
+                "label": "Pipeline error rate",
+                "before": {
+                  "value": "5.7%",
+                  "caption": "57 of every 1,000 runs failed"
+                },
+                "after": {
+                  "value": "1.8%",
+                  "caption": "18 of every 1,000 runs fail"
+                },
+                "scale": {
+                  "kind": "dots",
+                  "total": 1000,
+                  "before": 57,
+                  "after": 18
+                }
+              },
+              {
+                "key": "dash",
+                "label": "Dashboard load",
+                "before": {
+                  "value": "9 s",
+                  "caption": "Time for a sip of coffee"
+                },
+                "after": { "value": "0.7 s", "caption": "Time for none" },
+                "scale": {
+                  "kind": "bar",
+                  "beforeSeconds": 9,
+                  "afterSeconds": 0.7
+                }
+              },
+              {
+                "key": "tri",
+                "label": "Overnight incidents",
+                "before": {
+                  "value": "218",
+                  "caption": "Things to read before coffee"
+                },
+                "after": {
+                  "value": "16",
+                  "caption": "Jobs left after the triage agent"
+                },
+                "scale": {
+                  "kind": "dots",
+                  "total": 218,
+                  "before": 218,
+                  "after": 16
+                }
+              }
+            ]
+          },
+          "fatigue": {
+            "heading": "Ads get tired",
+            "text": "People see an ad, then see it again, then stop seeing it. Performance agents watch for that moment.",
+            "label": "Illustrative curve of an ad losing attention over time",
+            "day": "Day {n}",
+            "fresh": "Agent: fresh. Leave it alone.",
+            "past": "Agent: past its best, still earning its place.",
+            "tired": "Agent: this one is tired. Time for a new creative.",
+            "swap": "Swap in a new creative",
+            "note": "An illustration of creative fatigue, not campaign data."
+          },
+          "platforms": {
+            "heading": "One ad, three front doors",
+            "text": "Every platform wants its own shape.",
+            "items": [
+              { "name": "Meta", "format": "4:5" },
+              { "name": "TikTok", "format": "9:16" },
+              { "name": "Google Ads", "format": "16:9" }
+            ],
+            "label": "The same toy ad in {format}"
+          },
+          "related": [
+            { "label": "Make your own ad", "target": "adforge" },
+            { "label": "Creative DNA", "target": "dna" },
+            { "label": "The MCP layer", "target": "mcp" },
+            { "label": "The Watchtower", "target": "watch" }
+          ]
+        }
+      },
+      "tr": {
+        "slug": "creative-factory",
+        "name": "The Creative Factory",
+        "location": "NativeMinds, kitUP. Aralık 2025'ten beri aktif",
+        "summary": "İçeri bir brief girer. Dışarı bitmiş reklamlar çıkar.",
+        "headlineMetric": "13 pipeline",
+        "bodyMd": "kitUP'ın 37 milyondan fazla kullanıcısı var ve bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi platformu ben geliştiriyorum.",
+        "facts": {
+          "heading": "Gerçek olan",
+          "items": [
+            {
+              "term": "13 pipeline",
+              "detail": "Brief'ten bitmiş reklama kadar hepsini ben yazdım."
+            },
+            {
+              "term": "7/24",
+              "detail": "Durable workflow'lar. Çökmeye dayanıklı ve kaldığı yerden devam ediyor; fişi çekmenin hiç dramatik olmamasının sebebi bu."
+            },
+            {
+              "term": "3 platform",
+              "detail": "Meta, TikTok ve Google Ads, API'leri üzerinden."
+            },
+            {
+              "term": "25+ workflow",
+              "detail": "n8n üzerinde production'da, 450'den fazla node ile."
+            }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": null,
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "pipeline": {
+            "heading": "Adım adım bir tane yap",
+            "stages": [
+              {
+                "name": "Brief",
+                "description": "Bir tasarımcı ya da UA yöneticisi reklamı sohbette anlatır. Arayüz o sohbetin ta kendisi.",
+                "result": "brief.md kaydedildi"
+              },
+              {
+                "name": "Üret",
+                "description": "Pipeline'lar brief'i bitmiş video ve statik reklamlara dönüştürür. fal.ai, Gemini, ElevenLabs, MiniMax ve Pixabay'in her biri kendi MCP server'ının arkasında durur.",
+                "result": "kreatif render edildi"
+              },
+              {
+                "name": "Kontrol",
+                "description": "Marka kuralları ve uyumluluk pipeline'ın bir parçası; reklam daha kimse görmeden çizginin içinde kalır.",
+                "result": "kurallardan geçti"
+              },
+              {
+                "name": "Etiketle",
+                "description": "Creative DNA sonucu 14 katmanda, 565 etiket arasından seçerek etiketler; video başına yaklaşık 0,07 $.",
+                "result": "DNA eklendi"
+              },
+              {
+                "name": "Yayınla",
+                "description": "Meta, TikTok ve Google Ads API'leri üzerinden yükle ve yayınla; yine aynı sohbetten.",
+                "result": "üç yükleme onaylandı"
+              },
+              {
+                "name": "Oku",
+                "description": "Performans agent'ları kampanya verisini okur, kazananları seçer ve kreatif yorgunluğunu yakalar. Sonra sıradaki brief'in vakti gelir.",
+                "result": "rapor gönderildi"
+              }
+            ],
+            "log": {
+              "ready": "Hazır. Gerçeğin oyuncak bir modeli.",
+              "running": "Adım {n}/{total}: {stage}…",
+              "done": "✓ {result}. Checkpoint {n} yazıldı.",
+              "killed": "Süreç {n}. adımda öldürüldü.",
+              "resumed": "Yeniden ayakta. Checkpoint {n} bulundu, 1–{n}. adımlar tekrar çalışmıyor.",
+              "resumedFresh": "Yeniden ayakta. Hiçbir şey kaybolmadı.",
+              "newBrief": "Yeni bir brief. Hazır."
+            },
+            "controls": {
+              "run": "{n}. adımı çalıştır",
+              "runRest": "Kalanını çalıştır",
+              "pull": "Fişi çek",
+              "startOver": "Baştan başla"
+            },
+            "canvas": {
+              "label": "Pipeline'ın adım adım kurduğu reklam",
+              "briefTitle": "BRIEF",
+              "briefProduct": "Ürün: {product}",
+              "briefHook": "Hook: {hook}",
+              "briefTalent": "Oyuncu: kedi",
+              "briefMood": "Hava: kendinden emin",
+              "platforms": ["Meta", "TikTok", "Google"],
+              "noSignal": "sinyal yok"
+            },
+            "roadName": "Kreatif pipeline'ı"
+          },
+          "library": {
+            "heading": "Sorgulanabilen bir kütüphane",
+            "text": "Her reklamın etiketi olunca “elimizde ne var?” sorusu bir filtreye dönüşür. Bu on iki tanesi oyuncak. Gerçek kütüphanede 50 binden fazla kreatif var.",
+            "count": "{n}/{total}",
+            "empty": "0/{total}. O reklamı henüz kimse yapmamış. Bu da bir cevap.",
+            "adLabel": "Oyuncak reklam {n}: {product}, hook: {hook}"
+          },
+          "beforeAfter": {
+            "heading": "Önce ve sonra",
+            "text": "Yılı değiştirmek için bir sayıya dokun.",
+            "before": "Önce",
+            "after": "Sonra",
+            "captionFormat": "{state}. {caption}.",
+            "cards": [
+              {
+                "key": "err",
+                "label": "Pipeline hata oranı",
+                "before": {
+                  "value": "%5,7",
+                  "caption": "Her 1.000 çalıştırmanın 57'si hata verdi"
+                },
+                "after": {
+                  "value": "%1,8",
+                  "caption": "Her 1.000 çalıştırmanın 18'i hata veriyor"
+                },
+                "scale": {
+                  "kind": "dots",
+                  "total": 1000,
+                  "before": 57,
+                  "after": 18
+                }
+              },
+              {
+                "key": "dash",
+                "label": "Dashboard yüklenmesi",
+                "before": {
+                  "value": "9 sn",
+                  "caption": "Bir yudum kahvelik süre"
+                },
+                "after": { "value": "0,7 sn", "caption": "Kahveye vakit yok" },
+                "scale": {
+                  "kind": "bar",
+                  "beforeSeconds": 9,
+                  "afterSeconds": 0.7
+                }
+              },
+              {
+                "key": "tri",
+                "label": "Gece gelen olaylar",
+                "before": {
+                  "value": "218",
+                  "caption": "Kahveden önce okunacaklar"
+                },
+                "after": {
+                  "value": "16",
+                  "caption": "Triage agent'ından sonra kalan işler"
+                },
+                "scale": {
+                  "kind": "dots",
+                  "total": 218,
+                  "before": 218,
+                  "after": 16
+                }
+              }
+            ]
+          },
+          "fatigue": {
+            "heading": "Reklamlar yorulur",
+            "text": "İnsanlar bir reklamı görür, sonra yine görür, sonra artık görmez olur. Performans agent'ları o anı kollar.",
+            "label": "Bir reklamın zamanla dikkat kaybını gösteren temsili eğri",
+            "day": "Gün {n}",
+            "fresh": "Agent: taze. Dokunma.",
+            "past": "Agent: en iyi günleri geride ama hâlâ yerini hak ediyor.",
+            "tired": "Agent: bu yoruldu. Yeni bir kreatifin vakti.",
+            "swap": "Yeni bir kreatif koy",
+            "note": "Kreatif yorgunluğunun temsili bir çizimi; kampanya verisi değil."
+          },
+          "platforms": {
+            "heading": "Bir reklam, üç ön kapı",
+            "text": "Her platform kendi şeklini ister.",
+            "items": [
+              { "name": "Meta", "format": "4:5" },
+              { "name": "TikTok", "format": "9:16" },
+              { "name": "Google Ads", "format": "16:9" }
+            ],
+            "label": "Aynı oyuncak reklam, {format} formatında"
+          },
+          "related": [
+            { "label": "Kendi reklamını yap", "target": "adforge" },
+            { "label": "Creative DNA", "target": "dna" },
+            { "label": "MCP katmanı", "target": "mcp" },
+            { "label": "The Watchtower", "target": "watch" }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "key": "dna",
+    "status": "published",
+    "sortOrder": 1,
+    "icon": "dna",
+    "accent": "lilac",
+    "roomSpan": 5,
+    "demoKey": "dna",
+    "isSecret": false,
+    "translations": {
+      "en": {
+        "slug": "creative-dna",
+        "name": "Creative DNA",
+        "location": "NativeMinds",
+        "summary": "Teaching a machine why an ad works.",
+        "headlineMetric": "1.42M tags",
+        "bodyMd": "“This ad works” is not useful until you can say why. Creative DNA is a taxonomy of 14 layers and 565 tags, and Gemini applies it to every creative.",
+        "facts": {
+          "heading": "So far",
+          "items": [
+            { "term": "1.42M", "detail": "Tags applied" },
+            { "term": "50K+", "detail": "Creatives read" },
+            {
+              "term": "14 × 565",
+              "detail": "Layers, and the tags they hold between them"
+            }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": null,
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "scan": {
+            "heading": "Scan one",
+            "text": "This toy scanner reads an ad drawn by code, so its tags are easy to verify. Tap a tag to see the evidence.",
+            "scan": "Scan this ad",
+            "another": "Another ad",
+            "empty": "No tags yet.",
+            "canvasLabel": "A toy ad to scan"
+          },
+          "heatmap": {
+            "heading": "All 565 tags, one square each",
+            "caption": "Run a finger over them. They like it.",
+            "label": "565 small squares, one for each tag in the taxonomy",
+            "squares": 565
+          },
+          "cost": {
+            "heading": "What does it cost to read an ad library?",
+            "label": "Videos to tag: {n}",
+            "output": "≈ ${cost}",
+            "note": "At about $0.07 a video.",
+            "perVideoUsd": 0.07,
+            "min": 500,
+            "max": 50000,
+            "step": 500,
+            "initial": 10000
+          }
+        }
+      },
+      "tr": {
+        "slug": "creative-dna",
+        "name": "Creative DNA",
+        "location": "NativeMinds",
+        "summary": "Bir makineye reklamın neden işe yaradığını öğretmek.",
+        "headlineMetric": "1,42M etiket",
+        "bodyMd": "“Bu reklam işe yarıyor” demek, nedenini söyleyemedikçe pek bir işe yaramaz. Creative DNA 14 katman ve 565 etiketten oluşan bir taksonomi; Gemini bunu her kreatife uyguluyor.",
+        "facts": {
+          "heading": "Şimdiye kadar",
+          "items": [
+            { "term": "1,42M", "detail": "Uygulanan etiket" },
+            { "term": "50K+", "detail": "Okunan kreatif" },
+            {
+              "term": "14 × 565",
+              "detail": "Katmanlar ve aralarında taşıdıkları etiketler"
+            }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": null,
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "scan": {
+            "heading": "Birini tara",
+            "text": "Bu oyuncak tarayıcı kodla çizilmiş bir reklamı okuyor, o yüzden etiketlerini doğrulamak kolay. Kanıtı görmek için bir etikete dokun.",
+            "scan": "Bu reklamı tara",
+            "another": "Başka bir reklam",
+            "empty": "Henüz etiket yok.",
+            "canvasLabel": "Taranacak oyuncak bir reklam"
+          },
+          "heatmap": {
+            "heading": "565 etiketin hepsi, her biri bir kare",
+            "caption": "Parmağını üzerlerinde gezdir. Hoşlarına gidiyor.",
+            "label": "Taksonomideki her etiket için bir tane olmak üzere 565 küçük kare",
+            "squares": 565
+          },
+          "cost": {
+            "heading": "Bir reklam kütüphanesini okumanın maliyeti ne?",
+            "label": "Etiketlenecek video: {n}",
+            "output": "≈ ${cost}",
+            "note": "Video başına yaklaşık 0,07 $.",
+            "perVideoUsd": 0.07,
+            "min": 500,
+            "max": 50000,
+            "step": 500,
+            "initial": 10000
+          }
+        }
+      }
+    }
+  },
+  {
+    "key": "mcp",
+    "status": "published",
+    "sortOrder": 2,
+    "icon": "mcp",
+    "accent": "cyan",
+    "roomSpan": 4,
+    "demoKey": "mcp",
+    "isSecret": false,
+    "translations": {
+      "en": {
+        "slug": "summoning-circle",
+        "name": "The Summoning Circle",
+        "location": "NativeMinds. Company knowledge over MCP",
+        "summary": "Five servers, one conversation.",
+        "headlineMetric": "~90K calls a month",
+        "bodyMd": "The company’s knowledge lives behind MCP, so designers and the UA team can produce, upload, analyse and publish ads without leaving the conversation.",
+        "facts": {
+          "heading": "In use",
+          "items": [
+            { "term": "~90K", "detail": "Agent calls a month" },
+            {
+              "term": "5",
+              "detail": "MCP servers: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay"
+            },
+            { "term": "1", "detail": "Conversation. No extra tabs." }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": null,
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Summon one. Or all five.",
+          "note": "A demonstration. The spells are invented, the servers are not.",
+          "center": "chat",
+          "servers": [
+            {
+              "name": "fal.ai",
+              "role": "Images and video",
+              "spell": "generate_video → a cat, a moon, four seconds"
+            },
+            {
+              "name": "Gemini",
+              "role": "Reads what it sees",
+              "spell": "read_creative → hook, pace, palette, talent"
+            },
+            {
+              "name": "ElevenLabs",
+              "role": "Voices",
+              "spell": "speak → “The bowl was never full.”"
+            },
+            {
+              "name": "MiniMax",
+              "role": "More motion",
+              "spell": "generate_clip → tail, slow swish"
+            },
+            {
+              "name": "Pixabay",
+              "role": "Stock footage",
+              "spell": "search → “kitchen, night, empty bowl”"
+            }
+          ],
+          "callLabel": "Call {name}",
+          "console": {
+            "idle": "Tap a server.",
+            "ask": "“{role}, please.”",
+            "line": "{name}: {spell}",
+            "done": "✓ done",
+            "wholeAsk": "“An ad for second breakfast. Make it dramatic.”",
+            "wholeDone": "✓ one ad, five servers, zero tabs"
+          },
+          "whole": "Make a whole ad",
+          "wholeOrder": [4, 0, 3, 2, 1],
+          "roadName": "Servers called"
+        }
+      },
+      "tr": {
+        "slug": "summoning-circle",
+        "name": "The Summoning Circle",
+        "location": "NativeMinds. MCP üzerinden şirket bilgisi",
+        "summary": "Beş server, tek sohbet.",
+        "headlineMetric": "Ayda ~90K çağrı",
+        "bodyMd": "Şirketin bilgisi MCP'nin arkasında duruyor; böylece tasarımcılar ve UA ekibi sohbetten hiç çıkmadan reklam üretiyor, yüklüyor, analiz ediyor ve yayınlıyor.",
+        "facts": {
+          "heading": "Kullanımda",
+          "items": [
+            { "term": "~90K", "detail": "Ayda agent çağrısı" },
+            {
+              "term": "5",
+              "detail": "MCP server: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay"
+            },
+            { "term": "1", "detail": "Sohbet. Fazladan sekme yok." }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": null,
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Birini çağır. Ya da beşini birden.",
+          "note": "Bir gösteri. Büyüler uydurma, server'lar değil.",
+          "center": "sohbet",
+          "servers": [
+            {
+              "name": "fal.ai",
+              "role": "Görsel ve video",
+              "spell": "generate_video → bir kedi, bir ay, dört saniye"
+            },
+            {
+              "name": "Gemini",
+              "role": "Gördüğünü okuyan",
+              "spell": "read_creative → hook, tempo, palet, oyuncu"
+            },
+            {
+              "name": "ElevenLabs",
+              "role": "Sesler",
+              "spell": "speak → “Kap hiç dolu değildi.”"
+            },
+            {
+              "name": "MiniMax",
+              "role": "Daha fazla hareket",
+              "spell": "generate_clip → kuyruk, ağır bir savuruş"
+            },
+            {
+              "name": "Pixabay",
+              "role": "Stok görüntü",
+              "spell": "search → “mutfak, gece, boş mama kabı”"
+            }
+          ],
+          "callLabel": "Çağır: {name}",
+          "console": {
+            "idle": "Bir server'a dokun.",
+            "ask": "“{role}, lütfen.”",
+            "line": "{name}: {spell}",
+            "done": "✓ tamam",
+            "wholeAsk": "“İkinci kahvaltı için bir reklam. Dramatik olsun.”",
+            "wholeDone": "✓ bir reklam, beş server, sıfır sekme"
+          },
+          "whole": "Koca bir reklam yap",
+          "wholeOrder": [4, 0, 3, 2, 1],
+          "roadName": "Çağrılan server'lar"
+        }
+      }
+    }
+  },
+  {
+    "key": "watch",
+    "status": "published",
+    "sortOrder": 3,
+    "icon": "watch",
+    "accent": "coral",
+    "roomSpan": 4,
+    "demoKey": "watch",
+    "isSecret": false,
+    "translations": {
+      "en": {
+        "slug": "watchtower",
+        "name": "The Watchtower",
+        "location": "NativeMinds. Performance agents",
+        "summary": "Agents that read the numbers at night.",
+        "headlineMetric": "5.7% to 1.8% errors",
+        "bodyMd": "Agents read campaign data, spot winners and catch creative fatigue. The tower itself also had to get faster, and quieter.",
+        "facts": {
+          "heading": "On the record",
+          "items": [
+            { "term": "5.7% → 1.8%", "detail": "Pipeline error rate" },
+            { "term": "9 s → 0.7 s", "detail": "Dashboard load" },
+            {
+              "term": "218 → 16",
+              "detail": "Overnight incidents, reduced to jobs worth a human’s morning"
+            }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": null,
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "triage": {
+            "heading": "The night shift",
+            "text": "218 incidents came in overnight. Send the triage agent before you read them yourself.",
+            "canvasLabel": "218 incidents being sorted into 16 jobs",
+            "idle": "218 unread. 06:58 in the morning.",
+            "working": "Reading, grouping, removing duplicates…",
+            "done": "16 jobs. Coffee is still warm.",
+            "again": "218 unread. Again.",
+            "send": "Send the triage agent",
+            "another": "Have another night",
+            "note": "The counts are real. Which dot goes where is not.",
+            "incidents": 218,
+            "jobs": 16
+          },
+          "race": {
+            "heading": "Dashboard load, at true speed",
+            "before": { "label": "Before", "value": "9 s", "seconds": 9 },
+            "after": { "label": "After", "value": "0.7 s", "seconds": 0.7 },
+            "button": "Race them"
+          }
+        }
+      },
+      "tr": {
+        "slug": "watchtower",
+        "name": "The Watchtower",
+        "location": "NativeMinds. Performans agent'ları",
+        "summary": "Geceleri sayıları okuyan agent'lar.",
+        "headlineMetric": "%5,7'den %1,8'e hata",
+        "bodyMd": "Agent'lar kampanya verisini okuyor, kazananları fark ediyor ve kreatif yorgunluğunu yakalıyor. Kulenin kendisinin de hızlanması ve biraz susması gerekiyordu.",
+        "facts": {
+          "heading": "Kayıtlarda",
+          "items": [
+            { "term": "%5,7 → %1,8", "detail": "Pipeline hata oranı" },
+            { "term": "9 sn → 0,7 sn", "detail": "Dashboard yüklenmesi" },
+            {
+              "term": "218 → 16",
+              "detail": "Gece gelen olaylar, bir insanın sabahına değecek işlere indirildi"
+            }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": null,
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "triage": {
+            "heading": "Gece vardiyası",
+            "text": "Gece 218 olay geldi. Kendin okumadan önce triage agent'ını gönder.",
+            "canvasLabel": "218 olayın 16 işe ayrılması",
+            "idle": "218 okunmamış. Sabahın 06:58'i.",
+            "working": "Okunuyor, gruplanıyor, tekrarlar ayıklanıyor…",
+            "done": "16 iş. Kahve hâlâ sıcak.",
+            "again": "218 okunmamış. Yine.",
+            "send": "Triage agent'ını gönder",
+            "another": "Bir gece daha yaşa",
+            "note": "Sayılar gerçek. Hangi noktanın nereye gittiği değil.",
+            "incidents": 218,
+            "jobs": 16
+          },
+          "race": {
+            "heading": "Dashboard yüklenmesi, gerçek hızında",
+            "before": { "label": "Önce", "value": "9 sn", "seconds": 9 },
+            "after": { "label": "Sonra", "value": "0,7 sn", "seconds": 0.7 },
+            "button": "Yarıştır"
+          }
+        }
+      }
+    }
+  },
+  {
+    "key": "leanbot",
+    "status": "published",
+    "sortOrder": 4,
+    "icon": "leanbot",
+    "accent": "sky",
+    "roomSpan": 4,
+    "demoKey": "leanbot",
+    "isSecret": false,
+    "translations": {
+      "en": {
+        "slug": "leanbot",
+        "name": "LeanBot",
+        "location": "OBK Automation, 2025",
+        "summary": "E-commerce support with several agents.",
+        "headlineMetric": "12 h to 3 s",
+        "bodyMd": "A multi-agent support system for e-commerce, built while I was AI Product Manager at OBK Automation. It was one of 11 AI automation projects there.",
+        "facts": {
+          "heading": "On the record",
+          "items": [
+            { "term": "12 h → 3 s", "detail": "Response time" },
+            {
+              "term": "11",
+              "detail": "AI automation projects at OBK Automation"
+            }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": null,
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Ask the same question twice",
+          "questions": [
+            {
+              "question": "Where is my order?",
+              "answer": "On its way. I checked the carrier, and here is the tracking link."
+            },
+            {
+              "question": "Can I return it?",
+              "answer": "Yes. I have started the return and sent you the label."
+            },
+            {
+              "question": "Does it come in cat size?",
+              "answer": "It comes in a box. In our experience that is cat size."
+            }
+          ],
+          "before": "Before",
+          "after": "With LeanBot",
+          "idle": "Both timers run at true speed. Bring a book for the left one.",
+          "answered": "Right: answered. Left: you are welcome to wait.",
+          "timer": {
+            "left": "{time} left",
+            "seconds": "{s} s",
+            "done": "answered",
+            "beforeSeconds": 43200,
+            "afterSeconds": 3
+          }
+        }
+      },
+      "tr": {
+        "slug": "leanbot",
+        "name": "LeanBot",
+        "location": "OBK Automation, 2025",
+        "summary": "Birkaç agent'lı e-ticaret desteği.",
+        "headlineMetric": "12 saatten 3 saniyeye",
+        "bodyMd": "E-ticaret için çoklu agent'lı bir destek sistemi; OBK Automation'da AI Product Manager'ken geliştirdim. Oradaki 11 AI otomasyon projesinden biriydi.",
+        "facts": {
+          "heading": "Kayıtlarda",
+          "items": [
+            { "term": "12 sa → 3 sn", "detail": "Yanıt süresi" },
+            {
+              "term": "11",
+              "detail": "OBK Automation'daki AI otomasyon projesi"
+            }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": null,
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Aynı soruyu iki kez sor",
+          "questions": [
+            {
+              "question": "Siparişim nerede?",
+              "answer": "Yolda. Kargoyu kontrol ettim, takip bağlantısı burada."
+            },
+            {
+              "question": "İade edebilir miyim?",
+              "answer": "Evet. İadeyi başlattım ve etiketi sana gönderdim."
+            },
+            {
+              "question": "Kedi bedeni var mı?",
+              "answer": "Kutuda geliyor. Tecrübemize göre bu, kedi bedeni demek."
+            }
+          ],
+          "before": "Önce",
+          "after": "LeanBot ile",
+          "idle": "İki sayaç da gerçek hızında işliyor. Soldaki için yanına bir kitap al.",
+          "answered": "Sağ: yanıtlandı. Sol: beklemekte özgürsün.",
+          "timer": {
+            "left": "{time} kaldı",
+            "seconds": "{s} sn",
+            "done": "yanıtlandı",
+            "beforeSeconds": 43200,
+            "afterSeconds": 3
+          }
+        }
+      }
+    }
+  },
+  {
+    "key": "mimario",
+    "status": "published",
+    "sortOrder": 5,
+    "icon": "mimario",
+    "accent": "mint",
+    "roomSpan": 3,
+    "demoKey": "mimario",
+    "isSecret": false,
+    "translations": {
+      "en": {
+        "slug": "mimario",
+        "name": "Mimario",
+        "location": "Project",
+        "summary": "Ask the building code a question.",
+        "headlineMetric": "RAG",
+        "bodyMd": "Building regulations are long, and the answer is always on another page. Mimario is a RAG assistant: ask in plain language, get the part of the code that applies.",
+        "facts": null,
+        "builtWith": {
+          "heading": "Built with",
+          "items": ["Retrieval-augmented generation", "LLM assistant"]
+        },
+        "seoTitle": null,
+        "seoDescription": null,
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Ask the shelf",
+          "questions": [
+            {
+              "question": "How wide is this corridor allowed to be?",
+              "pages": [7, 18, 29],
+              "answer": 18
+            },
+            {
+              "question": "Do I need a second staircase?",
+              "pages": [4, 23, 32],
+              "answer": 23
+            },
+            {
+              "question": "May the cat have a window?",
+              "pages": [12, 13, 36],
+              "answer": 13
+            }
+          ],
+          "pageCount": 40,
+          "canvasLabel": "Pages of a rule book being searched",
+          "console": {
+            "idle": "Forty pages, no index.",
+            "retrieve": "retrieve: looking for passages that mean the same thing, not just the same words",
+            "found": "found: pages {pages}",
+            "read": "read: page {page} applies to this question",
+            "answer": "answer: plain words, with the page number attached so you can check it"
+          },
+          "note": "The pages are drawings. Real answers need the real regulation, so this demo shows how it looks for them and stops there."
+        }
+      },
+      "tr": {
+        "slug": "mimario",
+        "name": "Mimario",
+        "location": "Proje",
+        "summary": "Yapı yönetmeliğine bir soru sor.",
+        "headlineMetric": "RAG",
+        "bodyMd": "Yapı yönetmelikleri uzundur ve cevap hep başka bir sayfadadır. Mimario bir RAG asistanı: sade bir dille sor, yönetmeliğin geçerli kısmını al.",
+        "facts": null,
+        "builtWith": {
+          "heading": "Neyle yapıldı",
+          "items": ["Retrieval-augmented generation", "LLM asistanı"]
+        },
+        "seoTitle": null,
+        "seoDescription": null,
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Rafa sor",
+          "questions": [
+            {
+              "question": "Bu koridor ne kadar geniş olabilir?",
+              "pages": [7, 18, 29],
+              "answer": 18
+            },
+            {
+              "question": "İkinci bir merdivene ihtiyacım var mı?",
+              "pages": [4, 23, 32],
+              "answer": 23
+            },
+            {
+              "question": "Kedinin penceresi olabilir mi?",
+              "pages": [12, 13, 36],
+              "answer": 13
+            }
+          ],
+          "pageCount": 40,
+          "canvasLabel": "Taranan bir kural kitabının sayfaları",
+          "console": {
+            "idle": "Kırk sayfa, dizin yok.",
+            "retrieve": "ara: aynı kelimeleri değil, aynı anlamı taşıyan pasajlar aranıyor",
+            "found": "bulundu: sayfa {pages}",
+            "read": "okundu: bu soruya sayfa {page} uyuyor",
+            "answer": "cevap: sade bir dille, kontrol edebilesin diye sayfa numarasıyla birlikte"
+          },
+          "note": "Sayfalar birer çizim. Gerçek cevaplar gerçek yönetmeliği ister; bu demo cevabı nasıl aradığını gösterip orada duruyor."
+        }
+      }
+    }
+  },
+  {
+    "key": "social",
+    "status": "published",
+    "sortOrder": 6,
+    "icon": "social",
+    "accent": "rose",
+    "roomSpan": 3,
+    "demoKey": "social",
+    "isSecret": false,
+    "translations": {
+      "en": {
+        "slug": "social-media-agent",
+        "name": "Social Media Agent",
+        "location": "Project",
+        "summary": "A content team you run from Telegram.",
+        "headlineMetric": "Multi-agent",
+        "bodyMd": "A content system made of several agents, managed entirely from Telegram. You text it like a colleague. It does the rest.",
+        "facts": null,
+        "builtWith": {
+          "heading": "Built with",
+          "items": ["Multi-agent orchestration", "Telegram"]
+        },
+        "seoTitle": null,
+        "seoDescription": null,
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Text it",
+          "chatTitle": "Content crew",
+          "opener": "What are we posting today?",
+          "commands": {
+            "idea": "/idea",
+            "draft": "/draft",
+            "image": "/image",
+            "schedule": "/schedule"
+          },
+          "typing": "typing…",
+          "ideas": [
+            {
+              "idea": "“Things I pushed off a table this week.” Eleven slides.",
+              "draft": "“It was like that when I got here. A thread.”"
+            },
+            {
+              "idea": "“A day in the life.” Sixteen hours of it are a nap.",
+              "draft": "“08:00 nap. 12:00 bigger nap. Consistency is everything.”"
+            },
+            {
+              "idea": "“Monday motivation.” The photo is an empty bowl.",
+              "draft": "“Believe in yourself. Also, refill this.”"
+            }
+          ],
+          "ideaReply": "Idea agent: {text}",
+          "draftReply": "Writing agent: {text}",
+          "scheduleReply": "Scheduling agent: Booked for 03:00. The audience is awake. So is she.",
+          "imageLabel": "A generated post image",
+          "caption": "A toy chat. Its only client is a cat."
+        }
+      },
+      "tr": {
+        "slug": "social-media-agent",
+        "name": "Social Media Agent",
+        "location": "Proje",
+        "summary": "Telegram'dan yönettiğin bir içerik ekibi.",
+        "headlineMetric": "Çoklu agent",
+        "bodyMd": "Birkaç agent'tan oluşan, tamamen Telegram'dan yönetilen bir içerik sistemi. Ona bir iş arkadaşına yazar gibi yazıyorsun. Gerisini o hallediyor.",
+        "facts": null,
+        "builtWith": {
+          "heading": "Neyle yapıldı",
+          "items": ["Çoklu agent orkestrasyonu", "Telegram"]
+        },
+        "seoTitle": null,
+        "seoDescription": null,
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Yaz ona",
+          "chatTitle": "İçerik ekibi",
+          "opener": "Bugün ne paylaşıyoruz?",
+          "commands": {
+            "idea": "/idea",
+            "draft": "/draft",
+            "image": "/image",
+            "schedule": "/schedule"
+          },
+          "typing": "yazıyor…",
+          "ideas": [
+            {
+              "idea": "“Bu hafta masadan ittiğim şeyler.” On bir slayt.",
+              "draft": "“Geldiğimde zaten öyleydi. Bir flood.”"
+            },
+            {
+              "idea": "“Bir günüm.” On altı saati şekerleme.",
+              "draft": "“08:00 şekerleme. 12:00 daha büyük şekerleme. İstikrar her şeydir.”"
+            },
+            {
+              "idea": "“Pazartesi motivasyonu.” Fotoğraf boş bir mama kabı.",
+              "draft": "“Kendine inan. Bir de şunu doldur.”"
+            }
+          ],
+          "ideaReply": "Fikir agent'ı: {text}",
+          "draftReply": "Yazı agent'ı: {text}",
+          "scheduleReply": "Planlama agent'ı: 03:00'e ayarlandı. Kitle uyanık. O da öyle.",
+          "imageLabel": "Üretilmiş bir gönderi görseli",
+          "caption": "Oyuncak bir sohbet. Tek müşterisi bir kedi."
+        }
+      }
+    }
+  },
+  {
+    "key": "medi",
+    "status": "published",
+    "sortOrder": 7,
+    "icon": "medi",
+    "accent": "lime",
+    "roomSpan": 3,
+    "demoKey": "medi",
+    "isSecret": false,
+    "translations": {
+      "en": {
+        "slug": "medi-ai",
+        "name": "Medi AI",
+        "location": "Google ideathon",
+        "summary": "One idea, one weekend, no sleep.",
+        "headlineMetric": "48 hours",
+        "bodyMd": "Built for a Google ideathon with a 48-hour clock. A good reminder that a deadline is also a design tool.",
+        "facts": null,
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": null,
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Two days, one slider",
+          "canvasLabel": "Sky outside the window, changing with the hour",
+          "hourLabel": "Hour {h} of {total}",
+          "play": "Play the weekend",
+          "note": "How 48 hours tend to go, not a transcript.",
+          "hours": 48,
+          "captions": [
+            {
+              "hour": 0,
+              "text": "Hour 0. A theme, a team and a very clean whiteboard."
+            },
+            { "hour": 6, "text": "The whiteboard is no longer clean." },
+            {
+              "hour": 12,
+              "text": "First version of the idea. It does too much."
+            },
+            { "hour": 20, "text": "Second version. It does one thing." },
+            {
+              "hour": 28,
+              "text": "Somebody says “what if we pivot”. Nobody makes eye contact."
+            },
+            {
+              "hour": 36,
+              "text": "It works on one laptop. Do not move the laptop."
+            },
+            { "hour": 43, "text": "Slides. Suddenly it is all slides." },
+            { "hour": 48, "text": "Hour 48. Hands off the keyboard." }
+          ]
+        }
+      },
+      "tr": {
+        "slug": "medi-ai",
+        "name": "Medi AI",
+        "location": "Google ideathon",
+        "summary": "Bir fikir, bir hafta sonu, sıfır uyku.",
+        "headlineMetric": "48 saat",
+        "bodyMd": "Saati 48 saate kurulu bir Google ideathon'u için yapıldı. Deadline'ın da bir tasarım aracı olduğunu güzelce hatırlattı.",
+        "facts": null,
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": null,
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "İki gün, tek slider",
+          "canvasLabel": "Pencerenin dışındaki gökyüzü, saate göre değişiyor",
+          "hourLabel": "Saat {h} / {total}",
+          "play": "Hafta sonunu oynat",
+          "note": "48 saat genelde böyle geçer; birebir döküm değil.",
+          "hours": 48,
+          "captions": [
+            {
+              "hour": 0,
+              "text": "0. saat. Bir tema, bir ekip ve tertemiz bir beyaz tahta."
+            },
+            { "hour": 6, "text": "Beyaz tahta artık temiz değil." },
+            { "hour": 12, "text": "Fikrin ilk versiyonu. Fazla şey yapıyor." },
+            { "hour": 20, "text": "İkinci versiyon. Tek bir şey yapıyor." },
+            {
+              "hour": 28,
+              "text": "Biri “ya pivot yapsak” diyor. Kimse göz göze gelmiyor."
+            },
+            {
+              "hour": 36,
+              "text": "Bir laptopta çalışıyor. Laptopu yerinden oynatmayın."
+            },
+            { "hour": 43, "text": "Slaytlar. Birden her şey slayt." },
+            { "hour": 48, "text": "48. saat. Eller klavyeden." }
+          ]
+        }
+      }
+    }
+  }
+]
