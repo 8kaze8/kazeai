@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function AdminRootLayout({ children }: LayoutProps<"/admin">) {
   return (
     <html lang="en">
-      <body className="min-h-dvh bg-neutral-950 text-neutral-100 antialiased">
+      <body className="min-h-dvh bg-bg font-sans text-ink antialiased">
         <Suspense>{children}</Suspense>
       </body>
     </html>

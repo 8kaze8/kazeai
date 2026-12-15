@@ -1,18 +1,18 @@
 "use client";
 
 import { useActionState } from "react";
+import { inputClass } from "@/features/admin/ui/form/fields";
+import { buttonClass } from "@/features/admin/ui/primitives";
 import { login, type LoginState } from "./actions";
 
 const initial: LoginState = { error: null, email: "" };
-const field =
-  "rounded border border-neutral-700 bg-neutral-900 px-3 py-2 aria-invalid:border-red-500";
 
 export function LoginForm() {
   const [state, action, pending] = useActionState(login, initial);
   const invalid = state.error !== null;
   return (
-    <form action={action} className="flex w-full max-w-sm flex-col gap-3">
-      <label className="flex flex-col gap-1 text-sm">
+    <form action={action} className="flex w-full flex-col gap-3">
+      <label className="flex flex-col gap-1 text-xs font-medium text-ink">
         Email
         <input
           name="email"
@@ -22,10 +22,10 @@ export function LoginForm() {
           defaultValue={state.email}
           aria-invalid={invalid}
           aria-describedby={invalid ? "login-error" : undefined}
-          className={field}
+          className={inputClass}
         />
       </label>
-      <label className="flex flex-col gap-1 text-sm">
+      <label className="flex flex-col gap-1 text-xs font-medium text-ink">
         Password
         <input
           name="password"
@@ -34,18 +34,18 @@ export function LoginForm() {
           required
           aria-invalid={invalid}
           aria-describedby={invalid ? "login-error" : undefined}
-          className={field}
+          className={inputClass}
         />
       </label>
       {invalid ? (
-        <p id="login-error" role="alert" className="text-sm text-red-400">
+        <p id="login-error" role="alert" className="text-sm text-danger">
           {state.error}
         </p>
       ) : null}
       <button
         type="submit"
         disabled={pending}
-        className="rounded bg-cyan-400 px-3 py-2 font-medium text-neutral-950 disabled:opacity-50"
+        className={buttonClass("primary")}
       >
         {pending ? "Signing in…" : "Sign in"}
       </button>
