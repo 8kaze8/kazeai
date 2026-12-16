@@ -42,6 +42,6 @@ Read before writing anything:
 
 ## Publish (order matters)
 1. If a migration changed: `supabase db push` (dry-run first).
-2. Seed the live DB BEFORE pushing code (previews build against the live DB; pushing a schema change first fails the build with a ZodError): get temp creds with `supabase db dump --dry-run | grep "^export PG"` into a 0600 file in the scratchpad, build `SUPABASE_DB_URL`, run `SUPABASE_DB_ROLE=postgres npm run db:seed`, delete the creds file. Never print them.
+2. Seed the live DB BEFORE pushing code (previews build against the live DB; pushing a schema change first fails the build with a ZodError): get temp creds with `supabase db dump --dry-run | grep "^export PG"` into a 0600 file in the scratchpad, build `SUPABASE_DB_URL`, run `SUPABASE_DB_ROLE=postgres npm run db:seed` (add `-- --prune` if a post was removed or renamed: upsert never deletes), delete the creds file. Never print them.
 3. Commit (end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`), push `v2`; wait for the preview; `node scripts/seo-check.mjs --vercel <preview-url>`.
 4. Production = push `v2:main` (Kaze approved go-live on 2026-12-16; still confirm for big changes). Then `node scripts/seo-check.mjs https://kazeai.dev` and `INDEXNOW_KEY=270ce4d197afbbb98cf87467681c162f node scripts/indexnow.mjs /en/research/<slug> /tr/research/<slug>`.

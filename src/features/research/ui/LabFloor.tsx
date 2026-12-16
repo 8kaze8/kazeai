@@ -97,7 +97,7 @@ export function LabFloor({
     <>
       <canvas className="rl-wall" aria-hidden="true" />
       <div className="rl-lab">
-        <div className="index">
+        <div className="index" data-scroll>
           <RouteHeading route="/research">{copy.heading}</RouteHeading>
           <p>{copy.lead}</p>
           <div className="by" role="group" aria-label={copy.byCategory}>

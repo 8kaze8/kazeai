@@ -30,15 +30,17 @@ Natural, not literal; address the reader as "sen"; dev terms English where Turki
 ## Live DB (Supabase project linked in this repo)
 Order is ALWAYS: 1) migrations → 2) seed → 3) push code. Previews and prod build against the live DB; code expecting a new shape fails the build (ZodError) if the DB still has the old rows.
 1. `supabase db push --dry-run` then `supabase db push` (only new files in `supabase/migrations/`; enum additions use `alter type … add value if not exists`).
-2. Seed (one transaction, deletes+rewrites content tables):
+2. Seed (one transaction; UPSERT only — rows you removed from the seed stay live unless you add `--prune`; run `-- --prune --dry-run` first and read the plan):
    ```
    S=<scratchpad>; umask 077
    supabase db dump --dry-run 2>/dev/null | grep "^export PG" > $S/pg.env && . $S/pg.env
    export SUPABASE_DB_URL="postgresql://$PGUSER:$(node -e 'process.stdout.write(encodeURIComponent(process.env.PGPASSWORD))')@$PGHOST:$PGPORT/$PGDATABASE"
-   SUPABASE_DB_ROLE=postgres npm run db:seed; rm -f $S/pg.env
+   SUPABASE_DB_ROLE=postgres npm run db:seed            # add -- --prune when something was removed
+   rm -f $S/pg.env
    ```
    Never print or commit creds, `.env.local`, tokens. Seeding overwrites admin edits made since the last seed — if Kaze has been editing in the admin, ask first (or diff live vs seed).
-3. RLS check after schema changes: `npm run db:check-rls` (or the script in package.json) must stay all-pass.
+3. Pages are cached (`"use cache"`, `cacheLife("max")`); a DB change made outside the admin shows only after the next deploy (or an admin save that calls `updateTag`). So: seed → push → verify on the new deployment.
+4. RLS check after schema changes: `npm run db:check-rls` (or the script in package.json) must stay all-pass.
 
 ## DON'T
 - Don't edit `supabase/seed/*.json` by hand (regenerated). Don't edit a pushed migration; add a new one.

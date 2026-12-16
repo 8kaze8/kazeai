@@ -128,11 +128,10 @@
   color: var(--dim);
 }
 /* the bench and what lies on it */
-/* adaptation (P-DEC-12): the prototype's bench held four posts. A taller
-   pile scrolls inside the bench (newest on top, the stack still resting on
-   the bench when it is short), so the index card with the filters stays in
-   view. `margin-top: auto` instead of `justify-content: flex-end` keeps the
-   top of an overflowing pile reachable. */
+/* adaptation (P-DEC-12): the prototype's bench held four posts. The pile now
+   starts at the top (newest first) and scrolls inside the bench, so the index
+   card with the filters stays in view and a filtered pile of one is read at
+   eye level, not half-hidden behind the bench. */
 .rl-bench {
   position: relative;
   display: flex;
@@ -146,8 +145,12 @@
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
 }
-.rl-bench > .pile {
-  margin-top: auto;
+.index {
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
 }
 .f3::after {
   content: "";
@@ -777,6 +780,8 @@ article.read header,
   }
   .index {
     max-width: 640px;
+    max-height: none;
+    overflow: visible;
   }
   .rl-bench {
     padding: 156px 0 0;
