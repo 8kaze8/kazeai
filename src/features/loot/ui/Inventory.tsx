@@ -32,6 +32,20 @@ export function Inventory() {
   const wm = useWindowsApi();
   const owned = new Set(got);
   const found = loot.filter((l) => owned.has(l.key)).length;
+  // A quest with several results numbers its unfound cards (B-16).
+  const siblings = (l: LootCard) =>
+    loot.filter(
+      (x) => x.kind === "result" && x.questName && x.questName === l.questName,
+    );
+
+  const resultNote = (l: LootCard) => {
+    const all = siblings(l);
+    if (all.length < 2) return c.unfoundResult;
+    return fill(copy.ui.resultOf, {
+      i: all.indexOf(l) + 1,
+      n: all.length,
+    });
+  };
 
   const card = (l: LootCard) => {
     const on = owned.has(l.key);
@@ -44,7 +58,7 @@ export function Inventory() {
       ? fill(c.found, { tier: c.tiers[l.tier], value: l.value })
       : l.kind === "curio"
         ? c.unfoundCurio
-        : c.unfoundResult;
+        : resultNote(l);
     const body = (
       <>
         <PixelIcon name={l.icon} />

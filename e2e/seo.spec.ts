@@ -50,7 +50,9 @@ test.describe("crawlers", () => {
       ...quests
         .filter((q) => q.translations[l]?.publishedAt)
         .map((q) => `${SITE}/${l}/quests/${q.translations[l].slug}`),
+      // Samples ("Coming soon") are noindex and not listed (E-01).
       ...posts.flatMap((p) => {
+        if (p.kind === "sample") return [];
         const t = (
           p.translations as Record<
             string,
@@ -78,6 +80,8 @@ test.describe("crawlers", () => {
     expect(locs).toHaveLength(expected.length);
     // Never the 404, the admin or the dev harness.
     expect(xml).not.toMatch(/\/404<|\/admin|\/dev\//);
+    for (const p of posts.filter((x) => x.kind === "sample"))
+      expect(xml).not.toContain(`/research/${p.translations.en.slug}<`);
     // An unpublished translation is not listed.
     const draft = posts.find((p) => !p.translations.en.publishedAt);
     if (draft) expect(xml).not.toContain(draft.translations.en.slug);
@@ -129,6 +133,22 @@ test.describe("crawlers", () => {
       expect(items).toBe(articles);
     });
   }
+
+  test("a sample post stays on the site but out of search (E-01)", async ({
+    request,
+  }) => {
+    for (const l of ["en", "tr"] as const) {
+      const res = await request.get(
+        `/${l}/research/${sample.translations[l].slug}`,
+      );
+      expect(res.status()).toBe(200);
+      const html = await res.text();
+      expect(html).toMatch(/<meta name="robots" content="noindex, follow"/);
+    }
+    // a finished page is indexable
+    const about = await (await request.get("/en/about")).text();
+    expect(about).not.toContain('name="robots"');
+  });
 
   test("every page links its language's feed", async ({ request }) => {
     const html = await (await request.get("/tr/about")).text();

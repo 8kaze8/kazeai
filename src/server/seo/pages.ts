@@ -54,6 +54,9 @@ export interface PageSeo {
   /** The Desk's name (the breadcrumb's first step). */
   home: string;
   lastModified: string | null;
+  /** Search engines may index it (and the sitemap lists it). Sample posts
+   *  ("Coming soon") stay on the site as a joke, but not in search (E-01). */
+  indexed: boolean;
   og: { kicker: string; heading: string; icon: string; accent: Accent };
 }
 
@@ -98,6 +101,7 @@ async function section(
     locale,
     group: path,
     path,
+    indexed: true,
     home: s.home,
     aboutKaze: false,
     type: "WebPage" as PageType,
@@ -117,7 +121,8 @@ async function section(
         aboutKaze: true,
         crumbs: [],
         lastModified: since(f, "profile", "blocks"),
-        og: og(profile.motto, "desk", "cyan", profile.role),
+        // B-17: the moon die, KazeOS's own art, not a generic monitor
+        og: og(profile.motto, "d20", "amber", profile.role),
       };
     case "/quests":
       return {
@@ -220,6 +225,7 @@ function quest(locale: Locale, q: Quest, s: Shared): PageSeo {
     description: q.seoDescription ?? q.summary,
     type: "WebPage",
     aboutKaze: false,
+    indexed: true,
     home: s.home,
     crumbs: [
       { name: s.chrome.nav.quests, path: "/quests" },
@@ -248,6 +254,7 @@ function post(locale: Locale, p: Post, s: Shared): PageSeo {
       (p.kind === "sample" ? s.lab.sample.lead : s.fallback),
     type: "WebPage",
     aboutKaze: false,
+    indexed: p.kind !== "sample",
     home: s.home,
     crumbs: [
       { name: s.lab.heading, path: "/research" },

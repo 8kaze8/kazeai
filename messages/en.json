@@ -35,5 +35,15 @@
       "left": "{n} min left",
       "end": "The end"
     }
+  },
+  "a11yfix": {
+    "world": {
+      "label": "World:",
+      "openAllHint": "Show every floor, toy and secret now",
+      "calmHint": "Stop the world from waking up as you play"
+    },
+    "loot": {
+      "resultOf": "Open it to collect result {i} of {n}"
+    }
   }
 }

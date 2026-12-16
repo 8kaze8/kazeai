@@ -22,6 +22,10 @@ export interface ShellUiCopy {
   };
   /** Placeholder for tools that arrive in later phases (P5, P6). */
   soon: string;
+  /** The world meter's label and what its two buttons do (E-04). */
+  world: { label: string; openAllHint: string; calmHint: string };
+  /** An unfound result of a quest with several: "result {i} of {n}". */
+  resultOf: string;
 }
 
 export interface ShellCopy {

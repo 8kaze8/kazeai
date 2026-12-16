@@ -79,6 +79,7 @@ export async function loadShell(locale: Locale) {
     adforge,
     dice,
     t,
+    fix,
   ] = await Promise.all([
     requireProfile(locale),
     getQuests(locale),
@@ -104,6 +105,7 @@ export async function loadShell(locale: Locale) {
     getBlock(locale, "adforge.copy"),
     diceCopy(locale),
     getTranslations({ locale, namespace: "shell" }),
+    getTranslations({ locale, namespace: "a11yfix" }),
   ]);
 
   const copy: ShellCopy = {
@@ -147,6 +149,13 @@ export async function loadShell(locale: Locale) {
         done: t("reset.done"),
       },
       soon: t("soon"),
+      world: {
+        label: fix("world.label"),
+        openAllHint: fix("world.openAllHint"),
+        calmHint: fix("world.calmHint"),
+      },
+      // next-intl would read {i} and {n} as its own arguments: raw template
+      resultOf: fix.raw("loot.resultOf") as string,
     },
   };
 

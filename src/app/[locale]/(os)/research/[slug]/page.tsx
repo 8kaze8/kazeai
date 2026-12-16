@@ -50,7 +50,7 @@ export async function generateMetadata({
     getAlternates("post", post.key),
     getBlock(locale, "lab.copy"),
   ]);
-  return routeMeta(locale, {
+  const meta = await routeMeta(locale, {
     paths: pathsFromAlternates("/research", alternates),
     title: post.seoTitle ?? post.title,
     description:
@@ -59,6 +59,10 @@ export async function generateMetadata({
       (post.kind === "sample" ? lab.sample.lead : null),
     type: "article",
   });
+  // A sample ("Coming soon") is a joke on the site, not a search result.
+  return post.kind === "sample"
+    ? { ...meta, robots: { index: false, follow: true } }
+    : meta;
 }
 
 /** The drawing of loose pages tied with string (lab.js sample view). */

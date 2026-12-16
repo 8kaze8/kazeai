@@ -12,5 +12,7 @@ import { allPagesSeo } from "@/server/seo/pages";
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = await Promise.all(LOCALE_CODES.map((l) => allPagesSeo(l)));
-  return buildSitemap(env.NEXT_PUBLIC_SITE_URL, pages.flat());
+  // Sample posts keep their page and OG image, not a search listing (E-01).
+  const listed = pages.flat().filter((p) => p.indexed);
+  return buildSitemap(env.NEXT_PUBLIC_SITE_URL, listed);
 }

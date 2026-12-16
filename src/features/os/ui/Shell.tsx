@@ -933,6 +933,7 @@ export function Shell({
                 world={
                   <WorldMeter
                     copy={copy.world}
+                    hints={copy.ui.world}
                     meter={meterFn}
                     className="w-hero"
                   />
@@ -981,6 +982,7 @@ export function Shell({
             world={
               <WorldMeter
                 copy={copy.world}
+                hints={copy.ui.world}
                 meter={meterFn}
                 className="w-strip"
               />

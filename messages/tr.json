@@ -35,5 +35,15 @@
       "left": "{n} dk kaldı",
       "end": "Bitti"
     }
+  },
+  "a11yfix": {
+    "world": {
+      "label": "Dünya:",
+      "openAllHint": "Tüm katları, oyuncakları ve sırları şimdi göster",
+      "calmHint": "Sen oynadıkça dünya uyanmasın"
+    },
+    "loot": {
+      "resultOf": "Sonuç {i}/{n}: almak için aç"
+    }
   }
 }
