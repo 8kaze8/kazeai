@@ -7,7 +7,7 @@
  * metrics' units where the dev world says them in English (pipeline, agent,
  * workflow, server), and the motto (it is the brand).
  */
-import type { Block, BlockKey } from "@/content/blocks";
+import type { Block } from "@/content/blocks";
 import type { DemoContent, DemoKey } from "@/content/demo";
 import type { LinkTranslation } from "@/content/link";
 import type { LootTranslation } from "@/content/loot";
@@ -16,6 +16,7 @@ import type { ProfileTranslation } from "@/content/profile";
 import type { QuestTranslationFields } from "@/content/quest";
 import type { SkillTranslation } from "@/content/skill";
 import type { TimelineEntryTranslation } from "@/content/timeline";
+import type { PrototypeBlockKey } from "./added/shout";
 import { BLOG_FILE, PUBLISHED_AT, readBlogPost } from "./en";
 
 const pub = { publishedAt: PUBLISHED_AT };
@@ -40,7 +41,7 @@ export const tr: {
   timeline: Record<string, TimelineEntryTranslation>;
   skills: Record<string, SkillTranslation>;
   posts: Record<string, PostTranslation>;
-  blocks: { [K in BlockKey]: Block<K> };
+  blocks: { [K in PrototypeBlockKey]: Block<K> };
 } = {
   profile: {
     name: "Kadir Zeyrek (Kaze)",

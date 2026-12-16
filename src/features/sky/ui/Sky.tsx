@@ -24,6 +24,7 @@ export function Sky({ world = 0, ...opts }: SkyProps) {
   useBusEvent("world", ({ level }) =>
     engineRef.current?.setLevel(skyForWorld(level)),
   );
+  useBusEvent("shout", ({ x, y, dir }) => engineRef.current?.push(x, y, dir));
   useBusEvent("moon", ({ image }) => {
     if (opts.moon !== false && image instanceof HTMLCanvasElement)
       engineRef.current?.project(image);

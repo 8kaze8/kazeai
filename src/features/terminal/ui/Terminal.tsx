@@ -14,6 +14,7 @@ import { throwDie } from "@/features/dice/model/dice";
 import { noteFor } from "@/features/dice/model/rolls";
 import { useGame } from "@/features/loot/model/game";
 import { grantTrigger } from "@/features/loot/model/loot";
+import { requestRoofShout } from "@/features/shout/model/registry";
 import { bus } from "@/features/os/model/bus";
 import { getShellBridge } from "@/features/os/model/shell-bridge";
 import { useEngine } from "@/features/os/ui/hooks";
@@ -113,6 +114,11 @@ function deps(
     wake: () => getShellBridge()?.world()?.wakeAll(),
     calm: () => getShellBridge()?.world()?.calmDown(),
     setToy: (m) => getShellBridge()?.setToy(m),
+    shout: () => {
+      useGame.getState().learnAll();
+      requestRoofShout("terminal");
+      grantTrigger(bus, "shout", shell.catalog);
+    },
     toyName: (m) => shell.copy.chrome.toys[m].toLocaleLowerCase(locale),
     wideHost: () => document.body,
   };

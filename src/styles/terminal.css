@@ -34,6 +34,10 @@
   overscroll-behavior: contain;
   scrollbar-color: var(--line) transparent;
 }
+/* fusrodah (P-DEC-11): lines fly out to the right without a scrollbar */
+.term-log.blasting {
+  overflow-x: hidden;
+}
 .term-log p {
   max-width: none !important;
   margin: 0 !important;

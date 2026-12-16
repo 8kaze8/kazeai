@@ -75,6 +75,31 @@ export const roofSignSchema = z.strictObject({
   project: text(40),
 });
 
+/**
+ * `roof.wall`: the Word Wall on the Roof (P-DEC-11). Three carved words
+ * Alba learns one press at a time; the third makes her shout. The words
+ * themselves stay as carved; only their meanings are translated.
+ */
+export const roofWallSchema = z.strictObject({
+  /** The line beside the wall (also its accessible description). */
+  hint: text(120),
+  /** The wall button's name: before any word, while learning, afterwards. */
+  read: text(40),
+  next: text(40),
+  again: text(40),
+  words: z
+    .array(z.strictObject({ word: text(12), meaning: text(30) }))
+    .length(3),
+  /** Announced when a word lights up. */
+  learned: template("word", "meaning"),
+  /** Alba's speech bubble. */
+  shout: text(30),
+  /** Pressed again too soon. */
+  cooldown: text(120),
+  /** The hidden terminal command `fusrodah`. */
+  terminal: z.strictObject({ description: text(80), done: text(120) }),
+});
+
 /** `status.lines`: the Desk's status line (other lines come from events). */
 export const statusLinesSchema = z.strictObject({
   initial: text(),

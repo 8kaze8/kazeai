@@ -701,6 +701,14 @@ export function Shell({
     if (floorRef.current === 1) stageRef.current?.kickAll(1.3);
   };
   useBusEvent("quake", quake);
+  /* P-DEC-11: Alba's shout shakes the floors a little */
+  useBusEvent("shout", () => {
+    const t = q<HTMLElement>(".tower");
+    if (!t || reducedMotion.get()) return;
+    t.classList.remove("shout-shake");
+    void t.offsetWidth;
+    t.classList.add("shout-shake");
+  });
   useBusEvent("router", quake);
   useBusEvent("rmrf", quake);
   const trainHit = useRef({ hit: new Set<Element>(), flip: false });
@@ -914,6 +922,7 @@ export function Shell({
             >
               <Roof
                 copy={copy.roof}
+                wall={copy.wall}
                 onThrow={() => void throwDie()}
                 onProject={(el) => openApp("adforge", el)}
               />

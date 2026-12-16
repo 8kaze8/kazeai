@@ -1,0 +1,144 @@
+---
+key: durable-workflows-ai-pipelines
+slug: durable-workflows-ai-pipelines
+title: "Durable workflows for AI pipelines: how our run success went from 72% to 98.5%"
+subtitle: "Steps, retries and resume for minute-long generation jobs, and a nightly triage agent that turns errors into pull requests a human merges."
+date: 2026-12-16
+category: Engineering
+tags: ["#WORKFLOWS", "#AGENTS", "#CODE", "#AUTOMATION"]
+read_time: 7 min
+seo_title: "Durable Workflows for AI Pipelines: 72% to 98.5%"
+seo_description: "Durable workflows for AI pipelines: steps, retries and resume for long video jobs, plus a nightly agent that turned 379 errors into 69 fix PRs."
+---
+
+Durable workflows are code that survives crashes, deploys and flaky vendors. Each step's result is saved as it finishes, a failed step is retried on its own, and after an interruption the run picks up from the last completed step instead of starting over. For AI pipelines, where one job can take most of an hour, that's the difference between a retry and a redo.
+
+At NativeMinds our Marketing OS runs 19 durable production pipelines. Between April and December 2026 they did 24,417 runs, and run success went from 72% in April to 98.5% in November. I wrote 13 of those pipelines. Below: why AI generation needs this shape, how I'd pick an engine, and the ops that run around it at night.
+
+## Why AI pipelines fail differently
+
+A normal web request takes milliseconds and either works or doesn't. A generation pipeline looks more like this:
+
+- Brief to finished static ad is ~6 min at the median. A storyboarded video is ~51 min.
+- Several vendors per run: scene planning with one model, frames with another, voice with a third, then a merge. Any of them can time out or rate-limit you.
+- Video models are asynchronous: you submit a job and poll until it's done.
+- Rerunning a whole pipeline because step six failed means paying for steps one to five again.
+
+Add those up and "just retry the request" stops being an answer. If a video render fails at minute 40, you want to retry the render, not the storyboard.
+
+## Durable execution in plain words
+
+Most of it comes down to four ideas.
+
+Steps: you split the pipeline into units of work. Each one's input and output is recorded. On [Vercel's Workflow SDK](https://vercel.com/blog/introducing-workflow) a step is a function marked `"use step"`, and the function that orchestrates them is marked `"use workflow"`.
+
+Retries per step: a failing step is retried on its own. In the Workflow SDK, [steps retry up to 3 times by default](https://workflow-sdk.dev/docs/foundations/errors-and-retries), you can change that per step, and you can throw a `FatalError` when retrying is pointless.
+
+Replay: after a crash or a deploy, the workflow function runs again from the top, but completed steps return their recorded results instead of executing. That's why workflow code has to be deterministic and side effects live in steps.
+
+Sleep and resume: a workflow can wait seconds or days without holding a server. That's what turns polling from a burning loop into a cheap one.
+
+Here's the shape of a video job. This is a sketch, not our code:
+
+```ts
+import { sleep, FatalError } from "workflow";
+
+export async function renderAd(briefId: string) {
+  "use workflow";
+  const plan = await planScenes(briefId);
+  const jobId = await submitVideo(plan);
+  for (let i = 0; i < 40; i++) {
+    const job = await checkVideo(jobId);
+    if (job.status === "done") return await saveVideo(job.url);
+    await sleep("30s");
+  }
+  throw new Error(`video ${jobId} never finished`);
+}
+
+async function submitVideo(plan: ScenePlan) {
+  "use step";
+  const res = await fetch(VIDEO_API, { method: "POST",
+    body: JSON.stringify(plan) });
+  if (res.status === 400) throw new FatalError("bad request");
+  if (!res.ok) throw new Error(`vendor ${res.status}`); // retried
+  return (await res.json()).id as string;
+}
+```
+
+If the deploy lands at loop iteration 17, the run resumes at 17. `planScenes` doesn't run again, and nobody pays for it twice.
+
+One warning from the docs that I'd put in bold if I used bold: retried steps with side effects must be [idempotent](https://workflow-sdk.dev/docs/foundations/idempotency). Durability gives you "at least once". Exactly once is your job.
+
+## Picking an engine: Vercel Workflow, Temporal, Inngest, Cloudflare, n8n
+
+They all give you steps, retries and resume. The differences are where your code runs and how much infrastructure you want to own.
+
+Vercel's Workflow SDK puts durability as directives in plain TypeScript functions, with `sleep()` that uses no resources while waiting, and webhooks a workflow can wait on. It's what the Marketing OS pipelines run on. Docs: [vercel.com/docs/workflow](https://vercel.com/docs/workflow).
+
+Temporal is the heavyweight, with workflows and activities and its own cluster (self-hosted or cloud). In January 2026 Temporal shipped an [integration with the AI SDK](https://temporal.io/blog/building-durable-agents-with-temporal-and-ai-sdk-by-vercel) that runs each model call as an activity, so it's recorded and retried after rate limits or network errors. I'd look at it first with many teams and long-lived workflows. [Docs](https://docs.temporal.io/).
+
+Inngest offers event-driven functions with step-level retries and checkpointing. Their [essay on durable execution for agents](https://www.inngest.com/blog/durable-execution-key-to-harnessing-ai-agents) makes the point that resuming saves you from repeating expensive LLM calls. [Docs](https://www.inngest.com/docs).
+
+Cloudflare Workflows runs durable steps on Workers, with `step.sleep()` and `step.waitForEvent()` for pausing on a human approval or a webhook. [Docs](https://developers.cloudflare.com/workflows/).
+
+n8n is not a durable execution engine in the same sense, but it has per-node retry settings and a Wait node. I run 25+ production workflows on it, and my n8n video workshop was mostly about polling loops and state machines: the same problem durable engines solve in code. When to stay visual and when to move to code is the subject of [n8n vs Zapier vs Make](/en/research/n8n-vs-zapier-vs-make-ai-workflows).
+
+My rule: pick the engine that runs where your app already runs. The concepts transfer. The ops burden doesn't.
+
+## Migration: retiring ~11K lines of a legacy runner
+
+Before the durable pipelines, jobs went through a legacy runner. Moving to durable workflows let us retire ~11K lines of it.
+
+That number is the most honest pitch for durable execution I have. A hand-rolled runner has to do everything an engine does: track status in a table, decide what's stuck, retry with backoff, remember which step finished, recover after a deploy. Every one of those is code someone maintains and nobody tests at 3 a.m. With an engine, most of it becomes `"use step"` and a retry policy.
+
+My advice for a migration: one pipeline at a time, starting with the one that fails most. You learn the engine on your worst case, and if it helps, it shows early. Useful when someone asks why you're rewriting things that "work".
+
+## From 72% to 98.5% run success
+
+:::chart{caption="Pipeline run success, % of runs (19 production pipelines)"}
+| Month | Run success |
+|---|---|
+| April 2026 | 72 |
+| November 2026 | 98.5 |
+:::
+
+I'd love to hand you a neat attribution, so many points for retries, so many for the triage agent. I can't. It isn't a controlled experiment: the engine, the pipelines and the error handling all changed over the same months. What I can say is where durable execution helps by design:
+
+- transient vendor failures get retried at the step instead of failing the run
+- deploys stop killing runs in flight
+- a 429 can wait for the window instead of crashing (`RetryableError` with `retryAfter` in the Workflow SDK)
+- a bad input fails fast with `FatalError` instead of burning three retries on something that will never work
+
+The remaining 1.5% is the interesting part. That's where the next fixes come from, which brings me to the night shift.
+
+## Self-running ops: 90 scheduled jobs and error signatures
+
+Around the pipelines there are 90 scheduled jobs: nightly creative tagging, the hourly spend ledger, spike alarms every 5 and 15 minutes, an alternatives agent every two hours. The ledger has its own post: [FinOps for AI and phantom costs](/en/research/finops-generative-ai-phantom-costs). The whole night shift is [The Night Watch](/en/quests/night-watch), and :cmd[open night] plays one night of it.
+
+All of that produces errors, and we track them in-house: 375K events grouped into 4,140 signatures between May and December 2026. The usual idea behind a signature is to strip the volatile parts of an error (ids, timestamps, URLs) so a thousand "timeout on job 8f3a…" events collapse into one line you can think about. An agent reading raw events would drown. So would a human.
+
+## The nightly triage agent: 379 errors, 69 PRs, humans still merge
+
+Every night a triage agent reads the day's errors, while :alba[nobody is awake]{coat=tabby say="I am. I saw everything."}. So far it has investigated 379 errors and opened 69 fix PRs. 68 were merged.
+
+Read those numbers the right way round. Most investigations don't end in a PR, which is what I'd want. An error can be a vendor having a bad hour, where the right fix is "retry handled it". An agent that opened a PR for every error would be a spam machine.
+
+The agent opens pull requests. It doesn't merge them. Every PR goes through the same review as human code: the local AI reviewer, then a human approval, which is the subject of [guardrails for AI coding agents](/en/research/ai-coding-agent-guardrails-hooks-code-review). That's the line I'd defend in any architecture review: agents can propose changes to production code at night; humans decide in the morning.
+
+## What didn't work, and the limits
+
+- Durable doesn't mean safe. Replays and retries happily repeat a side effect that isn't idempotent. Anything that spends money or creates something on Meta or TikTok needs an idempotency key. Our [ad launch pipeline](/en/research/automated-ad-launch-human-approval) stops instead of guessing when it can't verify the creative-to-ad link. Same instinct.
+- Determinism bites. `Date.now()` or a random id in workflow code (instead of in a step) will behave differently on replay. Keep it in steps.
+- Retries hide slow rot. A step that succeeds on attempt three every time looks green on the dashboard. Watch attempt counts, not only outcomes.
+- 98.5% is not 100%. Vendors still fail in ways no retry fixes. Some runs need a human, and that's fine.
+
+## What I'd do on Monday
+
+1. Draw your pipeline as steps. If a step costs money or takes more than a few seconds, it's its own step.
+2. Pick the engine that runs where your app runs.
+3. Make every side effect idempotent before you turn on retries.
+4. Use `FatalError` (or your engine's equivalent) for inputs that will never work.
+5. Group errors into signatures before you let an agent read them.
+6. Let the agent open PRs at night. Let a human merge them in the morning.
+
+If you'd rather see what these pipelines produce than read about how they run, :cmd[open forge] opens [The Creative Factory](/en/quests/creative-factory).

@@ -79,12 +79,12 @@ describe("cached content reads", () => {
       { locale: "tr", slug: "creative-factory" },
     ]);
     expect(
-      await data.getAlternates("post", "i-hired-an-ai-to-design-my-portfolio"),
-    ).toEqual([]);
-    expect(await data.getAlternates("post", "talking-to-basil")).toEqual([
-      { locale: "en", slug: "talking-to-basil" },
-      { locale: "tr", slug: "basil-ile-konusmak" },
+      await data.getAlternates("post", "what-is-mcp-model-context-protocol"),
+    ).toEqual([
+      { locale: "en", slug: "what-is-mcp-model-context-protocol" },
+      { locale: "tr", slug: "mcp-nedir-model-context-protocol-rehberi" },
     ]);
+    expect(await data.getAlternates("post", "no-such-post")).toEqual([]);
   });
 
   it("export the tag helpers admin actions need", () => {

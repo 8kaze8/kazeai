@@ -195,6 +195,18 @@ export class Cat {
   hover: { x: number; y: number } | null = null;
   /** Curious look amount 0…1 (eased). */
   curious = 0;
+  /* P-DEC-11: the Word Wall and the shout (set by features/shout) */
+  /** Ears back, tail puffed, 0…1: a little more per learned word. */
+  charge = 0;
+  /** Drawing breath (head back, eyes narrow), 0…1. */
+  inhale = 0;
+  /** The shout itself (head forward, mouth open), 0…1. */
+  roar = 0;
+  /** Seconds of sniffing left (nose down, twitching). */
+  sniff = 0;
+  /** A scripted moment: the toys and the window perch are ignored. */
+  script = false;
+  private walkV = 62;
 
   constructor(o: CatOptions) {
     this.env = o.env ?? STILL_ENV;
@@ -327,6 +339,33 @@ export class Cat {
     }
   }
 
+  /**
+   * Walk along the surface she stands on to `x` (P-DEC-11), at `speed` cat
+   * units per second (her stroll is 62). False when she cannot right now
+   * (in the air, eating, held, hissing).
+   */
+  walkTo(x: number, speed = 62): boolean {
+    const S = this.surf;
+    if (
+      !S ||
+      this.meal ||
+      NO_TOUCH.has(this.state) ||
+      this.state === "held" ||
+      this.state === "hiss"
+    )
+      return false;
+    const U = this.U;
+    this.walkX = clamp(
+      x,
+      S.x1 + 34 * U,
+      Math.max(S.x1 + 34 * U, S.x2 - 34 * U),
+    );
+    this.walkV = speed;
+    this.dir = Math.sign(this.walkX - this.x) || this.dir;
+    this.go("walk", 9);
+    return true;
+  }
+
   /** A backflip, for natural twenties. */
   trick(): void {
     if (!this.surf || this.env.still()) return;
@@ -447,7 +486,7 @@ export class Cat {
     this.t += dt;
     if (this.time - this.lastPet > 2.5) this.pets = 0;
     this.toyNow = toy;
-    const on = toy.active && !still;
+    const on = toy.active && !still && !this.script;
     const face = () => {
       if (ax > 10 * U) this.dir = Math.sign(dx);
     };
@@ -461,6 +500,7 @@ export class Cat {
       !on &&
       !this.meal &&
       perch &&
+      !this.script &&
       perch.key !== S.key &&
       (idle || this.state === "sleep") &&
       this.t > 0.4 &&
@@ -579,7 +619,7 @@ export class Cat {
         }
         if (this.state === "walk") {
           const d = this.walkX - this.x;
-          wantV = Math.sign(d) * 62 * U;
+          wantV = Math.sign(d) * this.walkV * U;
           this.dir = Math.sign(d) || this.dir;
           if (Math.abs(d) < 8 * U || this.t > 7)
             this.go("sit", this.rand(1.5, 4));
@@ -596,6 +636,7 @@ export class Cat {
               S.x1 + 34 * U,
               S.x2 - 34 * U,
             );
+            this.walkV = 62;
             this.go("walk");
           } else if (r < 0.62) this.go("groom", this.rand(1.6, 3));
           else this.go("loaf", this.rand(4, 8));
@@ -917,6 +958,34 @@ export class Cat {
       T.ear *= 1 - k;
       T.pup = lerp(T.pup, 1, k);
       if (st !== "pet") T.eye = Math.max(T.eye, lerp(T.eye, 1.05, k));
+    }
+    /* P-DEC-11: words learned, the breath, the shout, a sniff at the wall */
+    if (this.charge > 0) {
+      T.ear = Math.max(T.ear, 0.8 * this.charge);
+      T.fluff = Math.max(T.fluff, this.charge);
+    }
+    if (this.inhale > 0) {
+      const k = this.inhale;
+      T.nx -= 4 * k;
+      T.ny -= 5 * k;
+      T.cy -= 2 * k;
+      T.hz -= 0.22 * k;
+      T.eye = lerp(T.eye, 0.25, k);
+    }
+    if (this.roar > 0) {
+      const k = this.roar;
+      T.nx += 7 * k;
+      T.ny += 3 * k;
+      T.hz += 0.08 * k;
+      T.ear = Math.max(T.ear, k);
+      T.t2 += 40 * k;
+    }
+    if (this.sniff > 0) {
+      this.sniff = Math.max(0, this.sniff - dt);
+      T.nx += 6;
+      T.ny += 10 + Math.sin(t * 24) * 1.2;
+      T.hz = 0.2;
+      T.pup = 0.8;
     }
     /* gait: cadence comes from ground speed, so planted paws do not slide */
     this.run += (clamp((sp - 85) / 110, 0, 1) - this.run) * Math.min(1, dt * 8);
@@ -1459,7 +1528,7 @@ export class Cat {
     c.fill();
     const mx = L * 1.25;
     const my = 7 + Y;
-    if (angry || this.state === "dizzy") {
+    if (angry || this.state === "dizzy" || this.roar > 0.3) {
       ell(mx, my + 3, 3.4, 2.4, 0, q.line);
       ell(mx, my + 3.6, 2, 1.2, 0, q.nose);
     } else {

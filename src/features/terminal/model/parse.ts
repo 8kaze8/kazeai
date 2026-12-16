@@ -19,12 +19,18 @@ export interface Parsed {
   arg: string;
 }
 
+/** The Word Wall's shout, however it is spelled (P-DEC-11). */
+export const FUS_RO_DAH = /^fus[\s-]*ro[\s-]*dah!*$/i;
+
 /**
  * One command (no pipe). A leading `/` is optional. `s l`, `l s` and `l`
- * are the train; a bare `s` or `l x` is not (P-TCMD-31).
+ * are the train; a bare `s` or `l x` is not (P-TCMD-31). `fus ro dah`
+ * (any spacing, dashes, a shout mark) is `fusrodah`.
  */
 export function parseCommand(line: string): Parsed {
   const s = line.trim().replace(/^\/(?=\S)/, "");
+  if (FUS_RO_DAH.test(s))
+    return { a0: "fusrodah", a: "fusrodah", rest: "", arg: "" };
   const i = s.search(/\s|$/);
   const a0 = s.slice(0, i).toLowerCase();
   const a =

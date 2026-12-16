@@ -8,6 +8,7 @@ import {
 } from "./commands";
 import {
   findTarget,
+  FUS_RO_DAH,
   forcedHack,
   ghostFor,
   highlight,
@@ -42,15 +43,47 @@ describe("command list (P-TCMD-01…05)", () => {
     expect(cmds.filter((c) => c.cat === "play")).toHaveLength(9);
     expect(names(commandList(false))).not.toContain("lab");
   });
-  it("hides love, hackkaze and speak friend until their loot is found", () => {
+  it("hides love, hackkaze, speak friend and fusrodah until their loot is found", () => {
     expect(names(listed)).not.toContain("love");
     expect(names(listed)).not.toContain("hackkaze");
     expect(names(listed)).not.toContain("speak friend");
-    expect(hiddenLeft(cmds, none)).toBe(3);
+    expect(names(listed)).not.toContain("fusrodah");
+    expect(hiddenLeft(cmds, none)).toBe(4);
     const has = (t: string) => t === "love";
     expect(names(visibleCommands(cmds, has))).toContain("love");
-    expect(hiddenLeft(cmds, has)).toBe(2);
+    expect(hiddenLeft(cmds, has)).toBe(3);
     expect(hiddenLeft(cmds, () => true)).toBe(0);
+  });
+  it("lists fusrodah among the secrets once Alba has shouted (P-DEC-11)", () => {
+    const shouted = (t: string) => t === "shout";
+    const fus = visibleCommands(cmds, shouted).find(
+      (c) => c.name === "fusrodah",
+    );
+    expect(fus).toMatchObject({ cat: "secrets", hide: "shout" });
+    expect(hiddenLeft(cmds, shouted)).toBe(3);
+    expect(knownWords(cmds).has("fusrodah")).toBe(true);
+  });
+  it("reads the shout however it is spelled (P-DEC-11)", () => {
+    for (const line of [
+      "fusrodah",
+      "/fusrodah",
+      "FUSRODAH",
+      "fus ro dah",
+      "Fus Ro Dah!",
+      "/fus ro dah",
+      "fus-ro-dah",
+      "  fus   ro dah!!  ",
+    ])
+      expect(parseCommand(line), line).toEqual({
+        a0: "fusrodah",
+        a: "fusrodah",
+        rest: "",
+        arg: "",
+      });
+    expect(parseCommand("fus").a).toBe("fus");
+    expect(parseCommand("fus ro").a).toBe("fus");
+    expect(parseCommand("fus ro dah now").a).toBe("fus");
+    expect(FUS_RO_DAH.test("echo fus ro dah")).toBe(false);
   });
   it("knows first words, aliases and the extra words", () => {
     for (const w of [

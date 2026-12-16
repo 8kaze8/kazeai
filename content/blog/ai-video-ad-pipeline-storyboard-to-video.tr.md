@@ -1,0 +1,221 @@
+---
+key: ai-video-ad-pipeline-storyboard-to-video
+slug: yapay-zeka-ile-reklam-videosu-uretimi
+title: "Storyboard'dan videoya: yapay zeka ile reklam videosu pipeline'ı nasıl kurulur"
+subtitle: "Şablon mu üretken video mu, klipten önce kareler ve demoda kimsenin göstermediği polling döngüsü. Production'dan sayılarla."
+date: 2026-12-16
+category: Kreatif Teknoloji
+tags: ["#VIDEO", "#N8N", "#ADS", "#CREATIVE"]
+read_time: 6 min
+seo_title: "Yapay zeka ile reklam videosu: storyboard'dan videoya"
+seo_description: "Yapay zeka ile reklam videosu üretimi uçtan uca: LLM storyboard, ilk/son kare, fal.ai'da Kling ve Seedance, polling döngüsü ve FFmpeg ile birleştirme."
+---
+
+Yapay zeka ile reklam videosu üretmenin dört aşaması var: bir LLM sahneleri
+planlıyor, bir görsel modeli anahtar kareleri çiziyor, bir image-to-video
+modeli her sahneyi klibe çeviriyor, FFmpeg de hepsini birleştirip bitiriyor.
+Mühendisliğin çoğu beklemekle geçiyor. Üretim işleri asenkron; asıl iş
+polling, state ve retry.
+
+NativeMinds'ta storyboard'lu bir video brief'ten bitmiş reklama ~51 dakikada
+çıkıyor (medyan). Statik bir reklam ~6 dakika. Yapay zekayla ürettiğimiz 15.199
+kreatifin 870'i video. Aşağıda video tarafının nasıl kurulduğunu ve bugün baştan
+başlasam neleri farklı yapacağımı anlatıyorum.
+
+## Ölçekte reklam videosu yapmanın iki yolu: şablon ya da üretken
+
+İki tür video pipeline'ı var, bence ikisi de lazım.
+
+Şablon pipeline'ı önceden tasarlanmış bir videoyu yeni metin, görüntü ve sesle
+dolduruyor. Çıktı markaya uygun, versiyon başı maliyeti neredeyse sıfır. Bir
+de şablon gibi görünüyor.
+
+Üretken pipeline bir prompt'tan ya da bir kareden yeni görüntü üretiyor. Her
+çıktı farklı. Yeni konsept test ederken istediğin şey bu, istemediğin anda
+aldığın şey de bu. Her üretim küçük bir :cmd[roll d20]. Bazen doğal 20 geliyor,
+bazen reklamdaki kedinin beş bacağı oluyor.
+
+İkisini de kurdum. Önce şablon olanı, n8n üzerinde.
+
+## Şablon matrisi: 54 şablon, 33 ses, 11 dil
+
+n8n'deki reklam videosu matrisi ürün × dil × konsept × ses kombinasyonlarını
+54 Creatomate şablonu, 33 ElevenLabs sesi ve 11 dil üzerinde çaprazlıyordu.
+Her dil için scripti Claude uyarlıyordu. [Creatomate API'si](https://creatomate.com/docs/api/introduction)
+bir şablonu ve değişiklik setini tek istekte render edilmiş videoya çeviriyor.
+Matris için biçilmiş kaftan: workflow kombinasyonları
+çıkarıyor, her hücre için bir render isteği atıyor, dosyaları topluyor.
+
+En iyi şablon 1,93× ROAS'a ulaştı. Üretken video elindeyken bile şablon hattını
+tutmanın sebebi bu sayı. Bir formatın çalıştığını bildiğinde ondan yüz tane
+sürpriz değil, yüz tane ucuz ve öngörülebilir versiyon istiyorsun.
+
+O matriste dil, eksenlerden sadece biriydi. Kaynak bitmiş bir MP4 olunca nelerin değiştiğini
+[reklam yerelleştirme yazısında](/tr/research/yapay-zeka-ile-reklam-yerellestirme)
+anlattım.
+
+Matrisin bir de prompt'tan videoya giden bir kolu vardı: sahneleri Claude
+planlıyor, Kling ilk ve son kareden canlandırıyor, klipleri FFmpeg
+birleştiriyordu. O kol üretken pipeline'ın küçük bir hali. Yazının geri kalanı
+onun şeklini takip ediyor.
+
+## LLM ile storyboard çıkarmak
+
+Storyboard, sonrasındaki her şeyin sözleşmesi. Modelden yapılandırılmış çıktı
+iste: her sahne için bir obje, sonraki aşamaların ihtiyaç duyduğu her şeyle.
+Örnek temsilî, gerçek bir brief'ten değil:
+
+```json
+{
+  "scene": 2,
+  "duration_s": 5,
+  "first_frame": "close-up, phone on a bed, book summary on screen",
+  "last_frame": "same phone, hand picks it up, morning light",
+  "motion": "slow push-in, hand enters from the right",
+  "voiceover": "Fifteen minutes. One book."
+}
+```
+
+Sonradan para kurtaran birkaç kural:
+
+- Model her sahnenin ilk ve son karesini ayrı prompt olarak yazsın. Böylece
+  sadece görüntüyü değil, ikisi arasındaki hareketi de düşünüyor.
+- Hiçbir şey üretilmeden önce sürelerin toplamının hedef uzunluğu tuttuğunu
+  kontrol et, tutmuyorsa planı reddet.
+- Seslendirme satırı kendi sahnesinin içinde dursun ki süresi sahnenin
+  süresiyle karşılaştırılabilsin.
+
+## Önce kareler: Kling ve Seedance ile ilk/son kare kontrolü
+
+Videodan önce durağan kareleri üret. Bir kare ucuz, bakması hızlı, bir insan
+saniyeler içinde onaylayabiliyor. Pahalı olan video. O yüzden video ancak
+birinin evet dediği karelerden başlamalı.
+
+Burada kullandığım iki model de bunu yapabiliyor. fal'ın kendi
+[Seedance 2.0 vs Kling 3.0 karşılaştırması](https://fal.ai/learn/tools/seedance-2-0-vs-kling-3-0)
+Kling 3.0 Pro için başlangıç ve bitiş görseli desteğini listeliyor. Seedance
+2.0'ın [fal'daki model sayfası](https://fal.ai/models/bytedance/seedance-2.0/text-to-video)
+da ayrı bir image-to-video endpoint'ine işaret ediyor: başlangıç karesi
+(`image_url`) zorunlu, bitiş karesi (`end_image_url`) isteğe bağlı. Aynı
+karşılaştırmaya göre fal'da Kling 1080p, Seedance 720p çıktı veriyor ve bu
+yazıyı yazdığım tarihte (Aralık 2026) saniye başına Kling daha ucuz. Fiyatlar
+oynuyor, bütçe yapmadan önce bak.
+
+İzmir'deki workshop'ta zincir şuydu: kareler GPT Image ile, video Seedance ile.
+İlk ve son kare numarası model seçiminden daha önemli. Sadece ilk kareyi
+verirsen sahnenin nerede biteceğine model karar veriyor. İkisini de verirsen sen
+karar veriyorsun, art arda gelen sahneler bir kareyi paylaşabiliyor, kesmeler de
+oturuyor.
+
+## Asenkron üretimi doğru yapmak: polling döngüleri ve state machine'ler
+
+Tutorial'ların çoğunun atladığı kısım bu. Video isteği sana video döndürmüyor.
+fal'da kuyruğa bir istek atıyorsun, karşılığında bir request id alıyorsun.
+[Kuyruk dokümantasyonu](https://fal.ai/docs/documentation/model-apis/inference/queue)
+üç durum tanımlıyor (`IN_QUEUE`, `IN_PROGRESS`, `COMPLETED`), poll edeceğin bir
+status endpoint'i ve iş bitince çağıracağın bir result endpoint'i var. En
+sade haliyle bir polling döngüsü (temsilî, production kodumuz değil):
+
+```ts
+async function waitFor(app: string, id: string): Promise<unknown> {
+  const base = `https://queue.fal.run/${app}/requests/${id}`;
+  const headers = { Authorization: `Key ${process.env.FAL_KEY}` };
+  for (let i = 0; i < 120; i++) {
+    const res = await fetch(`${base}/status`, { headers });
+    const { status } = await res.json();
+    if (status === "COMPLETED") {
+      return (await fetch(base, { headers })).json();
+    }
+    await new Promise((r) => setTimeout(r, 5000));
+  }
+  throw new Error(`timed out waiting for ${id}`);
+}
+```
+
+Workshop için bu döngü yeterli. Production'da değil, çünkü bir videonun birçok
+sahnesi var ve her sahne birkaç işten geçiyor. O yüzden her sahneye küçük bir
+state machine veriyorum:
+
+`planned → frames_ready → frames_approved → clip_submitted → clip_ready → merged`
+
+ve her adımdan `failed`'a gidilebiliyor. Her geçişten sonra state'i ve request
+id'yi kaydet. Bir şey yarıda kırıldığında (altı sahne ve iki modelle bir şey
+mutlaka kırılacak) birinci sahne için tekrar para ödemek yerine son sağlam
+state'ten devam ediyorsun.
+
+Kuyruk dokümantasyonunda kodda karşılık bulması gereken iki detay daha var.
+Webhook polling'in yerine geçebiliyor, ama fal aynı webhook'u birden fazla kez
+gönderebiliyor, yani request id üzerinden tekilleştir. Çalışan bir isteği iptal
+etmek de sadece bir sinyal gönderiyor: iş yine de tamamlanabilir. Maliyet
+kayıtların öldü sandığın işleri de hesaba katmalı. Maliyet kayıtlarıyla
+gerçeğin birbirinden kopması
+[yapay zeka maliyet kontrolü yazısının](/tr/research/yapay-zeka-maliyet-kontrolu)
+konusu.
+
+Polling döngüleri çoğalınca kendi retry kodumu büyütmek yerine işi durable
+bir workflow motoruna bırakırım. O geçişi
+[durable workflow yazısında](/tr/research/yapay-zeka-pipeline-durable-workflow)
+anlattım.
+
+## FFmpeg ile birleştirme ve son dokunuşlar
+
+Bütün kliplerin codec'i, çözünürlüğü ve frame rate'i aynıysa concat demuxer
+onları yeniden encode etmeden birleştiriyor:
+
+```bash
+printf "file '%s'\n" scene_*.mp4 > list.txt
+ffmpeg -f concat -safe 0 -i list.txt -c copy merged.mp4
+```
+
+[FFmpeg dokümantasyonu](https://ffmpeg.org/ffmpeg.html) `-c copy`'yi decode ve
+encode olmadan yapılan stream copy olarak tanımlıyor. Hızlı ve kayıpsız olması
+bundan. Klipler farklı modellerden geliyorsa çoğu zaman uyuşmuyor, o zaman sabit
+boyut ve frame rate ile bir kez yeniden encode etmen gerekiyor. Birleştirmeden
+sonra seslendirme, müzik, altyazı ve kapanış kartı geliyor. Bunlar sahne sayısı
+ne olursa olsun aynı, o yüzden kendi bitirme adımlarında dursunlar.
+
+## Medyan ~51 dakika: süre nereye gidiyor
+
+:::chart{caption="NativeMinds'ta brief'ten bitmiş reklama, medyan dakika"}
+| Format | Dakika |
+|---|---|
+| Statik reklam | 6 |
+| Storyboard'lu video | 51 |
+:::
+
+Elimde adım adım bir döküm yok, sadece bu iki medyan var. Söyleyebileceğim
+şu: video koşusunda statik reklamdan çok daha fazla adım var ve bunların
+epeyi beklemek: üretim kuyruğu, kötü bir klipten sonraki retry, kareye bakacak
+insan. Daha hızlı bir model tek bir beklemeyi kısaltır. State'ten devam etmek
+ve onaylanmış bir sahneyi asla yeniden üretmemek geri kalanını kısaltır.
+
+## Workshop kiti ve yavaşlaman gereken yerler
+
+Mayıs 2026'da İzmir'deki ilk resmi n8n topluluk workshop'unu yaptım:
+"Storyboard to Video". GPT Image ile kareler, Seedance ile video, n8n'de
+polling döngüleri ve state machine'ler. Workshop kitini sonra yayımladım. Ekimde
+de İzmir'deki n8n × fal Meetup'ta "AI ile Sosyal Medya İçerik Üretimi"
+konuşmasını canlı demoyla yaptım, 134 kişi kayıt olmuştu.
+
+Kitten yola çıkarsan iki yerde dikkatli ol. Birincisi polling
+döngüsü: ona bir tavan ve timeout koy, yoksa takılan tek bir iş bütün workflow'u
+açık tutar. İkincisi state. Her adımdan sonra yaz, n8n'de bile, demo için bile.
+Bunu nerede kuracağına hâlâ karar vermediysen
+[n8n, Zapier ve Make karşılaştırması](/tr/research/n8n-zapier-make-karsilastirma)
+o soruyu ele alıyor.
+
+## Bugün sıfırdan bir reklam videosu pipeline'ı kursam
+
+- Zaten kazanan formatlar için bir şablon hattı, yeni konseptler için bir
+  üretken hat tutarım.
+- Storyboard'u yapılandırılmış ister, sahne sahne doğrularım.
+- Videoya tek kuruş harcamadan önce durağan kareleri onaylatırım.
+- Her üretimi state'i, timeout'u ve retry tavanı olan asenkron bir iş olarak
+  ele alırım.
+- Klipler uyuyorsa stream copy ile birleştiririm, uymuyorsa bir kez yeniden
+  encode ederim.
+
+Production versiyonu
+[The Creative Factory](/tr/quests/creative-factory)'de duruyor; :cmd[open forge] onu aşama aşama
+gösteriyor. Aynı planla-sonra-üret şeklini taşıyan, Telegram'dan yönetilen bir
+içerik sistemi de :cmd[open social].

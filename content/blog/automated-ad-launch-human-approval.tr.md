@@ -1,0 +1,116 @@
+---
+key: automated-ad-launch-human-approval
+slug: insan-onayli-reklam-otomasyonu
+title: "İnsan onaylı reklam otomasyonu: 70.968 reklamı yedi kapıdan geçirerek yayına aldık"
+subtitle: "Bir plan, kişiye bağlı bir onay kodu, art arda yedi kapı ve doğrulayamadığı anda duran bir lansman."
+date: 2026-12-16
+category: MarTech
+tags: ["#ADS", "#AUTOMATION", "#WORKFLOWS"]
+read_time: 5 min
+seo_title: "İnsan Onaylı Reklam Otomasyonu: 70.968 Reklam"
+seo_description: "Meta ve TikTok'ta insan onaylı reklam otomasyonu: onay kodları, yedi kapı, doğrulanamayan adımda duran lansman. 70.968 reklam, lansman başına ~5 dk."
+---
+
+Reklam otomasyonu dediğimiz lansman tarafında şu demek: sistem bir plan çıkarıyor (kampanyalar, reklam setleri, kreatifler, bütçe), bir insan onaylıyor, sonra her şey Meta ve TikTok API'leri üzerinden, her adımda kontrol edilerek kuruluyor. Bizimki Mayıs 2026'dan bu yana 1.842 kampanyada 70.968 reklamı yayına aldı. Bir lansman, onay dahil ~5 dakika sürüyor ve doğrulayamadığı her şey lansmanı durduruyor.
+
+Hız insanı aradan çıkarmaktan gelmiyor. Tıklamayı aradan çıkarmaktan geliyor.
+
+## Sorun: kreatif hacmi elle yüklemeyi geçti
+
+NativeMinds'ta, en bilineni kitUP olan bir uygulama portföyü için 20'den fazla dilde reklam üretiyoruz. Aylık kreatif sayısı ~1.000'den 8.200'e çıktı. Bu, Kasım 2026'yı 12 aylık medyanla karşılaştırıyor ve iki dönem birebir kıyaslanabilir değil; rakamı çarpan gibi değil, yön gibi oku.
+
+:::chart{caption="Aylık üretilen kreatif, yaklaşık (birebir kıyas değil)"}
+| Dönem | Kreatif |
+|---|---|
+| 12 aylık medyan | 1000 |
+| Kasım 2026 | 8200 |
+:::
+
+Ayda sekiz bin kreatifi elle yükleyip her birini doğru reklam hesabına koyan, isimlendirme kuralını her seferinde doğru kopyalayan ve bütçeyi hep doğru giren kimse yok. İnsan yorulur. Yorgun insan yanlış bütçeyi yapıştırır.
+
+Meta da aynı yöne itiyor. [Campaign Asia'nın haberine göre](https://www.campaignasia.com/article/meta-aims-to-fully-automate-ad-creation-with-ai-by-2026/502831) Meta, 2026'ya kadar reklamverenlerin bir ürün görseli ve bütçeyle eksiksiz reklam üretebilmesini hedefliyor. Lansman tarafı bu hacme yetişmek, yetişirken de güvenli kalmak zorunda.
+
+## Lansmandan önce plan
+
+Her lansman bir plan olarak başlıyor. Plan hiçbir reklam hesabında hiçbir şey açmıyor. Sistemin yazdığı, bir insanın okuduğu bir belge.
+
+Bir lansman planında onaylayan kişinin görmesi gerektiğini düşündüklerim:
+
+- hangi platform ve reklam hesabı, hangi kampanya ve reklam setleri açılacak
+- hangi kreatif nereye gidiyor, isimleriyle, ki yanlış dosya yayına çıkmadan görünsün
+- bütçe ve altında durduğu limit
+- yarıda bir şey patlarsa ne olacağı
+
+[AWS Agentic AI Lens](https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec04-bp02.html), insan incelemesinde "yetersiz bağlam"ı bir anti-pattern olarak sayıyor: inceleyen kişi sadece önerilen aksiyonu görürse onay bir formaliteye dönüşür. Plan, birine log okutmadan bağlam vermenin yolu.
+
+## Kişiye bağlı, süreli onay kodları
+
+Plan hazır olunca bir insan onu bir kodla onaylıyor. Kodun iki özelliği var.
+
+Birincisi kişiye bağlı olması. Kod onaylayan kişiye ait, yani her lansmanın üzerinde bir isim var. Altı hafta sonra biri "bunu kim yayına aldı?" diye sorduğunda cevap "sistem" olmuyor.
+
+İkincisi süresinin dolması. Pazartesi, pazartesinin planına verilen onay perşembe hâlâ geçerli olmamalı; arada bütçe ya da kreatifler değişmiş olabilir. Ömür kısa olunca bayatlamış plan yeniden onaya düşüyor.
+
+Lansman sohbetten başladığında ikisi de iki kat önemli. Lansmanlarımızın 891'i Claude ile konuşarak başlatıldı ve aynı onay adımı orada da geçerli. O tarafı [Claude ve MCP ile Meta ve TikTok reklam yönetimi](/tr/research/claude-mcp-ile-meta-tiktok-reklam-yonetimi) yazısında anlattım.
+
+## Art arda yedi kapı
+
+Onaydan sonra lansman 7 kapıdan sırayla geçiyor. Bunların üçü yetki, imza ve tek kullanımlık kod. Genel olarak yetki kontrolü, bu kişinin bu hesaba lansman yapıp yapamayacağını soruyor. İmza, lansmanı onaylanan planın birebir kendisine bağlıyor; değiştirilmiş bir plan eski onayla geçemiyor. Tek kullanımlık kod da ikinci kez kullanılamıyor.
+
+Liste bize özel. Başka bir sisteme kopyalayacağım şey şekli. Kapılar sırayla çalışıyor: 3. kapı geçemediyse 4. kapı hiç çalışmıyor, "çoğu geçti" diye bir durum yok. Karar veremeyen kapı, mesela API zaman aşımına uğradığı ya da veri eksik olduğu için, geçemedi sayılıyor. Hepsi de ilk yazmadan önce oluyor: kapılar ve doğrulama bitmeden reklam hesabında hiçbir şey açılmıyor.
+
+Desenin sadeleştirilmiş, temsilî bir taslağı (production kodumuz değil):
+
+```ts
+type Gate = { name: string; check: (p: Plan) => Promise<boolean> };
+
+async function runGates(plan: Plan, gates: Gate[]) {
+  for (const gate of gates) {
+    let ok = false;
+    try {
+      ok = await gate.check(plan);
+    } catch {
+      ok = false; // karar veremiyorsa: hayır
+    }
+    if (!ok) throw new Error(`Lansman şu kapıda durdu: ${gate.name}`);
+  }
+}
+```
+
+`false` döndüren o `catch`, bütün felsefenin tek satırlık hâli. Geçmen gerektiğini kanıtlayamıyorsan, you shall not pass.
+
+## Doğrulama: eksik reklam boyutlarını otomatik üretmek
+
+Doğrulama, bir şey açılmadan önce kreatiflere bakıyor. Tipik sorun sıkıcı: diyelim kreatifin 1:1 hâli var, yerleşim 9:16 istiyor. İnsan fark eder, iç çeker, gidip boyutlandırır.
+
+Bizim doğrulama adımı eksik boyutları kendisi üretiyor. Kreatif pipeline'ı ile lansman pipeline'ı burada buluşuyor; ikisini tek sistem gibi düşünmemin sebebi de bu. [The Creative Factory](/tr/quests/creative-factory) kreatifleri üretiyor, lansman tarafı her birini gideceği yere uyduruyor. Yetmiş bin reklam hakkında okumak yerine bir tane yapmak istersen :cmd[forge] terminalde oyuncak bir versiyonunu açıyor.
+
+## Kademeli bütçe limitleri ve fail-closed kreatif→reklam bağlama
+
+Bir şey ancak doğrulamadan sonra açılıyor: kampanya ve reklam setleri, kademeli bir bütçe limitinin altında. Kademeli olması, küçük bir testle büyük bir ölçeklemenin aynı tavanı paylaşmaması demek. Bütçe yine insanın kararı; limit, uygulanan kararın o karar olmasını sağlıyor.
+
+Son adım her kreatifi reklamına bağlıyor. Sistem bir kreatif→reklam bağlantısını doğrulayamazsa duruyor, o reklamı atlayıp devam etmiyor. Sessizce yarı yarıya başarılı olan lansman, gürültüyle patlayandan kötü; kimsenin fark etmediği yarı para harcamaya devam ediyor.
+
+Marketing OS pipeline'larını durable workflow'larla çalıştırıyor; çökmeden sonra baştan değil, bitmiş son adımdan devam ediyorlar. Onların ayrı bir yazısı var: [yapay zeka pipeline'ları için durable workflow](/tr/research/yapay-zeka-pipeline-durable-workflow). Yazdığı iki uç [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) ve [TikTok API for Business](https://business-api.tiktok.com/portal/docs).
+
+## Mayıs–Aralık 2026 sonuçları
+
+Meta ve TikTok'ta 1.842 kampanyada 70.968 reklam otomatik yayına çıktı. Bir lansman, insan onayı dahil ~5 dakika sürüyor. Gerçekten test edilen kreatif sayısı da 2,8 katına çıktı.
+
+Benim önemsediğim sonuncusu. Yüklenip hiç harcama almayan kreatif sana hiçbir şey öğretmez; bir lansman sistemi için dürüst metrik "test edilen".
+
+Akışı oyuncak hâliyle görmek için :cmd[open catapult] küçük bir lansmanı plan, kapılar, doğrulama ve açılış adımlarından geçiriyor ve nerede durduğunu gösteriyor. Portfolyo sayfası: [The C'ad'apult](/tr/quests/cadapult).
+
+## Sınırlar ve bugün farklı yapacaklarım
+
+Daha çok kreatif kendiliğinden daha iyi demek değil. [AdExchanger'daki Andromeda yazısı](https://www.adexchanger.com/data-driven-thinking/what-metas-andromeda-update-actually-changes-and-what-it-doesnt/), kreatif arzı bütçeyi çok aştığında öğrenmenin yavaşladığını ve dağıtımın parçalandığını söylüyor. Hızlı bir lansman sistemi bu hatayı büyük ölçekte yapmayı kolaylaştırıyor. Lansman sistemi test etmeyi ucuzlatmalı; neyin test edilmeye değer olduğuna yine biri karar vermeli. [Reklam kreatifi analizi](/tr/research/reklam-kreatif-analizi-creative-dna) burada devreye giriyor.
+
+Darboğaz insan, bilerek. ~5 dakikaya onay dahil; onaylar birikirse lansmanlar bekliyor. Alternatifine bunu tercih ederim, ama o zaman onayın hızlı okunabilmesi gerekiyor ve yük yine plana biniyor.
+
+Limit fazla harcamayı durdurur. Kampanyanın kötü bir fikir olduğunu söylemez. Üretim tarafındaki harcama takibi ve limitler ayrı bir dert, [yapay zeka maliyet kontrolü](/tr/research/yapay-zeka-maliyet-kontrolu) yazısında.
+
+Baştan başlasam doğrulama adımını ve fail-closed kuralını mutlu yoldan önce kurardım. Hiçbir şey ters gitmediğinde her lansman aracı demoda iyi görünür.
+
+## Pazartesi ilk ne yapardım
+
+Mevcut lansman checklist'ini aç ve ilk API yazmasından önce makinenin kontrol edebileceği her maddeyi işaretle. Bunlar senin kapıların. Her biri karar veremediğinde "hayır" desin. İsimleri ve bütçeleriyle planı, süresi dolan bir kodla onaylayacak tek bir kişinin önüne koy. Gerisi tesisat. Lansmanın etrafındaki diğer agent'lar için: [pazarlamada yapay zeka ajanları](/tr/research/pazarlamada-yapay-zeka-ajanlari).

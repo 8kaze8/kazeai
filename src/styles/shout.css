@@ -1,0 +1,227 @@
+/* The Word Wall on the Roof and Alba's shout (P-DEC-11). The wall stands
+   on the roof line, where Alba's feet are (`floor()` in Shell.tsx:
+   vh − bot − 68 on every layout), so she can stand in front of it. The
+   words sit on the wall's far side from the moon: she faces the moon when
+   she shouts, so she never stands on them. */
+.wordwall {
+  position: absolute;
+  left: 33vw;
+  bottom: calc(var(--bot) + 68px);
+}
+.ww-btn {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ww-btn:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 4px;
+}
+.ww-art {
+  display: block;
+  flex: none;
+  width: 96px;
+  height: 104px;
+}
+.w-stone {
+  fill: var(--tile-a);
+}
+.w-light {
+  fill: var(--tile-c);
+}
+.w-mortar {
+  fill: var(--tile-b);
+}
+.w-rune {
+  fill: #081313;
+}
+.w-rune.on {
+  fill: var(--cyan);
+  animation: rune-lit 640ms steps(4);
+}
+@keyframes rune-lit {
+  from {
+    fill: var(--ink);
+  }
+}
+@media (hover: hover) {
+  .ww-btn:hover .w-rune:not(.on) {
+    fill: #1d3b39;
+  }
+  .ww-btn:hover .ww-cap {
+    color: var(--ink);
+  }
+}
+.ww-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  padding-bottom: 2px;
+}
+.ww-word,
+.ww-cap {
+  background: var(--sky-top);
+  padding: 2px 6px;
+}
+.ww-word {
+  font: 400 22px/1 var(--display);
+  color: var(--dim);
+}
+.ww-word b {
+  font-weight: 400;
+  color: var(--cyan);
+}
+.ww-cap {
+  font: 600 var(--t-sm) / 1.2 var(--body);
+  color: var(--amber);
+  white-space: nowrap;
+}
+.ww-hint {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: max-content;
+  max-width: min(46ch, calc(100vw - 32px));
+  margin: 0;
+  padding: 2px 6px;
+  font-size: var(--t-sm);
+  line-height: 1.35;
+  color: var(--dim);
+  background: var(--sky-top);
+}
+
+/* the shout */
+.shout-wave {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1045;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.shout-bubble {
+  position: fixed;
+  z-index: 1060;
+  translate: -50% -100%;
+  padding: 6px 12px 4px;
+  font: 400 clamp(30px, 3.2vw, 44px) / 1 var(--display);
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--deep);
+  border: 3px solid var(--cyan);
+  box-shadow: 4px 4px 0 var(--on-cyan);
+  pointer-events: none;
+  animation: shout-pop 1500ms steps(6, end) both;
+}
+.shout-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 9px;
+  height: 9px;
+  margin: -3px 0 0 -6px;
+  background: var(--deep);
+  border: solid var(--cyan);
+  border-width: 0 3px 3px 0;
+  rotate: 45deg;
+}
+@keyframes shout-pop {
+  0% {
+    scale: 0.4;
+    opacity: 0;
+  }
+  12% {
+    scale: 1.15;
+    opacity: 1;
+  }
+  22%,
+  80% {
+    scale: 1;
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.shout-bubble.still {
+  animation: none;
+}
+.shout-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 1059;
+  background: var(--cyan);
+  opacity: 0.16;
+  pointer-events: none;
+}
+.moon canvas.wobble {
+  animation: moon-wobble 760ms steps(10);
+}
+@keyframes moon-wobble {
+  15% {
+    rotate: -9deg;
+    translate: 1.5vw 0;
+  }
+  35% {
+    rotate: 7deg;
+  }
+  55% {
+    rotate: -4deg;
+  }
+  75% {
+    rotate: 2deg;
+  }
+}
+.tower.shout-shake {
+  animation: shout-shake 420ms steps(7);
+}
+@keyframes shout-shake {
+  20% {
+    translate: 10px -4px;
+  }
+  40% {
+    translate: -8px 3px;
+  }
+  60% {
+    translate: 6px -2px;
+  }
+  80% {
+    translate: -3px 1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-rune.on,
+  .shout-bubble,
+  .moon canvas.wobble,
+  .tower.shout-shake {
+    animation: none;
+  }
+}
+@media (max-width: 760px) {
+  .wordwall {
+    left: 16px;
+  }
+  .ww-art {
+    width: 72px;
+    height: 78px;
+  }
+  .ww-word {
+    font-size: 19px;
+  }
+  .ww-cap {
+    font-size: 13px;
+  }
+}

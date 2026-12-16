@@ -95,6 +95,33 @@ describe("game store", () => {
     expect(g.rollD20(13)).toBe(13);
     expect(useGame.getState().rollsSinceCrit).toBe(0);
   });
+  it("learns the Word Wall's words, saves them and forgets them on reset (P-DEC-11)", async () => {
+    expect(useGame.getState().words).toBe(0);
+    expect(useGame.getState().learnWord()).toBe(1);
+    expect(useGame.getState().learnWord()).toBe(2);
+    expect(useGame.getState().learnWord()).toBe(3);
+    expect(useGame.getState().learnWord()).toBe(3); // three words, no more
+    const raw = JSON.parse(localStorage.getItem(GAME_STORAGE_KEY) ?? "{}");
+    expect(raw.version).toBe(1);
+    expect(raw.state.words).toBe(3);
+    useGame.setState({ ...GAME_DEFAULTS }, false);
+    localStorage.setItem(GAME_STORAGE_KEY, JSON.stringify(raw));
+    await rehydrateGame();
+    expect(useGame.getState().words).toBe(3);
+    useGame.getState().reset();
+    expect(useGame.getState().words).toBe(0);
+    useGame.getState().learnAll();
+    expect(useGame.getState().words).toBe(3);
+  });
+  it("reads saves from before the Word Wall, and tampered words", () => {
+    // a v1 save written before the field existed
+    expect(sanitizeGame({ loot: ["c1"], world: 2 }).words).toBe(0);
+    expect(sanitizeGame({ words: 2 }).words).toBe(2);
+    expect(sanitizeGame({ words: 4 }).words).toBe(0);
+    expect(sanitizeGame({ words: -1 }).words).toBe(0);
+    expect(sanitizeGame({ words: 1.5 }).words).toBe(0);
+    expect(sanitizeGame({ words: "3" }).words).toBe(0);
+  });
   it("counts meals and resets progress", () => {
     expect(useGame.getState().eat()).toBe(0);
     expect(useGame.getState().eat()).toBe(1);

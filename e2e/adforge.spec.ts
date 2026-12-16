@@ -88,7 +88,7 @@ test("pick, forge, read the tags, other homes, another take, PNG", async ({
     "Generated ad for The Red Dot. Headline: You will never catch it.",
   );
   await expect.poll(toasts).toContain("Your First Creative");
-  await expect(page.locator(".strip .tools b")).toHaveText("1/25");
+  await expect(page.locator(".strip .tools b")).toHaveText("1/26");
 
   // Creative DNA (P-AD-13)
   const tags = pane.locator(".tags button");

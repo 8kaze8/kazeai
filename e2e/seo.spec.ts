@@ -12,8 +12,11 @@ const SITE = "https://kazeai.dev";
 const quest = quests[0]!;
 const questPath = (l: "en" | "tr") =>
   `/${l}/quests/${quest.translations[l].slug}`;
-const sample = posts.find((p) => p.kind === "sample")!;
-const postPath = `/en/research/${sample.translations.en.slug}`;
+type PostT = { slug: string; publishedAt: string | null };
+const tOf = (p: (typeof posts)[number], l: "en" | "tr") =>
+  (p.translations as Record<string, PostT | undefined>)[l];
+const article = posts.find((p) => p.kind === "article")!;
+const postPath = `/en/research/${article.translations.en.slug}`;
 
 test.describe("crawlers", () => {
   test.skip(({ isMobile }) => isMobile, "HTTP checks run once");
@@ -50,15 +53,8 @@ test.describe("crawlers", () => {
       ...quests
         .filter((q) => q.translations[l]?.publishedAt)
         .map((q) => `${SITE}/${l}/quests/${q.translations[l].slug}`),
-      // Samples ("Coming soon") are noindex and not listed (E-01).
       ...posts.flatMap((p) => {
-        if (p.kind === "sample") return [];
-        const t = (
-          p.translations as Record<
-            string,
-            { slug: string; publishedAt: string | null }
-          >
-        )[l];
+        const t = tOf(p, l);
         return t?.publishedAt ? [`${SITE}/${l}/research/${t.slug}`] : [];
       }),
     ];
@@ -80,8 +76,6 @@ test.describe("crawlers", () => {
     expect(locs).toHaveLength(expected.length);
     // Never the 404, the admin or the dev harness.
     expect(xml).not.toMatch(/\/404<|\/admin|\/dev\//);
-    for (const p of posts.filter((x) => x.kind === "sample"))
-      expect(xml).not.toContain(`/research/${p.translations.en.slug}<`);
     // An unpublished translation is not listed.
     const draft = posts.find((p) => !p.translations.en.publishedAt);
     if (draft) expect(xml).not.toContain(draft.translations.en.slug);
@@ -96,11 +90,21 @@ test.describe("crawlers", () => {
       (m) => m[1],
     );
     expect(dates.length).toBeGreaterThan(0);
-    const today = new Date().toISOString().slice(0, 10);
-    const published15 = quest.translations.en.publishedAt.slice(0, 10);
-    if (today !== published15) {
-      for (const d of dates) expect(d).not.toContain(today);
-    }
+    // Every lastmod is some content's publish time, never the build time.
+    const contentTimes = new Set(
+      [...quests, ...posts].flatMap((c) =>
+        (["en", "tr"] as const).flatMap((l) => {
+          const at = (
+            c.translations as Record<
+              string,
+              { publishedAt?: string | null } | undefined
+            >
+          )[l]?.publishedAt;
+          return at ? [new Date(at).toISOString()] : [];
+        }),
+      ),
+    );
+    for (const d of dates) expect(contentTimes).toContain(d);
   });
 
   for (const l of ["en", "tr"] as const) {
@@ -121,33 +125,41 @@ test.describe("crawlers", () => {
       expect(xml).toContain(
         `<atom:link href="${SITE}/${l}/research/feed.xml" rel="self"`,
       );
-      // Samples are drafts on the pile, not posts.
-      expect(xml).not.toContain(sample.translations.en.slug);
       const items = (xml.match(/<item>/g) ?? []).length;
-      const articles = posts.filter(
-        (p) =>
-          p.kind === "article" &&
-          (p.translations as Record<string, { publishedAt: string | null }>)[l]
-            ?.publishedAt,
-      ).length;
-      expect(items).toBe(articles);
+      const live = posts.filter(
+        (p) => p.kind === "article" && tOf(p, l)?.publishedAt,
+      );
+      expect(items).toBe(live.length);
+      for (const p of live) {
+        expect(xml).toContain(`${SITE}/${l}/research/${tOf(p, l)!.slug}`);
+      }
     });
   }
 
-  test("a sample post stays on the site but out of search (E-01)", async ({
+  test("every published post is indexable, self-canonical, linked to its other language", async ({
     request,
   }) => {
-    for (const l of ["en", "tr"] as const) {
-      const res = await request.get(
-        `/${l}/research/${sample.translations[l].slug}`,
-      );
-      expect(res.status()).toBe(200);
-      const html = await res.text();
-      expect(html).toMatch(/<meta name="robots" content="noindex, follow"/);
+    for (const p of posts) {
+      for (const l of ["en", "tr"] as const) {
+        const t = tOf(p, l);
+        if (!t?.publishedAt) continue;
+        const path = `/${l}/research/${t.slug}`;
+        const res = await request.get(path);
+        expect(res.status(), path).toBe(200);
+        const html = await res.text();
+        expect(html, path).not.toContain('name="robots"');
+        expect(html, path).toContain(
+          `<link rel="canonical" href="${SITE}${path}"`,
+        );
+        for (const o of ["en", "tr"] as const) {
+          const ot = tOf(p, o);
+          if (!ot?.publishedAt) continue;
+          expect(html, path).toContain(
+            `hrefLang="${o}" href="${SITE}/${o}/research/${ot.slug}"`,
+          );
+        }
+      }
     }
-    // a finished page is indexable
-    const about = await (await request.get("/en/about")).text();
-    expect(about).not.toContain('name="robots"');
   });
 
   test("every page links its language's feed", async ({ request }) => {

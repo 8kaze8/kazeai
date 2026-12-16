@@ -103,7 +103,7 @@ export function createWorldMeter(o: WorldMeterOptions): WorldMeter {
   };
 
   scope.add(o.bus.on("open", ({ id }) => bump(openKey(id, o.isQuest(id)))));
-  for (const k of ["fed", "rolled", "made", "ship"] as const) {
+  for (const k of ["fed", "rolled", "made", "ship", "shout"] as const) {
     scope.add(o.bus.on(k, () => bump(k)));
   }
   scope.add(

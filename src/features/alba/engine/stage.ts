@@ -120,6 +120,12 @@ export interface AlbaStage extends Engine {
   lure(x: number, y: number, ms: number, extra?: Partial<Lure>): void;
   /** Self-play: the laser turns itself on for 5.5 s. */
   demo(): void;
+  /**
+   * A shout's wave from (x, y) travelling in `dir` (P-DEC-11): the yarn
+   * ball is flung and the laser dot is blown off screen. No-op under
+   * reduced motion.
+   */
+  blast(x: number, y: number, dir: number): void;
   pet(): boolean;
   trick(): void;
   recoat(c: CoatName): void;
@@ -1047,6 +1053,33 @@ export function createAlbaStage(
           y - Math.abs(Math.sin(a * 13)) * 26 * (1 - a),
         ],
       };
+    },
+    blast(x, y, dir) {
+      if (still()) return;
+      if (mode === "yarn" && !ball.held) {
+        const near = Math.hypot(ball.x - x, ball.y - y) < VW * 0.6 ? 1 : 0.6;
+        ball.vx = dir * rand(900, 1300) * near;
+        ball.vy = -rand(500, 850) * near;
+        ball.t = now;
+      }
+      const dot = lure ?? (mode === "laser" && P.seen && !P.quiet ? P : null);
+      if (dot && !(lure && lure.hide)) {
+        const x0 = dot.x;
+        const y0 = dot.y;
+        const away = Math.sign(x0 - x) || dir;
+        lure = {
+          x: x0,
+          y: y0,
+          age: 0,
+          dur: 0.5,
+          path: (a) => [
+            x0 + away * a * VW,
+            y0 - Math.sin(a * Math.PI) * Math.min(120, y0 - 20),
+          ],
+        };
+        // gone until the pointer moves again
+        P.quiet = true;
+      }
     },
     pet: () => cat.pet(),
     trick: () => cat.trick(),

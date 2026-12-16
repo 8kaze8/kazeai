@@ -14,7 +14,7 @@ export const guild: AddedQuest<"guild"> = {
     summary: "The paperwork of a whole company, moved by workflows.",
     headlineMetric: "2,200+ applications screened",
     bodyMd:
-      "Not every useful automation makes ads. In the Guild Hall, n8n runs the work around them. A leave request starts in Slack, goes to the manager, then to HR, and lands in Airtable, the calendar and the daily leave report. Job applications come in through a form and are screened by rule, and the ones that don’t fit get their reply without anyone spending an evening on them.",
+      "Not every useful automation makes ads. In the Guild Hall, n8n runs the work around them. A leave request started in Slack, went to the manager, then to HR, and landed in Airtable, the calendar and the daily leave report, until the company moved leave to its own in-house system. Job applications come in through a form and are screened by rule, and the ones that don’t fit get their reply without anyone spending an evening on them.",
     facts: {
       heading: "On the record",
       items: [
@@ -170,7 +170,7 @@ export const guild: AddedQuest<"guild"> = {
     summary: "Koca bir şirketin evrak işi, workflow'larla yürüyor.",
     headlineMetric: "2.200+ başvuru elendi",
     bodyMd:
-      "Her işe yarar otomasyon reklam üretmez. Guild Hall'da n8n, reklamların etrafındaki işi yürütüyor. İzin talebi Slack'te başlıyor, önce yöneticiye, sonra İK'ya gidiyor ve Airtable'a, takvime ve günlük izin raporuna düşüyor. İş başvuruları bir formdan geliyor ve kurallara göre ön elemeden geçiyor; uymayanlar, kimse akşamını harcamadan cevabını alıyor.",
+      "Her işe yarar otomasyon reklam üretmez. Guild Hall'da n8n, reklamların etrafındaki işi yürütüyor. İzin talebi Slack'te başlıyor, önce yöneticiye, sonra İK'ya gidiyor, Airtable'a, takvime ve günlük izin raporuna düşüyordu; şirket izni sonradan kendi iç sistemine taşıdı. İş başvuruları bir formdan geliyor ve kurallara göre ön elemeden geçiyor; uymayanlar, kimse akşamını harcamadan cevabını alıyor.",
     facts: {
       heading: "Kayıtlarda",
       items: [

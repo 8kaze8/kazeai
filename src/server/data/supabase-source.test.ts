@@ -158,10 +158,14 @@ describe("row → domain mappers", () => {
   });
 
   it("drop translations that are not live yet", () => {
-    const row = rowsFor("en").posts?.find(
-      (p) =>
-        (p as { key: string }).key === "i-hired-an-ai-to-design-my-portfolio",
-    );
+    const row = structuredClone(rowsFor("en").posts?.[0]) as {
+      post_translations: { published_at: string | null }[];
+    };
+    expect(mapPost(row, "en", NOW)).not.toBeNull();
+    for (const t of row.post_translations) t.published_at = null;
+    expect(mapPost(row, "en", NOW)).toBeNull();
+    for (const t of row.post_translations)
+      t.published_at = "2027-01-01T00:00:00+00:00";
     expect(mapPost(row, "en", NOW)).toBeNull();
   });
 

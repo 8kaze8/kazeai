@@ -40,6 +40,8 @@ export interface TerminalData {
   shows: Block<"terminal.shows">;
   hackkaze: Block<"terminal.hackkaze">;
   love: Block<"love">;
+  /** `fusrodah` (P-DEC-11): its palette line and its last word. */
+  shout: Block<"roof.wall">["terminal"];
   /** Mordor quips by threshold (`walk`). */
   quips: Array<[number, string]>;
   links: TerminalLink[];
@@ -58,6 +60,7 @@ export function isTerminalData(v: unknown): v is TerminalData {
     Array.isArray(o.quests) &&
     Array.isArray(o.links) &&
     Array.isArray(o.posts) &&
-    typeof o.love === "object"
+    typeof o.love === "object" &&
+    typeof o.shout === "object"
   );
 }

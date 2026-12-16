@@ -61,6 +61,7 @@ export async function loadShell(locale: Locale) {
     loot,
     chrome,
     roof,
+    wall,
     status,
     world,
     alba,
@@ -87,6 +88,7 @@ export async function loadShell(locale: Locale) {
     getLoot(locale),
     getBlock(locale, "os.chrome"),
     getBlock(locale, "roof.sign"),
+    getBlock(locale, "roof.wall"),
     getBlock(locale, "status.lines"),
     getBlock(locale, "world.levels"),
     getBlock(locale, "alba.lines"),
@@ -111,6 +113,7 @@ export async function loadShell(locale: Locale) {
   const copy: ShellCopy = {
     chrome,
     roof,
+    wall,
     status,
     world,
     alba,

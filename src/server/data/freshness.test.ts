@@ -46,7 +46,11 @@ describe("seedFreshness", () => {
     };
     const f = seedFreshness(b, "en", NOW);
     expect(f.quest[first.key]).toBeUndefined();
-    // The seed's article is not published yet.
-    expect(f.post["i-hired-an-ai-to-design-my-portfolio"]).toBeUndefined();
+    // a post published in both languages has a date; an unpublished one not
+    const [post] = b.posts;
+    if (!post) throw new Error("seed has no posts");
+    expect(f.post[post.key]).toBeTruthy();
+    post.translations.en = { ...post.translations.en!, publishedAt: null };
+    expect(seedFreshness(b, "en", NOW).post[post.key]).toBeUndefined();
   });
 });

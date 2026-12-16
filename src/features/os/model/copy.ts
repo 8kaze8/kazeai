@@ -33,6 +33,8 @@ export interface ShellUiCopy {
 export interface ShellCopy {
   chrome: Block<"os.chrome">;
   roof: Block<"roof.sign">;
+  /** The Word Wall on the Roof (P-DEC-11). */
+  wall: Block<"roof.wall">;
   status: Block<"status.lines">;
   world: Block<"world.levels">;
   alba: Block<"alba.lines">;

@@ -1,6 +1,7 @@
 /**
  * The game store (architecture §3): loot, world level and its bookkeeping,
- * secrets, the sealed door, Alba's coat, meals and the D20 pity counter.
+ * secrets, the sealed door, Alba's coat, meals, the D20 pity counter and
+ * the Word Wall's learned words (P-DEC-11).
  *
  * Persisted to localStorage under `kazeos:game` (version 1, P-DEC-03) with
  * `skipHydration: true`: the server and the first client render both use the
@@ -25,7 +26,12 @@ export interface GameData {
   coat: "tabby" | "black";
   fed: number;
   rollsSinceCrit: number;
+  /** Word Wall: how many of its three words Alba knows (0…3). */
+  words: number;
 }
+
+/** The Word Wall's words (FUS, RO, DAH). */
+export const WORD_COUNT = 3;
 
 export const GAME_DEFAULTS: GameData = {
   loot: [],
@@ -37,6 +43,7 @@ export const GAME_DEFAULTS: GameData = {
   coat: "tabby",
   fed: 0,
   rollsSinceCrit: 0,
+  words: 0,
 };
 
 /*
@@ -67,6 +74,8 @@ export function sanitizeGame(raw: unknown): GameData {
     coat: r.coat === "black" || r.coat === "tabby" ? r.coat : "tabby",
     fed: count(r.fed, Number.MAX_SAFE_INTEGER, 0),
     rollsSinceCrit: count(r.rollsSinceCrit, Number.MAX_SAFE_INTEGER, 0),
+    // added after v1 shipped: older saves simply have none yet
+    words: count(r.words, WORD_COUNT, 0),
   };
 }
 
@@ -87,6 +96,10 @@ export interface GameActions {
   eat(): number;
   /** Rolls a D20 with the pity rule; `forced` bypasses it (loaded die). */
   rollD20(forced?: number, rnd?: () => number): number;
+  /** Word Wall: learns the next word; returns how many are known now. */
+  learnWord(): number;
+  /** All three words at once (`fusrodah` in the terminal). */
+  learnAll(): void;
   /** "Reset progress": back to defaults (and storage). */
   reset(): void;
 }
@@ -171,6 +184,14 @@ export const useGame = create<GameState>()(
         if (r.dry !== get().rollsSinceCrit) set({ rollsSinceCrit: r.dry });
         return r.n;
       },
+      learnWord() {
+        const n = Math.min(WORD_COUNT, get().words + 1);
+        if (n !== get().words) set({ words: n });
+        return n;
+      },
+      learnAll() {
+        if (get().words !== WORD_COUNT) set({ words: WORD_COUNT });
+      },
       reset() {
         set({ ...GAME_DEFAULTS });
       },
@@ -193,6 +214,7 @@ export const useGame = create<GameState>()(
         coat: s.coat,
         fed: s.fed,
         rollsSinceCrit: s.rollsSinceCrit,
+        words: s.words,
       }),
       // v1 is the first version: anything else is sanitized to v1.
       migrate: (persisted) => sanitizeGame(persisted),

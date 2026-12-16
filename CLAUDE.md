@@ -70,6 +70,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **Çalışma kopyası:** `~/Projeler/kazeai-v2` (Desktop iCloud'a eşitleniyor; repo/worktree/node_modules oraya KONMAZ — `tasks/lessons.md`).
 **Dal:** `v2` (main = eski v1). Diller: EN (varsayılan) + TR, ikisi de önekli (`/en`, `/tr`).
 
+## Skill'ler ve hook'lar (her oturumda önce bunlar)
+
+`.claude/skills/` altındaki proje skill'leri işi nasıl yaptığımızın sözleşmesi; ilgili işe başlamadan yükle:
+
+| Skill | Ne zaman |
+|---|---|
+| `kazeai-blog` | Blog yazısı yazma/düzenleme/yayın (EN+TR, facts.md, AI-slop listesi, `:cmd`/`:::chart`/`:alba`) |
+| `kazeai-quest` | Görev ekleme/değiştirme, demo yazma (tam kontrol listesi, Zindan satır hesabı, ikon, loot, testler) |
+| `kazeai-content` | Metin/sayı/çeviri/seed katmanları, migration, canlı DB (sıra: migrate → seed → push) |
+| `kazeai-design` | Görsel dil, animasyon, Alba, erişilebilirlik, mobil, performans, ses tonu |
+| `kazeai-ship` | "Bitti" tanımı, kontroller, preview/prod deploy, SEO kontrolleri, IndexNow |
+
+Kaze hakkındaki tek doğru kaynak: `.claude/skills/kazeai-blog/facts.md` (yeni rakam gelince güncelle, başka yerden rakam ekleme).
+
+Hook'lar (`.claude/settings.json` → `.claude/hooks/`): oturum başı yönlendirme; iCloud'daki eski repoya, `.env`'e, üretilmiş seed JSON'una, commit'lenmiş migration'a ve `verify.ts`'e yazmayı engeller; sır basmayı engeller; `main`'e/force push'a onay ister; seed/migration değiştiyse canlı DB seed'lenmeden push'u durdurur (`KAZE_LIVE_SEEDED=1` ile geçilir); her düzenlemeden sonra prettier, dosya boyutu sınırları, blog-lint (front matter, limitler, etiketler, directive'ler, AI-slop, "sen", linkler) ve quest-check (demo anahtarı, şema, registry, migration, ikon, Zindan satırları, loot sırası).
+
 ## Kaynak dokümanlar (önce bunları oku)
 
 - `docs/v2/architecture.md` — mimari sözleşme (her değişiklik buna uyar)

@@ -6,6 +6,8 @@
 import { BLOCK_KEYS } from "@/content/blocks";
 import { seedBundleSchema, type SeedBundle } from "@/content/seed";
 import { withAddedLoot, withAddedQuests } from "./added/merge";
+import { withAddedPosts } from "./added/posts";
+import { ADDED_BLOCKS } from "./added/shout";
 import { applyEdits, EN_EDITS } from "./edits";
 import { applyRewrites } from "./rewrites";
 import { buildEnglish } from "./en";
@@ -68,18 +70,23 @@ export function buildSeed(): {
     loot: withAddedLoot(mergeRows("loot", en.loot, tr.loot)),
     timeline: mergeRows("timeline", en.timeline, tr.timeline),
     skills: mergeRows("skills", en.skills, tr.skills),
-    posts: withSeo("posts", mergeRows("posts", en.posts, tr.posts), POST_SEO),
-    blocks: Object.fromEntries(
-      Object.entries(en.blocks).map(([k, v]) => [
-        k,
-        {
-          ...v,
-          ...(k in tr.blocks
-            ? { tr: tr.blocks[k as keyof typeof tr.blocks] }
-            : {}),
-        },
-      ]),
+    posts: withAddedPosts(
+      withSeo("posts", mergeRows("posts", en.posts, tr.posts), POST_SEO),
     ),
+    blocks: {
+      ...Object.fromEntries(
+        Object.entries(en.blocks).map(([k, v]) => [
+          k,
+          {
+            ...v,
+            ...(k in tr.blocks
+              ? { tr: tr.blocks[k as keyof typeof tr.blocks] }
+              : {}),
+          },
+        ]),
+      ),
+      ...ADDED_BLOCKS,
+    },
   };
   return { bundle: seedBundleSchema.parse(merged), mismatches };
 }

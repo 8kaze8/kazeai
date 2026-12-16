@@ -175,6 +175,14 @@ export function Moon({ active = true, copy = PROTOTYPE_DICE_COPY }: MoonProps) {
   // the terminal's `rm -rf` and hackkaze's unplugged router (P-HEAD-10)
   useBusEvent("router", shake);
   useBusEvent("rmrf", shake);
+  // P-DEC-11: Alba's shout makes the moon wobble (not under reduced motion)
+  useBusEvent("shout", () => {
+    const c = hostRef.current;
+    if (!c || reducedMotion.get()) return;
+    c.classList.remove("wobble");
+    void c.offsetWidth;
+    c.classList.add("wobble");
+  });
 
   return (
     <>

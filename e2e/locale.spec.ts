@@ -17,13 +17,21 @@ test("switching language keeps the page (static route)", async ({ page }) => {
 });
 
 test("switching language follows per-language slugs", async ({ page }) => {
-  await page.goto("/en/research/talking-to-basil");
+  await page.goto("/en/research/ai-coding-agent-guardrails-hooks-code-review");
   await ready(page);
   const tr = page.locator('.topbar .lang a[hreflang="tr"]');
-  await expect(tr).toHaveAttribute("href", "/tr/research/basil-ile-konusmak");
+  await expect(tr).toHaveAttribute(
+    "href",
+    "/tr/research/claude-code-hook-yapay-zeka-kod-inceleme",
+  );
   await tr.click();
-  await expect(page).toHaveURL(/\/tr\/research\/basil-ile-konusmak$/);
+  await expect(page).toHaveURL(
+    /\/tr\/research\/claude-code-hook-yapay-zeka-kod-inceleme$/,
+  );
   await expect(page.locator("html")).toHaveAttribute("lang", "tr");
   const en = page.locator('.topbar .lang a[hreflang="en"]');
-  await expect(en).toHaveAttribute("href", "/en/research/talking-to-basil");
+  await expect(en).toHaveAttribute(
+    "href",
+    "/en/research/ai-coding-agent-guardrails-hooks-code-review",
+  );
 });

@@ -12,7 +12,8 @@ const PAGES = [
   "/tr/archives",
   "/en/inventory",
   "/tr/quests/creative-factory",
-  "/en/research/hydro-lab-v2",
+  "/en/research/ai-coding-agent-guardrails-hooks-code-review",
+  "/tr/research/claude-code-hook-yapay-zeka-kod-inceleme",
   "/tr/nope",
 ];
 

@@ -31,7 +31,7 @@ export type LootKind = z.infer<typeof lootKindSchema>;
 /**
  * What grants an item: `quest` = opening `questKey`; `friend` = opening the
  * Sealed Door; the rest are game events (feeding, Ad Forge, nat 20, nat 1,
- * rude terminal, hackkaze, love, reading a whole post).
+ * rude terminal, hackkaze, love, reading a whole post, Alba's first shout).
  */
 export const LOOT_TRIGGERS = [
   "quest",
@@ -44,6 +44,7 @@ export const LOOT_TRIGGERS = [
   "rootbadge",
   "love",
   "scholar",
+  "shout",
 ] as const;
 export const lootTriggerSchema = z.enum(LOOT_TRIGGERS);
 export type LootTrigger = z.infer<typeof lootTriggerSchema>;

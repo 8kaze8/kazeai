@@ -598,5 +598,29 @@
         "publishedAt": "2026-12-15T00:00:00Z"
       }
     }
+  },
+  {
+    "key": "c9",
+    "status": "published",
+    "sortOrder": 25,
+    "kind": "curio",
+    "tier": "legendary",
+    "trigger": "shout",
+    "questKey": null,
+    "icon": "shout",
+    "translations": {
+      "en": {
+        "name": "Thu'um of the Tabby",
+        "value": "Alba's shout. Unrelenting.",
+        "how": "Learn the three words on the roof",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Tekirin Thu'um'u",
+        "value": "Alba'nın bağırışı. Durdurulamaz.",
+        "how": "Çatıdaki üç kelimeyi öğren",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
   }
 ]

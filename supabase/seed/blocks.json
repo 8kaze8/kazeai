@@ -1990,5 +1990,43 @@
       },
       "coat": "Alba'yı göster"
     }
+  },
+  "roof.wall": {
+    "en": {
+      "hint": "Something is carved here. Alba seems interested.",
+      "read": "Read the wall",
+      "next": "Read the next word",
+      "again": "Shout again",
+      "words": [
+        { "word": "FUS", "meaning": "Force" },
+        { "word": "RO", "meaning": "Balance" },
+        { "word": "DAH", "meaning": "Push" }
+      ],
+      "learned": "{word}: {meaning}",
+      "shout": "FUS RO DAH!",
+      "cooldown": "Alba needs a moment. Shouting is hard work.",
+      "terminal": {
+        "description": "Shout the screen clean",
+        "done": "FUS RO DAH! The terminal is clean."
+      }
+    },
+    "tr": {
+      "hint": "Buraya bir şey kazınmış. Alba'nın ilgisini çekiyor.",
+      "read": "Duvarı oku",
+      "next": "Sıradaki kelimeyi oku",
+      "again": "Yine bağır",
+      "words": [
+        { "word": "FUS", "meaning": "Güç" },
+        { "word": "RO", "meaning": "Denge" },
+        { "word": "DAH", "meaning": "İtiş" }
+      ],
+      "learned": "{word}: {meaning}",
+      "shout": "FUS RO DAH!",
+      "cooldown": "Alba'nın biraz soluklanması lazım. Bağırmak zor iş.",
+      "terminal": {
+        "description": "Ekranı bağırarak temizle",
+        "done": "FUS RO DAH! Terminal tertemiz."
+      }
+    }
   }
 }

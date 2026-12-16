@@ -196,6 +196,7 @@ describe(
         document.body.append(c);
         const sky = createSky(c, { level: 1, moon: false });
         sky.setLevel(3);
+        sky.push(100, 100, 1);
         return {
           destroy() {
             sky.destroy();
@@ -203,6 +204,53 @@ describe(
           },
         };
       });
+    });
+
+    it("shout: choreography, wave and the wall's idle life (P-DEC-11)", async () => {
+      const { createAlbaStage } = await import("@/features/alba/engine/stage");
+      const { performShout } = await import("@/features/shout/engine/shout");
+      const { createWallLife } = await import("@/features/shout/engine/life");
+      const { bus } = await import("@/features/os/model/bus");
+      await cycle(
+        "shout",
+        () => {
+          const host = document.createElement("div");
+          document.body.append(host);
+          const stage = createAlbaStage(host, { bus, unit: () => 2 });
+          const life = createWallLife({
+            stage: () => stage,
+            wallX: () => stage.cat.x,
+            busy: () => false,
+            every: 50,
+            chance: 1,
+          });
+          life.charge(0.66, 10);
+          const shout = performShout({
+            bus,
+            source: "wall",
+            host,
+            stage,
+            spot: { x: stage.cat.x, dir: 1 },
+            origin: { x: 300, y: 400 },
+            text: "FUS RO DAH!",
+            still: false,
+            onShout: () => {},
+          });
+          return {
+            destroy() {
+              shout.destroy();
+              life.destroy();
+              stage.destroy();
+              host.remove();
+            },
+          };
+        },
+        () => {
+          // through the breath: the bubble and the wave are on screen
+          frames(45);
+          vi.advanceTimersByTime(60);
+        },
+      );
     });
 
     it("die (destroyed mid-roll)", async () => {
@@ -291,6 +339,7 @@ describe(
         shows: seed["terminal.shows"].en,
         hackkaze: seed["terminal.hackkaze"].en,
         love: seed.love.en,
+        shout: seed["roof.wall"].en.terminal,
         quips: [] as Array<[number, string]>,
         links: [],
         quests: [{ id: "forge", name: "Forge", num: "13", href: "/q" }],
@@ -325,6 +374,7 @@ describe(
             wake: () => {},
             calm: () => {},
             setToy: () => {},
+            shout: () => {},
             wideHost: () => document.body,
           });
           return {

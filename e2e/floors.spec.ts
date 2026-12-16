@@ -101,7 +101,7 @@ test("deep links land where the content lives", async ({ page }) => {
   await ready(page);
   expect(await scene(page)).toBe("2");
   await expect(page.locator(".frame")).toBeVisible();
-  await page.goto("/tr/research/hydro-lab-v2");
+  await page.goto("/tr/research/claude-code-hook-yapay-zeka-kod-inceleme");
   expect(await scene(page)).toBe("3");
   await page.goto("/en/cv");
   expect(await scene(page)).toBe("1");

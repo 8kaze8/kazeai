@@ -103,8 +103,12 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
   const cmds = commandList(data.posts.length > 0);
   const known = knownWords(cmds);
   const seen = () => visibleCommands(cmds, deps.found);
-  const describe = (c: CommandDef) => help.commands[c.name]?.description ?? "";
-  const argHint = (c: CommandDef) => help.commands[c.name]?.arg ?? "";
+  const helpOf = (c: CommandDef): { description: string; arg?: string } =>
+    (c.name === "fusrodah"
+      ? { description: data.shout.description }
+      : help.commands[c.name]) ?? { description: "" };
+  const describe = (c: CommandDef) => helpOf(c).description;
+  const argHint = (c: CommandDef) => helpOf(c).arg ?? "";
 
   /* ── the DOM ── */
   const log = h("div", {
@@ -661,6 +665,7 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
     deps,
     root: host,
     view,
+    log,
     out,
     art,
     link,
@@ -874,6 +879,12 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
         await wait(350);
         deps.open("friend");
       } else out(T.speak.what);
+    } else if (a === "fusrodah") {
+      // the Roof shouts at the same time as the log is blasted
+      deps.shout();
+      const { blastLog } = await import("./fusrodah");
+      await blastLog(ctx);
+      out(data.shout.done, "hot");
     } else if (a === "alba") out(T.alba, "hot");
     else out(tpl(T.notFound, { cmd: a0, help: cmdBtn("help", "help") }), "bad");
   };

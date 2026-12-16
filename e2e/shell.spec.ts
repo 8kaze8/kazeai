@@ -138,7 +138,7 @@ test("printing the CV shows only the CV (P-VIEW-09)", async ({ page }) => {
 test("a deep link into the Lab skips the boot walk (P-BOOT-06)", async ({
   page,
 }) => {
-  await page.goto("/en/research/talking-to-basil");
+  await page.goto("/en/research/ai-coding-agent-guardrails-hooks-code-review");
   await expect(page.locator(".md-boot")).toHaveCount(0);
   await page.goto("/en/about");
   await expect(page.locator(".md-boot")).toHaveCount(1);

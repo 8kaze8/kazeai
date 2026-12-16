@@ -14,6 +14,7 @@ import {
   osChromeSchema,
   questsShellSchema,
   roofSignSchema,
+  roofWallSchema,
   statusLinesSchema,
   worldLevelsSchema,
 } from "./shell";
@@ -44,6 +45,7 @@ import {
 export const blockSchemas = {
   "os.chrome": osChromeSchema,
   "roof.sign": roofSignSchema,
+  "roof.wall": roofWallSchema,
   "status.lines": statusLinesSchema,
   "world.levels": worldLevelsSchema,
   "quests.shell": questsShellSchema,

@@ -40,6 +40,11 @@ export interface TerminalDeps {
   wake(): void;
   calm(): void;
   setToy(m: ToyMode): void;
+  /**
+   * `fusrodah` (P-DEC-11): Alba knows the words now, the curio is hers,
+   * and she shouts on the Roof if it is in view.
+   */
+  shout(): void;
   /** The toy's name in the page's language, lower case (A-03). */
   toyName(m: ToyMode): string;
   /** Where full-screen shows go (the desktop root). */
@@ -53,6 +58,8 @@ export interface TermCtx {
   root: HTMLElement;
   /** The log's view (shows cover it). */
   view: HTMLElement;
+  /** The log itself (`fusrodah` blasts it clean). */
+  log: HTMLElement;
   out(kids: Child | Child[], cls?: string): HTMLParagraphElement;
   art(text: string, cls?: string): HTMLParagraphElement;
   /** `<button data-open>` (opens a view). */

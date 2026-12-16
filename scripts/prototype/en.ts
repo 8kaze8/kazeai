@@ -10,9 +10,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import type { Block, BlockKey } from "@/content/blocks";
+import type { Block } from "@/content/blocks";
 import type { Fact } from "@/content/common";
 import type { SeedBundle } from "@/content/seed";
+import type { PrototypeBlockKey } from "./added/shout";
 import { literal, normalise, PROTO, ROOT, source, type Kos } from "./sandbox";
 
 /** Everything published by the seed carries this timestamp. */
@@ -90,7 +91,7 @@ export const BLOG_FILE = path.join(
   "docs/v2/blog/i-hired-an-ai-to-design-my-portfolio.md",
 );
 
-function frontMatter(file: string) {
+export function frontMatter(file: string) {
   const text = readFileSync(file, "utf8");
   const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text);
   if (!m?.[1] || m[2] === undefined)
@@ -149,7 +150,7 @@ const kebab = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-type Blocks = { [K in BlockKey]: Block<K> };
+type Blocks = { [K in PrototypeBlockKey]: Block<K> };
 
 export function buildEnglish(kos: Kos): SeedBundle {
   /* links */

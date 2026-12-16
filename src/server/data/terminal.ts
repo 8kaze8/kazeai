@@ -22,6 +22,7 @@ export async function getTerminalData(
     shows,
     hackkaze,
     love,
+    wall,
     mordor,
     lab,
     links,
@@ -38,6 +39,7 @@ export async function getTerminalData(
     getBlock(locale, "terminal.shows"),
     getBlock(locale, "terminal.hackkaze"),
     getBlock(locale, "love"),
+    getBlock(locale, "roof.wall"),
     getBlock(locale, "mordor.quips"),
     getBlock(locale, "lab.copy"),
     getLinks(locale),
@@ -55,6 +57,7 @@ export async function getTerminalData(
     shows,
     hackkaze,
     love,
+    shout: wall.terminal,
     quips: mordor.quips.map((q) => [q.at, q.text]),
     links: links.map((l) => ({ label: l.label, text: l.text, href: l.url })),
     quests: quests.map((q) => ({

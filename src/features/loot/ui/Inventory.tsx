@@ -26,7 +26,7 @@ const APP_FOR: Partial<Record<LootCard["trigger"], AppId>> = {
 };
 
 export function Inventory() {
-  const { copy, loot, resetProgress } = useShell();
+  const { copy, loot, resetProgress, go } = useShell();
   const c = copy.loot;
   const got = useGame((s) => s.loot);
   const wm = useWindowsApi();
@@ -85,6 +85,8 @@ export function Inventory() {
       const act = (el: Element) => {
         if (app) wm.openApp(app, el);
         else if (l.trigger === "fed") feedAlba();
+        // the Word Wall is on the Roof (P-DEC-11)
+        else if (l.trigger === "shout") go(0);
         else void throwDie();
       };
       action = (

@@ -35,6 +35,11 @@ export interface Sky extends Engine {
   ): void;
   /** Re-measure and repaint (also automatic on resize). */
   size(): void;
+  /**
+   * Alba's shout (P-DEC-11): the stars ahead of (x, y) (page px) are blown
+   * along `dir` and drift back. No-op under reduced motion.
+   */
+  push(x: number, y: number, dir: number): void;
 }
 
 const B = BAYER4;
@@ -70,7 +75,13 @@ interface Star {
   y: number;
   p: number;
   s: number;
+  /** Shout offset (sky px), springing back to 0. */
+  ox?: number;
+  oy?: number;
 }
+
+/** How long the stars take to drift back after a shout, ms. */
+const GUST_MS = 1800;
 
 export function createSky(
   canvas: HTMLCanvasElement,
@@ -194,12 +205,20 @@ export function createSky(
       x.putImageData(m, 0, 0);
     } else x.putImageData(cur, 0, 0);
     const k = level < 1 ? 0.3 : 1;
+    // a shout's offsets: out fast, back slowly
+    const u = gust > 0 ? 1 - gust / GUST_MS : 1;
+    const g = gust > 0 ? (u < 0.15 ? u / 0.15 : 1 - (u - 0.15) / 0.85) : 0;
     stars.forEach((s, i) => {
       if (i / stars.length > k) return;
       const v = Math.sin(t * s.s + s.p);
       if (v > -0.3) {
         x.fillStyle = v > 0.75 ? SKY_COLORS.m2 : SKY_COLORS.m1;
-        x.fillRect(s.x, s.y, 1, 1);
+        x.fillRect(
+          (s.x + (s.ox ?? 0) * g) | 0,
+          (s.y + (s.oy ?? 0) * g) | 0,
+          1,
+          1,
+        );
       }
     });
     if (level >= 5) {
@@ -262,13 +281,16 @@ export function createSky(
   };
 
   let last = 0;
+  /** ms of the current gust left (0: none). */
+  let gust = 0;
   let stop: (() => void) | null = null;
   const start = () => {
     if (stop) return;
     last = performance.now();
     stop = onFrame(
       (_dt, t) => {
-        if (t - last > 90 || fade < 1) {
+        if (gust > 0) gust = Math.max(0, gust - (t - last));
+        if (t - last > 90 || fade < 1 || gust > 0) {
           if (fade < 1) fade = Math.min(1, fade + (t - last) / 900);
           last = t;
           draw(t / 1000);
@@ -348,6 +370,25 @@ export function createSky(
       } else fade = 0;
     },
     size,
+    push(px, py, dir) {
+      if (reducedMotion.get()) return;
+      const top = canvas.getBoundingClientRect().top;
+      const sx = px / PX;
+      const sy = (py - top) / PX;
+      for (const s of stars) {
+        const dx = s.x - sx;
+        // only what is in front of her
+        if (dx * dir < -4) {
+          s.ox = s.oy = 0;
+          continue;
+        }
+        const d = Math.hypot(dx, s.y - sy) || 1;
+        const f = Math.max(0, 1 - d / (W * 0.9));
+        s.ox = dir * (6 + 26 * f);
+        s.oy = ((s.y - sy) / d) * 10 * f;
+      }
+      gust = GUST_MS;
+    },
     destroy: () => scope.destroy(),
   };
 }

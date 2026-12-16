@@ -356,24 +356,22 @@ describe("chart numbers", () => {
   });
 });
 
-describe("the seed post", () => {
-  it("renders in both languages with every directive", async () => {
+describe("the seed posts", () => {
+  it("every post renders in both languages, with its terminal buttons and chart", async () => {
     const posts = (await import("../../../supabase/seed/posts.json")).default;
-    const post = posts.find((p) => p.kind === "article");
-    for (const locale of ["en", "tr"] as const) {
-      const t = post?.translations[locale];
-      const md = t?.bodyMd ?? null;
-      expect(md, locale).toBeTypeOf("string");
-      const r = await html(md ?? "", locale);
-      const count = (re: RegExp) => r.html.match(re)?.length ?? 0;
-      expect(r.toc, locale).toHaveLength(8);
-      expect(count(/data-probe="cmd /g), locale).toBe(12);
-      expect(count(/data-probe="alba coat=black/g), locale).toBe(1);
-      expect(count(/data-probe="alba coat=tabby/g), locale).toBe(1);
-      expect(count(/data-probe="chart /g), locale).toBe(1);
-      expect(count(/<div title=/g), locale).toBe(6);
-      expect(r.html, locale).not.toMatch(/:cmd|:alba|:::/);
-      expect(r.words, locale).toBeGreaterThan(800);
-    }
-  });
+    expect(posts.length).toBeGreaterThan(0);
+    for (const post of posts)
+      for (const locale of ["en", "tr"] as const) {
+        const at = `${post.key} ${locale}`;
+        const md = post.translations[locale]?.bodyMd ?? null;
+        expect(md, at).toBeTypeOf("string");
+        const r = await html(md ?? "", locale);
+        const count = (re: RegExp) => r.html.match(re)?.length ?? 0;
+        expect(r.toc.length, at).toBeGreaterThanOrEqual(4);
+        expect(count(/data-probe="cmd /g), at).toBeGreaterThanOrEqual(2);
+        expect(count(/data-probe="chart /g), at).toBe(1);
+        expect(r.html, at).not.toMatch(/:cmd|:alba|:::/);
+        expect(r.words, at).toBeGreaterThan(800);
+      }
+  }, 60_000);
 });

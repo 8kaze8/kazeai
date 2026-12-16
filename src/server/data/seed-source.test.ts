@@ -6,7 +6,9 @@ import { createSeedSource } from "./seed-source";
 import { comparePosts, isLive } from "./source";
 
 const NOW = Date.parse("2026-12-20T12:00:00Z");
-const ARTICLE = "i-hired-an-ai-to-design-my-portfolio";
+/** A real post, turned back into a draft where a test needs one. */
+const ARTICLE = "what-is-mcp-model-context-protocol";
+const ARTICLE_TR = "mcp-nedir-model-context-protocol-rehberi";
 
 let bundle: SeedBundle;
 beforeAll(async () => {
@@ -16,6 +18,16 @@ beforeAll(async () => {
 const source = (b: SeedBundle = bundle) =>
   createSeedSource(b, { now: () => NOW });
 const clone = () => structuredClone(bundle);
+/** The bundle with ARTICLE unpublished in both languages. */
+const withDraft = () => {
+  const b = clone();
+  const article = b.posts.find((p) => p.key === ARTICLE);
+  if (!article?.translations.en || !article.translations.tr)
+    throw new Error("article");
+  article.translations.en.publishedAt = null;
+  article.translations.tr.publishedAt = null;
+  return b;
+};
 
 describe("seed source: what the prototype shows", () => {
   it("profile, in both languages", async () => {
@@ -79,9 +91,9 @@ describe("seed source: what the prototype shows", () => {
     expect(await source().quest("en", "nope")).toBeNull();
   });
 
-  it("25 loot items; results know their quest", async () => {
+  it("26 loot items; results know their quest", async () => {
     const loot = await source().loot("en");
-    expect(loot).toHaveLength(25);
+    expect(loot).toHaveLength(26);
     expect(loot.filter((l) => l.kind === "result")).toHaveLength(17);
     expect(loot.find((l) => l.key === "l4")).toMatchObject({
       questKey: "watch",
@@ -96,6 +108,16 @@ describe("seed source: what the prototype shows", () => {
     expect(loot.find((l) => l.key === "c8")).toMatchObject({
       trigger: "scholar",
       how: "Read a post, all of it",
+    });
+    // P-DEC-11: the Word Wall's shout, the last curio
+    expect(loot.at(-1)).toMatchObject({
+      key: "c9",
+      kind: "curio",
+      tier: "legendary",
+      trigger: "shout",
+      name: "Thu'um of the Tabby",
+      value: "Alba's shout. Unrelenting.",
+      how: "Learn the three words on the roof",
     });
   });
 
@@ -128,30 +150,27 @@ describe("seed source: what the prototype shows", () => {
 });
 
 describe("seed source: publishing rules (same as RLS)", () => {
-  it("the draft article is invisible; the three samples are listed", async () => {
-    const en = await source().posts("en");
-    expect(en.map((p) => p.key)).toEqual([
-      "talking-to-basil",
-      "hydro-lab-v2",
-      "desktop-environment-in-html",
-    ]);
-    expect(en.every((p) => p.kind === "sample" && p.bodyMd === null)).toBe(
-      true,
-    );
-    expect(await source().post("en", ARTICLE)).toBeNull();
-    expect(await source().alternates("post", ARTICLE)).toEqual([]);
+  it("thirteen articles in both languages; a draft is invisible", async () => {
+    for (const locale of ["en", "tr"] as const) {
+      const posts = await source().posts(locale);
+      expect(posts, locale).toHaveLength(13);
+      expect(posts.every((p) => p.kind === "article" && !!p.bodyMd)).toBe(true);
+    }
+    const s = source(withDraft());
+    expect((await s.posts("en")).map((p) => p.key)).not.toContain(ARTICLE);
+    expect(await s.post("en", ARTICLE)).toBeNull();
+    expect(await s.alternates("post", ARTICLE)).toEqual([]);
   });
 
   it("publishing English only makes it English only", async () => {
-    const b = clone();
+    const b = withDraft();
     const article = b.posts.find((p) => p.key === ARTICLE);
     if (!article?.translations.en) throw new Error("article");
     article.translations.en.publishedAt = "2026-12-18T09:00:00Z";
     const s = source(b);
-    const en = await s.posts("en");
-    expect(en[0]?.key).toBe(ARTICLE); // finished posts first
-    expect(en[0]?.readingMinutes).toBe(7);
-    expect(await s.post("tr", ARTICLE)).toBeNull();
+    const post = await s.post("en", ARTICLE);
+    expect(post?.readingMinutes).toBeGreaterThan(0);
+    expect(await s.post("tr", ARTICLE_TR)).toBeNull();
     expect(await s.alternates("post", ARTICLE)).toEqual([
       { locale: "en", slug: ARTICLE },
     ]);
@@ -162,7 +181,7 @@ describe("seed source: publishing rules (same as RLS)", () => {
   });
 
   it("future-dated translations wait for their time", async () => {
-    const b = clone();
+    const b = withDraft();
     const article = b.posts.find((p) => p.key === ARTICLE);
     if (!article?.translations.en) throw new Error("article");
     article.translations.en.publishedAt = "2027-01-01T00:00:00Z";
@@ -186,7 +205,7 @@ describe("seed source: publishing rules (same as RLS)", () => {
     expect(loot).not.toContain("l4");
     expect(loot).toContain("l5"); // the Creative Factory's
     expect(loot).not.toContain("l9");
-    expect(loot).toHaveLength(23);
+    expect(loot).toHaveLength(24);
   });
 
   it("an unpublished translation hides only that language", async () => {
@@ -231,18 +250,18 @@ describe("helpers", () => {
 
 describe("seed source: drafts preview (CONTENT_PREVIEW_DRAFTS)", () => {
   it("serves the unpublished post in both languages only when asked", async () => {
-    expect((await source().posts("en")).map((p) => p.key)).not.toContain(
+    const b = withDraft();
+    expect((await source(b).posts("en")).map((p) => p.key)).not.toContain(
       ARTICLE,
     );
-    const drafts = createSeedSource(bundle, { now: () => NOW, drafts: true });
+    const drafts = createSeedSource(b, { now: () => NOW, drafts: true });
     for (const locale of ["en", "tr"] as const) {
-      const posts = await drafts.posts(locale);
-      expect(posts[0]?.key, locale).toBe(ARTICLE);
-      expect(posts[0]?.publishedAt, locale).toBeNull();
+      const post = (await drafts.posts(locale)).find((p) => p.key === ARTICLE);
+      expect(post?.publishedAt, locale).toBeNull();
     }
     expect(await drafts.alternates("post", ARTICLE)).toEqual([
       { locale: "en", slug: ARTICLE },
-      { locale: "tr", slug: "portfolyomu-bir-yapay-zekaya-tasarlattim" },
+      { locale: "tr", slug: ARTICLE_TR },
     ]);
   });
 });

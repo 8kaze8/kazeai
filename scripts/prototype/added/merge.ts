@@ -5,12 +5,14 @@
  */
 import { PUBLISHED_AT } from "../en";
 import { ADDED_QUESTS, DUNGEON } from "./index";
+import { ADDED_CURIOS } from "./shout";
 
 type Row = { key: string } & Record<string, unknown>;
 
 const pub = { publishedAt: PUBLISHED_AT };
 
-/** Result loot first, in Dungeon order, then the door, then the curios. */
+/** Result loot first, in Dungeon order, then the door, then the curios
+ *  (the prototype's, then the added ones). */
 const LOOT_ORDER = [
   "l1",
   "l5",
@@ -66,7 +68,19 @@ export function withAddedLoot<L extends Row>(loot: L[]): L[] {
       },
     })),
   ) as unknown as L[];
-  const all = [...loot, ...added];
+  // after the prototype's curios (their sort orders are lower)
+  const curios = ADDED_CURIOS.map((c, i) => ({
+    key: c.key,
+    status: "published",
+    sortOrder: 1000 + i,
+    kind: "curio",
+    tier: c.tier,
+    trigger: c.trigger,
+    questKey: null,
+    icon: c.icon,
+    translations: { en: { ...c.en, ...pub }, tr: { ...c.tr, ...pub } },
+  })) as unknown as L[];
+  const all = [...loot, ...added, ...curios];
   const results = all.filter((l) => LOOT_ORDER.includes(l.key));
   const rest = all.filter((l) => !LOOT_ORDER.includes(l.key));
   if (results.length !== LOOT_ORDER.length)

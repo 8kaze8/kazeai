@@ -1,23 +1,19 @@
 /**
  * The Research Lab (P7): the floor's filters and wall, the reading view,
  * the post directives, the reading road → Scholar's Bookmark, the
- * contents, and the post's languages.
- *
- * The finished post is a draft until Kaze approves it, so the reading-view
- * tests need a build that serves drafts:
- *   CONTENT_PREVIEW_DRAFTS=1 npm run build
- * Against a normal build they are skipped (the Lab tests still run).
+ * contents, and the post's languages. Runs against the published posts in
+ * supabase/seed/posts.json (a normal build).
  */
 import type { Page } from "@playwright/test";
 import { expect, isMobile, ready, test } from "./helpers";
 
-const POST = "/en/research/i-hired-an-ai-to-design-my-portfolio";
-const POST_TR = "/tr/research/portfolyomu-bir-yapay-zekaya-tasarlattim";
-
-async function hasArticle(page: Page): Promise<boolean> {
-  const res = await page.request.get(POST);
-  return res.status() === 200;
-}
+/** 7 chapters, 5 min, `:cmd[open workshop]` + `:cmd[whoami]`. */
+const POST = "/en/research/ai-coding-agent-guardrails-hooks-code-review";
+const POST_TR = "/tr/research/claude-code-hook-yapay-zeka-kod-inceleme";
+/** The one with a six-row `:::chart`. */
+const CHART_POST = "/en/research/hybrid-search-rag-production-lessons";
+/** The one with `:alba[nobody is awake]{coat=tabby say="…"}`. */
+const ALBA_POST = "/en/research/durable-workflows-ai-pipelines";
 
 const pane = (page: Page) => page.locator(".fr-body .pane:has(article.read)");
 
@@ -81,9 +77,11 @@ test.describe("the Lab floor", () => {
     const expected =
       finished === 0
         ? `Tezgâhta ${total} tane var, hiçbiri bitmemiş.`
-        : finished === 1
-          ? `Tezgâhta ${total} tane var, biri bitmiş.`
-          : `Tezgâhta ${total} tane var, ${finished} tanesi bitmiş.`;
+        : finished === total
+          ? `Tezgâhta ${total} tane var, hepsi bitmiş.`
+          : finished === 1
+            ? `Tezgâhta ${total} tane var, biri bitmiş.`
+            : `Tezgâhta ${total} tane var, ${finished} tanesi bitmiş.`;
     await expect(page.locator(".f3 .found")).toHaveText(expected);
   });
 
@@ -103,14 +101,18 @@ test.describe("the Lab floor", () => {
       "aria-pressed",
       "false",
     );
-    await expect(found).toHaveText(`1 of ${total} on the bench.`);
-    await expect(page.locator(".pile li:not(.off)")).toHaveCount(1);
+    const inAgents = await page
+      .locator('.pile li[data-cat="AI Agents"]')
+      .count();
+    expect(inAgents).toBe(3);
+    await expect(found).toHaveText(`3 of ${total} on the bench.`);
+    await expect(page.locator(".pile li:not(.off)")).toHaveCount(3);
     await expect(page.locator(".pile li.off").first()).toHaveJSProperty(
       "inert",
       true,
     );
-    // a tag combines with the category: nothing left
-    const build = page.locator('.index [data-tag="#BUILD"]');
+    // a tag combines with the category: no agents post is about n8n
+    const build = page.locator('.index [data-tag="#N8N"]');
     await build.click();
     await expect(build).toHaveAttribute("aria-pressed", "true");
     await expect(found).toHaveText(`0 of ${total} on the bench.`);
@@ -122,9 +124,7 @@ test.describe("the Lab floor", () => {
     await expect(page.locator(".pile li:not(.off)")).toHaveCount(total);
     await expect(build).toHaveAttribute("aria-pressed", "false");
     // the same tag again clears it
-    const withBuild = await page
-      .locator('.pile li[data-tags~="#BUILD"]')
-      .count();
+    const withBuild = await page.locator('.pile li[data-tags~="#N8N"]').count();
     await build.click();
     await expect(page.locator(".pile li:not(.off)")).toHaveCount(withBuild);
     await build.click();
@@ -172,38 +172,36 @@ test.describe("the Lab floor", () => {
   test("a pile item opens its window", async ({ page }) => {
     await page.goto("/en/research");
     await ready(page);
-    await page.locator(".pile a", { hasText: "Hydro Lab" }).click();
-    await expect(page).toHaveURL(/\/en\/research\/hydro-lab-v2$/);
+    await page.locator(".pile a", { hasText: "Hybrid search RAG" }).click();
+    await expect(page).toHaveURL(
+      /\/en\/research\/hybrid-search-rag-production-lessons$/,
+    );
     await expect(page.locator(".fr-body .pane h1")).toHaveText(
-      "Hydro Lab v2.0: Switching to High-Pressure Aeroponics",
+      "Hybrid search RAG: what a support bot and a building-code assistant taught me",
     );
   });
 });
 
 test.describe("the reading view", () => {
-  test.beforeEach(async ({ page }) => {
-    test.skip(!(await hasArticle(page)), "needs CONTENT_PREVIEW_DRAFTS=1");
-  });
-
   test("header, contents, minutes left and one h1", async ({ page }) => {
     await page.goto(POST);
     await ready(page);
     const p = pane(page);
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(p.locator("h1")).toHaveText(
-      "I Hired an AI to Design My Portfolio. Then I Argued with It.",
+      "Guardrails for AI coding agents: nine hooks, one AI reviewer, 2,218 merged PRs",
     );
-    await expect(p.locator(".r-meta")).toContainText("15 December 2026");
-    await expect(p.locator(".r-meta")).toContainText("7 min read");
-    await expect(p.locator(".toc li button")).toHaveCount(8);
-    await expect(p.locator(".prose section[data-sec] > h2")).toHaveCount(8);
+    await expect(p.locator(".r-meta")).toContainText("16 December 2026");
+    await expect(p.locator(".r-meta")).toContainText("5 min read");
+    await expect(p.locator(".toc li button")).toHaveCount(7);
+    await expect(p.locator(".prose section[data-sec] > h2")).toHaveCount(7);
     await expect(p.locator(".toc .left").first()).toContainText("min left");
     await expect(page.locator(".rl-road [role=progressbar]")).toHaveAttribute(
       "aria-valuetext",
-      /7 min left to Mordor/,
+      /5 min left to Mordor/,
     );
     // the contents jump to a chapter and focus its heading
-    const chapter = "Third argument: I was wrong about mobile";
+    const chapter = "Nine hooks that block, and only humans unblock";
     if (isMobile(page)) {
       await p.locator(".toc-b").click();
       await expect(p.locator(".toc-b")).toHaveAttribute(
@@ -224,15 +222,17 @@ test.describe("the reading view", () => {
       );
       await expect(p.locator(".toc-b .now")).toHaveText(chapter);
     }
-    await expect(p.locator(".toc .left").first()).not.toHaveText("7 min left");
+    await expect(p.locator(".toc .left").first()).not.toHaveText("5 min left");
     await noOverflow(page);
   });
 
-  test("the bundle table switches to bars", async ({ page }) => {
-    await page.goto(POST);
+  test("a chart's table switches to bars", async ({ page }) => {
+    await page.goto(CHART_POST);
     await ready(page);
     const fig = pane(page).locator("figure.tbl");
+    await expect(fig).toHaveCount(1);
     await expect(fig.locator("table")).toBeVisible();
+    await expect(fig.locator("table tbody tr")).toHaveCount(6);
     await expect(fig.locator(".bars")).toBeHidden();
     await fig.locator("button", { hasText: "Bars" }).click();
     await expect(fig.locator("button", { hasText: "Bars" })).toHaveAttribute(
@@ -242,26 +242,30 @@ test.describe("the reading view", () => {
     await expect(fig.locator("table")).toBeHidden();
     await expect(fig.locator(".bars > div")).toHaveCount(6);
     await expect(fig.locator(".bars")).toContainText(
-      "gzip size in KB, linear scale",
+      "RRF score contribution by rank, k = 60, × 1000",
     );
     await fig.locator("button", { hasText: "Table" }).click();
     await expect(fig.locator("table")).toBeVisible();
   });
 
-  test("commands run in the terminal; sl goes to the Desk", async ({
+  test("commands run in the terminal; open goes to the quest", async ({
     page,
   }) => {
     await page.goto(POST);
     await ready(page);
     const cmds = pane(page).locator("button.cmd");
-    await expect(cmds).toHaveCount(12);
-    await expect(cmds.first()).toHaveAttribute(
-      "title",
-      "Run it in the terminal",
-    );
-    await pane(page).locator('button.cmd[data-run="sl"]').click();
+    await expect(cmds).toHaveCount(2);
+    for (const c of await cmds.all()) {
+      await expect(c).toHaveAttribute("title", "Run it in the terminal");
+    }
+    await pane(page).locator('button.cmd[data-run="open workshop"]').click();
     await expect(page.locator("#tab-terminal")).toBeVisible();
-    await expect(page.locator(".os")).toHaveAttribute("data-scene", "1");
+    await expect(page.locator(".term-log")).toContainText(
+      "open workshopOpening workshop…",
+      { timeout: 15_000 },
+    );
+    await expect(page).toHaveURL(/\/en\/quests\/artificers-workshop$/);
+    await expect(page.locator(".frame")).toBeVisible();
   });
 
   test("a command from a post really runs, with a way back", async ({
@@ -269,41 +273,42 @@ test.describe("the reading view", () => {
   }) => {
     await page.goto(POST);
     await ready(page);
-    await pane(page).locator('button.cmd[data-run="neofetch"]').click();
+    await pane(page).locator('button.cmd[data-run="whoami"]').click();
     await expect(page.locator("#tab-terminal")).toBeVisible();
     // the terminal loads, then runs what the post handed it
     const log = page.locator(".term-log");
     await expect(log).toContainText("Sent from the Research Lab.", {
       timeout: 15_000,
     });
-    await expect(log).toContainText("KazeOS 2.0"); // neofetch ran
+    await expect(log).toContainText("You: a guest with good taste."); // ran
     // and the way back is the post's own (locale-less → current locale) URL
     const back = log.locator("a, button", { hasText: "Back to the post" });
     await back.click();
     await expect(page).toHaveURL(new RegExp(`${POST}$`));
   });
 
-  test("Alba has an opinion about her coat", async ({ page }) => {
-    await page.goto(POST);
+  test("Alba answers the phrase about her", async ({ page }) => {
+    await page.goto(ALBA_POST);
     await ready(page);
-    const black = pane(page).locator('.coat[data-coat="black"]');
-    await expect(black).toHaveText('"a black cat."');
-    await expect(black).toHaveAttribute("role", "button");
+    const tabby = pane(page).locator('.coat[data-coat="tabby"]');
+    await expect(tabby).toHaveCount(1);
+    await expect(tabby).toHaveText("nobody is awake");
+    await expect(tabby).toHaveAttribute("role", "button");
     await expect(page.locator("#alba-layer")).toBeAttached(); // she is here
     const puffs = await recordPuffs(page);
     // centred: the sticky road and contents must not cover it
-    await black.evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await black.click();
+    await tabby.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await tabby.click();
     await expect
       .poll(puffs, { timeout: 8000 })
-      .toEqual(expect.arrayContaining(["who is that?", "No."]));
-    const said = await puffs();
-    expect(said.indexOf("who is that?")).toBeLessThan(said.indexOf("No."));
-    const tabby = pane(page).locator('.coat[data-coat="tabby"]');
-    await tabby.evaluate((el) => el.scrollIntoView({ block: "center" }));
+      .toContain("I am. I saw everything.");
+    // the keyboard works too
+    const before = (await puffs()).length;
     await tabby.focus();
     await page.keyboard.press("Enter");
-    await expect.poll(puffs).toContain("Correct.");
+    await expect
+      .poll(async () => (await puffs()).slice(before))
+      .toContain("I am. I saw everything.");
   });
 
   test("skipping to the end is by eagle and does not count", async ({
@@ -352,9 +357,9 @@ test.describe("the reading view", () => {
       .poll(() => page.evaluate(() => localStorage.getItem("kazeos:game")))
       .toContain('"c8"');
     if (!isMobile(page)) {
-      await expect(page.locator(".strip .tools b")).toHaveText("1/25");
+      await expect(page.locator(".strip .tools b")).toHaveText("1/26");
     }
-    await expect(p.locator(".toc li .seen")).toHaveCount(8);
+    await expect(p.locator(".toc li .seen")).toHaveCount(7);
   });
 
   test("tags filter the Lab; links, neighbours and sharing", async ({
@@ -365,9 +370,13 @@ test.describe("the reading view", () => {
     await page.goto(POST);
     await ready(page);
     const p = pane(page);
+    const prev = p.locator(".around a:not(.nx)");
+    await expect(prev).toContainText("Previous on the pile");
+    await expect(prev).toContainText("AI agents for marketing");
     const next = p.locator(".around .nx");
-    await expect(next).toContainText("Next on the pile, draft");
-    await expect(next).toContainText("Talking to Basil");
+    await expect(next).toHaveText(
+      /^Next on the pileStoryboard to video: how I build AI video ad pipelines$/,
+    );
     if (browserName === "chromium") {
       await context.grantPermissions(["clipboard-read", "clipboard-write"]);
       await p.locator(".share button", { hasText: "Copy the link" }).click();
@@ -375,12 +384,12 @@ test.describe("the reading view", () => {
         "Link copied.",
       );
       expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
-        /\/en\/research\/i-hired-an-ai-to-design-my-portfolio$/,
+        new RegExp(`${POST}$`),
       );
     }
-    await p.locator("header .rl-tags a", { hasText: "#DESIGN" }).click();
+    await p.locator("header .rl-tags a", { hasText: "#CODE" }).click();
     await expect(page).toHaveURL(/\/en\/research$/);
-    await expect(page.locator('.index [data-tag="#DESIGN"]')).toHaveAttribute(
+    await expect(page.locator('.index [data-tag="#CODE"]')).toHaveAttribute(
       "aria-pressed",
       "true",
     );
@@ -388,16 +397,7 @@ test.describe("the reading view", () => {
     await expect(page.locator(".f3 .found")).toHaveText(
       `2 of ${total} on the bench.`,
     );
-  });
-
-  test("the sample view leads to the finished one", async ({ page }) => {
-    await page.goto("/en/research/talking-to-basil");
-    await ready(page);
-    await page
-      .locator(".unbound a", { hasText: "Read a finished one" })
-      .click();
-    await expect(page).toHaveURL(new RegExp(`${POST}$`));
-    await expect(pane(page).locator("h1")).toContainText("I Hired an AI");
+    await expect(page.locator(".pile li:not(.off)")).toHaveCount(2);
   });
 
   test("both languages link to each other", async ({ page }) => {
@@ -412,14 +412,27 @@ test.describe("the reading view", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "tr");
     const p = pane(page);
     await expect(p.locator("h1")).toHaveText(
-      "Portfolyomu Bir Yapay Zekâya Tasarlattım. Sonra Onunla Tartıştım.",
+      "Claude Code nedir, nasıl güvenli kullanılır? Dokuz hook, bir AI reviewer, 2.218 PR",
     );
-    await expect(p.locator(".r-meta")).toContainText("15 Aralık 2026");
+    await expect(p.locator(".r-meta")).toContainText("16 Aralık 2026");
+    await expect(p.locator(".r-meta")).toContainText("4 dk okuma");
     await expect(p.locator(".toc .left").first()).toContainText("dk kaldı");
-    await expect(p.locator("button.cmd")).toHaveCount(12);
-    await expect(p.locator('.coat[data-coat="black"]')).toHaveText(
-      '"siyah bir kedi"',
-    );
+    await expect(p.locator(".toc li button")).toHaveCount(7);
+    await expect(p.locator("button.cmd")).toHaveCount(2);
     await noOverflow(page);
+  });
+
+  test("the Turkish Alba phrase speaks Turkish", async ({ page }) => {
+    await page.goto("/tr/research/yapay-zeka-pipeline-durable-workflow");
+    await ready(page);
+    const tabby = pane(page).locator('.coat[data-coat="tabby"]');
+    await expect(tabby).toHaveText("kimse uyanık değilken");
+    await expect(page.locator("#alba-layer")).toBeAttached();
+    const puffs = await recordPuffs(page);
+    await tabby.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await tabby.click();
+    await expect
+      .poll(puffs, { timeout: 8000 })
+      .toContain("Ben uyanığım. Her şeyi gördüm.");
   });
 });

@@ -10,7 +10,10 @@ next-env.d.ts
 .DS_Store
 backups/
 tasks/
-.claude/
+.claude/*
+!.claude/skills/
+!.claude/hooks/
+!.claude/settings.json
 .mcp.json
 * 2.*
 .vercel

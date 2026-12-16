@@ -87,6 +87,7 @@ load, a watched element's ResizeObserver hit, or an explicit `invalidate()`
 | `layout`           | `{}`                                                        | shell/WM after a transition, drag or DOM change | Alba (re-measure ledges and letters)                                             |
 | `alba:puff`        | `{ text, dx?, dy? }`                                        | anyone                                          | Alba speech puff (default offset −40, −96 cat units)                             |
 | `alba:trick`       | `{}`                                                        | eclipse dismiss, world 5, train                 | Alba backflip                                                                    |
+| `shout`            | `{ x, y, dir, source: wall\|terminal }`                     | `performShout` (Word Wall, P-DEC-11)            | sky (stars pushed), moon (wobble), shell (tower shake), world meter              |
 
 Cat event names: `wake pounce catch bonk topple pet angry land fed`, plus the
 P-DEC-01 names `mrrow hiss grab drop curious`. The world counts `wake pounce
@@ -731,3 +732,46 @@ per `demoKey`, its pure logic in `model.ts` (unit-tested). They share
    "≈ 700 $" in Turkish; the prototype formats en-US everywhere).
 4. A demo whose tab is hidden mid-run stops cleanly (busy flags reset,
    timers cancelled) instead of running on unseen.
+
+## 15. The Word Wall and `fusrodah` (P-DEC-11)
+
+`features/shout/{model,engine,ui}`; the decision is P-DEC-11 in `parity.md`.
+
+- **Model** (pure): `model/wall.ts` `pressWall(words, lastShoutAt, now)` →
+  `learn` (word 0…1) | `shout { first }` | `cooldown { leftMs }`,
+  `SHOUT_COOLDOWN_MS` (20 s), `wallName`, `chargeFor`. `model/registry.ts`:
+  the per-visit cooldown clock (`noteShout`, `lastShoutAt`) and
+  `setRoofShout` / `requestRoofShout(source)` (the wall registers it; the
+  terminal asks for it, true only when the Roof is in view and she is
+  rested). Learned words live in the game store: `words` (0…3),
+  `learnWord()`, `learnAll()`; still persist version 1 (`sanitizeGame`
+  reads older saves as 0), `reset()` clears it.
+- **Engines** (framework-free, shared scheduler, cleaned on destroy):
+  - `performShout(o) → { done, destroy }`: trot to `spot` (`cat.walkTo`,
+    260 u/s, ≤ 2.6 s), breathe (520 ms), shout (bubble, `o.onShout()`,
+    bus `shout`, `stage.blast`, `createWave`), then `groom` (licks a paw).
+    Reduced motion: a 180 ms flash, a still bubble, the event; no walk,
+    wave or shake.
+  - `createWave(host, { x, y, dir })`: one fixed canvas at 4 CSS px per
+    pixel, three dithered rings + a pressure band + speed lines in a 110°
+    cone, 1.1 s, one `ImageData` per frame.
+  - `createWallLife({ stage, wallX, busy })`: every ~11 s an idle Alba may
+    stroll to the wall and sniff it (`cat.sniff`); `charge(level)` sets
+    `cat.charge` and lets it relax after 6 s (a frame callback only while
+    she is riled up).
+- **Alba hooks** (`Cat`): `walkTo(x, speed?)`, `charge` (ears back, tail
+  puffed), `inhale`, `roar` (mouth open), `sniff`, `script` (toys and the
+  window perch ignored). `AlbaStage.blast(x, y, dir)` flings the yarn ball
+  and blows the laser dot off screen. `Sky.push(x, y, dir)` blows the stars
+  ahead of her, which drift back in 1.8 s.
+- **UI**: `<WordWall copy>` in `<Roof>` (block `roof.wall`, `ShellCopy.wall`);
+  `styles/shout.css` (`.wordwall`, `.ww-*`, `.shout-*`). `performShout`
+  is `import()`ed on the first shout.
+- **Terminal**: `fusrodah` (`commands.ts`, `hide: "shout"`; `parseCommand`
+  reads any `fus ro dah` spelling via `FUS_RO_DAH`). Its palette line and
+  final line come from `roof.wall.terminal` (`TerminalData.shout`), not from
+  `terminal.help`, whose command record is the prototype's. The lazily
+  loaded `engine/fusrodah.ts` `blastLog(ctx)` sends the visible lines off to
+  the right (bottom first, on the scheduler), then empties the log like
+  `clear`. `TerminalDeps.shout()` learns the words, asks for the Roof's
+  shout and grants c9.

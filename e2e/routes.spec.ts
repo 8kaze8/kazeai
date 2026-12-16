@@ -90,10 +90,12 @@ test.describe("server-rendered routes", () => {
     request,
   }) => {
     const html = await (
-      await request.get("/en/research/talking-to-basil")
+      await request.get(
+        "/en/research/ai-coding-agent-guardrails-hooks-code-review",
+      )
     ).text();
     expect(html).toContain(
-      'hrefLang="tr" href="https://kazeai.dev/tr/research/basil-ile-konusmak"',
+      'hrefLang="tr" href="https://kazeai.dev/tr/research/claude-code-hook-yapay-zeka-kod-inceleme"',
     );
     expect(html).toContain('<meta property="og:locale" content="en_US"');
     expect(html).toContain(

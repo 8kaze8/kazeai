@@ -63,16 +63,24 @@ describe("seed bundle", () => {
     expect(missing).toEqual([]);
   });
 
-  it("keeps the finished post a draft in both languages until Kaze approves it", async () => {
-    const post = (await loadSeedBundle()).posts.find(
-      (p) => p.key === "i-hired-an-ai-to-design-my-portfolio",
-    );
-    expect(post?.kind).toBe("article");
-    expect(post?.translations.en?.publishedAt).toBeNull();
-    expect(post?.translations.tr?.publishedAt).toBeNull();
-    expect(post?.translations.tr?.slug).toBe(
-      "portfolyomu-bir-yapay-zekaya-tasarlattim",
-    );
+  it("posts: published articles in both languages, no placeholders left", async () => {
+    const posts = (await loadSeedBundle()).posts;
+    expect(posts.length).toBeGreaterThanOrEqual(13);
+    for (const p of posts) {
+      expect(p.kind, p.key).toBe("article");
+      expect(p.status, p.key).toBe("published");
+      for (const locale of ["en", "tr"] as const) {
+        const t = p.translations[locale];
+        expect(t?.publishedAt, `${p.key} ${locale}`).toBeTruthy();
+        expect(t?.seoTitle?.length, `${p.key} ${locale}`).toBeLessThanOrEqual(
+          60,
+        );
+        expect(
+          t?.seoDescription?.length,
+          `${p.key} ${locale}`,
+        ).toBeLessThanOrEqual(160);
+      }
+    }
   });
 
   it("has no empty or whitespace-only strings", async () => {
@@ -104,12 +112,12 @@ describe("seed bundle", () => {
     expect(drift).toEqual([]);
   });
 
-  it("keeps the prototype's 18 loot keys (saved games point at them) and adds 7", async () => {
+  it("keeps the prototype's 18 loot keys (saved games point at them) and adds 8", async () => {
     const keys = (await loadSeedBundle()).loot.map((l) => l.key);
     expect([...keys].sort()).toEqual(
       [
         ...Array.from({ length: 17 }, (_, i) => `l${i + 1}`),
-        ...Array.from({ length: 8 }, (_, i) => `c${i + 1}`),
+        ...Array.from({ length: 9 }, (_, i) => `c${i + 1}`),
       ].sort(),
     );
   });

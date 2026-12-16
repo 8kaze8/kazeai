@@ -15,6 +15,9 @@ export type Floor = 0 | 1 | 2 | 3;
 /** Where a D20 was thrown from. */
 export type RollSource = "moon" | "popup" | "terminal" | "quest" | "hack";
 
+/** Who made Alba shout: the Word Wall or the terminal's `fusrodah`. */
+export type ShoutSource = "wall" | "terminal";
+
 /** Alba's toy (`KOS.setToy`). */
 export type ToyMode = "laser" | "yarn" | "nap";
 
@@ -91,6 +94,10 @@ export interface AppEvents {
   toy: { mode: ToyMode };
   /** Coat changed (`cat.recoat`). */
   coat: { coat: CoatName };
+  /** Alba shouted FUS RO DAH (P-DEC-11): the wave starts at her mouth
+   *  (page px) and travels in `dir` (±1). The sky, the moon, the toys and
+   *  the floors react; under reduced motion only the flash and the words. */
+  shout: { x: number; y: number; dir: number; source: ShoutSource };
   /** The screen shook (nat 1, rm -rf, router). */
   quake: Empty;
   /** Layout moved (window drag/open/close, floor transition end, fonts):

@@ -13,9 +13,16 @@ export const CATEGORIES: readonly CommandCategory[] = [
   "secrets",
 ];
 
+/**
+ * Commands added after the prototype; their copy lives with their feature
+ * (`fusrodah`: the `roof.wall` block), not in `terminal.help`.
+ */
+export type AddedCommand = "fusrodah";
+export type CommandName = TerminalCommand | AddedCommand;
+
 export interface CommandDef {
   cat: CommandCategory;
-  name: TerminalCommand;
+  name: CommandName;
   /** Takes an argument (the hint comes from the data). */
   ask?: boolean;
   /** The argument is optional (runs without one). */
@@ -28,7 +35,7 @@ export interface CommandDef {
 
 const C = (
   cat: CommandCategory,
-  name: TerminalCommand,
+  name: CommandName,
   o: Omit<CommandDef, "cat" | "name"> = {},
 ): CommandDef => ({ cat, name, ...o });
 
@@ -76,6 +83,8 @@ export const COMMANDS: readonly CommandDef[] = [
   C("secrets", "love", { hide: "love" }),
   C("secrets", "hackkaze", { hide: "rootbadge" }),
   C("secrets", "speak friend", { hide: "friend" }),
+  // P-DEC-11: the Word Wall's shout, unlisted until Alba has shouted once
+  C("secrets", "fusrodah", { hide: "shout" }),
 ];
 
 /** Other spellings (terminal.js `ALIAS`). */
@@ -127,6 +136,7 @@ export function knownWords(cmds: readonly CommandDef[]): Set<string> {
     "mellon",
     "alba",
     "q",
+    "fus",
   ]);
 }
 
