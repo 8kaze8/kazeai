@@ -154,6 +154,20 @@ export async function checkRls(db: SupabaseClient, { storage = true } = {}) {
     db.from("locales").select("code").eq("enabled", false),
   );
 
+  // The admin's user id is not public (column grants, 20261217000200).
+  for (const table of ALL_TABLES) {
+    await expectDenied(`${table}: updated_by is hidden`, () =>
+      db.from(table).select("updated_by").limit(1),
+    );
+  }
+  // The next scheduled moment is public (src/server/data/schedule.ts).
+  const { error: nextError } = await db.rpc("next_publish_at");
+  record(
+    !nextError,
+    "rpc next_publish_at is callable",
+    nextError?.message ?? "",
+  );
+
   // …and published content is visible (RLS is not simply closed).
   const { data: live, error: liveError } = await db
     .from("quests")
