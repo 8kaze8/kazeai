@@ -26,7 +26,7 @@ import {
  *   renderPostBody   a post's body for the reading view, cached per post;
  *   renderQuestBody  a quest's body for its window, cached per quest;
  *   renderMarkdown   any text, uncached (the admin preview).
- * Both run the same pipeline (./pipeline.ts) and return React elements.
+ * All run the same pipeline (./pipeline.ts) and return React elements.
  */
 
 export type {
