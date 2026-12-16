@@ -4,7 +4,7 @@
 
 Sources: resume (~/Downloads/Kadir-Zeyrek-Resume.pdf), the company's verified "site content" sheet of 2026-12-16 (~/Desktop/Portfolyo-Site-Icerigi-2026-12-16.html), Kaze's HR message of 2026-12-16. Update this file when Kaze sends new verified numbers; never add numbers from anywhere else.
 
-Kadir Zeyrek ("Kaze"), Creative Technologist & MarTech AI Engineer. Ankara, Türkiye, remote. Site: kazeai.dev. Motto: "Product Brain, Developer Hands."
+Kadir Zeyrek ("Kaze"), Creative Technologist & MarTech AI Engineer. Ankara, Türkiye, remote. Site: kazeai.dev. Motto: "Product Brain, Developer Hands." (TR: "Aklı Üründe, Eli Kodda." — its own Turkish line, not a translation)
 Voice sample (his LinkedIn): "I've taught agents to write ads, read dashboards and launch campaigns. Writing this About section, I did myself. Mostly."
 
 ## Now: AI Automation Developer at NativeMinds (since Dec 2025)

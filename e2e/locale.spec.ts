@@ -11,7 +11,7 @@ test("switching language keeps the page (static route)", async ({ page }) => {
   await expect(page).toHaveURL(/\/tr\/about$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "tr");
   await expect(page.locator("#pane-about h1")).toHaveText(
-    "Product Brain, Developer Hands.",
+    "Aklı Üründe, Eli Kodda.",
   );
   await expect(page.locator(".topbar")).toContainText("Hakkımda");
 });

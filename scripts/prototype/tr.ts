@@ -5,7 +5,8 @@
  * Kept in English on purpose: quest names (game vocabulary), "loot", Alba,
  * product and company names, job titles, terminal commands and code,
  * metrics' units where the dev world says them in English (pipeline, agent,
- * workflow, server), and the motto (it is the brand).
+ * workflow, server). The motto is
+ * Turkish in its own words ("Aklı Üründe, Eli Kodda."), not translated.
  */
 import type { Block } from "@/content/blocks";
 import type { DemoContent, DemoKey } from "@/content/demo";
@@ -47,8 +48,8 @@ export const tr: {
     name: "Kadir Zeyrek (Kaze)",
     shortName: "Kaze",
     role: "Creative Technologist & MarTech AI Engineer",
-    motto: "Product Brain, Developer Hands.",
-    mottoLines: ["Product Brain,", "Developer", "Hands."],
+    motto: "Aklı Üründe, Eli Kodda.",
+    mottoLines: ["Aklı Üründe,", "Eli", "Kodda."],
     tagline:
       "Agentic AI, LLM agent'ları, MCP. Reklam kreatifinden kampanya lansmanına AI pipeline'ları.",
     intro:
@@ -1281,7 +1282,7 @@ export const tr: {
     },
     "view.about": {
       title: "Hakkımda",
-      heading: "Product Brain, Developer Hands.",
+      heading: "Aklı Üründe, Eli Kodda.",
       lead: "Kadir Zeyrek, kısaca Kaze. kitUP'la bilinen uygulama stüdyosu NativeMinds'ta Creative Technologist & MarTech AI Engineer'ım; kreatif fabrikasını kuruyorum.",
       quote:
         "Agent'lara reklam yazmayı, dashboard okumayı ve kampanya başlatmayı öğrettim. Bu Hakkımda yazısını ise kendim yazdım. Çoğunu.",
@@ -1599,7 +1600,7 @@ export const tr: {
       whoami: [
         "Sen: zevkli bir misafir.",
         "Ben: Kadir Zeyrek (Kaze). Creative Technologist & MarTech AI Engineer.",
-        "Product Brain, Developer Hands.",
+        "Aklı Üründe, Eli Kodda.",
       ],
       about:
         "Agent'lara reklam yazmayı, dashboard okumayı ve kampanya başlatmayı öğrettim. Bunu ise kendim yazdım. Çoğunu.",
@@ -1713,8 +1714,8 @@ export const tr: {
         },
         { label: "WM", value: "Alba (pencereleri elle taşır)" },
         { label: "Display", value: "{w}x{h}, biraz parlak" },
-        { label: "CPU", value: "Product Brain" },
-        { label: "GPU", value: "Developer Hands" },
+        { label: "CPU", value: "Aklı üründe" },
+        { label: "GPU", value: "Eli kodda" },
         { label: "Memory", value: "14 katman, 565 etiket" },
         { label: "Cat", value: "Alba" },
       ],
