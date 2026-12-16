@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
 import { routing } from "@/i18n/routing";
 import { env } from "@/lib/env";
+import { siteVerification } from "@/lib/seo/verification";
 import { fontVariables } from "@/features/os/ui/fonts";
 import { VercelInsights } from "@/features/os/ui/VercelInsights";
 
@@ -25,6 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
     title: { default: t("title"), template: `%s · ${t("siteName")}` },
     description: t("description"),
+    verification: siteVerification(env),
   };
 }
 

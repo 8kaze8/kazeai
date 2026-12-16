@@ -1,0 +1,170 @@
+/* Casper's constellation on the Roof (P-DEC-14). Between the Roof sign
+   and the roof line, left of the Word Wall (which starts at 33vw) and
+   clear of the moon; on phones, in the free sky left of the die's top
+   corner, under the sign's buttons. The
+   stars are the sky's own size and tones (4 px, --star-1/2) so they read
+   as stars among stars until looked at. */
+.casper {
+  position: absolute;
+  left: 20vw;
+  bottom: calc(var(--bot) + clamp(110px, 100vh - 660px, 240px));
+}
+.btn {
+  display: block;
+  width: min(124px, 12vw);
+  height: auto;
+  aspect-ratio: 104 / 120;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.btn:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 6px;
+}
+.sky {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lines {
+  fill: none;
+  stroke: var(--star-1);
+  stroke-width: 0.9;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+.star {
+  fill: var(--star-1);
+}
+.bright {
+  fill: var(--star-2);
+}
+.star,
+.bright {
+  opacity: 0.85;
+  transition: opacity 900ms ease;
+}
+/* a few twinkle, like the sky's; never under reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .star:nth-of-type(3n + 1) {
+    animation: twinkle 5.2s steps(2) infinite;
+  }
+  .bright:nth-of-type(2n) {
+    animation: twinkle 7.4s steps(2) 1.3s infinite;
+  }
+}
+.blue {
+  fill: var(--casper-blue);
+}
+.amber {
+  fill: var(--casper-amber);
+}
+.blue,
+.amber {
+  opacity: 0.55;
+  transition: opacity 900ms ease;
+}
+.halo {
+  opacity: 0.16;
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (hover: hover) {
+  .btn:hover .lines {
+    opacity: 0.6;
+  }
+  .btn:hover :is(.star, .bright, .blue, .amber) {
+    opacity: 1;
+    animation: none;
+  }
+}
+.btn:focus-visible .lines,
+.btn[data-on] .lines {
+  opacity: 0.6;
+}
+.btn:focus-visible :is(.star, .bright, .blue, .amber),
+.btn[data-on] :is(.star, .bright, .blue, .amber) {
+  opacity: 1;
+  animation: none;
+}
+
+/* the line: quiet, a few seconds, then it fades */
+.cap {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  width: max-content;
+  max-width: min(36ch, calc(100vw - 32px));
+  margin: 0;
+  padding: 2px 6px;
+  font-size: var(--t-sm);
+  line-height: 1.35;
+  color: var(--ink);
+  background: var(--sky-top);
+  opacity: 0;
+  transition: opacity 1200ms ease;
+  pointer-events: none;
+}
+.cap:empty {
+  visibility: hidden;
+}
+.cap[data-phase="on"] {
+  opacity: 1;
+  transition-duration: 700ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lines,
+  .star,
+  .bright,
+  .blue,
+  .amber,
+  .cap {
+    transition: none;
+    animation: none;
+  }
+}
+@media (max-width: 760px) {
+  /* the die's canvas top on phones (dice.css: top 100vh − bot − 17vh,
+     moved up 14vh and scaled 1.45 about its middle): the stars end 40 px
+     below it, left of the die's top corner */
+  .casper {
+    left: 12px;
+    bottom: calc(31vh + var(--bot) + min(48vw, 25vh) * 0.725 - 40px);
+  }
+  .btn {
+    width: 60px;
+  }
+  /* to the right of the stars, above the die's top corner */
+  .cap {
+    left: calc(100% + 8px);
+    bottom: auto;
+    top: 0;
+    max-width: calc(100vw - 104px);
+  }
+}
+/* short phones: the die reaches the sign's buttons, so the free sky is the
+   right edge, above the chimney (roof line + 92 px); the line wraps under
+   the stars, over the chimney, clear of the die */
+@media (max-width: 760px) and (max-height: 800px) {
+  .casper {
+    left: auto;
+    right: 10px;
+    bottom: calc(var(--bot) + 176px);
+  }
+  .cap {
+    left: auto;
+    right: 0;
+    top: calc(100% + 6px);
+    width: 13ch;
+    text-align: right;
+  }
+}

@@ -257,7 +257,7 @@ hash, 6 poses × 3 scales).
 - **Click/tap** pets on pointerdown, as in the prototype. Within 2 s of the
   previous click, the 2nd click says "Mrrow?" (emits `mrrow`). The 3rd click
   (each within 2 s of the previous one, old-site rule) starts angry mode: state
-  `hiss` for 5 s, the angry pose with the coral rim, "HISSSS! 😾" and a red
+  `hiss` for 2.5 s (`HISS_S`, Kaze: 5 s was too long; then a 2 s sit), the angry pose with the coral rim, "HISSSS! 😾" and a red
   CSS aura (`.alba-aura`, which does not pulse under RM).
 - **Pet guard.** Clicks are ignored in air/prep/eat/tobowl/held/hiss.
 - **Angry after 6 pets.** More than 6 pets with gaps under 2.5 s still trigger
@@ -750,11 +750,24 @@ per `demoKey`, its pure logic in `model.ts` (unit-tested). They share
   - `performShout(o) → { done, destroy }`: trot to `spot` (`cat.walkTo`,
     260 u/s, ≤ 2.6 s), breathe (520 ms), shout (bubble, `o.onShout()`,
     bus `shout`, `stage.blast`, `createWave`), then `groom` (licks a paw).
-    Reduced motion: a 180 ms flash, a still bubble, the event; no walk,
-    wave or shake.
+    `aim: { targets, stage }` (the Wall passes the Roof sign's heading,
+    lead and buttons, and the floor): she faces the sign (`spot.dir`), the
+    wave is aimed at its middle, `blastText` blows it away, and the shout
+    lasts until it is back. Reduced motion: a 180 ms flash, a still bubble,
+    the event; no walk, wave, shake, flying words or moon spin.
+  - `blastText(o) → { done, running, destroy }` (`o`: targets, stage,
+    origin, wave): measures once (letters of headings, words of text,
+    buttons whole), puts an aria-hidden copy in a clipped overlay inside
+    the floor (`.shout-blast`, `.shout-piece`) and hides the real ones
+    (`.shout-blown`, visibility only; focus restored). Each piece is hit
+    when the wave's front ring reaches it, flies with drag, slight gravity
+    and spin, and from ~2.1–2.5 s drifts home (`model/blast.ts`: `planBlast`,
+    `pose`, `BLAST_TIMING`; exactly home at the end). A hidden tab, a
+    resize or `destroy()` snaps everything back.
   - `createWave(host, { x, y, dir })`: one fixed canvas at 4 CSS px per
     pixel, three dithered rings + a pressure band + speed lines in a 110°
-    cone, 1.1 s, one `ImageData` per frame.
+    cone (aimed by `dir`, or `angle` when given), 1.1 s, one `ImageData`
+    per frame. `waveReach(x, y, vw, vh)` is how far it travels.
   - `createWallLife({ stage, wallX, busy })`: every ~11 s an idle Alba may
     stroll to the wall and sniff it (`cat.sniff`); `charge(level)` sets
     `cat.charge` and lets it relax after 6 s (a frame callback only while
@@ -763,7 +776,10 @@ per `demoKey`, its pure logic in `model.ts` (unit-tested). They share
   puffed), `inhale`, `roar` (mouth open), `sniff`, `script` (toys and the
   window perch ignored). `AlbaStage.blast(x, y, dir)` flings the yarn ball
   and blows the laser dot off screen. `Sky.push(x, y, dir)` blows the stars
-  ahead of her, which drift back in 1.8 s.
+  ahead of her, which drift back in 1.8 s. The moon spins (`Die.spin(o)`, `o`: dir, after): 2 whole turns in
+  1.4 s, easing out onto the idle pose; not a roll, no `roll`/`rolled`
+  event, a throw cuts it short; the canvas has `.spinning` while it runs.
+  It replaced the CSS wobble.
 - **UI**: `<WordWall copy>` in `<Roof>` (block `roof.wall`, `ShellCopy.wall`);
   `styles/shout.css` (`.wordwall`, `.ww-*`, `.shout-*`). `performShout`
   is `import()`ed on the first shout.
@@ -775,3 +791,54 @@ per `demoKey`, its pure logic in `model.ts` (unit-tested). They share
   the right (bottom first, on the scheduler), then empties the log like
   `clear`. `TerminalDeps.shout()` learns the words, asks for the Roof's
   shout and grants c9.
+
+## 16. Casper (P-DEC-14)
+
+`features/casper/{model,engine,ui}` (the Roof) and
+`features/terminal/{model,engine}/casper.ts` (the command); the decision is
+P-DEC-14 in `parity.md`. Copy: block `roof.casper` (`label`, `line`,
+`terminal.{description, listening, say, replies[3…12], rest, drawing}`),
+written in `scripts/prototype/added/casper.ts` with curio c10.
+
+- **Model** (pure): `casper/model/stars.ts`: `STARS` (14 stars in a
+  104 × 120 box: a sitting cat with tall ears; `eyeBlue` on the viewer's
+  left, `eyeAmber` on the right), `LINES`, `linesPath()`, `CAPTION_MS`
+  (4.8 s) + `CAPTION_FADE_MS`, `gazeSpot(left, right, catX, U)` (beside the
+  stars on her side, never under them). `terminal/model/casper.ts`:
+  `casperArt()` (plain ASCII, ≤ 26 columns, `(o)` blue / `(o)` amber / `v`
+  pink as coloured pieces), `LISTEN_TURNS` (6), `startListening()`,
+  `pickReply(n, last, rnd)` (never the last one), `hear(state, line, n)` →
+  `end` (empty line or `exit`) | `command` (starts with `/`) | `reply {
+reply, next }` (`next` null after the last turn).
+- **UI**: `<Constellation copy>` in `<Roof>` (`ShellCopy.casper`), an
+  inline SVG inside a real `<button>` (name `roof.casper.label`, ≥ 44 px,
+  amber focus ring) with a `role="status"` caption. CSS module
+  `casper.module.css`: stars at the sky's size and tones (`--star-1/2`),
+  lines at opacity 0 until hover / `:focus-visible` / pressed (900 ms
+  fade), two stars twinkle with `steps(2)`; the caption shows for 4.8 s and
+  fades. No JS animation and no rAF: nothing runs per frame. Reduced
+  motion (media query): no transitions, no twinkle. Placement: desktop at
+  20vw between the sign and the roof line, left of the Word Wall; phones
+  under the sign's buttons left of the die's top corner (computed from
+  `dice.css`); phones ≤ 800 px tall at the right edge above the chimney,
+  caption under the stars. A press grants trigger `casper` (c10).
+- **Engine**: `createStargaze({ stage, stars })`: every ~17 s (odds 0.35)
+  an idle Alba (sitting or grooming on the floor, no toy in play — the new
+  `cat.playing` — no script, no sniff) walks to `gazeSpot` and sits looking
+  up for `GAZE_S` (5 s). The stars' box is measured when a visit starts,
+  never per frame. Reduced motion: she stays put.
+- **Alba hooks** (`Cat`): `stargaze` (seconds left; head up, ears up, eyes
+  on `gaze`), `gaze` (page px), `playing` (getter: a toy is active). A toy,
+  a script (the shout) or getting up ends the gaze; the Word Wall's visits
+  skip while she stargazes.
+- **Terminal**: `casper` is public (`play`; alias `dearfriend`, and
+  `dear friend` via `DEAR_FRIEND` in `parseCommand`). Its palette line comes
+  from `roof.casper.terminal` (`TerminalData.casper`). The lazily loaded
+  `engine/casper.ts` `drawCasper(ctx)` prints the drawing a line every
+  130 ms (`role="img"`, labelled), then `line` and the dim `listening`
+  note; reduced motion: at once. The engine then grants c10 and starts
+  listening: typed lines (Enter only; buttons, chips, the palette and sent
+  commands always run as commands) go through `hear()`; the visitor's line
+  is echoed plain (no highlighting, no ghost, not in history), Casper's
+  reply follows after a short pause (`say`), and `rest` is printed when it
+  ends — also when the terminal closes while he listens.

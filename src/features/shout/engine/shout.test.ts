@@ -155,6 +155,51 @@ describe("the shout (P-DEC-11)", () => {
     stage.destroy();
   });
 
+  it("aimed at the sign: blows it away, and lasts until it is back", async () => {
+    const floor = document.createElement("section");
+    document.body.append(floor);
+    const btn = document.createElement("button");
+    btn.className = "btn";
+    btn.textContent = "Throw";
+    floor.append(btn);
+    btn.getBoundingClientRect = () =>
+      ({
+        left: 40,
+        top: 100,
+        width: 120,
+        height: 44,
+        right: 160,
+        bottom: 144,
+      }) as DOMRect;
+    let over = false;
+    const { heard, s } = setup({ aim: { targets: [btn], stage: floor } });
+    void s.done.then(() => (over = true));
+    run(SHOUT_TIMING.breathe + 40);
+    expect(heard).toHaveLength(1);
+    expect(floor.querySelector(".shout-blast")?.textContent).toBe("Throw");
+    expect(btn.classList.contains("shout-blown")).toBe(true);
+    // the paw-licking is over, the button is still on its way back
+    run(SHOUT_TIMING.shout + SHOUT_TIMING.settle + SHOUT_TIMING.after + 100);
+    await Promise.resolve();
+    expect(over).toBe(false);
+    run(2000);
+    expect(floor.querySelector(".shout-blast")).toBeNull();
+    expect(btn.classList.contains("shout-blown")).toBe(false);
+    await expect(s.done).resolves.toBeUndefined();
+  });
+
+  it("reduced motion: nothing is blown away", () => {
+    const floor = document.createElement("section");
+    document.body.append(floor);
+    const h = document.createElement("h2");
+    h.textContent = "The moon is a D20.";
+    floor.append(h);
+    setup({ still: true, aim: { targets: [h], stage: floor } });
+    run(400);
+    expect(floor.querySelector(".shout-blast")).toBeNull();
+    expect(h.classList.contains("shout-blown")).toBe(false);
+  });
+
   it("the wave's rings start late, grow and fade", () => {
     expect(ring(0.05, 0.1, 100)).toEqual({ r: 0, a: 0 });
     const a = ring(0.3, 0, 100);

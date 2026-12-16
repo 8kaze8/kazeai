@@ -99,6 +99,7 @@ function lint(file) {
       if (!/^-?\d+(\.\d+)?$/.test(cell)) errs.push(`chart 2nd column must be a plain number, got "${cell}"`);
     }
   }
+  if (/^\|\s*:::/m.test(body)) errs.push("a chart's closing ::: became a table row (Prettier?) — put ::: on its own line");
   const albas = [...body.matchAll(/:alba\[[^\]]*\]\{([^}]*)\}/g)];
   if (albas.length > 1) errs.push(`:alba used ${albas.length}× (max 1)`);
   for (const [, attrs] of albas) {

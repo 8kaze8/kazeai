@@ -34,7 +34,7 @@
   text-shadow: 2px 2px 0 var(--deep);
   white-space: nowrap;
 }
-/* P-DEC-01: angry mode (triple click) — a red aura for 5 s */
+/* P-DEC-01: angry mode (triple click) — a red aura for 2.5 s */
 #alba-layer canvas.alba-aura {
   filter: drop-shadow(0 0 4px var(--coral))
     drop-shadow(0 0 12px rgb(255 117 102 / 0.75));

@@ -182,16 +182,21 @@ export function Reader({
           <ol>
             {chapters.map((c) => (
               <li key={c.id}>
-                <button
-                  type="button"
+                {/* A real in-page link (works without JS and for readers
+                    that list links); the pane scrolls, not the page. */}
+                <a
+                  href={`#${c.id}`}
                   data-to={c.id}
                   className={seenSet.has(c.id) ? "seen" : undefined}
                   aria-current={current === c.id}
-                  onClick={() => goTo(c.id)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    goTo(c.id);
+                  }}
                 >
                   <PixelIcon name="paw" />
                   <span>{c.title}</span>
-                </button>
+                </a>
               </li>
             ))}
           </ol>

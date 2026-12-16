@@ -2,13 +2,13 @@
 key: meta-tiktok-ads-claude-mcp
 slug: claude-mcp-ile-meta-tiktok-reklam-yonetimi
 title: "Claude ve MCP ile Meta, TikTok reklam yönetimi: sohbetten başlatılan yayınlardan öğrendiklerimiz"
-subtitle: "Platformların resmî MCP sunucuları mı, kendi katmanın mı; agent hangi işi yapabilir ve bütçe neden insanda kalır."
+subtitle: "Meta ve TikTok artık reklam MCP sunucusu sunuyor. Biz neden ikisini de kendi MCP katmanımızdan yönetiyoruz, agent orada neyi yapabilir ve bütçe neden insanda kalır."
 date: 2026-12-16
 category: MarTech
 tags: ["#MCP", "#ADS", "#AGENTS"]
 read_time: 5 min
 seo_title: "Claude ve MCP ile Meta, TikTok reklam yönetimi"
-seo_description: "Meta reklam otomasyonu artık MCP ile Claude'dan yapılabiliyor. Sohbetten başlatılan yayınlardan onay, geri alma ve bütçe dersleri."
+seo_description: "Meta reklam otomasyonu artık MCP ile mümkün. Neden resmî sunucular yerine kendi MCP katmanımızı kullanıyoruz: onay kapıları, geri alma, tek araç seti."
 ---
 
 Meta reklam otomasyonunda 2026'nın yeni parçası MCP: Claude gibi bir AI
@@ -48,31 +48,37 @@ MCP'nin kendisi yeniyse kısa versiyonu
 [MCP nedir](/tr/research/mcp-nedir-model-context-protocol-rehberi)
 yazısında.
 
-## Resmî sunucu mu, kendi katmanın mı?
+## Neden kendi katmanımızı kurduk
 
-Resmî sunucular, Claude'u bir reklam hesabının önüne koymanın en hızlı yolu.
-Kendi pipeline'ının üstüne katman yazmak daha çok iş. Ben şöyle
-tartıyorum:
+Resmî sunucular, Claude'u tek bir reklam hesabında denemek için iyi bir yol.
+Ama her gün, iki platformda, ortak bir kreatif kütüphanesinden yayın açan bir
+ekip için kendi katmanımız, platform sunucusunun yapamadığı işleri yapıyor:
 
-| | Platformun resmî sunucusu | Kendi MCP katmanın |
-|---|---|---|
-| Kurulum | Bağlan, giriş yap | Sunucuyu yaz, barındır, güvenliğini sağla |
-| Platform | Her platform için ayrı | Meta ve TikTok aynı tool'ların arkasında |
-| Kreatif kütüphanesi | Ne yüklersen | Etiketli, önceden onaylı kütüphanen |
-| Yayın öncesi kontrol | Platformun doğrulaması | Kendi kapıların, kendi sıranla |
-| Denetim | Platform aktivite logu | Senin kontrol ettiğin kişi bazlı log |
-| Geri alma | Elle | Her yazma işleminin içinde |
+|                      | Platformun resmî sunucusu | Kendi MCP katmanın                                    |
+| -------------------- | ------------------------- | ----------------------------------------------------- |
+| Kurulum              | Bağlan, giriş yap         | Sunucuyu yaz, barındır, güvenliğini sağla             |
+| Platform             | Her platform için ayrı    | Meta ve TikTok aynı tool'ların arkasında              |
+| Kreatif kütüphanesi  | Ne yüklersen              | Etiketli, önceden onaylı kütüphanen                   |
+| Yayın öncesi kontrol | Platformun doğrulaması    | Kendi kapıların, kendi sıranla                        |
+| Denetim              | Platform aktivite logu    | Senin kontrol ettiğin kişi bazlı log                  |
+| Geri alma            | Elle                      | Her yazma işleminin içinde                            |
+| Şirket kuralları     | Platformun varsayılanları | Bizim tavanlarımız, isimlendirmemiz, kazanan koruması |
 
-Bize sağdaki sütun lazımdı, çünkü bizim yayınlarımız sıfırdan başlamıyor.
+Sağdaki her satır, katmanı tutmamızın bir sebebi. En büyüğü şu: bizim
+yayınlarımız sıfırdan başlamıyor.
 NativeMinds'ta bir yayın, bir insan onaylarken birkaç dakika sürüyor ve
 canlıya çıkmadan bir kapı zincirinden (yetki, imza, tek kullanımlık kod…)
 geçiyor. Onay kodlarıyla ve on binlerce yayınlanmış reklamla o pipeline ayrı
 bir yazının konusu:
 [insan onaylı reklam otomasyonu](/tr/research/insan-onayli-reklam-otomasyonu).
-Claude o kapıların yerine geçmiyor. Onlara açılan yeni bir ön kapı.
+Claude o kapıların yerine geçmiyor. Onlara açılan yeni bir ön kapı; ekran,
+zamanlayıcı ve sohbet aynı kapıdan, aynı kurallarla geçiyor. Platform sunucusu
+bizim onay kodlarımızı, kreatif DNA'mızı ya da korumaya söz verdiğimiz kazanan
+ad set'i bilemez. Bizim katmanımız üçünü de biliyor.
 
-Tek platform, tek marka ve kreatifleri elle yüklüyorsan resmî sunucu
-muhtemelen yeter. Oradan başla.
+Tek platform, tek marka ve kreatifleri elle yüklüyorsan resmî sunucu yine iyi
+bir ilk adım. Her gün ya da iki platformda yayın açmaya başladığında kendi
+katmanını isteyeceksin.
 
 ## UA ekibi Claude'a gerçekte ne soruyor
 
@@ -94,7 +100,7 @@ cümle yazıp bir planı onaylıyor.
 Yayın da olsa, bütçe değişikliği de olsa, kural motorumuz Sentinel için yeni
 bir kural da olsa her yazma işlemi dört adımdan geçiyor.
 
-1. Plan: Claude tool'u çağırıyor, tool ne *yapacağını* döndürüyor. Hangi
+1. Plan: Claude tool'u çağırıyor, tool ne _yapacağını_ döndürüyor. Hangi
    nesneler, eski değerler, yeni değerler.
 2. Onay: kişi okuyup onaylıyor. Onay yoksa değişiklik yok.
 3. Uygulama: sunucu değişikliği o kişinin rolüyle yapıyor ve adıyla
@@ -158,12 +164,12 @@ değil. Bu yüzden kendi kontrollerimizi de sabit bir saatle çalıştırıyoruz
 yalnızca platformun bakışına muhtaç kalmıyor:
 
 :::chart{caption="Kendi otomatik kontrollerimiz ne sıklıkla çalışıyor, dakika"}
-| Kontrol | Dakika |
-|---|---|
-| Sentinel ad set ve kampanya metriklerini okuyor | 15 |
-| Verdict motoru her kreatifi yeniden puanlıyor | 360 |
-:::
 
+| Kontrol                                         | Dakika |
+| ----------------------------------------------- | ------ |
+| Sentinel ad set ve kampanya metriklerini okuyor | 15     |
+| Verdict motoru her kreatifi yeniden puanlıyor   | 360    |
+:::
 Sohbet, etki alanını gizliyor. "Kaybedenleri durdur" kulağa küçük geliyor;
 plan kaç nesneye dokunacağını her seferinde göstermeli.
 
@@ -176,9 +182,9 @@ hesaba ulaşmış değil.
    bakardım.
 2. Paraya dokunan aksiyonları yazıya dökerdim. Hangi sunucu olursa olsun
    bunlar plan ve insan onayı ister.
-3. Birden fazla platformda çalışıyorsan ya da kendi yayın öncesi
-   kontrollerin varsa, insanlara iki ayrı agent öğretmek yerine
-   pipeline'ının üstüne ince bir MCP katmanı yazardım.
+3. Her gün ya da birden fazla platformda yayın açıyorsan, pipeline'ının
+   üstüne kendi MCP katmanını kurardım: tek araç seti, senin kapıların, senin
+   logun, senin geri alman. Bizde en çok karşılığını veren parça bu oldu.
 4. Bütçe rakamlarını insanda tutardım. Agent uygulasın, seçmesin.
 5. Her yazma işlemini bir kişinin adıyla loglardım. İlk "bunu kim yaptı?"
    sorusu sandığından erken geliyor.

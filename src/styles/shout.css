@@ -167,24 +167,6 @@
   opacity: 0.16;
   pointer-events: none;
 }
-.moon canvas.wobble {
-  animation: moon-wobble 760ms steps(10);
-}
-@keyframes moon-wobble {
-  15% {
-    rotate: -9deg;
-    translate: 1.5vw 0;
-  }
-  35% {
-    rotate: 7deg;
-  }
-  55% {
-    rotate: -4deg;
-  }
-  75% {
-    rotate: 2deg;
-  }
-}
 .tower.shout-shake {
   animation: shout-shake 420ms steps(7);
 }
@@ -205,7 +187,6 @@
 @media (prefers-reduced-motion: reduce) {
   .w-rune.on,
   .shout-bubble,
-  .moon canvas.wobble,
   .tower.shout-shake {
     animation: none;
   }
@@ -224,4 +205,24 @@
   .ww-cap {
     font-size: 13px;
   }
+}
+
+/* the sign, blown away (engine/blast.ts): an aria-hidden copy flies while
+   the real heading, text and buttons wait, hidden, in place */
+.shout-blast {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+.shout-piece {
+  position: absolute;
+  margin: 0;
+  white-space: pre;
+  transition: none;
+  pointer-events: none;
+}
+.shout-blown {
+  visibility: hidden;
 }

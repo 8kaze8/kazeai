@@ -35,6 +35,8 @@ export interface ShellCopy {
   roof: Block<"roof.sign">;
   /** The Word Wall on the Roof (P-DEC-11). */
   wall: Block<"roof.wall">;
+  /** Casper's constellation on the Roof (P-DEC-14). */
+  casper: Block<"roof.casper">;
   status: Block<"status.lines">;
   world: Block<"world.levels">;
   alba: Block<"alba.lines">;

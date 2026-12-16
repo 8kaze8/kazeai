@@ -213,7 +213,7 @@ test.describe("slash palette", () => {
       "secrets 4 more, not listed",
     ]);
     const opts = pal.locator("[role=option]");
-    await expect(opts).toHaveCount(39);
+    await expect(opts).toHaveCount(40);
     await expect(opts.first()).toHaveAttribute("aria-selected", "true");
     await expect(pal).not.toContainText("/love");
     await expect(pal).not.toContainText("/hackkaze");
@@ -353,7 +353,7 @@ test.describe("commands", () => {
       lastLine(page).locator('a[href^="https://github.com"]'),
     ).toHaveAttribute("target", "_blank");
     await run(page, "loot");
-    await expect(lastLine(page)).toHaveText("0 of 26 found. Open the bag");
+    await expect(lastLine(page)).toHaveText("0 of 27 found. Open the bag");
     await run(page, "date");
     await expect(lastLine(page)).toHaveText(
       /^\w{3} \w{3} \d{2} \d{4} \d{2}:\d{2}:\d{2}\. Somewhere between breakfasts\.$/,
@@ -570,7 +570,7 @@ test.describe("commands", () => {
     await run(page, "roll 20 20");
     await expect(lastLine(page)).toHaveText("d20 → 20. Critical success!");
     await expect(lastLine(page)).toHaveClass("hot");
-    await expect(counter(page)).toHaveText("1/26");
+    await expect(counter(page)).toHaveText("1/27");
   });
 
   test("rude commands: sudo and rm -rf / (P-TCMD-26/27, P-HEAD-10)", async ({
@@ -583,7 +583,7 @@ test.describe("commands", () => {
       "She has reviewed your request and is now sitting on it.",
     );
     // Root Access, Revoked (the toast is too quick to catch under load)
-    await expect(counter(page)).toHaveText("1/26");
+    await expect(counter(page)).toHaveText("1/27");
     await expect.poll(() => lootKeys(page)).toContain("c5");
     await run(page, "rm -rf /", { wait: false });
     await expect(page.locator(".f1 .hero.quake")).toHaveCount(1, {
@@ -749,7 +749,7 @@ test.describe("secrets", () => {
     await run(page, "speak friend");
     await expect(page.locator("#pane-friend h2")).toHaveText("Well met.");
     await expect.poll(() => lootKeys(page)).toContain("l10");
-    await expect(counter(page)).toHaveText("1/26");
+    await expect(counter(page)).toHaveText("1/27");
   });
 
   test("a door opened before the grant existed still hands it out (D-02)", async ({
@@ -761,7 +761,7 @@ test.describe("secrets", () => {
     await ready(page);
     await page.locator('[data-room="friend"] .enter').click();
     await expect(page.locator("#pane-friend h2")).toHaveText("Well met.");
-    await expect(counter(page)).toHaveText("1/26");
+    await expect(counter(page)).toHaveText("1/27");
     await expect.poll(() => lootKeys(page)).toContain("l10");
   });
 
@@ -806,7 +806,7 @@ test.describe("secrets", () => {
     const at = lines.indexOf("d20 → 12. ACCESS GRANTED");
     expect(at).toBeGreaterThan(0);
     expect(lines[at + 1]).toBe(
-      "…just kidding. You can’t hack Kaze. But you can hire him.",
+      "…just kidding. You can’t hack Kaze. But you can say hi.",
     );
     expect(lines[at + 2]).toContain("< That was my keyboard. >");
     expect(lines[at + 3]).toContain("Email:");
@@ -831,7 +831,7 @@ test.describe("secrets", () => {
       "She needed the socket for her heated blanket. Try again",
     ]);
     await expect(page.locator(".f1 .hero.quake")).toHaveCount(1);
-    await expect(counter(page)).toHaveText("0/26");
+    await expect(counter(page)).toHaveText("0/27");
     await expect.poll(() => lootKeys(page)).not.toContain("c6");
     await lastLine(page).locator("button", { hasText: "Try again" }).click();
     await expect(
@@ -1015,7 +1015,7 @@ test("Turkish: localized output, English command names", async ({ page }) => {
   await expect(page.locator(".term-log .hp").first()).toContainText("whoami");
   await run(page, "loot");
   await expect(lastLine(page)).toHaveText(
-    "26 parçadan 0 tanesi bulundu. Çantayı aç",
+    "27 parçadan 0 tanesi bulundu. Çantayı aç",
   );
   await run(page, "date");
   await expect(lastLine(page)).toContainText("İki kahvaltı arası bir yer.");

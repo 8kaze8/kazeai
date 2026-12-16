@@ -7,6 +7,7 @@ import { BLOCK_KEYS } from "@/content/blocks";
 import { seedBundleSchema, type SeedBundle } from "@/content/seed";
 import { withAddedLoot, withAddedQuests } from "./added/merge";
 import { withAddedPosts } from "./added/posts";
+import { CASPER_BLOCKS } from "./added/casper";
 import { ADDED_BLOCKS } from "./added/shout";
 import { applyEdits, EN_EDITS } from "./edits";
 import { applyRewrites } from "./rewrites";
@@ -86,6 +87,7 @@ export function buildSeed(): {
         ]),
       ),
       ...ADDED_BLOCKS,
+      ...CASPER_BLOCKS,
     },
   };
   return { bundle: seedBundleSchema.parse(merged), mismatches };

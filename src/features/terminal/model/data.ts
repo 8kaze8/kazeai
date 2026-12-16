@@ -42,6 +42,8 @@ export interface TerminalData {
   love: Block<"love">;
   /** `fusrodah` (P-DEC-11): its palette line and its last word. */
   shout: Block<"roof.wall">["terminal"];
+  /** `casper` (P-DEC-14): his line and the listening copy. */
+  casper: Block<"roof.casper">;
   /** Mordor quips by threshold (`walk`). */
   quips: Array<[number, string]>;
   links: TerminalLink[];
@@ -61,6 +63,7 @@ export function isTerminalData(v: unknown): v is TerminalData {
     Array.isArray(o.links) &&
     Array.isArray(o.posts) &&
     typeof o.love === "object" &&
-    typeof o.shout === "object"
+    typeof o.shout === "object" &&
+    typeof o.casper === "object"
   );
 }

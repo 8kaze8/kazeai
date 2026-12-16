@@ -206,10 +206,11 @@ describe(
       });
     });
 
-    it("shout: choreography, wave and the wall's idle life (P-DEC-11)", async () => {
+    it("shout: choreography, wave and the wall's idle life (P-DEC-11); Alba's stargazing (P-DEC-14)", async () => {
       const { createAlbaStage } = await import("@/features/alba/engine/stage");
       const { performShout } = await import("@/features/shout/engine/shout");
       const { createWallLife } = await import("@/features/shout/engine/life");
+      const { createStargaze } = await import("@/features/casper/engine/gaze");
       const { bus } = await import("@/features/os/model/bus");
       await cycle(
         "shout",
@@ -225,6 +226,19 @@ describe(
             chance: 1,
           });
           life.charge(0.66, 10);
+          const gaze = createStargaze({
+            stage: () => stage,
+            stars: () => ({
+              left: 100,
+              right: 200,
+              bottom: 160,
+              x: 150,
+              y: 100,
+            }),
+            wall: () => ({ left: 300, right: 400 }),
+            every: 50,
+            chance: 1,
+          });
           const shout = performShout({
             bus,
             source: "wall",
@@ -239,6 +253,7 @@ describe(
           return {
             destroy() {
               shout.destroy();
+              gaze.destroy();
               life.destroy();
               stage.destroy();
               host.remove();
@@ -265,6 +280,49 @@ describe(
           destroy() {
             die.destroy();
             c.remove();
+          },
+        };
+      });
+    });
+
+    it("die (destroyed mid-spin)", async () => {
+      const { createDie } = await import("@/features/dice/engine/die");
+      await cycle("die spin", () => {
+        const c = document.createElement("canvas");
+        c.width = c.height = 172;
+        document.body.append(c);
+        const die = createDie(c);
+        void die.spin({ dir: -1 });
+        return {
+          destroy() {
+            die.destroy();
+            c.remove();
+          },
+        };
+      });
+    });
+
+    it("shout: the sign blown away (destroyed mid-flight)", async () => {
+      const { blastText } = await import("@/features/shout/engine/blast");
+      await cycle("text blast", () => {
+        const floor = document.createElement("section");
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.textContent = "Throw";
+        b.getBoundingClientRect = () =>
+          ({ left: 40, top: 100, width: 120, height: 44 }) as DOMRect;
+        floor.append(b);
+        document.body.append(floor);
+        const blast = blastText({
+          targets: [b],
+          stage: floor,
+          origin: { x: 600, y: 500 },
+          wave: { reach: 900, ms: 1100 },
+        });
+        return {
+          destroy() {
+            blast.destroy();
+            floor.remove();
           },
         };
       });
@@ -340,6 +398,7 @@ describe(
         hackkaze: seed["terminal.hackkaze"].en,
         love: seed.love.en,
         shout: seed["roof.wall"].en.terminal,
+        casper: seed["roof.casper"].en,
         quips: [] as Array<[number, string]>,
         links: [],
         quests: [{ id: "forge", name: "Forge", num: "13", href: "/q" }],

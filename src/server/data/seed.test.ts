@@ -112,12 +112,12 @@ describe("seed bundle", () => {
     expect(drift).toEqual([]);
   });
 
-  it("keeps the prototype's 18 loot keys (saved games point at them) and adds 8", async () => {
+  it("keeps the prototype's 18 loot keys (saved games point at them) and adds 9", async () => {
     const keys = (await loadSeedBundle()).loot.map((l) => l.key);
     expect([...keys].sort()).toEqual(
       [
         ...Array.from({ length: 17 }, (_, i) => `l${i + 1}`),
-        ...Array.from({ length: 9 }, (_, i) => `c${i + 1}`),
+        ...Array.from({ length: 10 }, (_, i) => `c${i + 1}`),
       ].sort(),
     );
   });

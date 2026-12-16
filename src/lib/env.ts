@@ -4,6 +4,9 @@ import { z } from "zod";
 const optional = <T extends z.ZodType>(schema: T) =>
   z.preprocess((v) => (v === "" ? undefined : v), schema);
 
+/** A verification token: one printable word, nothing that could break out. */
+const verification = z.string().regex(/^[A-Za-z0-9_-]{1,200}$/);
+
 const hostname = z
   .string()
   .regex(/^[a-z0-9.-]+$/, "ADMIN_HOST must be a bare hostname");
@@ -29,6 +32,14 @@ const schema = z
      */
     CONTENT_PREVIEW_DRAFTS: optional(z.enum(["0", "1"]).default("0")),
     VERCEL_ENV: optional(z.string().optional()),
+    /**
+     * Search engine ownership tokens (the `content` of each engine's meta
+     * tag), printed on every public page when set. Not secrets.
+     */
+    GOOGLE_SITE_VERIFICATION: optional(verification.optional()),
+    /** Bing Webmaster Tools: `<meta name="msvalidate.01">`. */
+    BING_SITE_VERIFICATION: optional(verification.optional()),
+    YANDEX_VERIFICATION: optional(verification.optional()),
   })
   .refine(
     (e) => !(e.CONTENT_PREVIEW_DRAFTS === "1" && e.VERCEL_ENV === "production"),
@@ -59,4 +70,7 @@ export const env = schema.parse({
   CONTENT_SOURCE: process.env.CONTENT_SOURCE,
   CONTENT_PREVIEW_DRAFTS: process.env.CONTENT_PREVIEW_DRAFTS,
   VERCEL_ENV: process.env.VERCEL_ENV,
+  GOOGLE_SITE_VERIFICATION: process.env.GOOGLE_SITE_VERIFICATION,
+  BING_SITE_VERIFICATION: process.env.BING_SITE_VERIFICATION,
+  YANDEX_VERIFICATION: process.env.YANDEX_VERIFICATION,
 });

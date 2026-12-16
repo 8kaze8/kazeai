@@ -59,6 +59,7 @@ export async function generateMetadata({
     title: quest.seoTitle ?? quest.name,
     description: quest.seoDescription ?? quest.summary,
     type: "article",
+    markdownTwin: true,
   });
 }
 

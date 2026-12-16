@@ -9,8 +9,9 @@
  *   <page url>#post              BlogPosting (a finished article)
  *
  * Pure functions of content-layer data: no copy is written here. Facts
- * about Kaze come from the profile and links rows only. No FAQPage or
- * HowTo (Google no longer shows either, and the site has neither).
+ * about Kaze come from the profile and links rows, plus his employer and
+ * fields (`./identity.ts`) passed in by the caller. No FAQPage or HowTo
+ * (Google no longer shows either, and the site has neither).
  */
 import type { Link } from "@/content/link";
 import type { Post } from "@/content/post";
@@ -48,11 +49,21 @@ export function personName(profile: Pick<Profile, "name" | "shortName">) {
     : profile.name;
 }
 
+/** What the profile row does not hold (see ./identity.ts). */
+export interface PersonExtras {
+  /** `worksFor`: the organisation's name. */
+  worksFor?: string;
+  knowsAbout?: readonly string[];
+  /** Absolute URL of an existing image of the site/person. */
+  image?: string;
+}
+
 /** Kaze, from the profile row and the public links. */
 export function personNode(
   site: string,
   profile: Pick<Profile, "name" | "shortName" | "role" | "tagline">,
   links: ReadonlyArray<Pick<Link, "kind" | "url">>,
+  extras: PersonExtras = {},
 ): JsonLdNode {
   const ids = siteIds(site);
   const name = personName(profile);
@@ -71,6 +82,11 @@ export function personNode(
     .filter((l) => l.kind === "profile" && l.url.startsWith("https://"))
     .map((l) => l.url);
   if (sameAs.length) node.sameAs = sameAs;
+  if (extras.worksFor) {
+    node.worksFor = { "@type": "Organization", name: extras.worksFor };
+  }
+  if (extras.knowsAbout?.length) node.knowsAbout = [...extras.knowsAbout];
+  if (extras.image) node.image = extras.image;
   return node;
 }
 
@@ -228,6 +244,8 @@ export interface PostInput {
   description: string;
   translations: readonly Translation[];
   dateModified?: string | null;
+  /** The byline: Kaze's name and his About page in the post's language. */
+  author?: { name: string; url: string };
 }
 
 /** A finished article. Samples (drafts on the pile) are not articles. */
@@ -242,7 +260,14 @@ export function postNode(p: PostInput): JsonLdNode {
     headline: p.post.title,
     description: p.description,
     inLanguage: LOCALES[p.post.locale].bcp47,
-    author: ref(ids.person),
+    author: p.author
+      ? {
+          "@type": "Person",
+          "@id": ids.person,
+          name: p.author.name,
+          url: p.author.url,
+        }
+      : ref(ids.person),
     publisher: ref(ids.person),
     isPartOf: ref(ids.website),
     mainEntityOfPage: ref(`${url}#page`),

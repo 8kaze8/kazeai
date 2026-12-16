@@ -17,6 +17,10 @@
  *
  * Upserts are keyed on the stable `key` (and (entity, locale) for
  * translations); translations that are not in the seed are left alone.
+ * With a DB connection a row that is already identical is not written at
+ * all, so its `updated_at` keeps the date its content last changed (the
+ * sitemap's lastmod and JSON-LD dateModified) instead of the seed run's.
+ * The REST writer cannot skip them: prefer a DB connection.
  */
 import { createClient } from "@supabase/supabase-js";
 import postgres from "postgres";
@@ -290,29 +294,64 @@ export function dryRunWriter(log: (line: string) => void): Writer {
   };
 }
 
+/**
+ * One row's upsert. The update only runs when a seeded column differs
+ * (`is distinct from` also compares nulls), so the `touch_row` trigger
+ * never stamps an unchanged row with the seed run's time.
+ */
+export function upsertSql(
+  table: string,
+  cols: readonly string[],
+  conflict: readonly string[],
+  returnIds = false,
+): string {
+  const updates = cols.filter((c) => !conflict.includes(c));
+  const list = (prefix: string) =>
+    updates.map((c) => `${prefix}${ident(c)}`).join(", ");
+  return (
+    `insert into public.${ident(table)} as cur (${cols.map(ident).join(", ")}) ` +
+    `values (${cols.map((_, i) => `$${i + 1}`).join(", ")}) ` +
+    `on conflict (${conflict.map(ident).join(", ")}) do ` +
+    (updates.length
+      ? `update set ${updates.map((c) => `${ident(c)} = excluded.${ident(c)}`).join(", ")} ` +
+        `where (${list("cur.")}) is distinct from (${list("excluded.")})`
+      : "nothing") +
+    (returnIds ? " returning id, key" : "")
+  );
+}
+
+/** The id of a row the upsert left alone (an unchanged row returns none). */
+export function idSql(table: string, conflict: readonly string[]): string {
+  return (
+    `select id, key from public.${ident(table)} where ` +
+    conflict.map((c, i) => `${ident(c)} = $${i + 1}`).join(" and ")
+  );
+}
+
 function pgWriter(sql: postgres.TransactionSql): Writer {
   return {
     async upsert(table, rows, conflict, returnIds) {
       const out: Row[] = [];
       for (const row of rows) {
         const cols = Object.keys(row);
-        const updates = cols.filter((c) => !conflict.includes(c));
-        const text =
-          `insert into public.${ident(table)} (${cols.map(ident).join(", ")}) ` +
-          `values (${cols.map((_, i) => `$${i + 1}`).join(", ")}) ` +
-          `on conflict (${conflict.map(ident).join(", ")}) do ` +
-          (updates.length
-            ? `update set ${updates.map((c) => `${ident(c)} = excluded.${ident(c)}`).join(", ")}`
-            : "nothing") +
-          (returnIds ? " returning id, key" : "");
         // Parameter types come from the server (jsonb, text[], …), and
         // postgres.js serialises each value for its type.
         const values = cols.map((c) => row[c]);
         const res = await sql.unsafe(
-          text,
+          upsertSql(table, cols, conflict, returnIds),
           values as postgres.ParameterOrJSON<never>[],
         );
-        out.push(...res);
+        if (returnIds && !res.length) {
+          const keys = conflict.map((c) => row[c]);
+          out.push(
+            ...(await sql.unsafe(
+              idSql(table, conflict),
+              keys as postgres.ParameterOrJSON<never>[],
+            )),
+          );
+        } else {
+          out.push(...res);
+        }
       }
       return out;
     },

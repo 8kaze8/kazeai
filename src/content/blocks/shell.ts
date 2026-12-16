@@ -100,6 +100,33 @@ export const roofWallSchema = z.strictObject({
   terminal: z.strictObject({ description: text(80), done: text(120) }),
 });
 
+/**
+ * `roof.casper`: Casper's constellation on the Roof and the `casper`
+ * terminal command (P-DEC-14). Kaze's cat, remembered quietly: a few
+ * stars in the shape of a sitting cat, one line, and a short while in
+ * which he listens.
+ */
+export const roofCasperSchema = z.strictObject({
+  /** The constellation button's name. */
+  label: text(60),
+  /** The line shown under the stars (and printed by the terminal). */
+  line: text(60),
+  terminal: z.strictObject({
+    /** Help and palette description. */
+    description: text(80),
+    /** Printed (dim) once the drawing is done. */
+    listening: text(160),
+    /** One reply per line the visitor types. */
+    say: template("reply"),
+    /** His soft, talkative answers (never the same twice in a row). */
+    replies: z.array(text(60)).min(3).max(12),
+    /** Listening is over. */
+    rest: text(80),
+    /** The drawing's accessible name. */
+    drawing: text(80),
+  }),
+});
+
 /** `status.lines`: the Desk's status line (other lines come from events). */
 export const statusLinesSchema = z.strictObject({
   initial: text(),

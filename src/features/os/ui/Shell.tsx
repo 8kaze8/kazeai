@@ -919,60 +919,82 @@ export function Shell({
             clear={() => heroRef.current?.getBoundingClientRect() ?? null}
           />
           <LazyMoon active={floor <= 1} copy={copy.dice} />
-          <main className="tower">
-            <section
-              className="floor f0"
-              aria-label={chrome.floors.roof.section}
-              inert={floor !== 0}
+          {/* The window comes first in the document and in <main>, so on a
+              reading route the article is the page's main content and is
+              read before the rooms. Window and tower are both fixed, and
+              the window's z-index sets their stacking, so the order changes
+              nothing on screen. */}
+          <main className="os-main">
+            <WindowHost
+              frameRef={frameRef}
+              labels={{
+                tabs: chrome.window.tabsLabel,
+                close: chrome.window.close,
+                closeTab: chrome.window.closeTab,
+              }}
+              renderApp={(id) => {
+                const App = APP_PANES[id as AppId];
+                return App ? <App /> : null;
+              }}
             >
-              <Roof
-                copy={copy.roof}
-                wall={copy.wall}
-                onThrow={() => void throwDie()}
-                onProject={(el) => openApp("adforge", el)}
-              />
-            </section>
-            <section
-              className="floor f1"
-              aria-label={chrome.floors.desk.section}
-              inert={floor !== 1}
-            >
-              <Desk
-                copy={copy}
-                toy={toy}
-                onToy={setToy}
-                heroRef={heroRef}
-                line1Ref={line1Ref}
-                say={say}
-                world={
-                  <WorldMeter
-                    copy={copy.world}
-                    hints={copy.ui.world}
-                    meter={meterFn}
-                    className="w-hero"
-                  />
-                }
-              />
-            </section>
-            <section
-              className="floor f2"
-              aria-label={chrome.floors.dungeon.section}
-              inert={floor !== 2}
-            >
-              <Dungeon
-                rooms={rooms}
-                lit={lit}
-                heading={copy.dungeonHeading}
-                onDoor={(el) => openApp("friend", el)}
-              />
-            </section>
-            <section
-              className="floor f3"
-              aria-label={chrome.floors.lab.section}
-              inert={floor !== 3}
-            >
-              <div className="scroll">{lab}</div>
-            </section>
+              {children}
+            </WindowHost>
+            <div className="tower">
+              <section
+                className="floor f0"
+                aria-label={chrome.floors.roof.section}
+                inert={floor !== 0}
+              >
+                <Roof
+                  copy={copy.roof}
+                  wall={copy.wall}
+                  casper={copy.casper}
+                  onThrow={() => void throwDie()}
+                  onProject={(el) => openApp("adforge", el)}
+                />
+              </section>
+              <section
+                className="floor f1"
+                aria-label={chrome.floors.desk.section}
+                inert={floor !== 1}
+              >
+                <Desk
+                  copy={copy}
+                  toy={toy}
+                  onToy={setToy}
+                  heroRef={heroRef}
+                  line1Ref={line1Ref}
+                  say={say}
+                  world={
+                    <WorldMeter
+                      copy={copy.world}
+                      hints={copy.ui.world}
+                      meter={meterFn}
+                      className="w-hero"
+                    />
+                  }
+                />
+              </section>
+              <section
+                className="floor f2"
+                aria-label={chrome.floors.dungeon.section}
+                inert={floor !== 2}
+              >
+                <Dungeon
+                  rooms={rooms}
+                  lit={lit}
+                  heading={copy.dungeonHeading}
+                  onDoor={(el) => openApp("friend", el)}
+                />
+              </section>
+              <section
+                className="floor f3"
+                aria-label={chrome.floors.lab.section}
+                inert={floor !== 3}
+              >
+                <div className="scroll">{lab}</div>
+              </section>
+            </div>
           </main>
           <nav className="lift" aria-label={chrome.floorsLabel} data-quiet="">
             {LIFT.map((f, k) => (
@@ -1034,20 +1056,6 @@ export function Shell({
               "•": copy.alba.puffs.kibble,
             }}
           />
-          <WindowHost
-            frameRef={frameRef}
-            labels={{
-              tabs: chrome.window.tabsLabel,
-              close: chrome.window.close,
-              closeTab: chrome.window.closeTab,
-            }}
-            renderApp={(id) => {
-              const App = APP_PANES[id as AppId];
-              return App ? <App /> : null;
-            }}
-          >
-            {children}
-          </WindowHost>
           <LootToast loot={loot} copy={copy.loot} />
           <LazyDiceLayer copy={copy.dice} />
           <LazyReboot

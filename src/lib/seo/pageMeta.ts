@@ -4,12 +4,14 @@
  * the site root (which negotiates the language), and Open Graph locales.
  * Every page also gets its own OG image (`ogImagePath`, a 1200×630 PNG in
  * the page's language), a large Twitter card and a link to the feed of its
- * language. Next replaces (does not merge) `openGraph` and `twitter`
+ * language, and posts and quests link their plain-markdown twin
+ * (`./twins.ts`). Next replaces (does not merge) `openGraph` and `twitter`
  * between layout and page, so this is the only place they are set.
  */
 import type { Metadata } from "next";
 import type { Alternate } from "@/server/data";
 import { LOCALE_CODES, LOCALES, type Locale } from "@/i18n/locales";
+import { markdownPath } from "./twins";
 import { feedPath, localizedPath, OG_SIZE, ogImagePath } from "./urls";
 
 export { localizedPath };
@@ -28,6 +30,8 @@ export interface PageMetaInput {
   description: string;
   siteName: string;
   type?: "website" | "article" | "profile";
+  /** The page has a markdown twin at `<page>/index.md` (posts, quests). */
+  markdownTwin?: boolean;
 }
 
 /** The same path in every locale (static routes such as /about). */
@@ -73,6 +77,13 @@ export function pageMeta(i: PageMetaInput): Metadata {
       languages,
       types: {
         "application/rss+xml": [{ url: feedPath(i.locale), title: i.siteName }],
+        ...(i.markdownTwin
+          ? {
+              "text/markdown": [
+                { url: markdownPath(i.locale, self), title: fullTitle },
+              ],
+            }
+          : {}),
       },
     },
     openGraph: {

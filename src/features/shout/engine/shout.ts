@@ -3,11 +3,15 @@
  * Wall, draws breath, says FUS RO DAH in a speech bubble and the pixel
  * wave leaves her mouth (the `shout` bus event lets the sky, the moon and
  * the floors react; the toys are flung here). Then she sits down and licks
- * a paw as if nothing happened. Every step runs on the shared scheduler;
- * `destroy()` puts her back to normal and removes what it added.
+ * a paw as if nothing happened. With an `aim` (the Roof's sign) she
+ * faces it, the wave goes at it and blows its words away; they drift back
+ * ~2 s later (`blastText`), and the shout ends when they are home. Every
+ * step runs on the shared scheduler; `destroy()` puts her back to normal,
+ * the words in place, and removes what it added.
  *
- * Reduced motion: no walk, no breath, no wave, no shake. A brief flash,
- * the bubble (still) and the event, so the loot still arrives.
+ * Reduced motion: no walk, no breath, no wave, no shake, no flying words.
+ * A brief flash, the bubble (still) and the event, so the loot still
+ * arrives.
  */
 import { createScope, type Engine } from "@/engine/lifecycle";
 import { onFrame } from "@/engine/scheduler";
@@ -15,7 +19,8 @@ import { viewport } from "@/engine/signals";
 import { clamp, easeOutCubic } from "@/engine/math";
 import type { AlbaStage } from "@/features/alba/engine/stage";
 import type { AppBus, ShoutSource } from "@/features/os/model/bus";
-import { createWave } from "./wave";
+import { blastText, type TextBlast } from "./blast";
+import { createWave, WAVE_MS, waveReach } from "./wave";
 
 /** Phase lengths, ms. */
 export const SHOUT_TIMING = {
@@ -49,6 +54,12 @@ export interface ShoutOptions {
   spot: { x: number; dir: number } | null;
   /** Where the shout comes from when Alba is not on the page. */
   origin: { x: number; y: number };
+  /**
+   * What she shouts at (the Roof's heading, lead and buttons) and the box
+   * their flying copy goes into (the floor). The wave is aimed at their
+   * middle. Null: straight ahead, nothing is blown away.
+   */
+  aim?: { targets: readonly HTMLElement[]; stage: HTMLElement } | null;
   /** The bubble's words ("FUS RO DAH!"). */
   text: string;
   still: boolean;
@@ -59,6 +70,22 @@ export interface ShoutOptions {
 export interface Shout extends Engine {
   /** Resolves when she is done (or the shout was cut short). */
   readonly done: Promise<void>;
+}
+
+/** The middle of the elements' joint box, page px. */
+function union(els: readonly HTMLElement[]): { x: number; y: number } {
+  let l = Infinity;
+  let t = Infinity;
+  let r = -Infinity;
+  let b = -Infinity;
+  for (const e of els) {
+    const q = e.getBoundingClientRect();
+    l = Math.min(l, q.left);
+    t = Math.min(t, q.top);
+    r = Math.max(r, q.right);
+    b = Math.max(b, q.bottom);
+  }
+  return { x: (l + r) / 2, y: (t + b) / 2 };
 }
 
 export function performShout(o: ShoutOptions): Shout {
@@ -96,6 +123,8 @@ export function performShout(o: ShoutOptions): Shout {
     scope.timeout(() => e.remove(), SHOUT_TIMING.bubble);
   };
 
+  /* the words she blew away; the shout lasts until they are home */
+  let blown: TextBlast | null = null;
   const shout = () => {
     const m = mouth();
     const d = dir();
@@ -104,7 +133,21 @@ export function performShout(o: ShoutOptions): Shout {
     o.bus.emit("shout", { x: m.x, y: m.y, dir: d, source: o.source });
     if (o.still) return;
     o.stage?.blast(m.x, m.y, d);
-    scope.own(createWave(o.host, { x: m.x, y: m.y, dir: d }));
+    const aim = o.aim?.targets.length ? o.aim : null;
+    let angle: number | undefined;
+    if (aim) {
+      const r = union(aim.targets);
+      angle = Math.atan2(r.y - m.y, r.x - m.x);
+      const { w, h } = viewport.get();
+      blown = blastText({
+        targets: aim.targets,
+        stage: aim.stage,
+        origin: m,
+        wave: { reach: waveReach(m.x, m.y, w, h), ms: WAVE_MS },
+      });
+      scope.own(blown);
+    }
+    scope.own(createWave(o.host, { x: m.x, y: m.y, dir: d, angle }));
   };
 
   if (o.still) {
@@ -183,7 +226,7 @@ export function performShout(o: ShoutOptions): Shout {
           break;
         case "after":
           if (cat) cat.charge = Math.max(0, cat.charge - dt * 1.4);
-          if (t >= T.after) scope.destroy();
+          if (t >= T.after && !blown?.running) scope.destroy();
           break;
       }
     }),

@@ -34,7 +34,28 @@
     "toc": {
       "left": "{n} dk kaldı",
       "end": "Bitti"
-    }
+    },
+    "byline": "Yazan: <author>{name}</author>"
+  },
+  "twin": {
+    "author": "Yazar",
+    "published": "Yayın tarihi",
+    "updated": "Güncelleme",
+    "category": "Kategori",
+    "tags": "Etiketler",
+    "canonical": "Asıl adres"
+  },
+  "llms": {
+    "studio": "NativeMinds, bir marka portföyü olan bir uygulama stüdyosu; en bilinen uygulaması kitUP (37M+ kullanıcı). Kaze orada şirket içi Marketing OS'u kuruyor: kreatif pipeline'ları, Creative DNA, MCP sunucuları ve performans agent'ları.",
+    "site": "KazeOS onun kişisel sitesi: dört katlı bir piksel masaüstü ve Alba adında bir kedi. Quest'ler gerçek işlerden vaka çalışmaları; Research Lab yazılarını topluyor. Aşağıdaki her quest ve yazı, sayfasının sade bir markdown sürümüne bağlanıyor. Site İngilizce de var.",
+    "contact": "İletişim: {email}",
+    "pages": "Kaze hakkında",
+    "quests": "Quest'ler (vaka çalışmaları)",
+    "posts": "Research Lab (yazılar)",
+    "optional": "İsteğe bağlı",
+    "sitemap": "Site haritası",
+    "feed": "Research Lab RSS ({language})",
+    "home": "Ana sayfa ({language})"
   },
   "a11yfix": {
     "world": {
@@ -49,7 +70,7 @@
       "quests": "Gerçek işlerden sekiz görev: AI kreatif pipeline'ları, Creative DNA, MCP server'ları, performans agent'ları, LeanBot, Mimario ve dahası.",
       "archives": "Kadir Zeyrek (Kaze) kariyeri: uygulama stüdyosu NativeMinds'ta AI Automation Developer, OBK Automation'da AI PM, TradeWizz kurucu ortağı, İzmir'de konuşmalar.",
       "inventory": "Gerçek işlerden loot: 13 pipeline, 14 katman ve 565 etiket, beş MCP server, 9 sn'den 0,7 sn'ye bir dashboard. Bir raf da tuhaflık.",
-      "contact": "Kadir Zeyrek (Kaze) için e-posta, LinkedIn, GitHub ve CV. İnsanı işe al; kedi müsait değil."
+      "contact": "Kadir Zeyrek (Kaze) için e-posta, LinkedIn, GitHub ve CV. İnsanla konuş; kedi toplantıya girmiyor."
     },
     "timeline": {
       "talks": "Konuşmalar"

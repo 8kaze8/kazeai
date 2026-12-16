@@ -193,7 +193,7 @@ test.describe("the reading view", () => {
     );
     await expect(p.locator(".r-meta")).toContainText("16 December 2026");
     await expect(p.locator(".r-meta")).toContainText("5 min read");
-    await expect(p.locator(".toc li button")).toHaveCount(7);
+    await expect(p.locator(".toc li a")).toHaveCount(7);
     await expect(p.locator(".prose section[data-sec] > h2")).toHaveCount(7);
     await expect(p.locator(".toc .left").first()).toContainText("min left");
     await expect(page.locator(".rl-road [role=progressbar]")).toHaveAttribute(
@@ -210,11 +210,12 @@ test.describe("the reading view", () => {
       );
       await expect(p.locator(".toc ol")).toBeVisible();
     }
-    await p.locator(".toc li button", { hasText: chapter }).click();
+    await p.locator(".toc li a", { hasText: chapter }).click();
     await expect(page.locator(":focus")).toHaveText(chapter);
-    await expect(
-      p.locator(".toc li button", { hasText: chapter }),
-    ).toHaveAttribute("aria-current", "true");
+    await expect(p.locator(".toc li a", { hasText: chapter })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
     if (isMobile(page)) {
       await expect(p.locator(".toc-b")).toHaveAttribute(
         "aria-expanded",
@@ -357,7 +358,7 @@ test.describe("the reading view", () => {
       .poll(() => page.evaluate(() => localStorage.getItem("kazeos:game")))
       .toContain('"c8"');
     if (!isMobile(page)) {
-      await expect(page.locator(".strip .tools b")).toHaveText("1/26");
+      await expect(page.locator(".strip .tools b")).toHaveText("1/27");
     }
     await expect(p.locator(".toc li .seen")).toHaveCount(7);
   });
@@ -417,7 +418,7 @@ test.describe("the reading view", () => {
     await expect(p.locator(".r-meta")).toContainText("16 Aralık 2026");
     await expect(p.locator(".r-meta")).toContainText("4 dk okuma");
     await expect(p.locator(".toc .left").first()).toContainText("dk kaldı");
-    await expect(p.locator(".toc li button")).toHaveCount(7);
+    await expect(p.locator(".toc li a")).toHaveCount(7);
     await expect(p.locator("button.cmd")).toHaveCount(2);
     await noOverflow(page);
   });

@@ -7,7 +7,7 @@ date: 2026-12-16
 category: MarTech
 tags: ["#ADS", "#CREATIVE", "#AI"]
 read_time: 4 min
-seo_title: "Reklam Kreatif Analizi: 565 Etiketlik Creative DNA"
+seo_title: "Reklam kreatif analizi: 565 etiketlik Creative DNA"
 seo_description: "On binlerce etiketli reklamdan reklam kreatifi analizi: 565 etiketlik taksonomi, Gemini ile gece AI etiketleme, kazanan kombinasyonlar ve uyarıları."
 ---
 

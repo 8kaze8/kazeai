@@ -48,7 +48,17 @@ export interface WaveOptions {
   y: number;
   /** Travel direction: +1 right, −1 left. */
   dir: number;
+  /** Aim (radians, 0 = right, y down); overrides `dir` (the Roof sign). */
+  angle?: number;
   rnd?: () => number;
+}
+
+/**
+ * How far the wave travels from (x, y) on a `vw` × `vh` screen, CSS px:
+ * to the far corner and a little beyond.
+ */
+export function waveReach(x: number, y: number, vw: number, vh: number) {
+  return Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) + 8 * WAVE_PX;
 }
 
 export interface Wave extends Engine {
@@ -75,8 +85,8 @@ export function createWave(host: HTMLElement, o: WaveOptions): Wave {
 
   const ox = o.x / WAVE_PX;
   const oy = o.y / WAVE_PX;
-  const base = o.dir < 0 ? Math.PI : 0;
-  const reach = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) + 8;
+  const base = o.angle ?? (o.dir < 0 ? Math.PI : 0);
+  const reach = waveReach(o.x, o.y, vw, vh) / WAVE_PX;
   /* speed lines: an angle, a head start and a length each */
   const streaks = Array.from({ length: 14 }, () => ({
     a: base + (rnd() * 2 - 1) * WAVE_HALF_ANGLE * 0.9,

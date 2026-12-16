@@ -16,7 +16,7 @@ import type { ProfileTranslation } from "@/content/profile";
 import type { QuestTranslationFields } from "@/content/quest";
 import type { SkillTranslation } from "@/content/skill";
 import type { TimelineEntryTranslation } from "@/content/timeline";
-import type { PrototypeBlockKey } from "./added/shout";
+import type { PrototypeBlockKey } from "./added/types";
 import { BLOG_FILE, PUBLISHED_AT, readBlogPost } from "./en";
 
 const pub = { publishedAt: PUBLISHED_AT };
@@ -55,7 +55,7 @@ export const tr: {
       "Creative Technologist & MarTech AI Engineer. Uygulama stüdyosu NativeMinds'ta bir marka portföyü için kreatiften lansmana AI pipeline'ları kuruyorum. Kedinin adı Alba. Buraya ilk o geldi.",
     seoTitle: "Kadir Zeyrek · Creative Technologist & MarTech AI Engineer",
     seoDescription:
-      "Kadir Zeyrek (Kaze), Creative Technologist ve MarTech AI Engineer. Uygulama stüdyosu NativeMinds'ta kreatiften lansmana AI pipeline'ları kuruyorum.",
+      "Kadir Zeyrek (Kaze), Creative Technologist & MarTech AI Engineer. Uygulama stüdyosu NativeMinds'ta kreatiften lansmana AI pipeline'ları kuruyorum.",
     ...pub,
   },
 
@@ -887,7 +887,7 @@ export const tr: {
     },
     c6: {
       name: "Root Erişim Rozeti",
-      value: "Kaze'yi hack'leyemezsin. İşe alabilirsin.",
+      value: "Kaze'yi hack'leyemezsin. Ona mail atabilirsin.",
       how: "Listede olmayan bir komut. Epey sinematik.",
       ...pub,
     },
@@ -1138,7 +1138,7 @@ export const tr: {
           "Kabul edilebilir.",
           "Beş dakika sonra yine buradayım.",
           "Bu kahvaltıydı. Devamı bekleniyor.",
-          "Onu işe almaya devam edebilirsin.",
+          "Yazılarını okumaya devam edebilirsin.",
           "Dört yıldız. Porsiyonlar küçük.",
         ],
       },
@@ -1282,7 +1282,7 @@ export const tr: {
     "view.about": {
       title: "Hakkımda",
       heading: "Product Brain, Developer Hands.",
-      lead: "Kadir Zeyrek, kısaca Kaze. En bilinen uygulaması kitUP olan uygulama stüdyosu NativeMinds'ta AI Automation Developer'ım; kreatif fabrikasını kuruyorum.",
+      lead: "Kadir Zeyrek, kısaca Kaze. kitUP'la bilinen uygulama stüdyosu NativeMinds'ta Creative Technologist & MarTech AI Engineer'ım; kreatif fabrikasını kuruyorum.",
       quote:
         "Agent'lara reklam yazmayı, dashboard okumayı ve kampanya başlatmayı öğrettim. Bu Hakkımda yazısını ise kendim yazdım. Çoğunu.",
       classes: {
@@ -1350,7 +1350,7 @@ export const tr: {
     },
     "view.contact": {
       title: "İletişim",
-      heading: "İnsanı işe al.",
+      heading: "İnsana bir merhaba de.",
       lead: "Kedi müsait değil. Programı dolu. Ankara'dan uzaktan çalışıyorum (UTC+3).",
       readCv: "Bunun yerine CV'yi burada oku",
     },
@@ -1839,7 +1839,8 @@ export const tr: {
       paw: "asdfghjkl;;;;;;;;;;;;;;;;;;;;",
       success: {
         result: "d20 → {n}. ERİŞİM VERİLDİ",
-        kidding: "…şaka şaka. Kaze'yi hack'leyemezsin. Ama işe alabilirsin.",
+        kidding:
+          "…şaka şaka. Kaze'yi hack'leyemezsin. Ama ona bir merhaba diyebilirsin.",
         albasay: "O benim klavyemdi.",
         contact: "İletişimi aç",
         cv: "CV'yi aç",

@@ -27,7 +27,7 @@ export const EN_EDITS: Edit[] = [
   {
     at: "profile/en/seoDescription",
     from: "Kadir Zeyrek (Kaze), Creative Technologist and MarTech AI Engineer. Product Brain, Developer Hands.",
-    to: "Kadir Zeyrek (Kaze), Creative Technologist and MarTech AI Engineer at NativeMinds, an app studio. AI pipelines from ad creative to campaign launch.",
+    to: "Kadir Zeyrek (Kaze), Creative Technologist & MarTech AI Engineer at NativeMinds, an app studio. AI pipelines from ad creative to campaign launch.",
   },
   {
     at: "profile/en/intro",
@@ -231,6 +231,12 @@ export const EN_EDITS: Edit[] = [
 
   /* loot, timeline, posts */
   {
+    // Collaboration, not recruiting (Kaze, December 2026).
+    at: "loot/c6/en/value",
+    from: "You can’t hack Kaze. You can hire him.",
+    to: "You can’t hack Kaze. You can email him.",
+  },
+  {
     at: "timeline/nativeminds/en/title",
     from: "AI Automation Developer, NativeMinds (kitUP)",
     to: "AI Automation Developer, NativeMinds",
@@ -258,9 +264,19 @@ export const EN_EDITS: Edit[] = [
 
   /* About, CV, Contact */
   {
+    at: "blocks/view.contact/en/heading",
+    from: "Hire the human.",
+    to: "Say hello to the human.",
+  },
+  {
+    at: "blocks/alba.lines/en/feeding/lines/3",
+    from: "You may continue hiring him.",
+    to: "You may continue reading his work.",
+  },
+  {
     at: "blocks/view.about/en/lead",
     from: "Kadir Zeyrek, mostly called Kaze. AI Automation Developer at NativeMinds, where I build the creative factory behind kitUP.",
-    to: "Kadir Zeyrek, mostly called Kaze. AI Automation Developer at NativeMinds, an app studio best known for kitUP. I build its creative factory.",
+    to: "Kadir Zeyrek, mostly called Kaze. Creative Technologist & MarTech AI Engineer at NativeMinds, an app studio known for kitUP. I build its creative factory.",
   },
   {
     at: "blocks/terminal.cv/en/rows/0/text",
@@ -405,7 +421,7 @@ export const EN_EDITS: Edit[] = [
   {
     at: "blocks/terminal.hackkaze/en/success/kidding",
     from: "...just kidding. You can’t hack Kaze. But you can hire him.",
-    to: "…just kidding. You can’t hack Kaze. But you can hire him.",
+    to: "…just kidding. You can’t hack Kaze. But you can say hi.",
   },
 
   /* Ad Forge and the Lab */

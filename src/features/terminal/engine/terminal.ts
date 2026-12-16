@@ -44,6 +44,7 @@ import {
   walkTarget,
   type TextCommand,
 } from "../model/parse";
+import { hear, startListening, type Listening } from "../model/casper";
 import { history, receive, remember, saveLog, takeLog } from "../model/session";
 import { append, h, span, tpl, type Child } from "./dom";
 import type { TermCtx, TerminalDeps } from "./types";
@@ -106,7 +107,9 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
   const helpOf = (c: CommandDef): { description: string; arg?: string } =>
     (c.name === "fusrodah"
       ? { description: data.shout.description }
-      : help.commands[c.name]) ?? { description: "" };
+      : c.name === "casper"
+        ? { description: data.casper.terminal.description }
+        : help.commands[c.name]) ?? { description: "" };
   const describe = (c: CommandDef) => helpOf(c).description;
   const argHint = (c: CommandDef) => helpOf(c).arg ?? "";
 
@@ -170,6 +173,10 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
 
   let busy = false;
   let dead = false;
+  /** `casper` (P-DEC-14): he is listening to typed lines. */
+  let listening: Listening | null = null;
+  /** While he listens, a line that is not a `/command` is just words. */
+  const words = (v: string) => !!listening && !v.trimStart().startsWith("/");
   let hi = history.length;
   let draft = "";
   let opts: CommandDef[] = [];
@@ -287,8 +294,10 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
     const v = inp.value;
     const at = inp.selectionStart ?? v.length;
     hlE.replaceChildren();
-    append(hlE, tokens(v));
-    const g = ghostFor(v, at === v.length, history, seen(), argHint);
+    append(hlE, words(v) ? [v] : tokens(v));
+    const g = words(v)
+      ? { text: "", hint: false }
+      : ghostFor(v, at === v.length, history, seen(), argHint);
     ghost.textContent = g.text;
     ghost.dataset.hint = g.hint ? "1" : "";
     cur.style.left = `${at}ch`;
@@ -717,7 +726,33 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
     );
   };
 
-  const run = async (raw: string) => {
+  /* ── casper: while he listens, typed words are for him ── */
+  const lend = async (raw: string): Promise<boolean> => {
+    if (!listening) return false;
+    const c = data.casper.terminal;
+    const r = hear(listening, raw, c.replies.length);
+    if (r.kind === "command") return false;
+    out([...prompt(true), raw.trim()], "in");
+    if (r.kind === "end") {
+      listening = null;
+      out(c.rest, "dim");
+      paint();
+      return true;
+    }
+    listening = r.next;
+    // a moment before he answers
+    await wait(420 + Math.random() * 380);
+    out(fill(c.say, { reply: c.replies[r.reply] ?? "" }), "casper-say");
+    if (!listening) {
+      await wait(500);
+      out(c.rest, "dim");
+      paint();
+    }
+    return true;
+  };
+
+  const run = async (raw: string, typed = false) => {
+    if (typed && (await lend(raw))) return;
     const s0 = raw.trim();
     out([...prompt(true), ...tokens(raw)], "in");
     if (!s0) return;
@@ -885,16 +920,23 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
       const { blastLog } = await import("./fusrodah");
       await blastLog(ctx);
       out(data.shout.done, "hot");
+    } else if (a === "casper") {
+      listening = null;
+      const { drawCasper } = await import("./casper");
+      await drawCasper(ctx);
+      deps.grant("casper");
+      listening = startListening();
+      paint();
     } else if (a === "alba") out(T.alba, "hot");
     else out(tpl(T.notFound, { cmd: a0, help: cmdBtn("help", "help") }), "bad");
   };
 
-  const go = async (c: string) => {
+  const go = async (c: string, typed = false) => {
     if (busy) return;
     busy = true;
     host.classList.add("busy");
     try {
-      await run(c);
+      await run(c, typed);
     } catch (e) {
       if (e !== DEAD) throw e;
     } finally {
@@ -990,7 +1032,7 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
       }
       close();
       set("");
-      void go(v);
+      void go(v, true);
     } else if (k === "ArrowUp" || k === "ArrowDown") {
       e.preventDefault();
       if (hi === history.length) draft = inp.value;
@@ -1041,6 +1083,9 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
 
   return {
     destroy() {
+      // closed while he listened: he rests (the saved log says so)
+      if (listening) out(data.casper.terminal.rest, "dim");
+      listening = null;
       dead = true;
       waits.forEach((w) => {
         clearTimeout(w.id);

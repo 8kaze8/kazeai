@@ -2,11 +2,13 @@ import "server-only";
 import { getTranslations } from "next-intl/server";
 import type { Post } from "@/content/post";
 import type { Quest } from "@/content/quest";
-import { LOCALE_CODES, type Locale } from "@/i18n/locales";
+import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from "@/i18n/locales";
 import { env } from "@/lib/env";
 import {
   breadcrumbNode,
   jsonLdGraph,
+  pageUrl,
+  personName,
   personNode,
   postNode,
   questNode,
@@ -16,7 +18,9 @@ import {
   type JsonLdNode,
   type Translation,
 } from "@/lib/seo/jsonld";
+import { EMPLOYER, KNOWS_ABOUT } from "@/lib/seo/identity";
 import { JsonLd } from "@/lib/seo/JsonLdScript";
+import { absoluteUrl, ogImagePath } from "@/lib/seo/urls";
 import { getAlternates, getLinks, getProfile } from "@/server/data";
 import {
   postSeo,
@@ -40,7 +44,16 @@ async function graph(seo: PageSeo, extra: JsonLdNode[], mainEntity?: string) {
     getLinks(seo.locale),
   ]);
   const nodes: JsonLdNode[] = [];
-  if (profile) nodes.push(personNode(site, profile, links));
+  if (profile) {
+    nodes.push(
+      personNode(site, profile, links, {
+        worksFor: EMPLOYER,
+        knowsAbout: KNOWS_ABOUT,
+        // The Desk's OG card: the only image of the site (there is no photo).
+        image: absoluteUrl(site, ogImagePath(DEFAULT_LOCALE, "/")),
+      }),
+    );
+  }
   nodes.push(
     websiteNode(site, t("siteName"), LOCALE_CODES),
     webPageNode({
@@ -111,13 +124,20 @@ export async function PostJsonLd({
 }) {
   const seo = await postSeo(locale, post);
   if (post.kind !== "article") return <JsonLd data={await graph(seo, [])} />;
-  const alternates = await getAlternates("post", post.key);
+  const site = env.NEXT_PUBLIC_SITE_URL;
+  const [alternates, profile] = await Promise.all([
+    getAlternates("post", post.key),
+    getProfile(locale),
+  ]);
   const node = postNode({
-    site: env.NEXT_PUBLIC_SITE_URL,
+    site,
     post,
     description: seo.description,
     translations: translationsOf("/research", alternates),
     dateModified: seo.lastModified,
+    author: profile
+      ? { name: personName(profile), url: pageUrl(site, locale, "/about") }
+      : undefined,
   });
   return <JsonLd data={await graph(seo, [node], String(node["@id"]))} />;
 }

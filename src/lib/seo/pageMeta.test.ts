@@ -95,6 +95,27 @@ describe("pageMeta", () => {
     expect(home.openGraph?.images).toMatchObject([{ url: "/en/og" }]);
   });
 
+  it("links the markdown twin of a post or quest, in its own language", () => {
+    const m = pageMeta({
+      ...base,
+      locale: "tr",
+      paths: pathsFromAlternates("/research", [
+        { locale: "en", slug: "talking-to-basil" },
+        { locale: "tr", slug: "basil-ile-konusmak" },
+      ]),
+      title: "Basil",
+      markdownTwin: true,
+    });
+    expect(m.alternates?.types).toMatchObject({
+      "text/markdown": [
+        {
+          url: "/tr/research/basil-ile-konusmak/index.md",
+          title: "Basil · KazeOS",
+        },
+      ],
+    });
+  });
+
   it("refuses a page that does not exist in its own language", () => {
     expect(() =>
       pageMeta({ ...base, locale: "tr", paths: { en: "/x" } }),

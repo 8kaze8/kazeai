@@ -2,6 +2,8 @@
  * The D20 renderer (os.js `KOS.die`): draws the projected icosahedron into a
  * canvas, idles with a slow wobble and rolls onto a given face in 900 ms
  * (cubic ease-out, random axis, 5π spin). Reduced motion lands instantly.
+ * `spin()` is a purely visual shove (Alba's shout): whole turns that ease
+ * out back onto the idle pose; it is not a roll and a roll cuts it short.
  * Frames come from the shared scheduler.
  */
 import { createScope, type Engine } from "@/engine/lifecycle";
@@ -47,7 +49,40 @@ export interface Die extends Engine {
   idle(t: number): void;
   /** Rolls onto `n` (1…20). Resolves with n when it lands. */
   roll(n: number): Promise<number>;
+  /** A spin is running (the idle wobble waits). */
+  readonly spinning: boolean;
+  /**
+   * Spins it `turns` whole turns (`dir` +1/−1) and settles back on the idle
+   * pose. Not a roll. Nothing under reduced motion or while rolling.
+   * Resolves when it has settled (or was cut short).
+   */
+  spin(o?: SpinOptions): Promise<void>;
 }
+
+export interface SpinOptions {
+  dir?: number;
+  turns?: number;
+  ms?: number;
+  /** After each frame (e.g. to paint a skin on top). */
+  after?: () => void;
+}
+
+/** The spin's default length and turns. */
+export const SPIN = { ms: 1400, turns: 2 } as const;
+
+/** The spin's angle at progress `p` (0…1): fast, then easing out onto a
+ *  whole number of turns. */
+export function spinAngle(p: number, turns: number = SPIN.turns): number {
+  const e = 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 3);
+  return e * turns * 2 * Math.PI;
+}
+
+/** The idle wobble's pose at time t (seconds). */
+const idlePose = (t: number): Mat3 =>
+  mm(
+    rot([0, 1, 0], Math.sin(t * 0.23) * 0.5),
+    mm(rot([1, 0, 0], Math.sin(t * 0.17) * 0.35), REST),
+  );
 
 const DISPLAY_FONT = '44px "Jersey 10",monospace';
 
@@ -59,6 +94,7 @@ export function createDie(canvas: HTMLCanvasElement, o: DieOptions = {}): Die {
   let shown: Mat3 = REST;
   let shownWin = -1;
   let stopRoll: (() => void) | null = null;
+  let stopSpin: (() => void) | null = null;
 
   const draw = (R: Mat3, win = -1) => {
     shown = R;
@@ -133,15 +169,38 @@ export function createDie(canvas: HTMLCanvasElement, o: DieOptions = {}): Die {
     draw,
     idle(t) {
       if (busy) return;
-      draw(
-        mm(
-          rot([0, 1, 0], Math.sin(t * 0.23) * 0.5),
-          mm(rot([1, 0, 0], Math.sin(t * 0.17) * 0.35), REST),
-        ),
-      );
+      draw(idlePose(t));
+    },
+    get spinning() {
+      return stopSpin !== null;
+    },
+    spin({ dir = 1, turns = SPIN.turns, ms = SPIN.ms, after } = {}) {
+      if (busy || reducedMotion.get() || scope.destroyed)
+        return Promise.resolve();
+      stopSpin?.();
+      // mostly about the vertical axis, a little tipped towards the viewer
+      const ax = unit([0.18, 1, 0.3 * Math.sign(dir || 1)]);
+      const sense = dir < 0 ? -1 : 1;
+      let t = 0;
+      return new Promise<void>((done) => {
+        const off = onFrame((dt, now) => {
+          t += dt * 1000;
+          const p = Math.min(1, t / ms);
+          draw(mm(rot(ax, sense * spinAngle(p, turns)), idlePose(now / 1000)));
+          after?.();
+          if (p >= 1) end();
+        });
+        const end = () => {
+          off();
+          if (stopSpin === end) stopSpin = null;
+          done();
+        };
+        stopSpin = end;
+      });
     },
     roll(n) {
       if (busy) return Promise.resolve(20);
+      stopSpin?.();
       busy = true;
       const i = faceOf(n);
       const T = faceRotation(i);
@@ -169,6 +228,7 @@ export function createDie(canvas: HTMLCanvasElement, o: DieOptions = {}): Die {
       });
     },
     destroy() {
+      stopSpin?.();
       stopRoll?.();
       stopRoll = null;
       scope.destroy();

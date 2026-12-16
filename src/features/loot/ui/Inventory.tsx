@@ -85,8 +85,8 @@ export function Inventory() {
       const act = (el: Element) => {
         if (app) wm.openApp(app, el);
         else if (l.trigger === "fed") feedAlba();
-        // the Word Wall is on the Roof (P-DEC-11)
-        else if (l.trigger === "shout") go(0);
+        // the Word Wall and Casper's stars are on the Roof (P-DEC-11, 14)
+        else if (l.trigger === "shout" || l.trigger === "casper") go(0);
         else void throwDie();
       };
       action = (

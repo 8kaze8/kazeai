@@ -2,13 +2,13 @@
 key: meta-tiktok-ads-claude-mcp
 slug: meta-tiktok-ads-claude-mcp
 title: "Running Meta and TikTok ads through Claude and MCP: what chat-started launches taught us"
-subtitle: "Official ad-platform MCP servers or your own layer, which actions an agent may take, and why budget stays a human decision."
+subtitle: "Meta and TikTok now ship ad MCP servers. Why we run both through our own MCP layer instead, what an agent may do there, and why budget stays human."
 date: 2026-12-16
 category: MarTech
 tags: ["#MCP", "#ADS", "#AGENTS"]
 read_time: 6 min
 seo_title: "Meta Ads MCP: Meta and TikTok ads with Claude"
-seo_description: "Meta Ads MCP and TikTok's MCP server let Claude run campaigns. What launching from chat taught us about approvals, undo and budget."
+seo_description: "Meta and TikTok now ship ad MCP servers. Why we run both through our own MCP layer instead: approval gates, undo and one tool set."
 ---
 
 A Meta Ads MCP server lets an AI agent such as Claude read reporting and
@@ -22,8 +22,9 @@ may take is the actual work.
 Our user acquisition (UA) team at NativeMinds does that work in production.
 Hundreds of ad launches were started by talking to Claude, and the team makes
 budget and status changes the same way every day. All of that runs through
-our own MCP layer over our own launch pipeline, not the official servers. Below is
-how the two compare, and what stays out of the agent's hands.
+our own MCP layer over our own launch pipeline, not the official servers.
+Below: why that layer is the better choice for a team that launches every day,
+and what stays out of the agent's hands.
 
 ## Meta and TikTok both shipped ad MCP servers in 2026
 
@@ -31,8 +32,7 @@ Meta's [Ads MCP server](https://developers.facebook.com/documentation/ads-commer
 is Meta-hosted and works with any MCP-compatible agent. On the read side it
 covers reporting, signal health, the account activity log and existing A/B
 tests and lift studies. On the write side it can create and edit campaigns,
-ad sets and ads, plus catalogs and tests. At the time of writing (December
-2026) Meta says it is rolling tools out gradually, so not every tool is there
+ad sets and ads, plus catalogs and tests. At the time of writing (December 2026) Meta says it is rolling tools out gradually, so not every tool is there
 for every account. Agencies that
 manage other businesses' accounts need advanced access to the
 `ads_mcp_management` permission, which goes through app review.
@@ -45,30 +45,36 @@ it in production, so I won't describe what it can't do yet.
 If you're new to MCP itself, the short version is in
 [What is MCP](/en/research/what-is-mcp-model-context-protocol).
 
-## Official server or your own layer?
+## Why we built our own layer
 
-The official servers are the fastest way to put Claude in front of an ad
-account. A layer over your own pipeline is more work. How I'd weigh it:
+The official servers are a fine way to try Claude on one ad account. For a
+team that launches every day, on two platforms, from a shared creative
+library, our own layer does things a platform server can't:
 
-| | Official platform server | Your own MCP layer |
-|---|---|---|
-| Setup | Connect and authenticate | Build, host and secure a server |
-| Platforms | One per platform | Meta and TikTok behind the same tools |
-| Creative library | Whatever you upload | Your tagged library, already approved |
-| Checks before launch | Platform validation | Your own gates, in your order |
-| Audit | Platform activity log | Per-person log you control |
-| Undo | Do it by hand | Built into every write |
+|                      | Official platform server | Your own MCP layer                     |
+| -------------------- | ------------------------ | -------------------------------------- |
+| Setup                | Connect and authenticate | Build, host and secure a server        |
+| Platforms            | One per platform         | Meta and TikTok behind the same tools  |
+| Creative library     | Whatever you upload      | Your tagged library, already approved  |
+| Checks before launch | Platform validation      | Your own gates, in your order          |
+| Audit                | Platform activity log    | Per-person log you control             |
+| Undo                 | Do it by hand            | Built into every write                 |
+| Company rules        | The platform's defaults  | Our caps, naming and winner protection |
 
-We needed the right-hand column because our launches don't start from
-nothing. A launch at NativeMinds takes minutes with a human approving, and
+Every row on the right is a reason we kept the layer. The biggest one: our
+launches don't start from nothing. A launch at NativeMinds takes minutes with a human approving, and
 it runs through a chain of gates (permission, signature, one-time code…)
 before anything goes live. That pipeline, with its approval codes and tens of
 thousands of launched ads, is its own post:
 [automated ad launch with human approval](/en/research/automated-ad-launch-human-approval).
-Claude doesn't replace those gates. It's a new front door to them.
+Claude doesn't replace those gates. It's a new front door to them, and the
+screen, the schedule and the chat all go through the same door with the same
+rules. A platform server can't know our approval codes, our creative DNA or
+which ad set is a winner we promised to protect. Our layer knows all three.
 
-If you run one platform, one brand and you upload creatives by hand, the
-official server is probably enough. Start there.
+The official server is still a good first step if you run one platform, one
+brand and upload creatives by hand. Once you launch daily or on both
+platforms, you'll want your own layer.
 
 ## What the UA team actually asks Claude
 
@@ -90,7 +96,7 @@ plan.
 Every write goes through four steps, whether it's a launch, a budget change
 or a new rule for Sentinel, our rule engine.
 
-1. Plan. Claude calls the tool, and the tool returns what it *would* do:
+1. Plan. Claude calls the tool, and the tool returns what it _would_ do:
    which objects, old values, new values.
 2. Approve. The person reads it and confirms. No confirmation, no change.
 3. Apply. The server makes the change under that person's role and logs it
@@ -151,12 +157,12 @@ We also run our own checks on a fixed clock, so nobody depends on the
 platform's view alone:
 
 :::chart{caption="How often our own automated checks run, minutes between runs"}
-| Check | Minutes |
-|---|---|
-| Sentinel reads ad set and campaign metrics | 15 |
-| Verdict engine re-scores every creative | 360 |
-:::
 
+| Check                                      | Minutes |
+| ------------------------------------------ | ------- |
+| Sentinel reads ad set and campaign metrics | 15      |
+| Verdict engine re-scores every creative    | 360     |
+:::
 Chat hides the blast radius. "Pause the losers" sounds small, so a plan has
 to show how many objects it touches. Every time.
 
@@ -169,9 +175,9 @@ reaches every account yet.
    asks.
 2. Write down the actions that touch money. Those need a plan and a human
    approval, on any server.
-3. If you run more than one platform, or you need your own pre-launch checks,
-   build a thin MCP layer over your pipeline instead of teaching people two
-   agents.
+3. Once you launch every day, or on more than one platform, build your own
+   MCP layer over your pipeline. One set of tools, your gates, your log, your
+   undo. It's the part that paid off most for us.
 4. Keep budget numbers human. Let the agent apply them, not choose them.
 5. Log every write with a person's name. The first "who did this?" arrives
    sooner than you think.

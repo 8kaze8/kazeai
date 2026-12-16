@@ -4,7 +4,8 @@ import { fill } from "@/content/common";
 import type { Post } from "@/content/post";
 import { Link } from "@/i18n/link";
 import { pathsFromAlternates } from "@/lib/seo/pageMeta";
-import { getAlternates, getBlock, getPost } from "@/server/data";
+import { personName } from "@/lib/seo/jsonld";
+import { getAlternates, getBlock, getPost, getProfile } from "@/server/data";
 import { proseLabels, renderPostBody } from "@/server/markdown";
 import { PostJsonLd } from "@/server/seo/PageJsonLd";
 import { NotFoundWindow } from "@/features/windows/ui/NotFoundWindow";
@@ -58,6 +59,7 @@ export async function generateMetadata({
       post.subtitle ??
       (post.kind === "sample" ? lab.sample.lead : null),
     type: "article",
+    markdownTwin: post.kind === "article",
   });
   // A sample ("Coming soon") is a joke on the site, not a search result.
   return post.kind === "sample"
@@ -103,10 +105,11 @@ export default async function PostPage({
 }: PageProps<"/[locale]/research/[slug]">) {
   const { locale, post } = await load(params);
   if (!post) return <NotFoundWindow locale={locale} />;
-  const [lab, pile, t] = await Promise.all([
+  const [lab, pile, t, profile] = await Promise.all([
     getBlock(locale, "lab.copy"),
     loadPile(locale),
     getTranslations({ locale, namespace: "research" }),
+    getProfile(locale),
   ]);
 
   if (post.kind === "sample") {
@@ -195,6 +198,18 @@ export default async function PostPage({
             </h1>
             {post.subtitle ? <p className="r-sub">{post.subtitle}</p> : null}
             <p className="r-meta">
+              {profile ? (
+                <span className="r-by">
+                  {t.rich("byline", {
+                    name: personName(profile),
+                    author: (name) => (
+                      <Link href="/about" rel="author">
+                        {name}
+                      </Link>
+                    ),
+                  })}
+                </span>
+              ) : null}
               {post.dated ? (
                 <time dateTime={post.dated}>
                   {postDate(post.dated, locale)}

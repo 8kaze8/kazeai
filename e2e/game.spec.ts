@@ -10,19 +10,19 @@ test("loot and the world level persist across reloads and reset clears them", as
   await page.goto("/en/quests/watchtower");
   await ready(page);
   const counter = page.locator(".strip .tools b");
-  await expect(counter).toHaveText("1/26"); // Boots of Haste
+  await expect(counter).toHaveText("1/27"); // Boots of Haste
   await expect(page.locator(".toast")).toContainText("Boots of Haste");
   const pip = page.locator(".world .pips i.on").first();
   await expect(pip).toBeAttached({ timeout: 5000 });
 
   await page.reload();
   await ready(page);
-  await expect(counter).toHaveText("1/26");
+  await expect(counter).toHaveText("1/27");
   await expect(page.locator(".world .pips i.on").first()).toBeAttached();
 
   await page.goto("/en/inventory");
   await ready(page);
-  await expect(page.locator("#pane-inventory .lead")).toContainText("1 of 26");
+  await expect(page.locator("#pane-inventory .lead")).toContainText("1 of 27");
   await expect(page.locator("#pane-inventory .bagx .got")).toHaveCount(1);
   await page.locator(".reset button", { hasText: "Reset progress" }).click();
   await page
@@ -31,13 +31,13 @@ test("loot and the world level persist across reloads and reset clears them", as
   await expect(page.locator(".reset [role=status]")).toHaveText(
     "Progress reset. The world is asleep again.",
   );
-  await expect(counter).toHaveText("0/26");
+  await expect(counter).toHaveText("0/27");
   await expect(page.locator("#pane-inventory .bagx .got")).toHaveCount(0);
   await expect(page.locator(".world .pips i.on")).toHaveCount(0);
 
   await page.reload();
   await ready(page);
-  await expect(counter).toHaveText("0/26");
+  await expect(counter).toHaveText("0/27");
   await expect(page.locator("#pane-inventory .bagx .got")).toHaveCount(0);
 });
 

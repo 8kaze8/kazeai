@@ -253,7 +253,7 @@
           "Acceptable.",
           "Same time in five minutes.",
           "This was breakfast. More is expected.",
-          "You may continue hiring him.",
+          "You may continue reading his work.",
           "Four stars. The portions are small."
         ]
       },
@@ -287,7 +287,7 @@
           "Kabul edilebilir.",
           "Beş dakika sonra yine buradayım.",
           "Bu kahvaltıydı. Devamı bekleniyor.",
-          "Onu işe almaya devam edebilirsin.",
+          "Yazılarını okumaya devam edebilirsin.",
           "Dört yıldız. Porsiyonlar küçük."
         ]
       },
@@ -577,7 +577,7 @@
     "en": {
       "title": "About",
       "heading": "Product Brain, Developer Hands.",
-      "lead": "Kadir Zeyrek, mostly called Kaze. AI Automation Developer at NativeMinds, an app studio best known for kitUP. I build its creative factory.",
+      "lead": "Kadir Zeyrek, mostly called Kaze. Creative Technologist & MarTech AI Engineer at NativeMinds, an app studio known for kitUP. I build its creative factory.",
       "quote": "I’ve taught agents to write ads, read dashboards and launch campaigns. Writing this About section, I did myself. Mostly.",
       "classes": {
         "heading": "One character, three classes",
@@ -603,7 +603,7 @@
     "tr": {
       "title": "Hakkımda",
       "heading": "Product Brain, Developer Hands.",
-      "lead": "Kadir Zeyrek, kısaca Kaze. En bilinen uygulaması kitUP olan uygulama stüdyosu NativeMinds'ta AI Automation Developer'ım; kreatif fabrikasını kuruyorum.",
+      "lead": "Kadir Zeyrek, kısaca Kaze. kitUP'la bilinen uygulama stüdyosu NativeMinds'ta Creative Technologist & MarTech AI Engineer'ım; kreatif fabrikasını kuruyorum.",
       "quote": "Agent'lara reklam yazmayı, dashboard okumayı ve kampanya başlatmayı öğrettim. Bu Hakkımda yazısını ise kendim yazdım. Çoğunu.",
       "classes": {
         "heading": "Tek karakter, üç sınıf",
@@ -724,13 +724,13 @@
   "view.contact": {
     "en": {
       "title": "Contact",
-      "heading": "Hire the human.",
+      "heading": "Say hello to the human.",
       "lead": "The cat is not available. She has commitments. I work remotely from Ankara (UTC+3).",
       "readCv": "Read the CV here instead"
     },
     "tr": {
       "title": "İletişim",
-      "heading": "İnsanı işe al.",
+      "heading": "İnsana bir merhaba de.",
       "lead": "Kedi müsait değil. Programı dolu. Ankara'dan uzaktan çalışıyorum (UTC+3).",
       "readCv": "Bunun yerine CV'yi burada oku"
     }
@@ -1691,7 +1691,7 @@
       "paw": "asdfghjkl;;;;;;;;;;;;;;;;;;;;",
       "success": {
         "result": "d20 → {n}. ACCESS GRANTED",
-        "kidding": "…just kidding. You can’t hack Kaze. But you can hire him.",
+        "kidding": "…just kidding. You can’t hack Kaze. But you can say hi.",
         "albasay": "That was my keyboard.",
         "contact": "Open contact",
         "cv": "Open the CV"
@@ -1766,7 +1766,7 @@
       "paw": "asdfghjkl;;;;;;;;;;;;;;;;;;;;",
       "success": {
         "result": "d20 → {n}. ERİŞİM VERİLDİ",
-        "kidding": "…şaka şaka. Kaze'yi hack'leyemezsin. Ama işe alabilirsin.",
+        "kidding": "…şaka şaka. Kaze'yi hack'leyemezsin. Ama ona bir merhaba diyebilirsin.",
         "albasay": "O benim klavyemdi.",
         "contact": "İletişimi aç",
         "cv": "CV'yi aç"
@@ -2032,6 +2032,48 @@
       "terminal": {
         "description": "Ekranı bağırarak temizle",
         "done": "FUS RO DAH! Terminal tertemiz."
+      }
+    }
+  },
+  "roof.casper": {
+    "en": {
+      "label": "A cat among the stars",
+      "line": "Casper, my dear friend.",
+      "terminal": {
+        "description": "A dear friend",
+        "listening": "Casper is listening. (Press Enter on an empty line to let him rest.)",
+        "say": "Casper: {reply}",
+        "replies": [
+          "Mrrp.",
+          "Mm-hm.",
+          "Mrrr?",
+          "Mrrrow.",
+          "…mrr.",
+          "Mrrp? Mrr.",
+          "Prrrrrr."
+        ],
+        "rest": "Casper curls up.",
+        "drawing": "A white cat with one blue eye and one amber eye, in letters"
+      }
+    },
+    "tr": {
+      "label": "Yıldızların arasında bir kedi",
+      "line": "Casper, canım arkadaşım.",
+      "terminal": {
+        "description": "Canım arkadaşım",
+        "listening": "Casper seni dinliyor. (Dinlensin istersen boş satırda Enter'a bas.)",
+        "say": "Casper: {reply}",
+        "replies": [
+          "Mırr.",
+          "Hı-hı.",
+          "Mırrr?",
+          "Miyav.",
+          "…mırr.",
+          "Mırr? Mırr.",
+          "Mırrrrrr."
+        ],
+        "rest": "Casper kıvrılıp yatıyor.",
+        "drawing": "Bir gözü mavi, bir gözü kehribar beyaz bir kedi, harflerle"
       }
     }
   }

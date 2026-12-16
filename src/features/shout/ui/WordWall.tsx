@@ -57,9 +57,21 @@ export function WordWall({ copy }: { copy: Block<"roof.wall"> }) {
     const art = artRef.current;
     if (x === null || !art) return false;
     const r = art.getBoundingClientRect();
-    // she faces the moon, standing on the wall's near side to it (the
-    // words are on the other side)
-    const dir = x < innerWidth / 2 ? 1 : -1;
+    // she faces the Roof's sign and blows it away (left of her on wide
+    // screens, above her on phones); she stands right of the wall's
+    // middle, away from the carved words on its left
+    const floor = art.closest<HTMLElement>(".floor");
+    const targets = floor
+      ? [...floor.querySelectorAll<HTMLElement>(".sign :is(h1, h2, p, .btn)")]
+      : [];
+    const sign = targets[0]?.closest(".sign")?.getBoundingClientRect();
+    const dir = sign
+      ? sign.left + sign.width / 2 < x
+        ? -1
+        : 1
+      : x < innerWidth / 2
+        ? 1
+        : -1;
     const host = art.closest<HTMLElement>(".os") ?? document.body;
     noteShout(performance.now());
     shout.current = "loading";
@@ -71,8 +83,9 @@ export function WordWall({ copy }: { copy: Block<"roof.wall"> }) {
           source,
           host,
           stage: getAlba(),
-          spot: { x: x + dir * r.width * 0.25, dir },
+          spot: { x: x + r.width * 0.25, dir },
           origin: { x, y: r.top },
+          aim: floor && targets.length ? { targets, stage: floor } : null,
           text: copy.shout,
           still: reducedMotion.get(),
           onShout: grant,

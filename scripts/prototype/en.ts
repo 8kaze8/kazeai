@@ -13,7 +13,7 @@ import { z } from "zod";
 import type { Block } from "@/content/blocks";
 import type { Fact } from "@/content/common";
 import type { SeedBundle } from "@/content/seed";
-import type { PrototypeBlockKey } from "./added/shout";
+import type { PrototypeBlockKey } from "./added/types";
 import { literal, normalise, PROTO, ROOT, source, type Kos } from "./sandbox";
 
 /** Everything published by the seed carries this timestamp. */

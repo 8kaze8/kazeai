@@ -842,3 +842,22 @@
     display: none;
   }
 }
+/* casper (P-DEC-14): a white cat in letters, his eyes and nose in colour;
+   then one line, and while he listens his replies */
+.term-log p.casper-art,
+.term-log p.casper-line,
+.term-log p.casper-say {
+  color: var(--ink);
+}
+.term-log .c-blue {
+  color: var(--casper-blue);
+}
+.term-log .c-amber {
+  color: var(--casper-amber);
+}
+.term-log .c-pink {
+  color: var(--casper-pink);
+}
+.term-log p.casper-say {
+  padding-left: 2ch;
+}

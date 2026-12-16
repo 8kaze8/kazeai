@@ -5,16 +5,11 @@
  * prototype text to verify it against. The words are a Skyrim nod (words
  * only); they stay as carved in Turkish too, only their meanings change.
  */
-import type { Block, BlockKey } from "@/content/blocks";
-import type { AddedLoot } from "./types";
-
-/** Blocks that exist only here (not in the prototype). */
-export type AddedBlockKey = "roof.wall";
-/** The blocks the prototype's English (en.ts) and tr.ts provide. */
-export type PrototypeBlockKey = Exclude<BlockKey, AddedBlockKey>;
+import type { Block } from "@/content/blocks";
+import type { AddedCurio } from "./types";
 
 export const ADDED_BLOCKS: {
-  [K in AddedBlockKey]: { en: Block<K>; tr: Block<K> };
+  "roof.wall": { en: Block<"roof.wall">; tr: Block<"roof.wall"> };
 } = {
   "roof.wall": {
     en: {
@@ -57,11 +52,7 @@ export const ADDED_BLOCKS: {
 };
 
 /** Curios that are not in the prototype (after c1…c8). */
-export const ADDED_CURIOS: (Omit<AddedLoot, "en" | "tr"> & {
-  trigger: "shout";
-  en: AddedLoot["en"] & { how: string };
-  tr: AddedLoot["tr"] & { how: string };
-})[] = [
+export const ADDED_CURIOS: AddedCurio<"shout">[] = [
   {
     key: "c9",
     tier: "legendary",

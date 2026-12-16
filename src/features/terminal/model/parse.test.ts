@@ -40,7 +40,7 @@ describe("command list (P-TCMD-01…05)", () => {
       "lab",
       "open",
     ]);
-    expect(cmds.filter((c) => c.cat === "play")).toHaveLength(9);
+    expect(cmds.filter((c) => c.cat === "play")).toHaveLength(10);
     expect(names(commandList(false))).not.toContain("lab");
   });
   it("hides love, hackkaze, speak friend and fusrodah until their loot is found", () => {
@@ -84,6 +84,31 @@ describe("command list (P-TCMD-01…05)", () => {
     expect(parseCommand("fus ro").a).toBe("fus");
     expect(parseCommand("fus ro dah now").a).toBe("fus");
     expect(FUS_RO_DAH.test("echo fus ro dah")).toBe(false);
+  });
+  it("lists casper (not a secret) and reads its other name (P-DEC-14)", () => {
+    expect(names(listed)).toContain("casper");
+    expect(cmds.find((c) => c.name === "casper")).toEqual({
+      cat: "play",
+      name: "casper",
+    });
+    const casper = { a0: "dearfriend", a: "casper", rest: "", arg: "" };
+    for (const line of [
+      "dear friend",
+      "/dear friend",
+      "Dear Friend",
+      "dearfriend",
+      "  dear   friend. ",
+      "dear-friend",
+    ])
+      expect(parseCommand(line), line).toEqual(casper);
+    expect(parseCommand("casper").a).toBe("casper");
+    expect(parseCommand("/casper").a).toBe("casper");
+    expect(parseCommand("DearFriend").a).toBe("casper");
+    expect(parseCommand("dear").a).toBe("dear");
+    expect(parseCommand("dear friends").a).toBe("dear");
+    expect(knownWords(cmds).has("casper")).toBe(true);
+    expect(knownWords(cmds).has("dearfriend")).toBe(true);
+    expect(knownWords(cmds).has("dear")).toBe(true);
   });
   it("knows first words, aliases and the extra words", () => {
     for (const w of [

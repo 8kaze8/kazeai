@@ -409,7 +409,9 @@ a.btn {
     overflow: visible;
     background: #fff;
   }
-  .print-cv > *:not(.win),
+  /* the window sits in <main> (.os-main) ahead of the tower */
+  .print-cv > *:not(.win, .os-main),
+  .print-cv .os-main > *:not(.win),
   body:has(.print-cv) > *:not(.os) {
     display: none !important;
   }

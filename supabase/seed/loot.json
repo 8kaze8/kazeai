@@ -539,13 +539,13 @@
     "translations": {
       "en": {
         "name": "Root Access Badge",
-        "value": "You can’t hack Kaze. You can hire him.",
+        "value": "You can’t hack Kaze. You can email him.",
         "how": "An unlisted command. Very cinematic.",
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
         "name": "Root Erişim Rozeti",
-        "value": "Kaze'yi hack'leyemezsin. İşe alabilirsin.",
+        "value": "Kaze'yi hack'leyemezsin. Ona mail atabilirsin.",
         "how": "Listede olmayan bir komut. Epey sinematik.",
         "publishedAt": "2026-12-15T00:00:00Z"
       }
@@ -619,6 +619,30 @@
         "name": "Tekirin Thu'um'u",
         "value": "Alba'nın bağırışı. Durdurulamaz.",
         "how": "Çatıdaki üç kelimeyi öğren",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "c10",
+    "status": "published",
+    "sortOrder": 26,
+    "kind": "curio",
+    "tier": "priceless",
+    "trigger": "casper",
+    "questKey": null,
+    "icon": "casper",
+    "translations": {
+      "en": {
+        "name": "Casper's Star",
+        "value": "Casper, my dear friend.",
+        "how": "Look up on the roof",
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Casper'ın Yıldızı",
+        "value": "Casper, canım arkadaşım.",
+        "how": "Çatıda yukarı bak",
         "publishedAt": "2026-12-15T00:00:00Z"
       }
     }

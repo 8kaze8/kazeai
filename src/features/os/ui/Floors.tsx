@@ -9,6 +9,7 @@ import type { ReactNode } from "react";
 import { Link, usePathname } from "@/i18n/link";
 import type { Block } from "@/content/blocks";
 import { getAlba } from "@/features/alba/model/registry";
+import { Constellation } from "@/features/casper/ui/Constellation";
 import { WordWall } from "@/features/shout/ui/WordWall";
 import type { ToyMode } from "../model/bus";
 import type { Room, ShellCopy } from "../model/copy";
@@ -38,11 +39,13 @@ export function RouteHeading({
 export function Roof({
   copy,
   wall,
+  casper,
   onThrow,
   onProject,
 }: {
   copy: Block<"roof.sign">;
   wall: Block<"roof.wall">;
+  casper: Block<"roof.casper">;
   onThrow: () => void;
   onProject: (el: Element) => void;
 }) {
@@ -66,6 +69,7 @@ export function Roof({
           </button>
         </div>
       </div>
+      <Constellation copy={casper} />
       <div className="roof" />
       <WordWall copy={wall} />
     </>

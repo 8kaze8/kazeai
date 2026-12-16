@@ -34,7 +34,28 @@
     "toc": {
       "left": "{n} min left",
       "end": "The end"
-    }
+    },
+    "byline": "By <author>{name}</author>"
+  },
+  "twin": {
+    "author": "Author",
+    "published": "Published",
+    "updated": "Updated",
+    "category": "Category",
+    "tags": "Tags",
+    "canonical": "Canonical URL"
+  },
+  "llms": {
+    "studio": "NativeMinds is an app studio with a portfolio of brands; its best-known app is kitUP (37M+ users). There Kaze builds the in-house Marketing OS: creative pipelines, Creative DNA, MCP servers and performance agents.",
+    "site": "KazeOS is his personal site: a pixel desktop with four floors and a cat called Alba. Quests are case studies from real work; the Research Lab holds his articles. Every quest and article below links to a plain markdown version of its page. The site is also in Turkish.",
+    "contact": "Contact: {email}",
+    "pages": "About Kaze",
+    "quests": "Quests (case studies)",
+    "posts": "Research Lab (articles)",
+    "optional": "Optional",
+    "sitemap": "Sitemap",
+    "feed": "Research Lab RSS ({language})",
+    "home": "Home ({language})"
   },
   "a11yfix": {
     "world": {
@@ -49,7 +70,7 @@
       "quests": "Eight quests from real work: AI creative pipelines, Creative DNA, MCP servers, performance agents, LeanBot, Mimario and more.",
       "archives": "Career of Kadir Zeyrek (Kaze): AI Automation Developer at NativeMinds (app studio), AI PM at OBK Automation, co-founder of TradeWizz, talks in İzmir.",
       "inventory": "Loot from real work: 13 pipelines, 14 layers and 565 tags, five MCP servers, a dashboard from 9 s to 0.7 s. Plus a shelf of curios.",
-      "contact": "Email, LinkedIn, GitHub and CV for Kadir Zeyrek (Kaze). Hire the human; the cat is not available."
+      "contact": "Email, LinkedIn, GitHub and CV for Kadir Zeyrek (Kaze). Talk to the human; the cat doesn’t take meetings."
     },
     "timeline": {
       "talks": "Talks"

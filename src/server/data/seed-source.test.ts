@@ -91,9 +91,9 @@ describe("seed source: what the prototype shows", () => {
     expect(await source().quest("en", "nope")).toBeNull();
   });
 
-  it("26 loot items; results know their quest", async () => {
+  it("27 loot items; results know their quest", async () => {
     const loot = await source().loot("en");
-    expect(loot).toHaveLength(26);
+    expect(loot).toHaveLength(27);
     expect(loot.filter((l) => l.kind === "result")).toHaveLength(17);
     expect(loot.find((l) => l.key === "l4")).toMatchObject({
       questKey: "watch",
@@ -109,8 +109,8 @@ describe("seed source: what the prototype shows", () => {
       trigger: "scholar",
       how: "Read a post, all of it",
     });
-    // P-DEC-11: the Word Wall's shout, the last curio
-    expect(loot.at(-1)).toMatchObject({
+    // P-DEC-11: the Word Wall's shout
+    expect(loot.at(-2)).toMatchObject({
       key: "c9",
       kind: "curio",
       tier: "legendary",
@@ -118,6 +118,23 @@ describe("seed source: what the prototype shows", () => {
       name: "Thu'um of the Tabby",
       value: "Alba's shout. Unrelenting.",
       how: "Learn the three words on the roof",
+    });
+    // P-DEC-14: Casper's star, the last curio
+    expect(loot.at(-1)).toMatchObject({
+      key: "c10",
+      kind: "curio",
+      tier: "priceless",
+      trigger: "casper",
+      name: "Casper's Star",
+      value: "Casper, my dear friend.",
+      how: "Look up on the roof",
+    });
+    const tr = await source().loot("tr");
+    expect(tr.at(-1)).toMatchObject({
+      key: "c10",
+      name: "Casper'ın Yıldızı",
+      value: "Casper, canım arkadaşım.",
+      how: "Çatıda yukarı bak",
     });
   });
 
@@ -205,7 +222,7 @@ describe("seed source: publishing rules (same as RLS)", () => {
     expect(loot).not.toContain("l4");
     expect(loot).toContain("l5"); // the Creative Factory's
     expect(loot).not.toContain("l9");
-    expect(loot).toHaveLength(24);
+    expect(loot).toHaveLength(25);
   });
 
   it("an unpublished translation hides only that language", async () => {

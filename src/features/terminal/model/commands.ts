@@ -15,9 +15,10 @@ export const CATEGORIES: readonly CommandCategory[] = [
 
 /**
  * Commands added after the prototype; their copy lives with their feature
- * (`fusrodah`: the `roof.wall` block), not in `terminal.help`.
+ * (`fusrodah`: the `roof.wall` block; `casper`: `roof.casper`), not in
+ * `terminal.help`.
  */
-export type AddedCommand = "fusrodah";
+export type AddedCommand = "fusrodah" | "casper";
 export type CommandName = TerminalCommand | AddedCommand;
 
 export interface CommandDef {
@@ -77,6 +78,8 @@ export const COMMANDS: readonly CommandDef[] = [
   C("play", "nap"),
   C("play", "wake"),
   C("play", "calm"),
+  // P-DEC-14: a dear friend (listed, not a secret)
+  C("play", "casper"),
   C("secrets", "sudo"),
   C("secrets", "rm -rf /"),
   C("secrets", "vim"),
@@ -105,6 +108,7 @@ export const ALIAS: Readonly<Record<string, string>> = {
   l: "sl",
   s: "sl",
   man: "help",
+  dearfriend: "casper",
 };
 
 /** Shows: they take over the pane (and can be piped into lolcat). */
@@ -137,6 +141,7 @@ export function knownWords(cmds: readonly CommandDef[]): Set<string> {
     "alba",
     "q",
     "fus",
+    "dear",
   ]);
 }
 

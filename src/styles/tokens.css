@@ -54,6 +54,14 @@
   --tile-b: #0f2625;
   --tile-c: #3c6b66;
   --sun: #ffc061;
+  /* the sky's two star tones (sky.ts SKY_COLORS m1, m2) */
+  --star-1: #2f8c88;
+  --star-2: #8ff0e6;
+  /* P-DEC-14: Casper's eyes (blue on the viewer's left, golden amber on
+     the right) and his pink nose */
+  --casper-blue: #7fb3e0;
+  --casper-amber: #d0b44a;
+  --casper-pink: #f0a3b4;
 }
 @media (max-width: 760px) {
   :root {

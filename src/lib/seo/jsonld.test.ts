@@ -45,6 +45,24 @@ describe("JSON-LD nodes", () => {
     });
   });
 
+  it("Person: employer, fields and image when the caller passes them", () => {
+    const node = personNode(SITE, profile, links, {
+      worksFor: "NativeMinds",
+      knowsAbout: ["Agentic AI", "Model Context Protocol"],
+      image: "https://kazeai.dev/en/og",
+    });
+    expect(node).toMatchObject({
+      jobTitle: "Creative Technologist & MarTech AI Engineer",
+      worksFor: { "@type": "Organization", name: "NativeMinds" },
+      knowsAbout: ["Agentic AI", "Model Context Protocol"],
+      image: "https://kazeai.dev/en/og",
+      sameAs: [
+        "https://www.linkedin.com/in/kadir-zeyrek",
+        "https://github.com/8kaze8",
+      ],
+    });
+  });
+
   it("WebSite: /#site, every language, authored by the Person", () => {
     expect(websiteNode(`${SITE}/`, "KazeOS", ["en", "tr"])).toMatchObject({
       "@id": "https://kazeai.dev/#site",
@@ -128,6 +146,7 @@ describe("JSON-LD nodes", () => {
       description: "d",
       translations,
       dateModified: "2026-12-12T08:00:00.000Z",
+      author: { name: "Kadir Zeyrek", url: "https://kazeai.dev/en/about" },
     });
     expect(en).toMatchObject({
       "@type": "BlogPosting",
@@ -136,7 +155,12 @@ describe("JSON-LD nodes", () => {
       inLanguage: "en",
       datePublished: "2026-12-10",
       dateModified: "2026-12-12T08:00:00.000Z",
-      author: { "@id": "https://kazeai.dev/#kaze" },
+      author: {
+        "@type": "Person",
+        "@id": "https://kazeai.dev/#kaze",
+        name: "Kadir Zeyrek",
+        url: "https://kazeai.dev/en/about",
+      },
       mainEntityOfPage: {
         "@id": "https://kazeai.dev/en/research/talking-to-basil#page",
       },

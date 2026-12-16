@@ -54,6 +54,7 @@ export function createWallLife(o: WallLifeOptions): WallLife {
       o.busy() ||
       reducedMotion.get() ||
       cat.script ||
+      cat.stargaze > 0 ||
       (cat.state !== "sit" && cat.state !== "groom") ||
       cat.surf?.key !== "floor" ||
       rnd() >= (o.chance ?? 0.45)

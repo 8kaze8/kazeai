@@ -4,7 +4,7 @@
  * A fixed button with a real projected icosahedron on a 172 px canvas. It
  * idles with a slow wobble (~11 fps, paused off screen and in reduced
  * motion), hops and rolls when thrown, shows the result caption and can wear
- * an ad (`moon` bus event) on its faces.
+ * an ad (`moon` bus event) on its faces. Alba's shout spins it (not a roll).
  */
 import { useEffect, useRef, useState } from "react";
 import { onFrame } from "@/engine/scheduler";
@@ -87,7 +87,14 @@ export function Moon({ active = true, copy = PROTOTYPE_DICE_COPY }: MoonProps) {
       (_dt, t) => {
         const die = engineRef.current;
         const canvas = hostRef.current;
-        if (!die || !canvas || die.busy || t <= until.current || t - lt <= 90)
+        if (
+          !die ||
+          !canvas ||
+          die.busy ||
+          die.spinning ||
+          t <= until.current ||
+          t - lt <= 90
+        )
           return;
         lt = t;
         if (reducedMotion.get()) {
@@ -175,13 +182,16 @@ export function Moon({ active = true, copy = PROTOTYPE_DICE_COPY }: MoonProps) {
   // the terminal's `rm -rf` and hackkaze's unplugged router (P-HEAD-10)
   useBusEvent("router", shake);
   useBusEvent("rmrf", shake);
-  // P-DEC-11: Alba's shout makes the moon wobble (not under reduced motion)
-  useBusEvent("shout", () => {
+  // P-DEC-11: Alba's shout spins the moon (a shove, not a roll: no number,
+  // no loot; nothing under reduced motion)
+  useBusEvent("shout", ({ dir }) => {
+    const die = engineRef.current;
     const c = hostRef.current;
-    if (!c || reducedMotion.get()) return;
-    c.classList.remove("wobble");
-    void c.offsetWidth;
-    c.classList.add("wobble");
+    if (!die || !c || die.busy || reducedMotion.get()) return;
+    c.classList.add("spinning");
+    void die
+      .spin({ dir, after: () => skin(c) })
+      .then(() => c.classList.remove("spinning"));
   });
 
   return (

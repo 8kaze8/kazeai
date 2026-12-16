@@ -5,8 +5,9 @@
  * and the loot it grants. English here is final: there is no prototype
  * text to verify it against.
  */
+import type { BlockKey } from "@/content/blocks";
 import type { DemoContent, DemoKey } from "@/content/demo";
-import type { LootTier } from "@/content/loot";
+import type { LootTier, LootTrigger } from "@/content/loot";
 import type { QuestBase, QuestTranslationFields } from "@/content/quest";
 
 export type AddedQuestTr<K extends DemoKey> = Omit<
@@ -33,3 +34,15 @@ export interface AddedQuest<K extends Exclude<DemoKey, "none">> {
   tr: AddedQuestTr<K>;
   loot: AddedLoot[];
 }
+
+/** Blocks that exist only in added/ (not in the prototype). */
+export type AddedBlockKey = "roof.wall" | "roof.casper";
+/** The blocks the prototype's English (en.ts) and tr.ts provide. */
+export type PrototypeBlockKey = Exclude<BlockKey, AddedBlockKey>;
+
+/** A curio added after the prototype (after c1…c8), granted by `trigger`. */
+export type AddedCurio<T extends LootTrigger> = Omit<AddedLoot, "en" | "tr"> & {
+  trigger: T;
+  en: AddedLoot["en"] & { how: string };
+  tr: AddedLoot["tr"] & { how: string };
+};

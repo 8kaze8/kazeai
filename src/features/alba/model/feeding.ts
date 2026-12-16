@@ -26,7 +26,7 @@ export const PROTOTYPE_FEEDING: FeedingCopy = {
     "Acceptable.",
     "Same time in five minutes.",
     "This was breakfast. More is expected.",
-    "You may continue hiring him.",
+    "You may continue reading his work.",
     "Four stars. The portions are small.",
   ],
   said: "Alba: “{line}”",

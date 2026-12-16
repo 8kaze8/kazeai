@@ -206,6 +206,10 @@ export class Cat {
   sniff = 0;
   /** A scripted moment: the toys and the window perch are ignored. */
   script = false;
+  /* P-DEC-14: Casper's stars (set by features/casper) */
+  /** Seconds left of sitting and looking up at `gaze` (page px). */
+  stargaze = 0;
+  gaze: { x: number; y: number } | null = null;
   private walkV = 62;
 
   constructor(o: CatOptions) {
@@ -289,6 +293,11 @@ export class Cat {
     return ANGRY.has(this.state);
   }
 
+  /** A toy is in play right now (the laser dot, the yarn, a lure). */
+  get playing(): boolean {
+    return !!this.toyNow?.active;
+  }
+
   /* ── touch ── */
   /** Click/tap: purr. More than 6 in a row: angry. `puff` overrides the
    *  purr word (P-DEC-01 "Mrrow?"). Returns false when ignored. */
@@ -323,7 +332,7 @@ export class Cat {
   }
 
   /** P-DEC-01: angry mode (`HISSSS!`) for `secs`. */
-  hiss(text: string, secs = 5): boolean {
+  hiss(text: string, secs = 2.5): boolean {
     if (NO_TOUCH.has(this.state) || this.state === "held") return false;
     this.pets = 0;
     this.go("hiss", secs);
@@ -987,6 +996,18 @@ export class Cat {
       T.hz = 0.2;
       T.pup = 0.8;
     }
+    /* P-DEC-14: sitting quietly, looking up at Casper's stars; a toy, a
+       script or getting up ends it */
+    if (this.stargaze > 0) {
+      if (toy.active || this.script || st !== "sit") this.stargaze = 0;
+      else {
+        this.stargaze = Math.max(0, this.stargaze - dt);
+        T.ny -= 3;
+        T.hz -= 0.12;
+        T.ear = 0;
+        T.pup = Math.max(T.pup, 0.7);
+      }
+    }
     /* gait: cadence comes from ground speed, so planted paws do not slide */
     this.run += (clamp((sp - 85) / 110, 0, 1) - this.run) * Math.min(1, dt * 8);
     this.mv += ((this.surf && sp > 6 ? 1 : 0) - this.mv) * Math.min(1, dt * 12);
@@ -1020,8 +1041,9 @@ export class Cat {
       Math.min(1, dt * 14);
     const p = this.p;
     const hov = this.curious > 0.05 ? this.hover : null;
-    const look = toy.active || st === "bat" || !!hov;
-    const target = hov ?? toy;
+    const gz = this.stargaze > 0 ? this.gaze : null;
+    const look = toy.active || st === "bat" || !!hov || !!gz;
+    const target = hov ?? gz ?? toy;
     const hx = this.x + p.nx * U * this.dir;
     const hy = this.y + p.ny * U;
     const ddx = target.x - hx;

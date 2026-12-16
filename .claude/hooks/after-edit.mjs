@@ -13,7 +13,7 @@ const r = rel(abs);
 const problems = [];
 
 // 1. Prettier (80 cols, double quotes) on the file types the repo formats.
-if (/\.(tsx?|mjs|css|json|md)$/.test(r) && !r.startsWith("supabase/seed/")) {
+if (/\.(tsx?|mjs|css|json|md)$/.test(r) && !r.startsWith("supabase/seed/") && !r.startsWith("content/blog/")) {
   try {
     execFileSync("npx", ["prettier", "--write", "--log-level", "warn", abs], { cwd: ROOT, stdio: "pipe" });
   } catch (e) {
