@@ -1,39 +1,35 @@
 /**
- * The Watchtower (P-QW-02/03): the triage agent sorts the night into jobs,
- * and the dashboard race restarts at true speed.
+ * The Watchtower (P-DEC-10): the Sentinel runs its rules with its
+ * safeguards, and the dashboard race restarts at true speed (P-QW-03).
  */
-import { expect, ready, record, test } from "./helpers";
+import { expect, ready, test } from "./helpers";
 
 const URL = "/en/quests/watchtower";
 
-test("the triage agent sorts 218 incidents into 16 jobs", async ({ page }) => {
+test("the Sentinel reads, decides, logs, acts, and the safeguards hold", async ({
+  page,
+}) => {
   await page.goto(URL);
   await ready(page);
   const pane = page.locator("#pane-watch");
-  const con = pane.locator(".lab .console");
-  const btn = pane.getByRole("button", { name: "Send the triage agent" });
-  await expect(con).toHaveText("218 unread. 06:58 in the morning.");
-  await expect(pane.locator("canvas.curve")).toHaveAttribute(
-    "aria-label",
-    "218 incidents being sorted into 16 jobs",
-  );
-  const said = await record(con);
-  const busy = await record(pane.locator(".lab .btn.main"), "disabled");
-  await btn.click();
-  await expect(con).toHaveText("16 jobs. Coffee is still warm.", {
-    timeout: 8000,
+  const status = pane.locator(".console[role=status]");
+  await expect(status).toHaveText("Eight sets live. Nothing read yet.");
+  await pane.getByRole("button", { name: "Run the Sentinel" }).click();
+  await expect(status).toHaveText(/^09:15 run logged\. Paused: \d+\.$/, {
+    timeout: 10_000,
   });
-  expect(await said()).toEqual([
-    "218 unread. 06:58 in the morning.",
-    "Reading, grouping, removing duplicates…",
-    "16 jobs. Coffee is still warm.",
-  ]);
-  expect(await busy()).toEqual(["false", "true", "false"]);
-  const again = pane.getByRole("button", { name: "Have another night" });
-  await expect(again).toBeEnabled();
-  await again.click();
-  await expect(con).toHaveText("218 unread. Again.");
-  await expect(btn).toBeVisible();
+  // the winner a naive rule would pause stays live
+  await expect(pane.locator("tr", { hasText: "Set F" })).toContainText(
+    "Protected",
+  );
+  await pane.getByRole("button", { name: "Shadow mode" }).click();
+  await pane.getByRole("button", { name: "Run the Sentinel" }).click();
+  await expect(status).toContainText("Nothing changed.", { timeout: 10_000 });
+  await pane.getByRole("button", { name: "Kill-switch" }).click();
+  await pane.getByRole("button", { name: "Run the Sentinel" }).click();
+  await expect(status).toContainText("the kill-switch is on", {
+    timeout: 10_000,
+  });
 });
 
 test("race them: both bars restart", async ({ page }) => {
@@ -58,9 +54,10 @@ test("reduced motion and Turkish copy", async ({ page }) => {
   await page.goto("/tr/quests/watchtower");
   await ready(page);
   const pane = page.locator("#pane-watch");
-  await pane.getByRole("button", { name: "Triage agent'ını gönder" }).click();
-  await expect(pane.locator(".lab .console")).toHaveText(
-    "16 iş. Kahve hâlâ sıcak.",
-    { timeout: 1000 },
+  await pane.getByRole("button", { name: "Nöbetçiyi çalıştır" }).click();
+  await expect(pane.locator(".console[role=status]")).toContainText(
+    "turu kaydedildi",
+    { timeout: 3000 },
   );
+  await expect(pane.locator("tr", { hasText: "F" }).last()).toBeVisible();
 });

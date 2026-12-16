@@ -5,7 +5,9 @@
  */
 import { BLOCK_KEYS } from "@/content/blocks";
 import { seedBundleSchema, type SeedBundle } from "@/content/seed";
+import { withAddedLoot, withAddedQuests } from "./added/merge";
 import { applyEdits, EN_EDITS } from "./edits";
+import { applyRewrites } from "./rewrites";
 import { buildEnglish } from "./en";
 import { loadPrototype, type Kos } from "./sandbox";
 import { POST_SEO, QUEST_SEO, withSeo } from "./seo";
@@ -45,6 +47,7 @@ export function buildSeed(): {
   const en = buildEnglish(kos);
   const mismatches = verifyEnglish(en, renderedViews(kos));
   applyEdits(en, EN_EDITS);
+  applyRewrites(en);
 
   for (const k of Object.keys(tr.blocks)) {
     if (!(BLOCK_KEYS as string[]).includes(k))
@@ -59,12 +62,10 @@ export function buildSeed(): {
       },
     },
     links: mergeRows("links", en.links, tr.links),
-    quests: withSeo(
-      "quests",
-      mergeRows("quests", en.quests, tr.quests),
-      QUEST_SEO,
+    quests: withAddedQuests(
+      withSeo("quests", mergeRows("quests", en.quests, tr.quests), QUEST_SEO),
     ),
-    loot: mergeRows("loot", en.loot, tr.loot),
+    loot: withAddedLoot(mergeRows("loot", en.loot, tr.loot)),
     timeline: mergeRows("timeline", en.timeline, tr.timeline),
     skills: mergeRows("skills", en.skills, tr.skills),
     posts: withSeo("posts", mergeRows("posts", en.posts, tr.posts), POST_SEO),

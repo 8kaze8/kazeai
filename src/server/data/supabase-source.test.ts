@@ -216,7 +216,7 @@ describe("queries", () => {
     const { client, calls } = fakeClient(rowsFor("tr"));
     const src = createSupabaseSource(client, { now: () => NOW });
     const quests = await src.quests("tr");
-    expect(quests).toHaveLength(8);
+    expect(quests).toHaveLength(15);
     const q = calls.at(-1);
     expect(q?.table).toBe("quests");
     expect(q?.select).toContain("quest_translations!inner(");

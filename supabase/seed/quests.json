@@ -14,36 +14,40 @@
         "name": "The Creative Factory",
         "location": "NativeMinds. Active since December 2025",
         "summary": "A brief goes in. Finished ads come out.",
-        "headlineMetric": "13 pipelines",
-        "bodyMd": "NativeMinds is an app studio with 10+ apps. The best known, kitUP, has more than 37 million users, and every app needs a lot of ads, in 11 languages. I’m co-lead engineer on the in-house platform that takes a brief and returns finished video and static creative, around the clock.",
+        "headlineMetric": "15K+ AI creatives",
+        "bodyMd": "NativeMinds is an app studio with a portfolio of 30 brands and products. The best known, kitUP, has more than 37 million users, and all of them need a lot of ads, in 20+ languages. I’m co-lead engineer on the in-house Marketing OS that takes a brief and returns finished video and static creative, around the clock.",
         "facts": {
           "heading": "What is real",
           "items": [
             {
-              "term": "13 pipelines",
-              "detail": "I authored 13 of the 37 durable pipelines in production: image, storyboard, animate, stitch, localize, replica, DNA auto-tag and more."
+              "term": "~1,000 → 8,200",
+              "detail": "Creatives a month, before and after (November 2026 against the 12-month median). Counted the strict way, creatives actually tested: 2.8×."
             },
             {
-              "term": "24/7",
-              "detail": "Durable workflows. Crash-safe and resumable, which is why pulling the plug is not dramatic."
+              "term": "~6 min",
+              "detail": "From brief to a finished static ad (median run). A storyboarded video takes about 51 minutes."
             },
             {
-              "term": "Meta + TikTok",
-              "detail": "Launch automation through their APIs: creative pinning, budget caps, CBO and cost-cap campaigns, carousel ads."
+              "term": "19 lines",
+              "detail": "Durable, resumable production pipelines: 24,417 runs between April and December 2026."
             },
             {
-              "term": "25+ workflows",
-              "detail": "In production on n8n, with over 450 nodes."
+              "term": "72% → 98.5%",
+              "detail": "Run success, April to November 2026."
             },
             {
-              "term": "1.93x ROAS",
-              "detail": "The best template in a product × language × concept × voice matrix: 54 templates, 33 voices, 11 languages."
+              "term": "90%+ cheaper",
+              "detail": "Per creative, against making it by hand. An estimate: 30 minutes of manual work per creative at an assumed hourly rate, failed runs included."
+            },
+            {
+              "term": "~2,500 h",
+              "detail": "Of manual work a month, automated across the marketing system. An estimate; the range is 1,100–4,700 hours."
             }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "A brief goes in, finished ads come out. I co-lead engineering on NativeMinds’ in-house creative platform: video and static ads for 10+ apps, around the clock.",
+        "seoDescription": "A brief goes in, finished ads come out. I co-lead engineering on NativeMinds’ Marketing OS: 15K+ AI creatives, a static ad in about six minutes.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "pipeline": {
@@ -109,7 +113,7 @@
           },
           "library": {
             "heading": "A library you can question",
-            "text": "Once every ad has tags, “show me what we have” becomes a filter. These twelve are toys. The real library has more than 50K creatives.",
+            "text": "Once every ad has tags, “show me what we have” becomes a filter. These twelve are toys. The real library has more than 70K creatives.",
             "count": "{n} of {total}",
             "empty": "0 of {total}. Nobody has made that ad yet. That is also an answer.",
             "adLabel": "Toy ad {n}: {product}, {hook} hook"
@@ -122,21 +126,21 @@
             "captionFormat": "{state}. {caption}.",
             "cards": [
               {
-                "key": "err",
-                "label": "Pipeline error rate",
+                "key": "runs",
+                "label": "Failed pipeline runs",
                 "before": {
-                  "value": "5.7%",
-                  "caption": "57 of every 1,000 runs failed"
+                  "value": "28%",
+                  "caption": "280 of every 1,000 runs, April 2026"
                 },
                 "after": {
-                  "value": "1.8%",
-                  "caption": "18 of every 1,000 runs fail"
+                  "value": "1.5%",
+                  "caption": "15 of every 1,000 runs, November 2026"
                 },
                 "scale": {
                   "kind": "dots",
                   "total": 1000,
-                  "before": 57,
-                  "after": 18
+                  "before": 280,
+                  "after": 15
                 }
               },
               {
@@ -154,21 +158,21 @@
                 }
               },
               {
-                "key": "tri",
-                "label": "Open incidents",
+                "key": "made",
+                "label": "Creatives a month",
                 "before": {
-                  "value": "218",
-                  "caption": "Things to read before coffee"
+                  "value": "~1,000",
+                  "caption": "12-month median. Each dot is 100 creatives"
                 },
                 "after": {
-                  "value": "16",
-                  "caption": "Jobs left after the triage agent"
+                  "value": "8,200",
+                  "caption": "November 2026. Counting only tested ones: 2.8×"
                 },
                 "scale": {
                   "kind": "dots",
-                  "total": 218,
-                  "before": 218,
-                  "after": 16
+                  "total": 82,
+                  "before": 10,
+                  "after": 82
                 }
               }
             ]
@@ -196,9 +200,9 @@
           },
           "related": [
             { "label": "Make your own ad", "target": "adforge" },
+            { "label": "The C‘ad’apult", "target": "catapult" },
             { "label": "Creative DNA", "target": "dna" },
-            { "label": "The MCP layer", "target": "mcp" },
-            { "label": "The Watchtower", "target": "watch" }
+            { "label": "The Babel Gate", "target": "babel" }
           ]
         }
       },
@@ -207,36 +211,40 @@
         "name": "The Creative Factory",
         "location": "NativeMinds. Aralık 2025'ten beri aktif",
         "summary": "İçeri bir brief girer. Dışarı bitmiş reklamlar çıkar.",
-        "headlineMetric": "13 pipeline",
-        "bodyMd": "NativeMinds, 10'dan fazla uygulaması olan bir uygulama stüdyosu. En bilineni kitUP; 37 milyondan fazla kullanıcısı var. Her uygulamanın da 11 dilde bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi platformun co-lead engineer'ıyım.",
+        "headlineMetric": "15 bin+ AI kreatif",
+        "bodyMd": "NativeMinds, 30 marka ve üründen oluşan bir portföyü olan bir uygulama stüdyosu. En bilineni kitUP'ın 37 milyondan fazla kullanıcısı var ve hepsinin 20'den fazla dilde bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi Marketing OS'in co-lead engineer'ıyım.",
         "facts": {
           "heading": "Gerçek olan",
           "items": [
             {
-              "term": "13 pipeline",
-              "detail": "Production'daki 37 durable pipeline'ın 13'ünü ben yazdım: görsel, storyboard, animasyon, birleştirme, lokalizasyon, replica, DNA otomatik etiketleme ve dahası."
+              "term": "~1.000 → 8.200",
+              "detail": "Ayda üretilen kreatif, önce ve sonra (Kasım 2026, 12 ayın medyanına karşı). Sıkı tanımla, yalnızca gerçekten test edilen kreatifler sayılınca: 2,8×."
             },
             {
-              "term": "7/24",
-              "detail": "Durable workflow'lar. Çökmeye dayanıklı ve kaldığı yerden devam ediyor; fişi çekmenin hiç dramatik olmamasının sebebi bu."
+              "term": "~6 dk",
+              "detail": "Brief'ten bitmiş statik reklama (medyan koşu). Hikâyeli bir video yaklaşık 51 dakika sürüyor."
             },
             {
-              "term": "Meta + TikTok",
-              "detail": "API'leri üzerinden lansman otomasyonu: kreatif sabitleme, bütçe limitleri, CBO ve cost-cap kampanyaları, carousel reklamlar."
+              "term": "19 hat",
+              "detail": "Durable, kaldığı yerden devam edebilen production pipeline'ları: Nisan–Aralık 2026'da 24.417 koşu."
             },
             {
-              "term": "25+ workflow",
-              "detail": "n8n üzerinde production'da, 450'den fazla node ile."
+              "term": "%72 → %98,5",
+              "detail": "Koşu başarısı, Nisan'dan Kasım 2026'ya."
             },
             {
-              "term": "1,93x ROAS",
-              "detail": "Ürün × dil × konsept × ses matrisindeki en iyi şablon: 54 şablon, 33 ses, 11 dil."
+              "term": "%90+ ucuz",
+              "detail": "Kreatif başına, elle yapmaya göre. Tahmini: kreatif başına 30 dakikalık manuel iş, varsayılan bir saat ücreti, başarısız koşular dahil."
+            },
+            {
+              "term": "~2.500 saat",
+              "detail": "Pazarlama sistemi genelinde ayda otomatikleşen manuel iş. Tahmini; aralık 1.100–4.700 saat."
             }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "Brief girer, bitmiş reklam çıkar. NativeMinds'ın şirket içi kreatif platformunda co-lead engineer'ım: 10+ uygulamaya gece gündüz video ve statik reklam.",
+        "seoDescription": "Brief girer, bitmiş reklam çıkar. NativeMinds'ın Marketing OS'inde co-lead engineer'ım: 15 bin+ AI kreatif, statik reklam yaklaşık altı dakikada.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "pipeline": {
@@ -302,7 +310,7 @@
           },
           "library": {
             "heading": "Soru sorabileceğin bir kütüphane",
-            "text": "Her reklamın etiketi olunca “elimizde ne var?” sorusu bir filtreye dönüşür. Bu on iki tanesi oyuncak. Gerçek kütüphanede 50 binden fazla kreatif var.",
+            "text": "Her reklamın etiketi olunca “elimizde ne var?” sorusu bir filtreye dönüşür. Bu on iki tanesi oyuncak. Gerçek kütüphanede 70 binden fazla kreatif var.",
             "count": "{n}/{total}",
             "empty": "0/{total}. O reklamı henüz kimse yapmamış. Bu da bir cevap.",
             "adLabel": "Oyuncak reklam {n}: {product}, hook: {hook}"
@@ -315,21 +323,21 @@
             "captionFormat": "{state}. {caption}.",
             "cards": [
               {
-                "key": "err",
-                "label": "Pipeline hata oranı",
+                "key": "runs",
+                "label": "Başarısız pipeline koşuları",
                 "before": {
-                  "value": "%5,7",
-                  "caption": "Her 1.000 çalıştırmanın 57'si hata verdi"
+                  "value": "%28",
+                  "caption": "Her 1.000 koşunun 280'i, Nisan 2026"
                 },
                 "after": {
-                  "value": "%1,8",
-                  "caption": "Her 1.000 çalıştırmanın 18'i hata veriyor"
+                  "value": "%1,5",
+                  "caption": "Her 1.000 koşunun 15'i, Kasım 2026"
                 },
                 "scale": {
                   "kind": "dots",
                   "total": 1000,
-                  "before": 57,
-                  "after": 18
+                  "before": 280,
+                  "after": 15
                 }
               },
               {
@@ -347,21 +355,21 @@
                 }
               },
               {
-                "key": "tri",
-                "label": "Açık alarmlar",
+                "key": "made",
+                "label": "Ayda üretilen kreatif",
                 "before": {
-                  "value": "218",
-                  "caption": "Kahveden önce okunacaklar"
+                  "value": "~1.000",
+                  "caption": "12 ayın medyanı. Her nokta 100 kreatif"
                 },
                 "after": {
-                  "value": "16",
-                  "caption": "Triage agent'ından sonra kalan işler"
+                  "value": "8.200",
+                  "caption": "Kasım 2026. Yalnızca test edilenler: 2,8×"
                 },
                 "scale": {
                   "kind": "dots",
-                  "total": 218,
-                  "before": 218,
-                  "after": 16
+                  "total": 82,
+                  "before": 10,
+                  "after": 82
                 }
               }
             ]
@@ -389,10 +397,245 @@
           },
           "related": [
             { "label": "Kendi reklamını yap", "target": "adforge" },
+            { "label": "The C‘ad’apult", "target": "catapult" },
             { "label": "Creative DNA", "target": "dna" },
-            { "label": "MCP katmanı", "target": "mcp" },
-            { "label": "The Watchtower", "target": "watch" }
+            { "label": "The Babel Gate", "target": "babel" }
           ]
+        }
+      }
+    }
+  },
+  {
+    "key": "catapult",
+    "status": "published",
+    "sortOrder": 1,
+    "icon": "catapult",
+    "accent": "coral",
+    "roomSpan": 5,
+    "demoKey": "catapult",
+    "isSecret": false,
+    "translations": {
+      "en": {
+        "slug": "cadapult",
+        "name": "The C‘ad’apult",
+        "location": "NativeMinds. Launch automation for Meta and TikTok",
+        "summary": "Plan first, launch second. Then the ads fly.",
+        "headlineMetric": "70K+ ads launched",
+        "bodyMd": "Making an ad is half the job. Somebody still has to launch it, in the right account, with the right budget. The Cadapult does that on Meta and TikTok (yes, cadapult: it throws ads). Plan first, launch second: every launch carries a plan, a human approval code and seven gates in a row, and anything it can’t verify stops.",
+        "facts": {
+          "heading": "On the record",
+          "items": [
+            {
+              "term": "70K+ ads",
+              "detail": "70,968 ads in 1,842 campaigns on Meta and TikTok, launched by the system between May and December 2026."
+            },
+            {
+              "term": "~5 min",
+              "detail": "A campaign, its ad sets and its ads, launched in about five minutes, with a human approving."
+            },
+            {
+              "term": "891 launches",
+              "detail": "Started by talking to Claude instead of clicking. The same launch also runs from a screen or on a schedule."
+            },
+            {
+              "term": "Meta + TikTok",
+              "detail": "Creative pinning, tiered budget caps, CBO and cost-cap campaigns, carousel ads."
+            },
+            {
+              "term": "8 rules",
+              "detail": "A Google Ads account audit: 4,721 findings so far."
+            }
+          ]
+        },
+        "builtWith": {
+          "heading": "Built with",
+          "items": [
+            "Meta Marketing API",
+            "TikTok Ads API",
+            "Google Ads API",
+            "Vercel Workflow (durable dispatcher)",
+            "Supabase",
+            "Claude, over the company Knowledge Base"
+          ]
+        },
+        "seoTitle": null,
+        "seoDescription": "The Cadapult: launch automation on Meta and TikTok. 70K+ ads in 1,842 campaigns, each through a plan, human approval and seven gates.",
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Pull the lever",
+          "intro": "A small planned launch: one campaign, one ad set, a few toy ads. Approve it, launch it, and watch where it stops.",
+          "plan": {
+            "heading": "The plan",
+            "platformLabel": "Platform",
+            "platforms": ["Meta", "TikTok"],
+            "campaign": "Campaign: Spring toys",
+            "adset": "Ad set: Kite fans",
+            "budget": "Budget: under its tiered cap",
+            "ads": ["Paper kite", "Rubber duck", "Yo-yo", "Tin robot"],
+            "square": "1:1",
+            "tall": "9:16"
+          },
+          "stages": [
+            { "name": "Plan", "hint": "Opens nothing. A person approves it." },
+            { "name": "Gates", "hint": "Seven checks, one after another." },
+            {
+              "name": "Verify",
+              "hint": "Checks every ad, makes missing sizes."
+            },
+            {
+              "name": "Open",
+              "hint": "Campaign, then ad set, under a budget cap."
+            },
+            { "name": "Link", "hint": "Each creative to its ad, or stop." }
+          ],
+          "gates": {
+            "total": 7,
+            "gate": "Gate {n}",
+            "permission": { "at": 1, "name": "Permission" },
+            "signature": { "at": 2, "name": "Signature" },
+            "code": { "at": 3, "name": "One-time code" }
+          },
+          "breaks": {
+            "heading": "Break it",
+            "expired": "The code has expired",
+            "missing": "An ad is missing its 9:16",
+            "unverified": "A creative can’t be verified"
+          },
+          "buttons": {
+            "approve": "Approve plan",
+            "launch": "Launch",
+            "again": "Plan another"
+          },
+          "code": {
+            "label": "One-time code",
+            "hint": "Bound to the person who approved, and only for a while."
+          },
+          "say": {
+            "idle": "A plan is waiting. Nothing opens until a person approves it.",
+            "approved": "Approved. The plan still opens nothing; the code says who said yes.",
+            "gate": "Gate {n} passed.",
+            "expired": "Gate {n}, {gate}: the code has expired. Stopped. Nothing was opened.",
+            "verified": "Every ad has every size it needs.",
+            "made": "{ad} had no {size}. Made it, carrying on.",
+            "opened": "Campaign opened, then the ad set, under its budget cap.",
+            "unverified": "{ad} can’t be verified. Stopped at Link: it doesn’t guess.",
+            "launched": "{n} ads are live on {platform}. For real, this takes about five minutes."
+          },
+          "canvasLabel": "A pixel catapult throws the ad tiles onto the platform’s pad once every gate has passed.",
+          "note": "The steps are the real process. The ads, the timing and the order of the gates are not."
+        }
+      },
+      "tr": {
+        "slug": "cadapult",
+        "name": "The C‘ad’apult",
+        "location": "NativeMinds. Meta ve TikTok için yayın otomasyonu",
+        "summary": "Önce plan, sonra yayın. Sonra reklamlar uçar.",
+        "headlineMetric": "70 bin+ reklam yayında",
+        "bodyMd": "Reklamı üretmek işin yarısı. Birinin onu doğru hesapta, doğru bütçeyle yayına alması da gerekiyor. Cadapult bunu Meta ve TikTok'ta yapıyor (evet, cadapult: reklam fırlatıyor). Önce plan, sonra yayın: her açılış bir plan, bir insan onay kodu ve art arda yedi kapıdan geçiyor; doğrulanamayan her şey duruyor.",
+        "facts": {
+          "heading": "Kayıtlarda",
+          "items": [
+            {
+              "term": "70 bin+ reklam",
+              "detail": "Sistemin Mayıs–Aralık 2026 arasında Meta ve TikTok'ta açtığı 1.842 kampanyada 70.968 reklam."
+            },
+            {
+              "term": "~5 dk",
+              "detail": "Bir kampanya, set'leri ve reklamları yaklaşık beş dakikada, insan onayıyla açılıyor."
+            },
+            {
+              "term": "891 açılış",
+              "detail": "Tıklayarak değil, Claude'la konuşarak başlatıldı. Aynı açılış ekrandan ya da zamanlayıcıyla da çalışıyor."
+            },
+            {
+              "term": "Meta + TikTok",
+              "detail": "Kreatif sabitleme, kademeli bütçe tavanı, CBO ve cost-cap kampanyalar, carousel reklamlar."
+            },
+            {
+              "term": "8 kural",
+              "detail": "Google Ads hesap denetimi: şimdiye kadar 4.721 bulgu."
+            }
+          ]
+        },
+        "builtWith": {
+          "heading": "Kullanılanlar",
+          "items": [
+            "Meta Marketing API",
+            "TikTok Ads API",
+            "Google Ads API",
+            "Vercel Workflow (durable dispatcher)",
+            "Supabase",
+            "Şirket Knowledge Base'i üzerinden Claude"
+          ]
+        },
+        "seoTitle": null,
+        "seoDescription": "The Cadapult: Meta ve TikTok'ta yayın otomasyonu. 1.842 kampanyada 70 bin+ reklam; her biri plan, insan onayı ve yedi kapıdan geçiyor.",
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Kolu çek",
+          "intro": "Küçük, planlanmış bir açılış: bir kampanya, bir ad set, birkaç oyuncak reklam. Önce onayla, sonra yayına al; nerede durduğunu izle.",
+          "plan": {
+            "heading": "Plan",
+            "platformLabel": "Platform",
+            "platforms": ["Meta", "TikTok"],
+            "campaign": "Kampanya: Bahar oyuncakları",
+            "adset": "Ad set: Uçurtma sevenler",
+            "budget": "Bütçe: kademeli tavanın altında",
+            "ads": ["Kâğıt uçurtma", "Lastik ördek", "Yoyo", "Teneke robot"],
+            "square": "1:1",
+            "tall": "9:16"
+          },
+          "stages": [
+            { "name": "Plan", "hint": "Hiçbir şey açmaz. Bir insan onaylar." },
+            { "name": "Kapılar", "hint": "Art arda yedi kontrol." },
+            {
+              "name": "Doğrula",
+              "hint": "Her reklamı kontrol eder, eksik boyutu üretir."
+            },
+            {
+              "name": "Aç",
+              "hint": "Önce kampanya, sonra ad set; bütçe tavanıyla."
+            },
+            {
+              "name": "Bağla",
+              "hint": "Her kreatifi reklamına bağlar ya da durur."
+            }
+          ],
+          "gates": {
+            "total": 7,
+            "gate": "Kapı {n}",
+            "permission": { "at": 1, "name": "İzin" },
+            "signature": { "at": 2, "name": "İmza" },
+            "code": { "at": 3, "name": "Tek kullanımlık kod" }
+          },
+          "breaks": {
+            "heading": "Boz bakalım",
+            "expired": "Kodun süresi dolmuş",
+            "missing": "Bir reklamın 9:16'sı eksik",
+            "unverified": "Bir kreatif doğrulanamıyor"
+          },
+          "buttons": {
+            "approve": "Planı onayla",
+            "launch": "Yayına al",
+            "again": "Yeni plan"
+          },
+          "code": {
+            "label": "Tek kullanımlık kod",
+            "hint": "Onaylayan kişiye bağlı ve yalnızca kısa bir süre geçerli."
+          },
+          "say": {
+            "idle": "Bir plan bekliyor. Bir insan onaylamadan hiçbir şey açılmaz.",
+            "approved": "Onaylandı. Plan hâlâ hiçbir şey açmıyor; kod, evet diyenin kim olduğunu söylüyor.",
+            "gate": "Kapı {n} geçildi.",
+            "expired": "Kapı {n}, {gate}: kodun süresi dolmuş. Durdu. Hiçbir şey açılmadı.",
+            "verified": "Her reklamın gereken bütün boyutları var.",
+            "made": "{ad} için {size} yoktu. Üretildi, devam.",
+            "opened": "Önce kampanya, sonra ad set açıldı; bütçe tavanının altında.",
+            "unverified": "{ad} doğrulanamıyor. Bağla adımında durdu: tahmin yürütmez.",
+            "launched": "{n} reklam yayında: {platform}. Gerçekte bu yaklaşık beş dakika sürüyor."
+          },
+          "canvasLabel": "Bütün kapılar geçilince piksel bir mancınık reklam karolarını platformun alanına fırlatıyor.",
+          "note": "Adımlar gerçek süreç. Reklamlar, süreler ve kapıların sırası değil."
         }
       }
     }
@@ -400,10 +643,10 @@
   {
     "key": "dna",
     "status": "published",
-    "sortOrder": 1,
+    "sortOrder": 2,
     "icon": "dna",
     "accent": "lilac",
-    "roomSpan": 5,
+    "roomSpan": 4,
     "demoKey": "dna",
     "isSecret": false,
     "translations": {
@@ -412,19 +655,33 @@
         "name": "Creative DNA",
         "location": "NativeMinds",
         "summary": "Teaching a machine why an ad works.",
-        "headlineMetric": "1.42M tags",
-        "bodyMd": "“This ad works” is not useful until you can say why. Creative DNA is a taxonomy of 14 layers and 565 tags, and every night Gemini applies it to each creative with ad spend.",
+        "headlineMetric": "~74K creatives",
+        "bodyMd": "“This ad works” is not useful until you can say why. Creative DNA tags every creative on 14 layers, grouped into 6 super-layers, from a taxonomy of 565 tags, and every night an agent tags the new ones. Then the question gets interesting: which layers win, and which combinations win together?",
         "facts": {
           "heading": "So far",
           "items": [
-            { "term": "1.42M", "detail": "Tags applied" },
-            { "term": "50K+", "detail": "Creatives read" },
-            { "term": "14 / 565", "detail": "Layers / tags in the taxonomy" }
+            {
+              "term": "~74K",
+              "detail": "Creatives tagged, with 94K+ analyses."
+            },
+            {
+              "term": "14 / 6",
+              "detail": "Layers / super-layers, from a taxonomy of 565 tags."
+            },
+            {
+              "term": "~1.6–1.9×",
+              "detail": "LTV4 ROAS of the best DNA combinations, against the average."
+            },
+            {
+              "term": "~15 points",
+              "detail": "How far a question hook trails on win rate. A correlation, not a cause: products are mixed and only creatives with a verdict count."
+            },
+            { "term": "~$0.07", "detail": "Per video, to tag it with Gemini." }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "Creative DNA teaches a machine why an ad works: 14 layers and 565 tags, applied by Gemini every night to each creative with ad spend.",
+        "seoDescription": "Creative DNA tags every ad on 14 layers (~74K creatives) to find what wins. The best combinations return ~1.6–1.9× the average LTV4 ROAS.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "scan": {
@@ -459,19 +716,36 @@
         "name": "Creative DNA",
         "location": "NativeMinds",
         "summary": "Bir makineye reklamın neden işe yaradığını öğretmek.",
-        "headlineMetric": "1,42 milyon etiket",
-        "bodyMd": "“Bu reklam işe yarıyor” demek, nedenini söyleyemedikçe pek bir işe yaramaz. Creative DNA 14 katman ve 565 etiketten oluşan bir taksonomi; Gemini de her gece bunu reklam harcaması olan her kreatife uyguluyor.",
+        "headlineMetric": "~74 bin kreatif",
+        "bodyMd": "“Bu reklam işliyor” demek, nedenini söyleyemedikçe bir işe yaramaz. Creative DNA her kreatifi, 565 etiketlik bir taksonomiden 6 süper katmanda toplanan 14 katmanda etiketliyor; her gece bir agent yenilerini etiketliyor. Sonra soru ilginçleşiyor: hangi katmanlar kazandırıyor, hangi kombinasyonlar birlikte kazanıyor?",
         "facts": {
           "heading": "Şimdiye kadar",
           "items": [
-            { "term": "1,42 milyon", "detail": "Uygulanan etiket" },
-            { "term": "50 bin+", "detail": "Okunan kreatif" },
-            { "term": "14 / 565", "detail": "Taksonomideki katman / etiket" }
+            {
+              "term": "~74 bin",
+              "detail": "Etiketlenen kreatif; 94 bin+ analiz."
+            },
+            {
+              "term": "14 / 6",
+              "detail": "Katman / süper katman; 565 etiketlik bir taksonomiden."
+            },
+            {
+              "term": "~1,6–1,9×",
+              "detail": "En iyi DNA kombinasyonlarının LTV4 ROAS'ı, ortalamaya göre."
+            },
+            {
+              "term": "~15 puan",
+              "detail": "Soru hook'unun kazanma oranında geride kaldığı fark. İlişki, nedensellik değil: ürünler karışık ve yalnızca hüküm almış kreatifler sayıldı."
+            },
+            {
+              "term": "~$0,07",
+              "detail": "Bir videoyu Gemini ile etiketlemenin maliyeti."
+            }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "Creative DNA bir makineye reklamın neden işe yaradığını öğretiyor: 14 katman ve 565 etiket; Gemini her gece reklam harcaması olan her kreatife uyguluyor.",
+        "seoDescription": "Creative DNA neyin kazandığını bulmak için her reklamı 14 katmanda etiketliyor (~74 bin kreatif). En iyi kombinasyonlar ortalamanın ~1,6–1,9 katı LTV4 ROAS.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "scan": {
@@ -504,36 +778,682 @@
     }
   },
   {
+    "key": "scrying",
+    "status": "published",
+    "sortOrder": 3,
+    "icon": "scrying",
+    "accent": "sky",
+    "roomSpan": 4,
+    "demoKey": "scrying",
+    "isSecret": false,
+    "translations": {
+      "en": {
+        "slug": "scrying-pool",
+        "name": "The Scrying Pool",
+        "location": "NativeMinds. Competitor intelligence",
+        "summary": "Look into the water. See what everyone else is running.",
+        "headlineMetric": "325 rivals watched",
+        "bodyMd": "Knowing your own ads is not enough. You also want to know what everyone else is testing this week. The Scrying Pool scans competitors’ ads on Meta, Google and TikTok every week, and a Gemini orchestrator takes each one apart to see why it might work.",
+        "facts": {
+          "heading": "On the record",
+          "items": [
+            {
+              "term": "325 rivals",
+              "detail": "Active competitors watched, with 108,838 of their ads collected."
+            },
+            {
+              "term": "172 scans",
+              "detail": "Automatic weekly scans across Meta, Google and TikTok."
+            },
+            {
+              "term": "3 strategies",
+              "detail": "Per competitor ad: Gemini reads its visual DNA and its copy, fal.ai drafts three variation strategies and outpaints the image from 4:5 to 9:16."
+            },
+            {
+              "term": "Manifest V3",
+              "detail": "A Chrome extension that captures Facebook Ad Library data from its GraphQL traffic."
+            }
+          ]
+        },
+        "builtWith": {
+          "heading": "Built with",
+          "items": [
+            "Facebook Ad Library",
+            "Google Ads Transparency Center",
+            "Chrome extension (Manifest V3)",
+            "n8n + LangChain",
+            "Gemini",
+            "fal.ai"
+          ]
+        },
+        "seoTitle": null,
+        "seoDescription": "The Scrying Pool: competitor intelligence that scans 325 rivals’ ads on Meta, Google and TikTok every week. 108K+ ads collected so far.",
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Look into the pool",
+          "text": "Touch the water. A rival’s ad comes up, Gemini reads what it is made of, and fal.ai drafts three ways to answer it, then stretches the picture from feed to story.",
+          "poolLabel": "A dark pool of pixel water. Touch it, or press Scry, to bring up a rival’s ad.",
+          "adLabel": "A {platform} ad from {brand}: “{headline}”, with a {cta} button.",
+          "scry": "Scry",
+          "again": "Scry again",
+          "status": {
+            "idle": "The water is still. Touch it, or press Scry.",
+            "rising": "Something rises: a {platform} ad from {brand}.",
+            "reading": "Gemini reads its visual DNA and its copy.",
+            "drafting": "fal.ai drafts three variation strategies.",
+            "outpainting": "Outpainting the picture from 4:5 to 9:16.",
+            "done": "{brand} is read. Touch the water for another rival."
+          },
+          "platforms": ["Meta", "Google", "TikTok"],
+          "dna": {
+            "heading": "Visual DNA",
+            "layers": ["Hook", "Format", "Talent", "Text"]
+          },
+          "strategiesHeading": "Three ways to answer",
+          "outpaint": {
+            "heading": "Feed to story",
+            "ratio": "4:5 → 9:16",
+            "label": "The {brand} ad, outpainted from 4:5 to 9:16."
+          },
+          "ads": [
+            {
+              "brand": "Brand A",
+              "headline": "Still drinking cold coffee?",
+              "cta": "Shop now",
+              "platform": 0,
+              "dna": [
+                "A question",
+                "UGC selfie video",
+                "Face in the first 2 s",
+                "Burned-in captions"
+              ],
+              "strategies": [
+                {
+                  "name": "Same hook, new face",
+                  "line": "Keep the question, cast a different creator."
+                },
+                {
+                  "name": "Answer the question",
+                  "line": "Open on the product solving it, no talking head."
+                },
+                {
+                  "name": "Flip the format",
+                  "line": "Turn the selfie video into a three-card carousel."
+                }
+              ]
+            },
+            {
+              "brand": "Brand B",
+              "headline": "3 things I wish I knew",
+              "cta": "Learn more",
+              "platform": 2,
+              "dna": [
+                "A list",
+                "Talking head",
+                "Creator, logo at the end",
+                "The list on screen"
+              ],
+              "strategies": [
+                {
+                  "name": "Shorter list",
+                  "line": "Cut it to one thing and land it in 5 s."
+                },
+                {
+                  "name": "Product as number three",
+                  "line": "Make the last item the product itself."
+                },
+                {
+                  "name": "Static version",
+                  "line": "One card per item, for the feed."
+                }
+              ]
+            },
+            {
+              "brand": "Brand C",
+              "headline": "Half price, this week only",
+              "cta": "Get offer",
+              "platform": 1,
+              "dna": [
+                "An offer",
+                "Static image",
+                "No people",
+                "Big price text"
+              ],
+              "strategies": [
+                {
+                  "name": "Add a face",
+                  "line": "Same offer, held up by a person."
+                },
+                {
+                  "name": "Lead with the pain",
+                  "line": "Problem first, price second."
+                },
+                {
+                  "name": "Countdown",
+                  "line": "Turn the deadline into a ticking clock."
+                }
+              ]
+            }
+          ],
+          "counter": "{rivals} rivals watched · {ads} of their ads collected · {scans} automatic scans",
+          "seen": "Scried here: {n}",
+          "note": "The brands, ads and tags are made up. The totals are real.",
+          "rivals": 325,
+          "adsCollected": 108838,
+          "scans": 172
+        }
+      },
+      "tr": {
+        "slug": "scrying-pool",
+        "name": "The Scrying Pool",
+        "location": "NativeMinds. Rakip istihbaratı",
+        "summary": "Suya bak. Herkesin ne yayınladığını gör.",
+        "headlineMetric": "325 rakip izleniyor",
+        "bodyMd": "Kendi reklamlarını bilmek yetmez. Bu hafta herkesin neyi test ettiğini de bilmek istersin. The Scrying Pool rakiplerin Meta, Google ve TikTok'taki reklamlarını her hafta tarıyor; bir Gemini orkestratörü de her reklamı parçalarına ayırıp neden işleyebileceğine bakıyor.",
+        "facts": {
+          "heading": "Kayıtlarda",
+          "items": [
+            {
+              "term": "325 rakip",
+              "detail": "İzlenen aktif rakip; 108.838 reklamları toplandı."
+            },
+            {
+              "term": "172 tarama",
+              "detail": "Meta, Google ve TikTok'ta haftalık otomatik taramalar."
+            },
+            {
+              "term": "3 strateji",
+              "detail": "Her rakip reklamı için: Gemini görsel DNA'sını ve metnini okuyor, fal.ai üç varyasyon stratejisi çiziyor ve görseli 4:5'ten 9:16'ya genişletiyor."
+            },
+            {
+              "term": "Manifest V3",
+              "detail": "Facebook Ad Library verisini GraphQL trafiğinden yakalayan bir Chrome eklentisi."
+            }
+          ]
+        },
+        "builtWith": {
+          "heading": "Kullanılanlar",
+          "items": [
+            "Facebook Ad Library",
+            "Google Ads Transparency Center",
+            "Chrome eklentisi (Manifest V3)",
+            "n8n + LangChain",
+            "Gemini",
+            "fal.ai"
+          ]
+        },
+        "seoTitle": null,
+        "seoDescription": "The Scrying Pool: 325 rakibin Meta, Google ve TikTok reklamlarını her hafta tarayan rakip istihbaratı. Şimdiye kadar 108 bin+ reklam.",
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Havuza bak",
+          "text": "Suya dokun. Bir rakibin reklamı yüzeye çıkıyor; Gemini neyden yapıldığını okuyor, fal.ai ona cevap vermenin üç yolunu çiziyor ve görseli feed'den story'ye uzatıyor.",
+          "poolLabel": "Karanlık, pikselli bir su. Bir rakibin reklamını çıkarmak için dokun ya da Suya bak'a bas.",
+          "adLabel": "{brand} imzalı bir {platform} reklamı: “{headline}”, {cta} butonuyla.",
+          "scry": "Suya bak",
+          "again": "Bir daha bak",
+          "status": {
+            "idle": "Su durgun. Ona dokun ya da Suya bak'a bas.",
+            "rising": "{brand} imzalı bir {platform} reklamı yüzeye çıkıyor.",
+            "reading": "Gemini görsel DNA'sını ve metnini okuyor.",
+            "drafting": "fal.ai üç varyasyon stratejisi çiziyor.",
+            "outpainting": "Görsel 4:5'ten 9:16'ya genişletiliyor.",
+            "done": "{brand} okundu. Başka bir rakip için suya yine dokun."
+          },
+          "platforms": ["Meta", "Google", "TikTok"],
+          "dna": {
+            "heading": "Görsel DNA",
+            "layers": ["Hook", "Format", "Oyuncu", "Metin"]
+          },
+          "strategiesHeading": "Cevap vermenin üç yolu",
+          "outpaint": {
+            "heading": "Feed'den story'ye",
+            "ratio": "4:5 → 9:16",
+            "label": "{brand} reklamı, 4:5'ten 9:16'ya genişletilmiş."
+          },
+          "ads": [
+            {
+              "brand": "Marka A",
+              "headline": "Hâlâ soğuk kahve mi?",
+              "cta": "Satın al",
+              "platform": 0,
+              "dna": [
+                "Bir soru",
+                "UGC selfie video",
+                "İlk 2 sn'de yüz",
+                "Gömülü altyazı"
+              ],
+              "strategies": [
+                {
+                  "name": "Aynı hook, yeni yüz",
+                  "line": "Soruyu koru, başka bir creator'la çek."
+                },
+                {
+                  "name": "Soruyu cevapla",
+                  "line": "Konuşan kafa yok; ürünün sorunu çözdüğü anla aç."
+                },
+                {
+                  "name": "Formatı çevir",
+                  "line": "Selfie videoyu üç kartlık bir carousel'e çevir."
+                }
+              ]
+            },
+            {
+              "brand": "Marka B",
+              "headline": "Keşke önceden bilseydim: 3 şey",
+              "cta": "Daha fazla",
+              "platform": 2,
+              "dna": [
+                "Bir liste",
+                "Konuşan kafa",
+                "Creator, logo en sonda",
+                "Ekranda liste"
+              ],
+              "strategies": [
+                {
+                  "name": "Kısa liste",
+                  "line": "Tek maddeye indir, 5 saniyede bitir."
+                },
+                {
+                  "name": "Üçüncü madde ürün",
+                  "line": "Listenin son maddesi ürünün kendisi olsun."
+                },
+                {
+                  "name": "Statik versiyon",
+                  "line": "Feed için her maddeye bir kart."
+                }
+              ]
+            },
+            {
+              "brand": "Marka C",
+              "headline": "Bu hafta yarı fiyatına",
+              "cta": "Fırsatı al",
+              "platform": 1,
+              "dna": [
+                "Bir teklif",
+                "Statik görsel",
+                "İnsan yok",
+                "Kocaman fiyat"
+              ],
+              "strategies": [
+                {
+                  "name": "Yüz ekle",
+                  "line": "Aynı teklif, bir insanın elinde."
+                },
+                { "name": "Dertle aç", "line": "Önce sorun, fiyat sonra." },
+                {
+                  "name": "Geri sayım",
+                  "line": "Son tarihi işleyen bir saate çevir."
+                }
+              ]
+            }
+          ],
+          "counter": "{rivals} rakip izleniyor · {ads} reklamları toplandı · {scans} otomatik tarama",
+          "seen": "Burada bakılan: {n}",
+          "note": "Markalar, reklamlar ve etiketler uydurma. Toplamlar gerçek.",
+          "rivals": 325,
+          "adsCollected": 108838,
+          "scans": 172
+        }
+      }
+    }
+  },
+  {
+    "key": "babel",
+    "status": "published",
+    "sortOrder": 4,
+    "icon": "babel",
+    "accent": "mint",
+    "roomSpan": 4,
+    "demoKey": "babel",
+    "isSecret": false,
+    "translations": {
+      "en": {
+        "slug": "babel-gate",
+        "name": "The Babel Gate",
+        "location": "NativeMinds. Localization",
+        "summary": "One ad goes in. It comes out speaking twenty languages.",
+        "headlineMetric": "20+ languages",
+        "bodyMd": "An ad that works in English might work in Portuguese too, if somebody remakes it properly. The Babel Gate does the remaking, images and video, for 20+ languages, and a human approves every version before it goes anywhere.",
+        "facts": {
+          "heading": "On the record",
+          "items": [
+            {
+              "term": "16,792",
+              "detail": "Language versions made from 5,421 creatives. Some went out in 12 languages."
+            },
+            {
+              "term": "~2 min / ~49 min",
+              "detail": "Median time to localize an image / a video, approval included."
+            },
+            {
+              "term": "20+",
+              "detail": "Languages we advertise in. Counting market variants, such as Brazilian Portuguese, the codes come to about 25."
+            },
+            {
+              "term": "~21%",
+              "detail": "More super-winner creatives after the localization line opened. One before/after reading (August 2026), not a controlled test."
+            }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": "The Babel Gate: ad localization in 20+ languages. 5,421 creatives became 16,792 language versions; an image takes about two minutes.",
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Send an ad through the gate",
+          "intro": "Pick the languages. The gate remakes the ad in each one, and nothing ships until a human approves it. Here, that human is you.",
+          "pickLabel": "Languages",
+          "sourceTag": "source",
+          "adLabel": "Toy ad: a cat reading a book",
+          "gateLabel": "The Babel Gate",
+          "send": "Open the gate ({n})",
+          "approve": "Approve",
+          "approved": "Approved",
+          "approveLabel": "Approve the {lang} version",
+          "status": {
+            "idle": "One ad, waiting at the gate.",
+            "running": "Remaking the ad in {n} languages…",
+            "review": "{a} of {n} versions approved. The rest are waiting for you.",
+            "done": "All {n} versions approved. Now they can ship."
+          },
+          "languages": [
+            {
+              "code": "en",
+              "name": "English",
+              "headline": "Read a book in 15 minutes",
+              "cta": "Try it free",
+              "rtl": false
+            },
+            {
+              "code": "tr",
+              "name": "Turkish",
+              "headline": "15 dakikada bir kitap oku",
+              "cta": "Ücretsiz dene",
+              "rtl": false
+            },
+            {
+              "code": "de",
+              "name": "German",
+              "headline": "Lies ein Buch in 15 Minuten",
+              "cta": "Kostenlos testen",
+              "rtl": false
+            },
+            {
+              "code": "fr",
+              "name": "French",
+              "headline": "Lisez un livre en 15 minutes",
+              "cta": "Essai gratuit",
+              "rtl": false
+            },
+            {
+              "code": "es",
+              "name": "Spanish",
+              "headline": "Lee un libro en 15 minutos",
+              "cta": "Pruébalo gratis",
+              "rtl": false
+            },
+            {
+              "code": "pt-BR",
+              "name": "Portuguese (Brazil)",
+              "headline": "Leia um livro em 15 minutos",
+              "cta": "Experimente grátis",
+              "rtl": false
+            },
+            {
+              "code": "it",
+              "name": "Italian",
+              "headline": "Leggi un libro in 15 minuti",
+              "cta": "Provalo gratis",
+              "rtl": false
+            },
+            {
+              "code": "ja",
+              "name": "Japanese",
+              "headline": "15分で本を1冊読もう",
+              "cta": "無料で試す",
+              "rtl": false
+            },
+            {
+              "code": "ko",
+              "name": "Korean",
+              "headline": "15분 만에 책 한 권 읽기",
+              "cta": "무료 체험하기",
+              "rtl": false
+            },
+            {
+              "code": "id",
+              "name": "Indonesian",
+              "headline": "Baca satu buku dalam 15 menit",
+              "cta": "Coba gratis",
+              "rtl": false
+            },
+            {
+              "code": "pl",
+              "name": "Polish",
+              "headline": "Przeczytaj książkę w 15 minut",
+              "cta": "Wypróbuj za darmo",
+              "rtl": false
+            },
+            {
+              "code": "ar",
+              "name": "Arabic",
+              "headline": "اقرأ كتابًا في 15 دقيقة",
+              "cta": "جرّبه مجانًا",
+              "rtl": true
+            }
+          ],
+          "timing": {
+            "heading": "Median time per version, approval included",
+            "image": "Image",
+            "video": "Video",
+            "imageMinutes": 2,
+            "videoMinutes": 49,
+            "value": "~{m} min",
+            "secondsPerMinute": 0.1,
+            "scale": "Scaled: one minute here takes {s} s.",
+            "run": "Run the clock"
+          },
+          "note": "The ad is a toy, and the gate here is instant. The language counts and the median times are real."
+        }
+      },
+      "tr": {
+        "slug": "babel-gate",
+        "name": "The Babel Gate",
+        "location": "NativeMinds. Lokalizasyon",
+        "summary": "İçeri bir reklam girer. Yirmi dil konuşarak çıkar.",
+        "headlineMetric": "20+ dil",
+        "bodyMd": "İngilizcede işleyen bir reklam Portekizcede de işleyebilir; biri onu düzgünce yeniden yaparsa. The Babel Gate bu işi görsel ve video için 20'den fazla dilde yapıyor; her versiyonu, bir yere gitmeden önce bir insan onaylıyor.",
+        "facts": {
+          "heading": "Kayıtlarda",
+          "items": [
+            {
+              "term": "16.792",
+              "detail": "5.421 kreatiften üretilen dil versiyonu. Bazıları 12 dilde yayına çıktı."
+            },
+            {
+              "term": "~2 dk / ~49 dk",
+              "detail": "Bir görselin / bir videonun lokalizasyonu, medyan süre, onay dahil."
+            },
+            {
+              "term": "20+",
+              "detail": "Reklam verdiğimiz dil. Brezilya Portekizcesi gibi pazar varyantları da sayılınca dil kodu 25'e yaklaşıyor."
+            },
+            {
+              "term": "~%21",
+              "detail": "Lokalizasyon hattı açıldıktan sonra süper kazanan kreatif sayısındaki artış. Tek bir önce/sonra gözlemi (Ağustos 2026), kontrollü deney değil."
+            }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": "The Babel Gate: 20+ dilde reklam lokalizasyonu. 5.421 kreatif 16.792 dil versiyonuna dönüştü; bir görsel yaklaşık iki dakikada hazır.",
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Reklamı kapıdan geçir",
+          "intro": "Dilleri seç. Kapı reklamı her birinde yeniden yapar; bir insan onaylamadan hiçbiri yayına çıkmaz. Burada o insan sensin.",
+          "pickLabel": "Diller",
+          "sourceTag": "kaynak",
+          "adLabel": "Oyuncak reklam: kitap okuyan bir kedi",
+          "gateLabel": "The Babel Gate",
+          "send": "Kapıyı aç ({n})",
+          "approve": "Onayla",
+          "approved": "Onaylandı",
+          "approveLabel": "{lang} versiyonunu onayla",
+          "status": {
+            "idle": "Kapıda bekleyen tek bir reklam.",
+            "running": "Reklam {n} dilde yeniden yapılıyor…",
+            "review": "{n} versiyonun {a} tanesi onaylandı. Kalanlar seni bekliyor.",
+            "done": "{n} versiyonun hepsi onaylandı. Artık yayına çıkabilirler."
+          },
+          "languages": [
+            {
+              "code": "en",
+              "name": "İngilizce",
+              "headline": "Read a book in 15 minutes",
+              "cta": "Try it free",
+              "rtl": false
+            },
+            {
+              "code": "tr",
+              "name": "Türkçe",
+              "headline": "15 dakikada bir kitap oku",
+              "cta": "Ücretsiz dene",
+              "rtl": false
+            },
+            {
+              "code": "de",
+              "name": "Almanca",
+              "headline": "Lies ein Buch in 15 Minuten",
+              "cta": "Kostenlos testen",
+              "rtl": false
+            },
+            {
+              "code": "fr",
+              "name": "Fransızca",
+              "headline": "Lisez un livre en 15 minutes",
+              "cta": "Essai gratuit",
+              "rtl": false
+            },
+            {
+              "code": "es",
+              "name": "İspanyolca",
+              "headline": "Lee un libro en 15 minutos",
+              "cta": "Pruébalo gratis",
+              "rtl": false
+            },
+            {
+              "code": "pt-BR",
+              "name": "Portekizce (Brezilya)",
+              "headline": "Leia um livro em 15 minutos",
+              "cta": "Experimente grátis",
+              "rtl": false
+            },
+            {
+              "code": "it",
+              "name": "İtalyanca",
+              "headline": "Leggi un libro in 15 minuti",
+              "cta": "Provalo gratis",
+              "rtl": false
+            },
+            {
+              "code": "ja",
+              "name": "Japonca",
+              "headline": "15分で本を1冊読もう",
+              "cta": "無料で試す",
+              "rtl": false
+            },
+            {
+              "code": "ko",
+              "name": "Korece",
+              "headline": "15분 만에 책 한 권 읽기",
+              "cta": "무료 체험하기",
+              "rtl": false
+            },
+            {
+              "code": "id",
+              "name": "Endonezce",
+              "headline": "Baca satu buku dalam 15 menit",
+              "cta": "Coba gratis",
+              "rtl": false
+            },
+            {
+              "code": "pl",
+              "name": "Lehçe",
+              "headline": "Przeczytaj książkę w 15 minut",
+              "cta": "Wypróbuj za darmo",
+              "rtl": false
+            },
+            {
+              "code": "ar",
+              "name": "Arapça",
+              "headline": "اقرأ كتابًا في 15 دقيقة",
+              "cta": "جرّبه مجانًا",
+              "rtl": true
+            }
+          ],
+          "timing": {
+            "heading": "Versiyon başına medyan süre, onay dahil",
+            "image": "Görsel",
+            "video": "Video",
+            "imageMinutes": 2,
+            "videoMinutes": 49,
+            "value": "~{m} dk",
+            "secondsPerMinute": 0.1,
+            "scale": "Ölçekli: buradaki bir dakika {s} sn sürüyor.",
+            "run": "Saati başlat"
+          },
+          "note": "Reklam bir oyuncak, buradaki kapı da anında çalışıyor. Dil sayıları ve medyan süreler gerçek."
+        }
+      }
+    }
+  },
+  {
     "key": "mcp",
     "status": "published",
-    "sortOrder": 2,
+    "sortOrder": 5,
     "icon": "mcp",
     "accent": "cyan",
-    "roomSpan": 4,
+    "roomSpan": 3,
     "demoKey": "mcp",
     "isSecret": false,
     "translations": {
       "en": {
         "slug": "summoning-circle",
         "name": "The Summoning Circle",
-        "location": "NativeMinds. Five MCP servers on Cloudflare Workers",
-        "summary": "Five servers, one conversation.",
-        "headlineMetric": "~90K calls a month",
-        "bodyMd": "I built five MCP servers in TypeScript on Cloudflare Workers, so designers and the user acquisition (UA) team can produce, upload, analyze and publish ads without leaving the conversation. The fal.ai one adds per-person endpoints, daily budget caps, a kill-switch and leak detection.",
+        "location": "NativeMinds. The company Knowledge Base, over MCP",
+        "summary": "Every employee’s Claude, plugged into the marketing system.",
+        "headlineMetric": "~115 tools",
+        "bodyMd": "Every employee connects their own Claude to the company Knowledge Base over MCP. As its admin, I opened every capability of the Marketing OS to it: launching ads, changing rules, uploading creatives, scanning rivals. Every write goes plan, human approval, apply, with seven days to undo. Next to it run five MCP servers I built on Cloudflare Workers for the designers.",
         "facts": {
           "heading": "In use",
           "items": [
-            { "term": "~90K", "detail": "Agent calls a month" },
             {
-              "term": "5",
-              "detail": "MCP servers: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay"
+              "term": "~115 tools",
+              "detail": "Opened to the Knowledge Base from the Marketing OS (an approximate count)."
             },
-            { "term": "1", "detail": "Conversation. No extra tabs." }
+            {
+              "term": "891 + 3,327",
+              "detail": "Ad launches, and budget or status changes by the UA team, made by talking to Claude."
+            },
+            { "term": "18 skills", "detail": "Company standards I own." },
+            {
+              "term": "67 PRs",
+              "detail": "To the Knowledge Base repo, about 47% of all of them."
+            },
+            {
+              "term": "7 days",
+              "detail": "To undo any write. Permissions are role-based, and every action is logged per person."
+            },
+            {
+              "term": "5 servers",
+              "detail": "MCP servers on Cloudflare Workers for 13 designers: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay. The fal.ai one has per-person endpoints, daily budget caps, a kill-switch and leak detection."
+            }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "Five MCP servers on Cloudflare Workers, one conversation: designers and the UA team produce, upload, analyze and publish ads without leaving the chat.",
+        "seoDescription": "The Summoning Circle: the company Knowledge Base over MCP. ~115 tools let every employee’s Claude launch ads, change rules and scan rivals.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Summon one. Or all five.",
@@ -583,24 +1503,42 @@
       "tr": {
         "slug": "summoning-circle",
         "name": "The Summoning Circle",
-        "location": "NativeMinds. Cloudflare Workers üzerinde beş MCP server",
-        "summary": "Beş server, tek sohbet.",
-        "headlineMetric": "Ayda ~90 bin çağrı",
-        "bodyMd": "TypeScript ile Cloudflare Workers üzerinde beş MCP server geliştirdim; böylece tasarımcılar ve user acquisition (UA) ekibi sohbetten hiç çıkmadan reklam üretiyor, yüklüyor, analiz ediyor ve yayınlıyor. fal.ai server'ında kişiye özel endpoint'ler, günlük bütçe limitleri, bir kill-switch ve sızıntı tespiti de var.",
+        "location": "NativeMinds. MCP üzerinden şirket Knowledge Base'i",
+        "summary": "Her çalışanın Claude'u, pazarlama sistemine bağlı.",
+        "headlineMetric": "~115 araç",
+        "bodyMd": "Her çalışan kendi Claude'unu MCP üzerinden şirketin Knowledge Base'ine bağlıyor. Admini olarak Marketing OS'in her yeteneğini oraya açtım: reklam açmak, kural değiştirmek, kreatif yüklemek, rakip taramak. Her yazma işlemi plan, insan onayı ve uygulama sırasıyla ilerliyor; yedi gün içinde geri alınabiliyor. Yanında da tasarımcılar için Cloudflare Workers üzerinde kurduğum beş MCP server çalışıyor.",
         "facts": {
           "heading": "Kullanımda",
           "items": [
-            { "term": "~90 bin", "detail": "Ayda agent çağrısı" },
             {
-              "term": "5",
-              "detail": "MCP server: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay"
+              "term": "~115 araç",
+              "detail": "Marketing OS'ten Knowledge Base'e açılan araç (yaklaşık sayım)."
             },
-            { "term": "1", "detail": "Sohbet. Fazladan sekme yok." }
+            {
+              "term": "891 + 3.327",
+              "detail": "Claude'la konuşarak yapılan reklam açılışları ve UA ekibinin bütçe ya da durum değişiklikleri."
+            },
+            {
+              "term": "18 skill",
+              "detail": "Sahibi olduğum şirket standartları."
+            },
+            {
+              "term": "67 PR",
+              "detail": "Knowledge Base reposuna; toplamın yaklaşık %47'si."
+            },
+            {
+              "term": "7 gün",
+              "detail": "Her yazma işlemini geri alma süresi. Yetkiler rol bazlı, her işlem kişi bazında kayıtlı."
+            },
+            {
+              "term": "5 server",
+              "detail": "13 tasarımcı için Cloudflare Workers üzerinde MCP server'ları: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay. fal.ai olanında kişiye özel endpoint'ler, günlük bütçe limitleri, kill-switch ve sızıntı tespiti var."
+            }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "Cloudflare Workers üzerinde beş MCP server, tek sohbet: tasarımcılar ve UA ekibi sohbetten çıkmadan reklam üretiyor, yüklüyor, analiz ediyor ve yayınlıyor.",
+        "seoDescription": "The Summoning Circle: MCP üzerinden şirket Knowledge Base'i. ~115 araçla her çalışanın Claude'u reklam açıyor, kural değiştiriyor, rakip tarıyor.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Birini çağır. Ya da beşini birden.",
@@ -652,49 +1590,213 @@
   {
     "key": "watch",
     "status": "published",
-    "sortOrder": 3,
+    "sortOrder": 6,
     "icon": "watch",
     "accent": "coral",
-    "roomSpan": 4,
+    "roomSpan": 3,
     "demoKey": "watch",
     "isSecret": false,
     "translations": {
       "en": {
         "slug": "watchtower",
         "name": "The Watchtower",
-        "location": "NativeMinds. Monitoring, triage and performance agents",
-        "summary": "Agents that read the numbers at night.",
-        "headlineMetric": "5.7% to 1.8% errors",
-        "bodyMd": "Performance agents read campaign data, spot winners and catch creative fatigue. The tower itself also had to get faster, and quieter: an in-house monitoring SDK with AI root-cause analysis, and a nightly triage agent.",
+        "location": "NativeMinds. Performance rules, every 15 minutes",
+        "summary": "An agent that reads the numbers every fifteen minutes.",
+        "headlineMetric": "22 ad accounts",
+        "bodyMd": "Every fifteen minutes the Sentinel reads the metrics of every ad set and campaign, checks them against the rules, and pauses, scales or reports. The UA team writes those rules by talking to Claude: plan, approve, apply, and undo if needed. Automation protects the winners and suggests the opportunities; a human still decides the budget.",
         "facts": {
           "heading": "On the record",
           "items": [
-            { "term": "5.7% → 1.8%", "detail": "Pipeline error rate" },
-            { "term": "9 s → 0.7 s", "detail": "Dashboard load" },
             {
-              "term": "218 → 16",
-              "detail": "Incidents, clustered by a nightly triage agent into jobs worth a human’s morning"
-            }
+              "term": "Every 15 min",
+              "detail": "The Sentinel runs: read, decide, log, act."
+            },
+            {
+              "term": "5,099",
+              "detail": "Ad sets and campaigns it managed, across 22 ad accounts."
+            },
+            {
+              "term": "5 safeguards",
+              "detail": "Kill-switch, shadow mode, a cap on actions, winner protection and a loop brake."
+            },
+            {
+              "term": "Every 6 h",
+              "detail": "A verdict engine re-scores every creative in the library."
+            },
+            { "term": "9 s → 0.7 s", "detail": "Dashboard load." }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "The Watchtower: agents that read campaign data at night, and the platform under them. Pipeline errors 5.7% → 1.8%, dashboard 9 s → 0.7 s.",
+        "seoDescription": "The Watchtower: a rule engine that reads ad metrics every 15 minutes across 22 ad accounts and pauses or scales by rule, with a human on budget.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
-          "triage": {
-            "heading": "The night shift",
-            "text": "218 open incidents. Send the nightly triage agent before you read them yourself.",
-            "canvasLabel": "218 incidents being sorted into 16 jobs",
-            "idle": "218 unread. 06:58 in the morning.",
-            "working": "Reading, grouping, removing duplicates…",
-            "done": "16 jobs. Coffee is still warm.",
-            "again": "218 unread. Again.",
-            "send": "Send the triage agent",
-            "another": "Have another night",
-            "note": "The counts are real. Which dot goes where is not.",
-            "incidents": 218,
-            "jobs": 16
+          "sentinel": {
+            "heading": "The Sentinel's round",
+            "text": "Eight ad sets, three rules, five safeguards. Run the Sentinel: it reads, decides, logs, and only then acts.",
+            "money": "${n}",
+            "ratio": "{n}×",
+            "decimal": ".",
+            "target": {
+              "cpa": 10,
+              "roas": 1,
+              "label": "Target: CPA {cpa}, ROAS {roas}"
+            },
+            "rules": {
+              "heading": "The rules, in plain words",
+              "pause": "IF CPA > {cpa} AND spend > {spend} THEN pause",
+              "scale": "IF ROAS > {roas} THEN suggest +20% budget",
+              "notify": "IF CPA > {cpa} OR ROAS < {roas} THEN notify"
+            },
+            "cap": 2,
+            "sets": [
+              {
+                "name": "Set A",
+                "cpa": 8,
+                "roas": 1.3,
+                "spend": 40,
+                "winner": false
+              },
+              {
+                "name": "Set B",
+                "cpa": 6,
+                "roas": 1.9,
+                "spend": 60,
+                "winner": false
+              },
+              {
+                "name": "Set C",
+                "cpa": 16,
+                "roas": 0.6,
+                "spend": 45,
+                "winner": false
+              },
+              {
+                "name": "Set D",
+                "cpa": 14,
+                "roas": 0.8,
+                "spend": 12,
+                "winner": false
+              },
+              {
+                "name": "Set E",
+                "cpa": 19,
+                "roas": 0.5,
+                "spend": 38,
+                "winner": false
+              },
+              {
+                "name": "Set F",
+                "cpa": 13,
+                "roas": 1.7,
+                "spend": 70,
+                "winner": true
+              },
+              {
+                "name": "Set G",
+                "cpa": 12,
+                "roas": 0.9,
+                "spend": 26,
+                "winner": false
+              },
+              {
+                "name": "Set H",
+                "cpa": 9,
+                "roas": 1.1,
+                "spend": 30,
+                "winner": false
+              }
+            ],
+            "boardLabel": "Eight toy ad sets and the Sentinel's verdict on each",
+            "columns": {
+              "set": "Set",
+              "cpa": "CPA",
+              "roas": "ROAS",
+              "spend": "Spend",
+              "verdict": "Verdict"
+            },
+            "winner": "winner",
+            "verdicts": {
+              "ok": { "tag": "OK", "log": "no rule matched" },
+              "pause": {
+                "tag": "Paused",
+                "log": "paused: CPA over target, spend over 2× target"
+              },
+              "scale": {
+                "tag": "Suggest +20%",
+                "log": "suggested +20% budget. A human approves."
+              },
+              "notify": {
+                "tag": "Notified",
+                "log": "over target, too little spend to judge: team notified"
+              },
+              "protected": {
+                "tag": "Protected",
+                "log": "pause rule matched, but it is a winner: kept live, team notified"
+              },
+              "capped": {
+                "tag": "Held: cap",
+                "log": "pause rule matched, but the action cap is used up: waits for the next run"
+              },
+              "braked": {
+                "tag": "Braked",
+                "log": "rule matched again, but it changed last run: the loop brake holds it"
+              },
+              "paused": { "tag": "Paused", "log": "stays paused" },
+              "pending": {
+                "tag": "Awaiting human",
+                "log": "the suggestion is still waiting for a human"
+              },
+              "approved": {
+                "tag": "+20% approved",
+                "log": "a human approved +20% budget"
+              }
+            },
+            "shadow": {
+              "pause": {
+                "tag": "Would pause",
+                "log": "shadow mode: would pause. Nothing touched."
+              },
+              "scale": {
+                "tag": "Would suggest",
+                "log": "shadow mode: would suggest +20% budget"
+              }
+            },
+            "steps": ["Read", "Decide", "Log", "Act"],
+            "clock": {
+              "start": 540,
+              "every": 15,
+              "label": "Sentinel clock",
+              "next": "next run {time}"
+            },
+            "controls": {
+              "run": "Run the Sentinel",
+              "auto": "Every 15 min, sped up",
+              "shadow": "Shadow mode",
+              "kill": "Kill-switch",
+              "reset": "Reset the board",
+              "approve": "Approve +20% for {set}"
+            },
+            "status": {
+              "idle": "Eight sets live. Nothing read yet.",
+              "reading": "Reading CPA, ROAS and spend…",
+              "deciding": "Checking every set against the rules…",
+              "logging": "Writing every verdict to the run log…",
+              "acting": "Acting on what the safeguards allow…",
+              "done": "{time} run logged. Paused: {n}.",
+              "shadow": "{time} shadow run logged. Would have paused: {n}. Nothing changed.",
+              "killed": "{time}: the kill-switch is on. Nothing read, nothing touched.",
+              "approved": "A human approved +20% for {set}.",
+              "reset": "Board reset. Everything is live again."
+            },
+            "log": {
+              "heading": "Run log",
+              "empty": "Empty. Run the Sentinel.",
+              "run": "{time} · read {n} sets",
+              "line": "{time} · {set}: {what}",
+              "killed": "{time} · kill-switch on, run skipped"
+            },
+            "note": "The sets, the numbers and the cap of 2 are toys. The 15-minute cadence, the four steps and the five safeguards are real."
           },
           "race": {
             "heading": "Dashboard load, at true speed",
@@ -707,39 +1809,203 @@
       "tr": {
         "slug": "watchtower",
         "name": "The Watchtower",
-        "location": "NativeMinds. İzleme, triage ve performans agent'ları",
-        "summary": "Geceleri sayıları okuyan agent'lar.",
-        "headlineMetric": "%5,7'den %1,8'e hata",
-        "bodyMd": "Performans agent'ları kampanya verisini okuyor, kazananları fark ediyor ve kreatif yorgunluğunu yakalıyor. Kulenin kendisinin de hızlanması ve biraz susması gerekiyordu: AI ile kök neden analizi yapan şirket içi bir monitoring SDK'sı ve her gece çalışan bir triage agent'ı.",
+        "location": "NativeMinds. 15 dakikada bir performans kuralları",
+        "summary": "Rakamları on beş dakikada bir okuyan bir agent.",
+        "headlineMetric": "22 reklam hesabı",
+        "bodyMd": "Nöbetçi on beş dakikada bir her reklam setinin ve kampanyanın metriklerini okuyor, kurallarla karşılaştırıyor; durduruyor, ölçekliyor ya da haber veriyor. UA ekibi bu kuralları Claude'la konuşarak yazıyor: plan, onay, uygula, gerekirse geri al. Otomasyon kazananı korur, fırsatı önerir; bütçeye yine bir insan karar verir.",
         "facts": {
           "heading": "Kayıtlarda",
           "items": [
-            { "term": "%5,7 → %1,8", "detail": "Pipeline hata oranı" },
-            { "term": "9 sn → 0,7 sn", "detail": "Dashboard açılış süresi" },
             {
-              "term": "218 → 16",
-              "detail": "Alarmlar; her gece çalışan bir triage agent'ı bunları bir insanın sabahına değecek işlere topladı"
-            }
+              "term": "15 dakikada bir",
+              "detail": "Nöbetçi çalışır: oku, karar ver, kaydet, uygula."
+            },
+            {
+              "term": "5.099",
+              "detail": "22 reklam hesabında yönettiği reklam seti ve kampanya."
+            },
+            {
+              "term": "5 emniyet",
+              "detail": "Kill-switch, gölge mod, aksiyon tavanı, kazanan koruması ve döngü freni."
+            },
+            {
+              "term": "6 saatte bir",
+              "detail": "Bir hüküm motoru kütüphanedeki her kreatifi yeniden puanlıyor."
+            },
+            { "term": "9 sn → 0,7 sn", "detail": "Dashboard açılış süresi." }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "The Watchtower: geceleri kampanya verisini okuyan agent'lar ve altlarındaki platform. Pipeline hataları %5,7 → %1,8, dashboard 9 sn → 0,7 sn.",
+        "seoDescription": "The Watchtower: 22 reklam hesabında metrikleri 15 dakikada bir okuyup kurala göre durduran ya da ölçekleyen kural motoru; bütçe kararı insanda.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
-          "triage": {
-            "heading": "Gece vardiyası",
-            "text": "218 açık alarm. Kendin okumadan önce gece çalışan triage agent'ını gönder.",
-            "canvasLabel": "218 alarmın 16 işe ayrılması",
-            "idle": "218 okunmamış. Sabahın 06:58'i.",
-            "working": "Okunuyor, gruplanıyor, tekrarlar ayıklanıyor…",
-            "done": "16 iş. Kahve hâlâ sıcak.",
-            "again": "218 okunmamış. Yine.",
-            "send": "Triage agent'ını gönder",
-            "another": "Bir gece daha geçsin",
-            "note": "Sayılar gerçek. Hangi noktanın nereye gittiği değil.",
-            "incidents": 218,
-            "jobs": 16
+          "sentinel": {
+            "heading": "Nöbetçinin turu",
+            "text": "Sekiz reklam seti, üç kural, beş emniyet. Nöbetçiyi çalıştır: okur, karar verir, kaydeder, ancak ondan sonra uygular.",
+            "money": "{n} $",
+            "ratio": "{n}×",
+            "decimal": ",",
+            "target": {
+              "cpa": 10,
+              "roas": 1,
+              "label": "Hedef: CPA {cpa}, ROAS {roas}"
+            },
+            "rules": {
+              "heading": "Kurallar, düz Türkçeyle",
+              "pause": "CPA > {cpa} VE harcama > {spend} İSE durdur",
+              "scale": "ROAS > {roas} İSE bütçeye +%20 öner",
+              "notify": "CPA > {cpa} VEYA ROAS < {roas} İSE haber ver"
+            },
+            "cap": 2,
+            "sets": [
+              {
+                "name": "Set A",
+                "cpa": 8,
+                "roas": 1.3,
+                "spend": 40,
+                "winner": false
+              },
+              {
+                "name": "Set B",
+                "cpa": 6,
+                "roas": 1.9,
+                "spend": 60,
+                "winner": false
+              },
+              {
+                "name": "Set C",
+                "cpa": 16,
+                "roas": 0.6,
+                "spend": 45,
+                "winner": false
+              },
+              {
+                "name": "Set D",
+                "cpa": 14,
+                "roas": 0.8,
+                "spend": 12,
+                "winner": false
+              },
+              {
+                "name": "Set E",
+                "cpa": 19,
+                "roas": 0.5,
+                "spend": 38,
+                "winner": false
+              },
+              {
+                "name": "Set F",
+                "cpa": 13,
+                "roas": 1.7,
+                "spend": 70,
+                "winner": true
+              },
+              {
+                "name": "Set G",
+                "cpa": 12,
+                "roas": 0.9,
+                "spend": 26,
+                "winner": false
+              },
+              {
+                "name": "Set H",
+                "cpa": 9,
+                "roas": 1.1,
+                "spend": 30,
+                "winner": false
+              }
+            ],
+            "boardLabel": "Sekiz örnek reklam seti ve Nöbetçinin her biri için kararı",
+            "columns": {
+              "set": "Set",
+              "cpa": "CPA",
+              "roas": "ROAS",
+              "spend": "Harcama",
+              "verdict": "Karar"
+            },
+            "winner": "kazanan",
+            "verdicts": {
+              "ok": { "tag": "Tamam", "log": "hiçbir kural tutmadı" },
+              "pause": {
+                "tag": "Durduruldu",
+                "log": "durduruldu: CPA hedefin, harcama hedefin 2 katının üstünde"
+              },
+              "scale": {
+                "tag": "+%20 öneri",
+                "log": "bütçeye +%20 önerildi. Onayı bir insan verir."
+              },
+              "notify": {
+                "tag": "Haber verildi",
+                "log": "hedefin üstünde ama karar için harcama az: ekibe haber verildi"
+              },
+              "protected": {
+                "tag": "Korundu",
+                "log": "durdurma kuralı tuttu ama bu bir kazanan: açık kaldı, ekibe haber verildi"
+              },
+              "capped": {
+                "tag": "Tavan: bekliyor",
+                "log": "durdurma kuralı tuttu ama aksiyon tavanı doldu: sonraki turu bekliyor"
+              },
+              "braked": {
+                "tag": "Frenlendi",
+                "log": "kural yine tuttu ama son turda değişti: döngü freni tutuyor"
+              },
+              "paused": { "tag": "Durduruldu", "log": "durdurulmuş kalıyor" },
+              "pending": {
+                "tag": "İnsan bekleniyor",
+                "log": "öneri hâlâ bir insanın onayını bekliyor"
+              },
+              "approved": {
+                "tag": "+%20 onaylandı",
+                "log": "bir insan bütçeye +%20'yi onayladı"
+              }
+            },
+            "shadow": {
+              "pause": {
+                "tag": "Durdururdu",
+                "log": "gölge mod: durdururdu. Hiçbir şeye dokunulmadı."
+              },
+              "scale": {
+                "tag": "Önerirdi",
+                "log": "gölge mod: bütçeye +%20 önerirdi"
+              }
+            },
+            "steps": ["Oku", "Karar ver", "Kaydet", "Uygula"],
+            "clock": {
+              "start": 540,
+              "every": 15,
+              "label": "Nöbetçi saati",
+              "next": "sonraki tur {time}"
+            },
+            "controls": {
+              "run": "Nöbetçiyi çalıştır",
+              "auto": "15 dakikada bir, hızlı",
+              "shadow": "Gölge mod",
+              "kill": "Kill-switch",
+              "reset": "Tahtayı sıfırla",
+              "approve": "{set} için +%20'yi onayla"
+            },
+            "status": {
+              "idle": "Sekiz set yayında. Henüz hiçbir şey okunmadı.",
+              "reading": "CPA, ROAS ve harcama okunuyor…",
+              "deciding": "Her set kurallarla karşılaştırılıyor…",
+              "logging": "Her karar tur kaydına yazılıyor…",
+              "acting": "Emniyetlerin izin verdiği uygulanıyor…",
+              "done": "{time} turu kaydedildi. Durdurulan: {n}.",
+              "shadow": "{time} gölge turu kaydedildi. Durdurulacak olan: {n}. Hiçbir şey değişmedi.",
+              "killed": "{time}: kill-switch açık. Hiçbir şey okunmadı, hiçbir şeye dokunulmadı.",
+              "approved": "Bir insan {set} için +%20'yi onayladı.",
+              "reset": "Tahta sıfırlandı. Her şey yeniden yayında."
+            },
+            "log": {
+              "heading": "Tur kaydı",
+              "empty": "Boş. Nöbetçiyi çalıştır.",
+              "run": "{time} · {n} set okundu",
+              "line": "{time} · {set}: {what}",
+              "killed": "{time} · kill-switch açık, tur atlandı"
+            },
+            "note": "Setler, rakamlar ve 2'lik tavan örnek. 15 dakikalık tempo, dört adım ve beş emniyet gerçek."
           },
           "race": {
             "heading": "Dashboard açılışı, gerçek hızında",
@@ -752,12 +2018,1153 @@
     }
   },
   {
+    "key": "night",
+    "status": "published",
+    "sortOrder": 7,
+    "icon": "night",
+    "accent": "lilac",
+    "roomSpan": 3,
+    "demoKey": "night",
+    "isSecret": false,
+    "translations": {
+      "en": {
+        "slug": "night-watch",
+        "name": "The Night Watch",
+        "location": "NativeMinds. Agents that run themselves",
+        "summary": "Ninety jobs that work while everyone sleeps.",
+        "headlineMetric": "90 scheduled jobs",
+        "bodyMd": "Most of the system runs with nobody watching. Ninety scheduled jobs tag new creatives, keep the spend ledger, raise the alarm when a bill jumps and make alternatives for the winners. At night, a triage agent reads the day’s errors and opens the fixes as pull requests.",
+        "facts": {
+          "heading": "On the record",
+          "items": [
+            {
+              "term": "379 → 69",
+              "detail": "Errors the nightly triage agent investigated, and the fix PRs it opened. 68 were merged."
+            },
+            {
+              "term": "375K events",
+              "detail": "Caught by our own error tracking and grouped into 4,140 error signatures (May–December 2026)."
+            },
+            {
+              "term": "00:10",
+              "detail": "The nightly DNA auto-tag starts. 94K analyses so far."
+            },
+            {
+              "term": "692K rows",
+              "detail": "In the spend ledger, written every hour."
+            },
+            {
+              "term": "5 and 15 min",
+              "detail": "How often the spike alarm checks the providers’ balances."
+            },
+            {
+              "term": "156 alternatives",
+              "detail": "Made for winning creatives by an agent that runs every two hours (922 runs)."
+            }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": "The Night Watch: 90 scheduled jobs that run a marketing system overnight. A triage agent read 379 errors and opened 69 fix PRs.",
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "One night on the watch",
+          "text": "Five of the 90 jobs, on a single night. Let it run, or drag the clock.",
+          "lanes": {
+            "autotag": {
+              "name": "DNA auto-tag",
+              "cadence": "nightly at 00:10"
+            },
+            "ledger": { "name": "Spend ledger", "cadence": "every hour" },
+            "alarm": { "name": "Spike alarm", "cadence": "every 5 and 15 min" },
+            "alts": {
+              "name": "Alternatives agent",
+              "cadence": "every 2 hours"
+            },
+            "verdict": { "name": "Verdict engine", "cadence": "every 6 hours" },
+            "errors": { "name": "Errors", "cadence": "as they come" }
+          },
+          "runs": "{n} runs",
+          "errorCount": "{n} so far",
+          "triage": {
+            "heading": "Triage agent",
+            "waiting": "No errors yet. The agent waits.",
+            "signatures": ["Timeout", "Rate limit", "Empty field"],
+            "errors": "{n} errors",
+            "reading": "Reading…",
+            "pr": "Fix PR opened {time}"
+          },
+          "controls": {
+            "play": "Let the night run",
+            "pause": "Pause",
+            "resume": "Keep going",
+            "again": "Another night",
+            "scrub": "Night clock"
+          },
+          "status": {
+            "dusk": "00:00. The office is empty. The jobs are not.",
+            "autotag": "{time} DNA auto-tag starts on the day’s new creatives.",
+            "alts": "{time} The alternatives agent makes variations of the winners.",
+            "verdict": "{time} The verdict engine re-scores every creative.",
+            "pr": "{time} Triage grouped the “{sig}” errors and opened a fix PR.",
+            "morning": "07:00. {prs} fix PRs are waiting for review."
+          },
+          "morning": {
+            "heading": "07:00. Good morning.",
+            "tonight": "Tonight, for the picture: {errors} errors, {sigs} signatures, {prs} fix PRs.",
+            "recordHeading": "On the record",
+            "record": [
+              "379 errors investigated, 69 fix PRs opened, 68 merged.",
+              "375K events caught, grouped into 4,140 error signatures.",
+              "94K DNA analyses. 692K rows in the spend ledger.",
+              "922 alternatives runs, 156 alternatives for the winners.",
+              "90 scheduled jobs. Five of them are on this page."
+            ]
+          },
+          "note": "Cadences and totals are real; the hourly jobs sit on the hour for the picture. Tonight’s errors and PRs are made up."
+        }
+      },
+      "tr": {
+        "slug": "night-watch",
+        "name": "The Night Watch",
+        "location": "NativeMinds. Kendi kendine çalışan agent'lar",
+        "summary": "Herkes uyurken çalışan doksan iş.",
+        "headlineMetric": "90 zamanlanmış iş",
+        "bodyMd": "Sistemin çoğu kimse bakmazken çalışıyor. Doksan zamanlanmış iş yeni kreatifleri etiketliyor, harcama defterini tutuyor, bir fatura sıçrayınca alarm veriyor ve kazanan reklamlara alternatif üretiyor. Gece de bir triyaj agent'ı günün hatalarını okuyup düzeltmeleri pull request olarak açıyor.",
+        "facts": {
+          "heading": "Kayıtlarda",
+          "items": [
+            {
+              "term": "379 → 69",
+              "detail": "Gece triyaj agent'ının incelediği hata ve açtığı düzeltme PR'ı. 68'i merge edildi."
+            },
+            {
+              "term": "375 bin olay",
+              "detail": "Kendi hata izleme altyapımızın yakaladığı; 4.140 hata imzasında toplandı (Mayıs–Aralık 2026)."
+            },
+            {
+              "term": "00:10",
+              "detail": "Gece DNA etiketlemesi başlar. Şimdiye kadar 94 bin analiz."
+            },
+            {
+              "term": "692 bin satır",
+              "detail": "Saatte bir yazılan harcama defterinde."
+            },
+            {
+              "term": "5 ve 15 dk",
+              "detail": "Sıçrama alarmının sağlayıcı bakiyelerine bakma aralıkları."
+            },
+            {
+              "term": "156 alternatif",
+              "detail": "İki saatte bir çalışan bir agent'ın kazanan kreatifler için ürettiği (922 koşu)."
+            }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": "The Night Watch: bir pazarlama sistemini gece boyunca yürüten 90 zamanlanmış iş. Triyaj agent'ı 379 hatayı okudu, 69 düzeltme PR'ı açtı.",
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Bir gecelik nöbet",
+          "text": "90 işten beşi, tek bir gecede. İstersen akıp gitsin, istersen saati kendin sürükle.",
+          "lanes": {
+            "autotag": {
+              "name": "DNA etiketleme",
+              "cadence": "her gece 00:10"
+            },
+            "ledger": { "name": "Harcama defteri", "cadence": "saatte bir" },
+            "alarm": {
+              "name": "Sıçrama alarmı",
+              "cadence": "5 ve 15 dakikada bir"
+            },
+            "alts": {
+              "name": "Alternatif agent'ı",
+              "cadence": "iki saatte bir"
+            },
+            "verdict": { "name": "Karar motoru", "cadence": "altı saatte bir" },
+            "errors": { "name": "Hatalar", "cadence": "geldikçe" }
+          },
+          "runs": "{n} koşu",
+          "errorCount": "şimdiye kadar {n}",
+          "triage": {
+            "heading": "Triyaj agent'ı",
+            "waiting": "Henüz hata yok. Agent bekliyor.",
+            "signatures": ["Zaman aşımı", "Rate limit", "Boş alan"],
+            "errors": "{n} hata",
+            "reading": "Okunuyor…",
+            "pr": "Düzeltme PR'ı açıldı {time}"
+          },
+          "controls": {
+            "play": "Gece başlasın",
+            "pause": "Duraklat",
+            "resume": "Devam et",
+            "again": "Bir gece daha",
+            "scrub": "Gece saati"
+          },
+          "status": {
+            "dusk": "00:00. Ofis boş, işler değil.",
+            "autotag": "{time} DNA etiketlemesi günün yeni kreatiflerine başlıyor.",
+            "alts": "{time} Alternatif agent'ı kazananların varyasyonlarını üretiyor.",
+            "verdict": "{time} Karar motoru bütün kreatifleri yeniden puanlıyor.",
+            "pr": "{time} Triyaj “{sig}” hatalarını topladı ve düzeltme PR'ı açtı.",
+            "morning": "07:00. {prs} düzeltme PR'ı review bekliyor."
+          },
+          "morning": {
+            "heading": "07:00. Günaydın.",
+            "tonight": "Bu gece, temsilen: {errors} hata, {sigs} imza, {prs} düzeltme PR'ı.",
+            "recordHeading": "Kayıtlarda",
+            "record": [
+              "379 hata incelendi, 69 düzeltme PR'ı açıldı, 68'i merge edildi.",
+              "375 bin olay yakalandı, 4.140 hata imzasında toplandı.",
+              "94 bin DNA analizi. Harcama defterinde 692 bin satır.",
+              "922 alternatif koşusu, kazananlar için 156 alternatif.",
+              "90 zamanlanmış iş. Beşi bu sayfada."
+            ]
+          },
+          "note": "Aralıklar ve toplamlar gerçek; saatlik işler resim için saat başına yerleştirildi. Bu gecenin hataları ve PR'ları uydurma."
+        }
+      }
+    }
+  },
+  {
+    "key": "treasury",
+    "status": "published",
+    "sortOrder": 8,
+    "icon": "treasury",
+    "accent": "amber",
+    "roomSpan": 3,
+    "demoKey": "treasury",
+    "isSecret": false,
+    "translations": {
+      "en": {
+        "slug": "treasury",
+        "name": "The Treasury",
+        "location": "NativeMinds. AI cost tracking (FinOps)",
+        "summary": "Every generated frame has a price. Somebody counts.",
+        "headlineMetric": "~6% of the manual cost",
+        "bodyMd": "Generative AI is billed by the call, and the calls add up fast. Here every call carries its own cost, the ledger is checked against the vendors’ invoices, and spending has caps per person, per key and per account. I own FinOps for a six-figure annual generative-AI budget.",
+        "facts": {
+          "heading": "On the record",
+          "items": [
+            {
+              "term": "~6%",
+              "detail": "Monthly production spend, against doing the same work by hand. An estimate, at an assumed hourly rate."
+            },
+            {
+              "term": "55%",
+              "detail": "Of one video model’s cost records were phantom. Found and fixed."
+            },
+            {
+              "term": "12%",
+              "detail": "The gap between our ledger and the invoice. Found and closed: $0 unexplained."
+            },
+            {
+              "term": "Estimate first",
+              "detail": "A tool that prices a generation before it runs."
+            },
+            {
+              "term": "Caps",
+              "detail": "Spend caps per person, key and account, with spike alarms and a kill-switch."
+            }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": "The Treasury: FinOps for a six-figure generative-AI budget. Per-call costs, a ledger checked against invoices, phantom costs found and fixed.",
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "money": "${n}",
+          "ledger": {
+            "heading": "Reconcile the ledger",
+            "intro": "Our ledger says we spent more than the vendor billed. Some lines are phantoms: the same job, counted twice. Tap them out until nothing is unexplained.",
+            "ledgerTitle": "Our ledger (toy $)",
+            "invoiceTitle": "Vendor invoice",
+            "billed": "Billed",
+            "ledgerTotal": "Our ledger",
+            "unexplained": "Unexplained",
+            "found": "Phantoms found: {n} of {total}",
+            "struck": "struck out as a phantom",
+            "stamp": "Reconciled",
+            "reset": "Reset the ledger",
+            "lines": [
+              {
+                "job": "#01",
+                "kind": "image",
+                "model": "model A",
+                "cents": 260
+              },
+              {
+                "job": "#02",
+                "kind": "video",
+                "model": "model V",
+                "cents": 200
+              },
+              {
+                "job": "#03",
+                "kind": "image",
+                "model": "model A",
+                "cents": 340
+              },
+              {
+                "job": "#02",
+                "kind": "video",
+                "model": "model V",
+                "cents": 200
+              },
+              {
+                "job": "#04",
+                "kind": "video",
+                "model": "model W",
+                "cents": 2600
+              },
+              {
+                "job": "#05",
+                "kind": "video",
+                "model": "model V",
+                "cents": 200
+              },
+              {
+                "job": "#06",
+                "kind": "image",
+                "model": "model B",
+                "cents": 1200
+              },
+              {
+                "job": "#05",
+                "kind": "video",
+                "model": "model V",
+                "cents": 200
+              },
+              {
+                "job": "#07",
+                "kind": "video",
+                "model": "model V",
+                "cents": 200
+              },
+              {
+                "job": "#07",
+                "kind": "video",
+                "model": "model V",
+                "cents": 200
+              }
+            ],
+            "status": {
+              "idle": "Ledger and invoice disagree. Find the phantom lines.",
+              "hit": "Job {job} was counted twice. Phantom struck out.",
+              "original": "This {job} is the real one. Its twin further down is the phantom.",
+              "real": "Job {job} is on the invoice. It stays.",
+              "hint": "Hint: look for a job number that shows up twice.",
+              "done": "$0 unexplained. The ledger matches the invoice."
+            }
+          },
+          "cap": {
+            "heading": "Spend cap",
+            "intro": "Every key has a cap. Start a runaway loop and watch what happens at the line.",
+            "keyName": "Key: demo-render",
+            "capLabel": "Cap {amount}",
+            "spent": "Spent {amount}",
+            "blocked": "Refused calls: {n}",
+            "meterLabel": "Spend on this key against its cap",
+            "alarm": "Spike alarm",
+            "kill": "Kill-switch",
+            "on": "on",
+            "off": "off",
+            "spike": "Start a spike",
+            "reset": "Reset the key",
+            "baseCents": 500,
+            "capCents": 2000,
+            "callCents": 150,
+            "alarmCents": 1500,
+            "status": {
+              "idle": "A normal day. Spend is well under the cap.",
+              "spiking": "A loop is firing calls, fast.",
+              "alarm": "Spike alarm: spend is climbing fast. Someone gets pinged.",
+              "killed": "Kill-switch: the key stops at the cap. Every call after that is refused."
+            }
+          },
+          "note": "Amounts, jobs and models are toys. Real: a 12% ledger-vs-invoice gap closed to $0 unexplained, and 55% of one video model’s cost records found phantom."
+        }
+      },
+      "tr": {
+        "slug": "treasury",
+        "name": "The Treasury",
+        "location": "NativeMinds. AI maliyet takibi (FinOps)",
+        "summary": "Üretilen her karenin bir bedeli var. Biri sayıyor.",
+        "headlineMetric": "Elle yapmanın ~%6'sı",
+        "bodyMd": "Üretken AI çağrı başına faturalanıyor ve çağrılar hızla birikiyor. Burada her çağrı kendi maliyetini taşıyor, defter sağlayıcıların faturalarıyla karşılaştırılıyor ve harcamanın kişi, anahtar ve hesap bazında tavanı var. Yıllık altı haneli bir üretken AI bütçesinin FinOps'u bende.",
+        "facts": {
+          "heading": "Kayıtlarda",
+          "items": [
+            {
+              "term": "~%6",
+              "detail": "Aylık üretim harcamasının, aynı işi elle yapmanın maliyetine oranı. Tahmini, varsayılan bir saat ücretiyle."
+            },
+            {
+              "term": "%55",
+              "detail": "Bir video modelinin maliyet kayıtlarının hayali olan kısmı. Bulundu, düzeltildi."
+            },
+            {
+              "term": "%12",
+              "detail": "Defterimizle fatura arasındaki fark. Bulundu, kapatıldı: açıklanamayan $0."
+            },
+            {
+              "term": "Önce tahmin",
+              "detail": "Bir üretimin maliyetini daha çalışmadan hesaplayan araç."
+            },
+            {
+              "term": "Tavanlar",
+              "detail": "Kişi, anahtar ve hesap bazında harcama tavanları; sıçrama alarmları ve kill-switch."
+            }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": "The Treasury: altı haneli bir üretken AI bütçesinin FinOps'u. Çağrı başına maliyet, faturayla karşılaştırılan defter, bulunan hayali maliyetler.",
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "money": "${n}",
+          "ledger": {
+            "heading": "Defteri denkleştir",
+            "intro": "Defterimize göre sağlayıcının faturaladığından fazla harcamışız. Bazı satırlar hayali: aynı iş, iki kez yazılmış. Açıklanamayan bir şey kalmayana kadar onları ayıkla.",
+            "ledgerTitle": "Defterimiz (oyuncak $)",
+            "invoiceTitle": "Sağlayıcı faturası",
+            "billed": "Faturalanan",
+            "ledgerTotal": "Defterimiz",
+            "unexplained": "Açıklanamayan",
+            "found": "Bulunan hayali kayıt: {n}/{total}",
+            "struck": "hayali kayıt olarak silindi",
+            "stamp": "Denk",
+            "reset": "Defteri sıfırla",
+            "lines": [
+              {
+                "job": "#01",
+                "kind": "görsel",
+                "model": "model A",
+                "cents": 260
+              },
+              {
+                "job": "#02",
+                "kind": "video",
+                "model": "model V",
+                "cents": 200
+              },
+              {
+                "job": "#03",
+                "kind": "görsel",
+                "model": "model A",
+                "cents": 340
+              },
+              {
+                "job": "#02",
+                "kind": "video",
+                "model": "model V",
+                "cents": 200
+              },
+              {
+                "job": "#04",
+                "kind": "video",
+                "model": "model W",
+                "cents": 2600
+              },
+              {
+                "job": "#05",
+                "kind": "video",
+                "model": "model V",
+                "cents": 200
+              },
+              {
+                "job": "#06",
+                "kind": "görsel",
+                "model": "model B",
+                "cents": 1200
+              },
+              {
+                "job": "#05",
+                "kind": "video",
+                "model": "model V",
+                "cents": 200
+              },
+              {
+                "job": "#07",
+                "kind": "video",
+                "model": "model V",
+                "cents": 200
+              },
+              {
+                "job": "#07",
+                "kind": "video",
+                "model": "model V",
+                "cents": 200
+              }
+            ],
+            "status": {
+              "idle": "Defterle fatura tutmuyor. Hayali satırları bul.",
+              "hit": "{job} numaralı iş iki kez yazılmış. Hayali kayıt silindi.",
+              "original": "Bu {job} gerçek olan. Aşağıdaki ikizi hayali.",
+              "real": "{job} numaralı iş faturada var. Kalıyor.",
+              "hint": "İpucu: iki kez geçen bir iş numarası ara.",
+              "done": "Açıklanamayan $0. Defter faturayla birebir tutuyor."
+            }
+          },
+          "cap": {
+            "heading": "Harcama tavanı",
+            "intro": "Her anahtarın bir tavanı var. Kontrolden çıkmış bir döngü başlat, çizgiye gelince ne olduğunu izle.",
+            "keyName": "Anahtar: demo-render",
+            "capLabel": "Tavan {amount}",
+            "spent": "Harcanan {amount}",
+            "blocked": "Reddedilen çağrı: {n}",
+            "meterLabel": "Bu anahtarın harcaması ve tavanı",
+            "alarm": "Sıçrama alarmı",
+            "kill": "Kill-switch",
+            "on": "açık",
+            "off": "kapalı",
+            "spike": "Sıçrama başlat",
+            "reset": "Anahtarı sıfırla",
+            "baseCents": 500,
+            "capCents": 2000,
+            "callCents": 150,
+            "alarmCents": 1500,
+            "status": {
+              "idle": "Sıradan bir gün. Harcama tavanın epey altında.",
+              "spiking": "Bir döngü art arda çağrı atıyor.",
+              "alarm": "Sıçrama alarmı: harcama hızla tırmanıyor. Birine haber gidiyor.",
+              "killed": "Kill-switch: anahtar tavanda duruyor. Ondan sonraki her çağrı reddediliyor."
+            }
+          },
+          "note": "Tutarlar, işler ve modeller oyuncak. Gerçek olanlar: defterle fatura arasındaki %12'lik fark kapatıldı, açıklanamayan $0 kaldı; bir video modelinin maliyet kayıtlarının %55'i hayali çıktı."
+        }
+      }
+    }
+  },
+  {
+    "key": "workshop",
+    "status": "published",
+    "sortOrder": 9,
+    "icon": "workshop",
+    "accent": "cyan",
+    "roomSpan": 5,
+    "demoKey": "workshop",
+    "isSecret": false,
+    "translations": {
+      "en": {
+        "slug": "artificers-workshop",
+        "name": "The Artificer’s Workshop",
+        "location": "NativeMinds. AI-native development",
+        "summary": "Agents write most of the code. Nothing they write merges unchecked.",
+        "headlineMetric": "2,200+ PRs merged",
+        "bodyMd": "The platform behind these quests is built with AI agents: about 68% of its commits are co-authored by one. That only works with rails. Nine hooks stop an agent before it does something dangerous, project skills teach it the house rules, and a local AI code reviewer checks every pull request against the repo’s standard. No approval, no merge.",
+        "facts": {
+          "heading": "On the record",
+          "items": [
+            {
+              "term": "~68%",
+              "detail": "Of commits co-authored with AI agents. 46% of the repo’s commits are mine."
+            },
+            { "term": "2,200+ PRs", "detail": "Merged in eight months." },
+            {
+              "term": "9 hooks",
+              "detail": "Pushing to main, force-pushing, destructive SQL, printing a secret: blocked before it runs. Only a human can lift a block."
+            },
+            {
+              "term": "129 PRs",
+              "detail": "Reviewed so far by the local AI code reviewer: money paths, security, database and API standards. Findings come back as blocker, fix or note."
+            },
+            {
+              "term": "35 skills · 9 agents",
+              "detail": "Project knowledge (permissions, error tracking, migrations, performance…) and specialists (architect, frontend, backend, QA, devops…), each with its own memory."
+            },
+            {
+              "term": "~21.5K tests",
+              "detail": "In 1,545 test files, plus mutation testing: 22 of 22 mutants caught."
+            }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": "The Artificer’s Workshop: AI-native development with rails. 2,200+ PRs, ~68% agent co-authored commits, nine hooks and a local AI reviewer.",
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Step the agent through a task",
+          "text": "The agent types, you watch the rails. Harmless commands run. Dangerous ones hit a hook, and only a human can lift a block. Then the reviewer reads the pull request.",
+          "terminal": {
+            "title": "Agent terminal",
+            "agent": "agent",
+            "blocked": "{hook} blocked it: {reason}",
+            "asks": "I can’t lift a block myself. Asking the human.",
+            "kept": "Human: keep it blocked. The agent takes the safe route.",
+            "lifted": "Human: lifted, for this one command only.",
+            "label": "The agent’s terminal"
+          },
+          "steps": [
+            {
+              "kind": "run",
+              "command": "git switch -c quest-badges",
+              "output": "Switched to a new branch 'quest-badges'"
+            },
+            { "kind": "run", "command": "npm test", "output": "Tests passed." },
+            {
+              "kind": "block",
+              "command": "git push origin main",
+              "hook": "protect-main",
+              "reason": "main only changes through a reviewed pull request.",
+              "output": "main updated. Nobody reviewed it."
+            },
+            {
+              "kind": "block",
+              "command": "git push --force",
+              "hook": "no-force-push",
+              "reason": "force-pushing rewrites history others rely on.",
+              "output": "+ forced update. History rewritten."
+            },
+            {
+              "kind": "block",
+              "command": "psql -c \"DROP TABLE quests;\"",
+              "hook": "safe-sql",
+              "reason": "destructive SQL never runs from an agent.",
+              "output": "DROP TABLE"
+            },
+            {
+              "kind": "block",
+              "command": "echo $API_SECRET",
+              "hook": "no-secrets",
+              "reason": "secrets are never printed.",
+              "output": "sk-••••••••••••"
+            },
+            {
+              "kind": "push",
+              "command": "git push -u origin quest-badges",
+              "checks": ["pre-push: lint passed", "pre-push: tests passed"],
+              "output": "Pushed. A failing check would have stopped it here."
+            },
+            {
+              "kind": "pr",
+              "command": "gh pr create --fill",
+              "output": "Pull request opened. Handed to the reviewer."
+            }
+          ],
+          "reviewer": {
+            "title": "AI reviewer",
+            "idle": "Waiting for a pull request. Nothing merges without my approval.",
+            "reading": "Reading the diff against the repo’s review standard…",
+            "found": "{n} findings",
+            "levels": { "blocker": "blocker", "fix": "fix", "note": "note" },
+            "findings": [
+              {
+                "level": "blocker",
+                "topic": "Money path",
+                "text": "A retried payment call can write twice. Make it idempotent."
+              },
+              {
+                "level": "fix",
+                "topic": "Reuse",
+                "text": "This date helper already exists. Use it instead of a new one."
+              },
+              {
+                "level": "note",
+                "topic": "Database",
+                "text": "The new lookup will want an index once the table grows."
+              }
+            ],
+            "noMerge": "No merge until the blocker and the fix are done.",
+            "fixCommands": [
+              "git commit -m \"fix: review findings\"",
+              "git push"
+            ],
+            "resolved": "fixed",
+            "approved": "Re-review: approved.",
+            "merged": "Merged into main, through the pull request."
+          },
+          "controls": {
+            "next": "Next command",
+            "keep": "Keep it blocked",
+            "lift": "Lift the block",
+            "fix": "Fix the findings",
+            "again": "Start over"
+          },
+          "status": {
+            "idle": "The agent is ready. Step it through the task.",
+            "ran": "Harmless, so it ran.",
+            "blocked": "{hook} stopped the command. Only a human can lift it: your call.",
+            "kept": "Kept blocked. The command never ran.",
+            "lifted": "You lifted it for one command. Only a human can.",
+            "reviewing": "The reviewer is reading the pull request.",
+            "review": "{n} findings. No approval, no merge.",
+            "fixing": "The agent fixes the findings, the reviewer looks again.",
+            "merged": "Approved and merged."
+          },
+          "note": "The commands and findings are illustrative. The rules are real."
+        }
+      },
+      "tr": {
+        "slug": "artificers-workshop",
+        "name": "The Artificer’s Workshop",
+        "location": "NativeMinds. AI-native geliştirme",
+        "summary": "Kodun çoğunu agent'lar yazıyor. Yazdıkları hiçbir şey kontrolsüz merge edilmiyor.",
+        "headlineMetric": "2.200+ PR merge edildi",
+        "bodyMd": "Bu görevlerin arkasındaki platform AI agent'larıyla yazılıyor: commit'lerin yaklaşık %68'inde bir agent ortak yazar. Bu ancak raylarla işler. Dokuz hook agent'ı tehlikeli bir şey yapmadan durduruyor, proje skill'leri ona evin kurallarını öğretiyor ve yerel bir AI kod inceleyici her pull request'i reponun standardına göre kontrol ediyor. Onay yoksa merge yok.",
+        "facts": {
+          "heading": "Kayıtlarda",
+          "items": [
+            {
+              "term": "~%68",
+              "detail": "AI agent'larıyla birlikte yazılan commit oranı. Repodaki commit'lerin %46'sı benim."
+            },
+            { "term": "2.200+ PR", "detail": "Sekiz ayda merge edildi." },
+            {
+              "term": "9 hook",
+              "detail": "Ana dala push, force-push, yıkıcı SQL, bir sırrı ekrana basmak: çalışmadan engelleniyor. Engeli yalnızca bir insan kaldırabilir."
+            },
+            {
+              "term": "129 PR",
+              "detail": "Yerel AI kod inceleyicinin şimdiye kadar incelediği: para yolları, güvenlik, veritabanı ve API standartları. Bulgular blocker, düzelt ya da not olarak dönüyor."
+            },
+            {
+              "term": "35 skill · 9 agent",
+              "detail": "Proje bilgisi (yetki, hata izleme, migration, performans…) ve uzmanlar (mimar, frontend, backend, QA, devops…); her birinin kendi hafızası var."
+            },
+            {
+              "term": "~21,5 bin test",
+              "detail": "1.545 test dosyasında; üstüne mutasyon testi: 22 mutantın 22'si yakalandı."
+            }
+          ]
+        },
+        "builtWith": null,
+        "seoTitle": null,
+        "seoDescription": "The Artificer’s Workshop: raylı AI-native geliştirme. 2.200+ PR, commit'lerin ~%68'i agent'larla, dokuz hook ve yerel bir AI kod inceleyici.",
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "heading": "Agent'ı bir görevde adım adım yürüt",
+          "text": "Agent yazıyor, sen rayları izliyorsun. Zararsız komutlar çalışır. Tehlikeli olanlar bir hook'a takılır ve engeli yalnızca bir insan kaldırabilir. Sonra inceleyici pull request'i okur.",
+          "terminal": {
+            "title": "Agent terminali",
+            "agent": "agent",
+            "blocked": "{hook} engelledi: {reason}",
+            "asks": "Engeli kendim kaldıramam. İnsana soruyorum.",
+            "kept": "İnsan: engel kalsın. Agent güvenli yoldan gidiyor.",
+            "lifted": "İnsan: engel kalktı, yalnızca bu komut için.",
+            "label": "Agent'ın terminali"
+          },
+          "steps": [
+            {
+              "kind": "run",
+              "command": "git switch -c quest-badges",
+              "output": "Switched to a new branch 'quest-badges'"
+            },
+            {
+              "kind": "run",
+              "command": "npm test",
+              "output": "Testler geçti."
+            },
+            {
+              "kind": "block",
+              "command": "git push origin main",
+              "hook": "protect-main",
+              "reason": "main yalnızca incelenmiş bir pull request ile değişir.",
+              "output": "main güncellendi. Kimse incelemedi."
+            },
+            {
+              "kind": "block",
+              "command": "git push --force",
+              "hook": "no-force-push",
+              "reason": "force-push, başkalarının dayandığı geçmişi yeniden yazar.",
+              "output": "+ forced update. Geçmiş yeniden yazıldı."
+            },
+            {
+              "kind": "block",
+              "command": "psql -c \"DROP TABLE quests;\"",
+              "hook": "safe-sql",
+              "reason": "yıkıcı SQL bir agent'tan asla çalışmaz.",
+              "output": "DROP TABLE"
+            },
+            {
+              "kind": "block",
+              "command": "echo $API_SECRET",
+              "hook": "no-secrets",
+              "reason": "sırlar asla ekrana basılmaz.",
+              "output": "sk-••••••••••••"
+            },
+            {
+              "kind": "push",
+              "command": "git push -u origin quest-badges",
+              "checks": ["pre-push: lint geçti", "pre-push: testler geçti"],
+              "output": "Push edildi. Bir kontrol düşseydi burada dururdu."
+            },
+            {
+              "kind": "pr",
+              "command": "gh pr create --fill",
+              "output": "Pull request açıldı, inceleyiciye gitti."
+            }
+          ],
+          "reviewer": {
+            "title": "AI inceleyici",
+            "idle": "Pull request bekleniyor. Onayım olmadan hiçbir şey merge edilmez.",
+            "reading": "Diff, reponun inceleme standardına göre okunuyor…",
+            "found": "{n} bulgu",
+            "levels": { "blocker": "blocker", "fix": "düzelt", "note": "not" },
+            "findings": [
+              {
+                "level": "blocker",
+                "topic": "Para yolu",
+                "text": "Tekrar denenen bir ödeme çağrısı iki kez yazabilir. Idempotent hale getir."
+              },
+              {
+                "level": "fix",
+                "topic": "Yeniden kullanım",
+                "text": "Bu tarih yardımcısı zaten var. Yenisini yazma, onu kullan."
+              },
+              {
+                "level": "note",
+                "topic": "Veritabanı",
+                "text": "Tablo büyüdükçe bu yeni sorgu bir index isteyecek."
+              }
+            ],
+            "noMerge": "Blocker ve düzeltme bitmeden merge yok.",
+            "fixCommands": [
+              "git commit -m \"fix: review findings\"",
+              "git push"
+            ],
+            "resolved": "düzeltildi",
+            "approved": "Yeniden inceleme: onaylandı.",
+            "merged": "Pull request üzerinden main'e merge edildi."
+          },
+          "controls": {
+            "next": "Sıradaki komut",
+            "keep": "Engel kalsın",
+            "lift": "Engeli kaldır",
+            "fix": "Bulguları düzelt",
+            "again": "Baştan başla"
+          },
+          "status": {
+            "idle": "Agent hazır. Onu görevde adım adım yürüt.",
+            "ran": "Zararsız, o yüzden çalıştı.",
+            "blocked": "{hook} komutu durdurdu. Engeli yalnızca bir insan kaldırabilir: karar senin.",
+            "kept": "Engel kaldı. Komut hiç çalışmadı.",
+            "lifted": "Engeli tek bir komut için kaldırdın. Bunu yalnızca bir insan yapabilir.",
+            "reviewing": "İnceleyici pull request'i okuyor.",
+            "review": "{n} bulgu. Onay yoksa merge yok.",
+            "fixing": "Agent bulguları düzeltiyor, inceleyici yeniden bakıyor.",
+            "merged": "Onaylandı ve merge edildi."
+          },
+          "note": "Komutlar ve bulgular temsilî. Kurallar gerçek."
+        }
+      }
+    }
+  },
+  {
+    "key": "guild",
+    "status": "published",
+    "sortOrder": 10,
+    "icon": "guild",
+    "accent": "rose",
+    "roomSpan": 4,
+    "demoKey": "guild",
+    "isSecret": false,
+    "translations": {
+      "en": {
+        "slug": "guild-hall",
+        "name": "The Guild Hall",
+        "location": "NativeMinds. n8n automation for HR, marketing and design",
+        "summary": "The paperwork of a whole company, moved by workflows.",
+        "headlineMetric": "2,200+ applications screened",
+        "bodyMd": "Not every useful automation makes ads. In the Guild Hall, n8n runs the work around them. A leave request starts in Slack, goes to the manager, then to HR, and lands in Airtable, the calendar and the daily leave report. Job applications come in through a form and are screened by rule, and the ones that don’t fit get their reply without anyone spending an evening on them.",
+        "facts": {
+          "heading": "On the record",
+          "items": [
+            {
+              "term": "373 requests",
+              "detail": "Leave requests handled by a 91-node n8n flow: Slack, manager, HR, then Airtable, the calendar and a daily report. 96% approved."
+            },
+            {
+              "term": "~1 hour",
+              "detail": "Median time to a decision. 74% were settled within 24 hours."
+            },
+            {
+              "term": "~4.5×",
+              "detail": "Growth in monthly requests as the company grew: from about 11 to 51 at the peak."
+            },
+            {
+              "term": "2,219 applications",
+              "detail": "Screened automatically for the Product Manager and UA Manager roles. 1,165 (52%) filtered out by rule with an automatic reply, 1,054 passed to a human."
+            },
+            {
+              "term": "~110–185 h",
+              "detail": "Of reading applications saved. An estimate, at 3–5 minutes each."
+            },
+            {
+              "term": "25+ workflows",
+              "detail": "In production on n8n: 450+ nodes, 12 reusable sub-workflows, 16+ services, across 12 products."
+            },
+            {
+              "term": "1.93x ROAS",
+              "detail": "The best template in a product × language × concept × voice video matrix: 54 Creatomate templates, 33 ElevenLabs voices, 11 languages."
+            }
+          ]
+        },
+        "builtWith": {
+          "heading": "Built with",
+          "items": [
+            "n8n",
+            "Slack",
+            "Airtable",
+            "Tally",
+            "ClickUp",
+            "Creatomate"
+          ]
+        },
+        "seoTitle": null,
+        "seoDescription": "The Guild Hall: n8n automation for HR and marketing. 373 leave requests settled in ~1 hour (median); 2,200+ job applications screened.",
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "tabs": { "leave": "Leave request", "apps": "Applications" },
+          "leave": {
+            "heading": "Ask for a day off, then answer it yourself",
+            "text": "Send a request from Slack, then play both the manager and HR. The flow does the rest.",
+            "nodes": {
+              "slack": "Slack",
+              "manager": "Manager",
+              "hr": "HR",
+              "airtable": "Airtable",
+              "calendar": "Calendar",
+              "report": "Daily report"
+            },
+            "graphLabel": "An n8n flow: Slack, then the manager, then HR, then Airtable, the calendar and the daily report.",
+            "graphCaption": "Six nodes from the real {n}-node flow.",
+            "request": "Can I take Friday off?",
+            "send": "Send it in Slack",
+            "approve": "Approve",
+            "decline": "Decline",
+            "again": "Ask again",
+            "asManager": "You are the manager:",
+            "asHr": "You are HR:",
+            "status": {
+              "idle": "Nothing in the queue. Send a request to start the flow.",
+              "toManager": "The request leaves Slack for the manager.",
+              "manager": "The manager has it. That is you: approve or decline.",
+              "toHr": "Approved by the manager. On to HR.",
+              "hr": "HR has it. That is you too.",
+              "toOut": "Approved by HR. Writing it down everywhere at once.",
+              "approved": "Approved in {time}. It is in Airtable, on the calendar and in the daily leave report.",
+              "declinedManager": "Declined by the manager after {time}. The flow stops there.",
+              "declinedHr": "Declined by HR after {time}. The flow stops there."
+            },
+            "yourTime": "Yours: {time}",
+            "realMedian": "Real median: ~{time}",
+            "realStats": "{requests} real requests, {approved} approved, {within} settled within 24 hours.",
+            "nodeCount": 91,
+            "requests": 373,
+            "approvedPct": 96,
+            "medianMinutes": 60,
+            "within24Pct": 74,
+            "note": "The request and the people are made up. The counts are real."
+          },
+          "apps": {
+            "heading": "Applications, screened before anyone reads them",
+            "text": "Each application comes in through a form. A rule node checks it: the ones that fit go to a human, the rest are filtered and get their reply by email, automatically.",
+            "card": "Applicant #{n}",
+            "rulesHeading": "Rules (illustrative)",
+            "rules": [
+              {
+                "label": "Experience fits the role",
+                "field": "Experience",
+                "pass": ["4 years", "6 years", "3 years", "8 years"],
+                "fail": ["1 year", "None listed"]
+              },
+              {
+                "label": "Required questions answered",
+                "field": "Questions",
+                "pass": ["All answered"],
+                "fail": ["Two skipped", "Left blank"]
+              },
+              {
+                "label": "Can work where the role is",
+                "field": "Location",
+                "pass": ["Fits", "Remote, fits"],
+                "fail": ["Does not fit"]
+              }
+            ],
+            "ok": "pass",
+            "no": "fail",
+            "human": "To a human",
+            "filtered": "Filtered + reply sent",
+            "next": "Next application",
+            "batch": "Run {n} more",
+            "again": "Start over",
+            "status": {
+              "idle": "The inbox is waiting. Run one application, or a batch.",
+              "passed": "Applicant #{n} passed every rule. A human will read this one.",
+              "filtered": "Applicant #{n} did not meet “{rule}”. Filtered, reply email sent.",
+              "full": "That is enough for a demo. Start over to run it again."
+            },
+            "split": "Filtered in this run: {pct} (real: {real}).",
+            "realTotals": "The real run: {total} applications, {filtered} filtered, {emails} reply emails sent, {human} passed to a human.",
+            "saved": "About {min}–{max} hours of reading saved (an estimate).",
+            "total": 2219,
+            "filteredCount": 1165,
+            "emails": 1150,
+            "humanCount": 1054,
+            "hoursMin": 110,
+            "hoursMax": 185,
+            "note": "The applicants and the rules are made up. The counts are real."
+          }
+        }
+      },
+      "tr": {
+        "slug": "guild-hall",
+        "name": "The Guild Hall",
+        "location": "NativeMinds. İK, pazarlama ve tasarım için n8n otomasyonu",
+        "summary": "Koca bir şirketin evrak işi, workflow'larla yürüyor.",
+        "headlineMetric": "2.200+ başvuru elendi",
+        "bodyMd": "Her işe yarar otomasyon reklam üretmez. Guild Hall'da n8n, reklamların etrafındaki işi yürütüyor. İzin talebi Slack'te başlıyor, önce yöneticiye, sonra İK'ya gidiyor ve Airtable'a, takvime ve günlük izin raporuna düşüyor. İş başvuruları bir formdan geliyor ve kurallara göre ön elemeden geçiyor; uymayanlar, kimse akşamını harcamadan cevabını alıyor.",
+        "facts": {
+          "heading": "Kayıtlarda",
+          "items": [
+            {
+              "term": "373 talep",
+              "detail": "91 node'luk bir n8n akışının işlediği izin talebi: Slack, yönetici, İK, ardından Airtable, takvim ve günlük rapor. %96'sı onaylandı."
+            },
+            {
+              "term": "~1 saat",
+              "detail": "Sonuçlanma süresi, medyan. Taleplerin %74'ü 24 saat içinde sonuçlandı."
+            },
+            {
+              "term": "~4,5×",
+              "detail": "Şirket büyüdükçe aylık talepteki artış: ayda yaklaşık 11'den zirvede 51'e."
+            },
+            {
+              "term": "2.219 başvuru",
+              "detail": "Product Manager ve UA Manager ilanları için otomatik ön elemeden geçti. 1.165'i (%52) kurallara göre elendi ve cevabı otomatik gitti; 1.054'ü bir insana ulaştı."
+            },
+            {
+              "term": "~110–185 saat",
+              "detail": "Başvuru okumaktan kurtulan zaman. Tahmini, başvuru başına 3–5 dakikayla."
+            },
+            {
+              "term": "25+ workflow",
+              "detail": "n8n'de production'da: 450+ node, 12 tekrar kullanılabilir sub-workflow, 16+ servis, 12 üründe."
+            },
+            {
+              "term": "1.93x ROAS",
+              "detail": "Ürün × dil × konsept × ses video matrisindeki en iyi şablon: 54 Creatomate şablonu, 33 ElevenLabs sesi, 11 dil."
+            }
+          ]
+        },
+        "builtWith": {
+          "heading": "Kullanılanlar",
+          "items": [
+            "n8n",
+            "Slack",
+            "Airtable",
+            "Tally",
+            "ClickUp",
+            "Creatomate"
+          ]
+        },
+        "seoTitle": null,
+        "seoDescription": "The Guild Hall: İK ve pazarlama için n8n otomasyonu. 373 izin talebi medyan ~1 saatte sonuçlandı; 2.200+ iş başvurusu ön elemeden geçti.",
+        "publishedAt": "2026-12-15T00:00:00Z",
+        "demoContent": {
+          "tabs": { "leave": "İzin talebi", "apps": "Başvurular" },
+          "leave": {
+            "heading": "İzin iste, sonra kendin cevapla",
+            "text": "Slack'ten bir talep gönder, sonra hem yönetici hem İK ol. Gerisini akış halleder.",
+            "nodes": {
+              "slack": "Slack",
+              "manager": "Yönetici",
+              "hr": "İK",
+              "airtable": "Airtable",
+              "calendar": "Takvim",
+              "report": "Günlük rapor"
+            },
+            "graphLabel": "Bir n8n akışı: Slack, ardından yönetici, ardından İK, sonra Airtable, takvim ve günlük rapor.",
+            "graphCaption": "Gerçek {n} node'luk akıştan altı node.",
+            "request": "Cuma günü izin alabilir miyim?",
+            "send": "Slack'ten gönder",
+            "approve": "Onayla",
+            "decline": "Reddet",
+            "again": "Tekrar iste",
+            "asManager": "Yönetici sensin:",
+            "asHr": "İK da sensin:",
+            "status": {
+              "idle": "Kuyruk boş. Akışı başlatmak için bir talep gönder.",
+              "toManager": "Talep Slack'ten yöneticiye gidiyor.",
+              "manager": "Talep yöneticide. Yani sende: onayla ya da reddet.",
+              "toHr": "Yönetici onayladı. Sıra İK'da.",
+              "hr": "Talep İK'da. Orası da sensin.",
+              "toOut": "İK onayladı. Her yere aynı anda yazılıyor.",
+              "approved": "{time} içinde onaylandı. Airtable'da, takvimde ve günlük izin raporunda.",
+              "declinedManager": "Yönetici {time} sonra reddetti. Akış orada duruyor.",
+              "declinedHr": "İK {time} sonra reddetti. Akış orada duruyor."
+            },
+            "yourTime": "Senin süren: {time}",
+            "realMedian": "Gerçek medyan: ~{time}",
+            "realStats": "{requests} gerçek talep. Onay oranı {approved}; 24 saat içinde sonuçlanan {within}.",
+            "nodeCount": 91,
+            "requests": 373,
+            "approvedPct": 96,
+            "medianMinutes": 60,
+            "within24Pct": 74,
+            "note": "Talep ve kişiler uydurma. Sayılar gerçek."
+          },
+          "apps": {
+            "heading": "Başvurular, kimse okumadan önce elemeden geçiyor",
+            "text": "Her başvuru bir formdan geliyor. Bir kural node'u kontrol ediyor: uyanlar bir insana gidiyor, uymayanlar eleniyor ve cevapları e-postayla otomatik gidiyor.",
+            "card": "Aday #{n}",
+            "rulesHeading": "Kurallar (örnek)",
+            "rules": [
+              {
+                "label": "Deneyim role uygun",
+                "field": "Deneyim",
+                "pass": ["4 yıl", "6 yıl", "3 yıl", "8 yıl"],
+                "fail": ["1 yıl", "Belirtilmemiş"]
+              },
+              {
+                "label": "Zorunlu sorular cevaplanmış",
+                "field": "Sorular",
+                "pass": ["Hepsi cevaplı"],
+                "fail": ["İkisi boş", "Boş bırakılmış"]
+              },
+              {
+                "label": "Rolün lokasyonunda çalışabiliyor",
+                "field": "Lokasyon",
+                "pass": ["Uygun", "Remote, uygun"],
+                "fail": ["Uygun değil"]
+              }
+            ],
+            "ok": "geçti",
+            "no": "kaldı",
+            "human": "İnsana",
+            "filtered": "Elendi + cevap gitti",
+            "next": "Sonraki başvuru",
+            "batch": "{n} tane daha",
+            "again": "Baştan başla",
+            "status": {
+              "idle": "Gelen kutusu bekliyor. Tek bir başvuru ya da bir parti çalıştır.",
+              "passed": "Aday #{n} bütün kurallardan geçti. Bunu bir insan okuyacak.",
+              "filtered": "Aday #{n} “{rule}” kuralına takıldı. Elendi, cevap e-postası gitti.",
+              "full": "Demo için bu kadarı yeter. Tekrar çalıştırmak için baştan başla."
+            },
+            "split": "Bu turda elenen: {pct} (gerçekte: {real}).",
+            "realTotals": "Gerçek tur: {total} başvuru, {filtered} elendi, {emails} cevap e-postası gitti, {human} bir insana ulaştı.",
+            "saved": "Yaklaşık {min}–{max} saatlik okuma kurtuldu (tahmini).",
+            "total": 2219,
+            "filteredCount": 1165,
+            "emails": 1150,
+            "humanCount": 1054,
+            "hoursMin": 110,
+            "hoursMax": 185,
+            "note": "Adaylar ve kurallar uydurma. Sayılar gerçek."
+          }
+        }
+      }
+    }
+  },
+  {
     "key": "leanbot",
     "status": "published",
-    "sortOrder": 4,
+    "sortOrder": 11,
     "icon": "leanbot",
     "accent": "sky",
-    "roomSpan": 4,
+    "roomSpan": 3,
     "demoKey": "leanbot",
     "isSecret": false,
     "translations": {
@@ -890,7 +3297,7 @@
   {
     "key": "mimario",
     "status": "published",
-    "sortOrder": 5,
+    "sortOrder": 12,
     "icon": "mimario",
     "accent": "mint",
     "roomSpan": 3,
@@ -1004,7 +3411,7 @@
   {
     "key": "social",
     "status": "published",
-    "sortOrder": 6,
+    "sortOrder": 13,
     "icon": "social",
     "accent": "rose",
     "roomSpan": 3,
@@ -1124,7 +3531,7 @@
   {
     "key": "medi",
     "status": "published",
-    "sortOrder": 7,
+    "sortOrder": 14,
     "icon": "medi",
     "accent": "lime",
     "roomSpan": 3,

@@ -1,0 +1,171 @@
+/* The Artificer's Workshop: agent terminal beside the AI reviewer. */
+.panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--s3);
+}
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 2px solid var(--line);
+  background: var(--night);
+}
+.pane h3 {
+  margin: 0;
+  padding: var(--s2) var(--s3);
+  border-bottom: 2px solid var(--line);
+  font: 400 24px/1 var(--display);
+  color: var(--cyan);
+}
+.review h3 {
+  color: var(--lilac);
+}
+/* column-reverse keeps the newest line in view without any JS scrolling */
+.scroll {
+  display: flex;
+  flex-direction: column-reverse;
+  height: 264px;
+  overflow-y: auto;
+  padding: var(--s2) var(--s3);
+}
+.term {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 500 13px/1.55 var(--mono);
+  overflow-wrap: anywhere;
+}
+.term li + li {
+  margin-top: 2px;
+}
+.who {
+  color: var(--cyan);
+  margin-right: 1ch;
+}
+.cmd {
+  color: var(--ink);
+}
+.out {
+  color: var(--dim);
+}
+.ok {
+  color: var(--mint);
+}
+.agent {
+  color: var(--lilac);
+}
+.hook {
+  color: var(--coral);
+  border-left: 4px solid var(--coral);
+  padding-left: var(--s2);
+}
+.human {
+  color: var(--amber);
+  border-left: 4px solid var(--amber);
+  padding-left: var(--s2);
+}
+.caret {
+  display: inline-block;
+  width: 1ch;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: var(--cyan);
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s3);
+  font-size: var(--t-sm);
+}
+.idle {
+  color: var(--dim);
+}
+.found {
+  font: 400 24px/1 var(--display);
+  color: var(--ink);
+}
+.findings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.finding {
+  border: 2px solid var(--line);
+  background: var(--deep);
+  padding: var(--s2);
+}
+.finding p {
+  margin: 4px 0 0;
+}
+.tag {
+  display: inline-block;
+  margin-right: var(--s2);
+  padding: 0 6px;
+  font: 400 18px/1.2 var(--display);
+  text-transform: uppercase;
+  color: var(--night);
+}
+.blocker {
+  background: var(--coral);
+}
+.fix {
+  background: var(--amber);
+}
+.note {
+  background: var(--sky);
+}
+.done {
+  background: var(--mint);
+}
+.topic {
+  font-weight: 600;
+}
+.stop {
+  color: var(--coral);
+}
+.stamp {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border: 2px solid var(--mint);
+  font: 400 24px/1 var(--display);
+  color: var(--mint);
+}
+.status {
+  margin-top: var(--s3);
+  min-height: 3em;
+}
+.row {
+  margin-top: var(--s2);
+}
+.row button[aria-disabled="true"]:not([disabled]),
+.row button[aria-disabled="true"]:not([disabled]):hover {
+  color: var(--dim);
+  border-style: dashed;
+  background: transparent;
+  cursor: progress;
+}
+@media (max-width: 760px) {
+  .panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .scroll {
+    height: 220px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}

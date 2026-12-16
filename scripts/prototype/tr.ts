@@ -24,12 +24,18 @@ type QuestTr<K extends DemoKey> = QuestTranslationFields & {
   demoContent: DemoContent<K>;
 };
 
+type PrototypeQuest = Extract<
+  DemoKey,
+  "forge" | "dna" | "mcp" | "watch" | "leanbot" | "mimario" | "social" | "medi"
+>;
+
 const noSeo = { seoTitle: null, seoDescription: null };
 
 export const tr: {
   profile: ProfileTranslation;
   links: Record<string, LinkTranslation>;
-  quests: { [K in Exclude<DemoKey, "none">]: QuestTr<K> };
+  /** The prototype's quests (the added ones carry their Turkish in added/). */
+  quests: { [K in PrototypeQuest]: QuestTr<K> };
   loot: Record<string, LootTranslation>;
   timeline: Record<string, TimelineEntryTranslation>;
   skills: Record<string, SkillTranslation>;
@@ -45,7 +51,7 @@ export const tr: {
     tagline:
       "Agentic AI, LLM agent'ları, MCP. Reklam kreatifinden kampanya lansmanına AI pipeline'ları.",
     intro:
-      "Creative Technologist & MarTech AI Engineer. Uygulama stüdyosu NativeMinds'ta 10'dan fazla uygulama için kreatiften lansmana AI pipeline'ları kuruyorum. Kedinin adı Alba. Buraya ilk o geldi.",
+      "Creative Technologist & MarTech AI Engineer. Uygulama stüdyosu NativeMinds'ta 30 markalık bir portföy için kreatiften lansmana AI pipeline'ları kuruyorum. Kedinin adı Alba. Buraya ilk o geldi.",
     seoTitle: "Kadir Zeyrek · Creative Technologist & MarTech AI Engineer",
     seoDescription:
       "Kadir Zeyrek (Kaze), Creative Technologist ve MarTech AI Engineer. Uygulama stüdyosu NativeMinds'ta kreatiften lansmana AI pipeline'ları kuruyorum.",
@@ -69,35 +75,40 @@ export const tr: {
       name: "The Creative Factory",
       location: "NativeMinds. Aralık 2025'ten beri aktif",
       summary: "İçeri bir brief girer. Dışarı bitmiş reklamlar çıkar.",
-      headlineMetric: "13 pipeline",
+      headlineMetric: "15 bin+ AI kreatif",
       bodyMd:
-        "NativeMinds, 10'dan fazla uygulaması olan bir uygulama stüdyosu. En bilineni kitUP; 37 milyondan fazla kullanıcısı var. Her uygulamanın da 11 dilde bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi platformun co-lead engineer'ıyım.",
+        "NativeMinds, 30 marka ve üründen oluşan bir portföyü olan bir uygulama stüdyosu. En bilineni kitUP'ın 37 milyondan fazla kullanıcısı var ve hepsinin 20'den fazla dilde bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi Marketing OS'in co-lead engineer'ıyım.",
       facts: {
         heading: "Gerçek olan",
         items: [
           {
-            term: "13 pipeline",
+            term: "~1.000 → 8.200",
             detail:
-              "Production'daki 37 durable pipeline'ın 13'ünü ben yazdım: görsel, storyboard, animasyon, birleştirme, lokalizasyon, replica, DNA otomatik etiketleme ve dahası.",
+              "Ayda üretilen kreatif, önce ve sonra (Kasım 2026, 12 ayın medyanına karşı). Sıkı tanımla, yalnızca gerçekten test edilen kreatifler sayılınca: 2,8×.",
           },
           {
-            term: "7/24",
+            term: "~6 dk",
             detail:
-              "Durable workflow'lar. Çökmeye dayanıklı ve kaldığı yerden devam ediyor; fişi çekmenin hiç dramatik olmamasının sebebi bu.",
+              "Brief'ten bitmiş statik reklama (medyan koşu). Hikâyeli bir video yaklaşık 51 dakika sürüyor.",
           },
           {
-            term: "Meta + TikTok",
+            term: "19 hat",
             detail:
-              "API'leri üzerinden lansman otomasyonu: kreatif sabitleme, bütçe limitleri, CBO ve cost-cap kampanyaları, carousel reklamlar.",
+              "Durable, kaldığı yerden devam edebilen production pipeline'ları: Nisan–Aralık 2026'da 24.417 koşu.",
           },
           {
-            term: "25+ workflow",
-            detail: "n8n üzerinde production'da, 450'den fazla node ile.",
+            term: "%72 → %98,5",
+            detail: "Koşu başarısı, Nisan'dan Kasım 2026'ya.",
           },
           {
-            term: "1,93x ROAS",
+            term: "%90+ ucuz",
             detail:
-              "Ürün × dil × konsept × ses matrisindeki en iyi şablon: 54 şablon, 33 ses, 11 dil.",
+              "Kreatif başına, elle yapmaya göre. Tahmini: kreatif başına 30 dakikalık manuel iş, varsayılan bir saat ücreti, başarısız koşular dahil.",
+          },
+          {
+            term: "~2.500 saat",
+            detail:
+              "Pazarlama sistemi genelinde ayda otomatikleşen manuel iş. Tahmini; aralık 1.100–4.700 saat.",
           },
         ],
       },
@@ -175,7 +186,7 @@ export const tr: {
         },
         library: {
           heading: "Soru sorabileceğin bir kütüphane",
-          text: "Her reklamın etiketi olunca “elimizde ne var?” sorusu bir filtreye dönüşür. Bu on iki tanesi oyuncak. Gerçek kütüphanede 50 binden fazla kreatif var.",
+          text: "Her reklamın etiketi olunca “elimizde ne var?” sorusu bir filtreye dönüşür. Bu on iki tanesi oyuncak. Gerçek kütüphanede 70 binden fazla kreatif var.",
           count: "{n}/{total}",
           empty: "0/{total}. O reklamı henüz kimse yapmamış. Bu da bir cevap.",
           adLabel: "Oyuncak reklam {n}: {product}, hook: {hook}",
@@ -188,17 +199,17 @@ export const tr: {
           captionFormat: "{state}. {caption}.",
           cards: [
             {
-              key: "err",
-              label: "Pipeline hata oranı",
+              key: "runs",
+              label: "Başarısız pipeline koşuları",
               before: {
-                value: "%5,7",
-                caption: "Her 1.000 çalıştırmanın 57'si hata verdi",
+                value: "%28",
+                caption: "Her 1.000 koşunun 280'i, Nisan 2026",
               },
               after: {
-                value: "%1,8",
-                caption: "Her 1.000 çalıştırmanın 18'i hata veriyor",
+                value: "%1,5",
+                caption: "Her 1.000 koşunun 15'i, Kasım 2026",
               },
-              scale: { kind: "dots", total: 1000, before: 57, after: 18 },
+              scale: { kind: "dots", total: 1000, before: 280, after: 15 },
             },
             {
               key: "dash",
@@ -208,14 +219,17 @@ export const tr: {
               scale: { kind: "bar", beforeSeconds: 9, afterSeconds: 0.7 },
             },
             {
-              key: "tri",
-              label: "Açık alarmlar",
-              before: { value: "218", caption: "Kahveden önce okunacaklar" },
-              after: {
-                value: "16",
-                caption: "Triage agent'ından sonra kalan işler",
+              key: "made",
+              label: "Ayda üretilen kreatif",
+              before: {
+                value: "~1.000",
+                caption: "12 ayın medyanı. Her nokta 100 kreatif",
               },
-              scale: { kind: "dots", total: 218, before: 218, after: 16 },
+              after: {
+                value: "8.200",
+                caption: "Kasım 2026. Yalnızca test edilenler: 2,8×",
+              },
+              scale: { kind: "dots", total: 82, before: 10, after: 82 },
             },
           ],
         },
@@ -242,9 +256,9 @@ export const tr: {
         },
         related: [
           { label: "Kendi reklamını yap", target: "adforge" },
+          { label: "The C‘ad’apult", target: "catapult" },
           { label: "Creative DNA", target: "dna" },
-          { label: "MCP katmanı", target: "mcp" },
-          { label: "The Watchtower", target: "watch" },
+          { label: "The Babel Gate", target: "babel" },
         ],
       },
     },
@@ -254,17 +268,33 @@ export const tr: {
       name: "Creative DNA",
       location: "NativeMinds",
       summary: "Bir makineye reklamın neden işe yaradığını öğretmek.",
-      headlineMetric: "1,42 milyon etiket",
+      headlineMetric: "~74 bin kreatif",
       bodyMd:
-        "“Bu reklam işe yarıyor” demek, nedenini söyleyemedikçe pek bir işe yaramaz. Creative DNA 14 katman ve 565 etiketten oluşan bir taksonomi; Gemini de her gece bunu reklam harcaması olan her kreatife uyguluyor.",
+        "“Bu reklam işliyor” demek, nedenini söyleyemedikçe bir işe yaramaz. Creative DNA her kreatifi, 565 etiketlik bir taksonomiden 6 süper katmanda toplanan 14 katmanda etiketliyor; her gece bir agent yenilerini etiketliyor. Sonra soru ilginçleşiyor: hangi katmanlar kazandırıyor, hangi kombinasyonlar birlikte kazanıyor?",
       facts: {
         heading: "Şimdiye kadar",
         items: [
-          { term: "1,42 milyon", detail: "Uygulanan etiket" },
-          { term: "50 bin+", detail: "Okunan kreatif" },
           {
-            term: "14 / 565",
-            detail: "Taksonomideki katman / etiket",
+            term: "~74 bin",
+            detail: "Etiketlenen kreatif; 94 bin+ analiz.",
+          },
+          {
+            term: "14 / 6",
+            detail: "Katman / süper katman; 565 etiketlik bir taksonomiden.",
+          },
+          {
+            term: "~1,6–1,9×",
+            detail:
+              "En iyi DNA kombinasyonlarının LTV4 ROAS'ı, ortalamaya göre.",
+          },
+          {
+            term: "~15 puan",
+            detail:
+              "Soru hook'unun kazanma oranında geride kaldığı fark. İlişki, nedensellik değil: ürünler karışık ve yalnızca hüküm almış kreatifler sayıldı.",
+          },
+          {
+            term: "~$0,07",
+            detail: "Bir videoyu Gemini ile etiketlemenin maliyeti.",
           },
         ],
       },
@@ -304,20 +334,42 @@ export const tr: {
     mcp: {
       slug: "summoning-circle",
       name: "The Summoning Circle",
-      location: "NativeMinds. Cloudflare Workers üzerinde beş MCP server",
-      summary: "Beş server, tek sohbet.",
-      headlineMetric: "Ayda ~90 bin çağrı",
+      location: "NativeMinds. MCP üzerinden şirket Knowledge Base'i",
+      summary: "Her çalışanın Claude'u, pazarlama sistemine bağlı.",
+      headlineMetric: "~115 araç",
       bodyMd:
-        "TypeScript ile Cloudflare Workers üzerinde beş MCP server geliştirdim; böylece tasarımcılar ve user acquisition (UA) ekibi sohbetten hiç çıkmadan reklam üretiyor, yüklüyor, analiz ediyor ve yayınlıyor. fal.ai server'ında kişiye özel endpoint'ler, günlük bütçe limitleri, bir kill-switch ve sızıntı tespiti de var.",
+        "Her çalışan kendi Claude'unu MCP üzerinden şirketin Knowledge Base'ine bağlıyor. Admini olarak Marketing OS'in her yeteneğini oraya açtım: reklam açmak, kural değiştirmek, kreatif yüklemek, rakip taramak. Her yazma işlemi plan, insan onayı ve uygulama sırasıyla ilerliyor; yedi gün içinde geri alınabiliyor. Yanında da tasarımcılar için Cloudflare Workers üzerinde kurduğum beş MCP server çalışıyor.",
       facts: {
         heading: "Kullanımda",
         items: [
-          { term: "~90 bin", detail: "Ayda agent çağrısı" },
           {
-            term: "5",
-            detail: "MCP server: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay",
+            term: "~115 araç",
+            detail:
+              "Marketing OS'ten Knowledge Base'e açılan araç (yaklaşık sayım).",
           },
-          { term: "1", detail: "Sohbet. Fazladan sekme yok." },
+          {
+            term: "891 + 3.327",
+            detail:
+              "Claude'la konuşarak yapılan reklam açılışları ve UA ekibinin bütçe ya da durum değişiklikleri.",
+          },
+          {
+            term: "18 skill",
+            detail: "Sahibi olduğum şirket standartları.",
+          },
+          {
+            term: "67 PR",
+            detail: "Knowledge Base reposuna; toplamın yaklaşık %47'si.",
+          },
+          {
+            term: "7 gün",
+            detail:
+              "Her yazma işlemini geri alma süresi. Yetkiler rol bazlı, her işlem kişi bazında kayıtlı.",
+          },
+          {
+            term: "5 server",
+            detail:
+              "13 tasarımcı için Cloudflare Workers üzerinde MCP server'ları: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay. fal.ai olanında kişiye özel endpoint'ler, günlük bütçe limitleri, kill-switch ve sızıntı tespiti var.",
+          },
         ],
       },
       builtWith: null,
@@ -372,20 +424,35 @@ export const tr: {
     watch: {
       slug: "watchtower",
       name: "The Watchtower",
-      location: "NativeMinds. İzleme, triage ve performans agent'ları",
-      summary: "Geceleri sayıları okuyan agent'lar.",
-      headlineMetric: "%5,7'den %1,8'e hata",
+      location: "NativeMinds. 15 dakikada bir performans kuralları",
+      summary: "Rakamları on beş dakikada bir okuyan bir agent.",
+      headlineMetric: "22 reklam hesabı",
       bodyMd:
-        "Performans agent'ları kampanya verisini okuyor, kazananları fark ediyor ve kreatif yorgunluğunu yakalıyor. Kulenin kendisinin de hızlanması ve biraz susması gerekiyordu: AI ile kök neden analizi yapan şirket içi bir monitoring SDK'sı ve her gece çalışan bir triage agent'ı.",
+        "Nöbetçi on beş dakikada bir her reklam setinin ve kampanyanın metriklerini okuyor, kurallarla karşılaştırıyor; durduruyor, ölçekliyor ya da haber veriyor. UA ekibi bu kuralları Claude'la konuşarak yazıyor: plan, onay, uygula, gerekirse geri al. Otomasyon kazananı korur, fırsatı önerir; bütçeye yine bir insan karar verir.",
       facts: {
         heading: "Kayıtlarda",
         items: [
-          { term: "%5,7 → %1,8", detail: "Pipeline hata oranı" },
-          { term: "9 sn → 0,7 sn", detail: "Dashboard açılış süresi" },
           {
-            term: "218 → 16",
+            term: "15 dakikada bir",
+            detail: "Nöbetçi çalışır: oku, karar ver, kaydet, uygula.",
+          },
+          {
+            term: "5.099",
+            detail: "22 reklam hesabında yönettiği reklam seti ve kampanya.",
+          },
+          {
+            term: "5 emniyet",
             detail:
-              "Alarmlar; her gece çalışan bir triage agent'ı bunları bir insanın sabahına değecek işlere topladı",
+              "Kill-switch, gölge mod, aksiyon tavanı, kazanan koruması ve döngü freni.",
+          },
+          {
+            term: "6 saatte bir",
+            detail:
+              "Bir hüküm motoru kütüphanedeki her kreatifi yeniden puanlıyor.",
+          },
+          {
+            term: "9 sn → 0,7 sn",
+            detail: "Dashboard açılış süresi.",
           },
         ],
       },
@@ -393,19 +460,123 @@ export const tr: {
       ...noSeo,
       ...pub,
       demoContent: {
-        triage: {
-          heading: "Gece vardiyası",
-          text: "218 açık alarm. Kendin okumadan önce gece çalışan triage agent'ını gönder.",
-          canvasLabel: "218 alarmın 16 işe ayrılması",
-          idle: "218 okunmamış. Sabahın 06:58'i.",
-          working: "Okunuyor, gruplanıyor, tekrarlar ayıklanıyor…",
-          done: "16 iş. Kahve hâlâ sıcak.",
-          again: "218 okunmamış. Yine.",
-          send: "Triage agent'ını gönder",
-          another: "Bir gece daha geçsin",
-          note: "Sayılar gerçek. Hangi noktanın nereye gittiği değil.",
-          incidents: 218,
-          jobs: 16,
+        sentinel: {
+          heading: "Nöbetçinin turu",
+          text: "Sekiz reklam seti, üç kural, beş emniyet. Nöbetçiyi çalıştır: okur, karar verir, kaydeder, ancak ondan sonra uygular.",
+          money: "{n} $",
+          ratio: "{n}×",
+          decimal: ",",
+          target: { cpa: 10, roas: 1, label: "Hedef: CPA {cpa}, ROAS {roas}" },
+          rules: {
+            heading: "Kurallar, düz Türkçeyle",
+            pause: "CPA > {cpa} VE harcama > {spend} İSE durdur",
+            scale: "ROAS > {roas} İSE bütçeye +%20 öner",
+            notify: "CPA > {cpa} VEYA ROAS < {roas} İSE haber ver",
+          },
+          cap: 2,
+          sets: [
+            { name: "Set A", cpa: 8, roas: 1.3, spend: 40, winner: false },
+            { name: "Set B", cpa: 6, roas: 1.9, spend: 60, winner: false },
+            { name: "Set C", cpa: 16, roas: 0.6, spend: 45, winner: false },
+            { name: "Set D", cpa: 14, roas: 0.8, spend: 12, winner: false },
+            { name: "Set E", cpa: 19, roas: 0.5, spend: 38, winner: false },
+            { name: "Set F", cpa: 13, roas: 1.7, spend: 70, winner: true },
+            { name: "Set G", cpa: 12, roas: 0.9, spend: 26, winner: false },
+            { name: "Set H", cpa: 9, roas: 1.1, spend: 30, winner: false },
+          ],
+          boardLabel:
+            "Sekiz örnek reklam seti ve Nöbetçinin her biri için kararı",
+          columns: {
+            set: "Set",
+            cpa: "CPA",
+            roas: "ROAS",
+            spend: "Harcama",
+            verdict: "Karar",
+          },
+          winner: "kazanan",
+          verdicts: {
+            ok: { tag: "Tamam", log: "hiçbir kural tutmadı" },
+            pause: {
+              tag: "Durduruldu",
+              log: "durduruldu: CPA hedefin, harcama hedefin 2 katının üstünde",
+            },
+            scale: {
+              tag: "+%20 öneri",
+              log: "bütçeye +%20 önerildi. Onayı bir insan verir.",
+            },
+            notify: {
+              tag: "Haber verildi",
+              log: "hedefin üstünde ama karar için harcama az: ekibe haber verildi",
+            },
+            protected: {
+              tag: "Korundu",
+              log: "durdurma kuralı tuttu ama bu bir kazanan: açık kaldı, ekibe haber verildi",
+            },
+            capped: {
+              tag: "Tavan: bekliyor",
+              log: "durdurma kuralı tuttu ama aksiyon tavanı doldu: sonraki turu bekliyor",
+            },
+            braked: {
+              tag: "Frenlendi",
+              log: "kural yine tuttu ama son turda değişti: döngü freni tutuyor",
+            },
+            paused: { tag: "Durduruldu", log: "durdurulmuş kalıyor" },
+            pending: {
+              tag: "İnsan bekleniyor",
+              log: "öneri hâlâ bir insanın onayını bekliyor",
+            },
+            approved: {
+              tag: "+%20 onaylandı",
+              log: "bir insan bütçeye +%20'yi onayladı",
+            },
+          },
+          shadow: {
+            pause: {
+              tag: "Durdururdu",
+              log: "gölge mod: durdururdu. Hiçbir şeye dokunulmadı.",
+            },
+            scale: {
+              tag: "Önerirdi",
+              log: "gölge mod: bütçeye +%20 önerirdi",
+            },
+          },
+          steps: ["Oku", "Karar ver", "Kaydet", "Uygula"],
+          clock: {
+            start: 540,
+            every: 15,
+            label: "Nöbetçi saati",
+            next: "sonraki tur {time}",
+          },
+          controls: {
+            run: "Nöbetçiyi çalıştır",
+            auto: "15 dakikada bir, hızlı",
+            shadow: "Gölge mod",
+            kill: "Kill-switch",
+            reset: "Tahtayı sıfırla",
+            approve: "{set} için +%20'yi onayla",
+          },
+          status: {
+            idle: "Sekiz set yayında. Henüz hiçbir şey okunmadı.",
+            reading: "CPA, ROAS ve harcama okunuyor…",
+            deciding: "Her set kurallarla karşılaştırılıyor…",
+            logging: "Her karar tur kaydına yazılıyor…",
+            acting: "Emniyetlerin izin verdiği uygulanıyor…",
+            done: "{time} turu kaydedildi. Durdurulan: {n}.",
+            shadow:
+              "{time} gölge turu kaydedildi. Durdurulacak olan: {n}. Hiçbir şey değişmedi.",
+            killed:
+              "{time}: kill-switch açık. Hiçbir şey okunmadı, hiçbir şeye dokunulmadı.",
+            approved: "Bir insan {set} için +%20'yi onayladı.",
+            reset: "Tahta sıfırlandı. Her şey yeniden yayında.",
+          },
+          log: {
+            heading: "Tur kaydı",
+            empty: "Boş. Nöbetçiyi çalıştır.",
+            run: "{time} · {n} set okundu",
+            line: "{time} · {set}: {what}",
+            killed: "{time} · kill-switch açık, tur atlandı",
+          },
+          note: "Setler, rakamlar ve 2'lik tavan örnek. 15 dakikalık tempo, dört adım ve beş emniyet gerçek.",
         },
         race: {
           heading: "Dashboard açılışı, gerçek hızında",
@@ -634,20 +805,20 @@ export const tr: {
 
   loot: {
     l1: {
-      name: "On Üç Pipeline'ın Çekici",
-      value: "Production'daki 37 pipeline'ın 13'ü benden",
+      name: "Sekiz Binin Çekici",
+      value: "Ayda üretilen kreatif: ~1.000'den 8.200'e",
       how: null,
       ...pub,
     },
     l2: {
       name: "565 Rünlü Kodeks",
-      value: "50 binden fazla kreatifte 1,42 milyon etiket",
+      value: "~74 bin kreatifte 14 katman",
       how: null,
       ...pub,
     },
     l3: {
       name: "Çağırma Borusu",
-      value: "Ayda ~90 bin agent çağrısı",
+      value: "Şirket Knowledge Base'inde ~115 araç",
       how: null,
       ...pub,
     },
@@ -659,7 +830,7 @@ export const tr: {
     },
     l5: {
       name: "Hataya Karşı Muska",
-      value: "Hata oranı: %5,7'den %1,8'e",
+      value: "Pipeline koşuları: %72'den %98,5 başarıya",
       how: null,
       ...pub,
     },
@@ -748,7 +919,7 @@ export const tr: {
       whenLabel: "Ara 2025 – bugün",
       title: "AI Automation Developer, NativeMinds",
       detail:
-        "Bir uygulama stüdyosunda şirket içi kreatif fabrika ve büyüme platformu: 10'dan fazla uygulama, en bilineni kitUP (37 milyon+ kullanıcı), 11 dilde reklam. Kreatif pipeline'lar, Creative DNA, MCP server'ları, performans agent'ları.",
+        "Bir uygulama stüdyosunda şirket içi Marketing OS: 30 marka ve ürün, en bilineni kitUP (37 milyon+ kullanıcı), 20+ dilde reklam, 70 bin+ reklam otomatik yayında. Kreatif pipeline'lar, Creative DNA, MCP server'ları, performans agent'ları.",
       ...pub,
     },
     "obk-automation": {
@@ -1120,7 +1291,7 @@ export const tr: {
     "view.about": {
       title: "Hakkımda",
       heading: "Product Brain, Developer Hands.",
-      lead: "Kadir Zeyrek, kısaca Kaze. Unvanım AI Automation Developer; en bilinen uygulaması kitUP olan uygulama stüdyosu NativeMinds'ta, 10'dan fazla uygulamanın arkasındaki kreatif fabrikayı kuruyorum.",
+      lead: "Kadir Zeyrek, kısaca Kaze. Unvanım AI Automation Developer; en bilinen uygulaması kitUP olan uygulama stüdyosu NativeMinds'ta, 30 markalık bir portföyün arkasındaki kreatif fabrikayı kuruyorum.",
       quote:
         "Agent'lara reklam yazmayı, dashboard okumayı ve kampanya başlatmayı öğrettim. Bu Hakkımda yazısını ise kendim yazdım. Çoğunu.",
       classes: {

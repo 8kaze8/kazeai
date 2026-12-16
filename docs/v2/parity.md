@@ -10,6 +10,7 @@ Rule: everything below must exist and behave the same in the new site. Each item
 These override a literal copy. They are part of the parity contract.
 
 **Kaze's decisions**
+
 - [x] P-DEC-01 **Old Alba interactions are added** to the new skeletal Alba, and every prototype behaviour stays: — ✓ P3: prod CDP: hover→curious 1.0; click1 "mrrp", click2 "Mrrow?", click3 "HISSSS! 😾" + `.alba-aura` 5 s; mouse+touch drag held→air→land; sway oscillation measured (±0.43 rad, damped)
   - drag and drop, swinging on the spring physics
   - double click → "Mrrow?"
@@ -19,14 +20,17 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-DEC-03 Loot, world level, discovered secrets, door state and coat are **persisted** (localStorage, versioned, with a "reset progress" control). — ✓ P4: e2e game.spec: loot 2/18 + world level survive reload; Loot window "Reset progress" (confirm) → 0/18, level 0, door closed; door stays open after reload
 
 **Prototype bugs: fixed, not copied**
+
 - [x] P-DEC-04 The status line (`.side`) is also visible at ≤1180px (tablet/mobile placement), so cat lines, tips, "Your ad is on the moon." and feeding quotes reach everyone. — ✓ P4: e2e floors.spec on 1440 and 390; measured at 761/1024/1180 (bottom-right, clear of hero) and phones (under the hero, sky-top backing over the moon)
 - [x] P-DEC-05 Mobile: each tab can be closed on its own; Esc on desktop keeps its current behaviour. — ✓ P4: mobile keeps the × on the current tab; e2e windows.spec (mobile project) closes a tab on its own, URL follows
 - [x] P-DEC-06 Mobile: swipe up/down changes floors (in addition to the lift buttons). — ✓ P4: e2e floors.spec (CDP touch events, 390×844): swipe up → Dungeon (/en/quests), swipe down from the top of the Dungeon list → Desk; respects inner scroll
 - [x] P-DEC-07 The TOC shows minutes left (the styled-but-unused `.toc .left` is implemented). — ✓ P7: `.toc p.left` (desktop) and `.toc-b .left` (≤1000) show “N min left” (minutes from read_time × remaining text), “The end” at the bottom; e2e research.spec (EN + TR “dk kaldı”)
 - [x] P-DEC-08 The love uptime counter works for any date: no stalled interval at 0, and it counts days correctly across the date. — ✓ P6: unit daysTogether + love.ts: refresh starts after the count-up, also at 0 (engine-api §12 deviation 3)
 - [x] P-DEC-09 URLs always reflect the active window: every content window is a real route; tab switch/close updates the URL. This replaces the stale `#lab/<slug>` hash. — ✓ P4: every content window is a route; e2e windows.spec: open/switch/close/Back/Forward keep URL and tabs in step; app tabs → floor URL
+- [x] P-DEC-10 (Kaze, 2026-12-16) Fifteen quests, not eight: seven new rooms (The C‘ad’apult, The Scrying Pool, The Babel Gate, The Night Watch, The Treasury, The Artificer’s Workshop, The Guild Hall), each with its own demo and loot (25 items). The Dungeon becomes five rows of 12 columns that share the floor’s height and scroll on short screens. The Watchtower’s demo becomes the 15-minute rule engine (its night triage moved to The Night Watch). Numbers come from the resume and the company’s verified content sheet of 2026-12-16. — ✓ seed (scripts/prototype/added/*), unit + e2e
 
 **Kept as designed**
+
 - The D20 pity rule.
 - "Quests" moves to the Dungeon floor; the 404 "Back to the quest log" goes to the Dungeon.
 - The boot overlay: any input dismisses it.
@@ -38,48 +42,48 @@ These override a literal copy. They are part of the parity contract.
 
 ## Summary (item count per area)
 
-| Area | Prefix | Items |
-|---|---|---|
-| Boot / reboot | `P-BOOT` | 12 |
-| Mordor bar component | `P-MDR` | 15 |
-| Layout, floors, chrome | `P-LAY` | 27 |
-| Wake-the-world meter | `P-WORLD` | 12 |
-| Navigation & routing | `P-NAV` | 6 |
-| Headline / motto | `P-HEAD` | 12 |
-| Sky | `P-SKY` | 9 |
-| Moon (D20) | `P-MOON` | 10 |
-| Alba | `P-ALBA` | 37 |
-| Feeding | `P-FEED` | 10 |
-| Dice, crits, panic | `P-DICE` | 20 |
-| Loot | `P-LOOT` | 11 |
-| Window manager | `P-WM` | 18 |
-| Dungeon rooms & quest shell | `P-Q` | 7 |
-| Quest: Creative Factory | `P-QF` | 15 |
-| Quest: Creative DNA | `P-QD` | 6 |
-| Quest: Summoning Circle (MCP) | `P-QM` | 7 |
-| Quest: Watchtower | `P-QW` | 4 |
-| Quest: LeanBot | `P-QL` | 4 |
-| Quest: Mimario | `P-QMI` | 4 |
-| Quest: Social Media Agent | `P-QS` | 4 |
-| Quest: Medi AI | `P-QME` | 3 |
-| Sealed Door & secret files | `P-DOOR` | 5 |
-| About, CV, Contact, Timeline, Alba file, progress.bar | `P-VIEW` | 16 |
-| Ad Forge | `P-AD` | 19 |
-| Terminal shell, palette, chips, pipes, shows | `P-TERM` | 39 |
-| Terminal command registry | `P-TCMD` | 32 |
-| hackkaze | `P-HACK` | 9 |
-| love | `P-LOVE` | 12 |
-| Research Lab list | `P-LAB` | 14 |
-| Post reading view | `P-POST` | 25 |
-| Easter eggs | `P-EGG` | 10 |
-| Accessibility | `P-A11Y` | 11 |
-| Reduced motion | `P-RM` | 13 |
-| Responsive / mobile | `P-MOB` | 19 |
-| Copy inventory | `P-COPY` | 15 |
-| Assets & tokens | `P-ASSET` | 8 |
-| Not in B (reference only) | `P-NOTB` | 10 |
-| **Total (B contract)** | | **500** |
-| Total incl. reference section | | 510 |
+| Area                                                  | Prefix    | Items   |
+| ----------------------------------------------------- | --------- | ------- |
+| Boot / reboot                                         | `P-BOOT`  | 12      |
+| Mordor bar component                                  | `P-MDR`   | 15      |
+| Layout, floors, chrome                                | `P-LAY`   | 27      |
+| Wake-the-world meter                                  | `P-WORLD` | 12      |
+| Navigation & routing                                  | `P-NAV`   | 6       |
+| Headline / motto                                      | `P-HEAD`  | 12      |
+| Sky                                                   | `P-SKY`   | 9       |
+| Moon (D20)                                            | `P-MOON`  | 10      |
+| Alba                                                  | `P-ALBA`  | 37      |
+| Feeding                                               | `P-FEED`  | 10      |
+| Dice, crits, panic                                    | `P-DICE`  | 20      |
+| Loot                                                  | `P-LOOT`  | 11      |
+| Window manager                                        | `P-WM`    | 18      |
+| Dungeon rooms & quest shell                           | `P-Q`     | 7       |
+| Quest: Creative Factory                               | `P-QF`    | 15      |
+| Quest: Creative DNA                                   | `P-QD`    | 6       |
+| Quest: Summoning Circle (MCP)                         | `P-QM`    | 7       |
+| Quest: Watchtower                                     | `P-QW`    | 4       |
+| Quest: LeanBot                                        | `P-QL`    | 4       |
+| Quest: Mimario                                        | `P-QMI`   | 4       |
+| Quest: Social Media Agent                             | `P-QS`    | 4       |
+| Quest: Medi AI                                        | `P-QME`   | 3       |
+| Sealed Door & secret files                            | `P-DOOR`  | 5       |
+| About, CV, Contact, Timeline, Alba file, progress.bar | `P-VIEW`  | 16      |
+| Ad Forge                                              | `P-AD`    | 19      |
+| Terminal shell, palette, chips, pipes, shows          | `P-TERM`  | 39      |
+| Terminal command registry                             | `P-TCMD`  | 32      |
+| hackkaze                                              | `P-HACK`  | 9       |
+| love                                                  | `P-LOVE`  | 12      |
+| Research Lab list                                     | `P-LAB`   | 14      |
+| Post reading view                                     | `P-POST`  | 25      |
+| Easter eggs                                           | `P-EGG`   | 10      |
+| Accessibility                                         | `P-A11Y`  | 11      |
+| Reduced motion                                        | `P-RM`    | 13      |
+| Responsive / mobile                                   | `P-MOB`   | 19      |
+| Copy inventory                                        | `P-COPY`  | 15      |
+| Assets & tokens                                       | `P-ASSET` | 8       |
+| Not in B (reference only)                             | `P-NOTB`  | 10      |
+| **Total (B contract)**                                |           | **500** |
+| Total incl. reference section                         |           | 510     |
 
 ---
 
@@ -150,7 +154,7 @@ These override a literal copy. They are part of the parity contract.
 
 - [x] P-WORLD-01 World meter = 5 pips + status text + **Open the whole world** + **Keep it calm** (toggle, `aria-pressed`). Level names: 0 "The world is asleep", 1 "Something stirs", 2 "The desk fills up", 3 "Lights on the hills", 4 "There is a door", 5 "Wide awake". `play.js KOS.world names` — ✓ P4: e2e shell.spec: pips, level names (world.levels), both buttons
 - [x] P-WORLD-02 Pips light amber up to the level; status text has `role=status`; status text hidden ≤ 1100px in the strip. `.world .pips`, `v2.css @media(max-width:1100px)` — ✓ P4: amber pips per level, role=status text (hidden up to 1260 px in the strip, deviation: was 1100, see notes)
-- [x] P-WORLD-03 Each *new kind* of interaction raises the level by 1 (each key counts once): opening any quest (`quest`), opening any other view (by id), `fed`, `rolled`, `made` (Ad Forge), `ship` (pipeline finished), cat events `wake/pounce/catch/bonk/pet/topple`, floors `floor0/floor2/floor3`. `play.js bump`, `KOS.catEvent COUNT` — ✓ P3: unit (world.test)
+- [x] P-WORLD-03 Each _new kind_ of interaction raises the level by 1 (each key counts once): opening any quest (`quest`), opening any other view (by id), `fed`, `rolled`, `made` (Ad Forge), `ship` (pipeline finished), cat events `wake/pounce/catch/bonk/pet/topple`, floors `floor0/floor2/floor3`. `play.js bump`, `KOS.catEvent COUNT` — ✓ P3: unit (world.test)
 - [x] P-WORLD-04 Level-ups are spaced at least 2.2 s apart (queued, not dropped). `bump t-last>2200` — ✓ P3: unit: queued 2.2 s apart (see engine-api.md deviations)
 - [x] P-WORLD-05 **Open the whole world**: jumps to level 5, turns calm off, moves focus to the calm button; the button hides at level 5. `[data-w=all]` — ✓ P4: e2e shell.spec: level 5, button hidden, focus on the calm toggle
 - [x] P-WORLD-06 **Keep it calm**: freezes bumps, resets to level 0, switches toy to Nap, label becomes **Let it wake up**; clicking again re-enables waking, sets toy Laser and clears the "already counted" set. `[data-w=calm]`, `onCalm` — ✓ P4: e2e shell.spec: calm → level 0, toy Nap, "Let it wake up"; again → Laser
@@ -213,6 +217,7 @@ These override a literal copy. They are part of the parity contract.
 ## 6. ALBA — the cat
 
 ### States, poses, coats
+
 - [x] P-ALBA-01 Alba is a procedurally animated cat (skeleton + springs + IK) drawn every frame into a small canvas, snapped to a fixed palette, with a black outline and a 1px cyan rim (coral rim when angry). No sprite sheets. `alba.js KOS.Alba render` — ✓ P3: renderAlbaStill hash identical to prototype `KOS.ad.still` for 6 poses × 3 scales (same render/palette/outline code as live)
 - [x] P-ALBA-02 Poses: stand, run, sit, stalk, air, land, loaf, sleep, stretch, eat, angry. `alba.js POSE` — ✓ P3: stills for all poses identical; live sleep/stretch/sit/loaf/stalk/run/air/land/eat/angry seen in CDP
 - [x] P-ALBA-03 Behaviour states: sleep, peek, stretch, sit, loaf, groom, walk, chase, stalk, wiggle, prep, air, land, bat, dizzy, pet, angry, eat, tobowl. `think()` — ✓ P5: every state is in `CatState`/`think()` (cat.ts); unit idle.test + P3 CDP traces
@@ -222,12 +227,14 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-ALBA-07 Starts asleep on the Desk floor at 62% width, facing left. `stage({at:.62,dir:-1})`, `start:'sleep'` — ✓ P3: CDP trace: sleep at x=893 (=.62×1440), facing left
 
 ### Idle cycle
+
 - [x] P-ALBA-08 Sleeping: "z" puffs drift up every ~1.9 s. `case'sleep'` — ✓ P3: CDP: "z" puff while sleeping
 - [x] P-ALBA-09 Wakes when an active toy is near (alert builds faster within 260 units): peek (0.6 s, one eye) → stretch (0.75 s) → sit; emits `wake` ("One eye. That is all you get for now."). `wake/peek/stretch` — ✓ P3: CDP trace sleep→peek(.6 s)→stretch(.75 s)→sit; status "One eye…"
 - [x] P-ALBA-10 Idle loop when no toy: after each state's duration random choice — from loaf: 60% sleep else sit 2–4 s; from sit/groom/walk: 34% walk to a random spot ±200 units on the current surface (only if no window to perch on), 28% groom 1.6–3 s, else loaf 4–8 s. `think idle` — ✓ P5: unit idle.test: loaf → 60 % sleep / sit 2–4 s; sit → 34 % walk ±200 U on its surface (not with a perch), 28 % groom 1.6–3 s, else loaf 4–8 s
 - [x] P-ALBA-11 On the Dungeon floor sitting becomes loafing (low ceiling); on a window top with no room above she loafs instead of sitting. `o.low`, `animate this.y<84*U` — ✓ P5: unit idle.test: low ceiling (Dungeon) and a window top < 84·U from the top turn sitting into the loaf pose
 
 ### Reactions
+
 - [x] P-ALBA-12 Click/tap on Alba (not on a button/link/input) = pet: sit (or loaf if she was lying) with closed eyes, purr puff "prrr" or "mrrp", tail sway; status "Approved." `pet()` — ✓ P3: CDP: pet state, "mrrp"/"prrr" puff, status "Approved."
 - [x] P-ALBA-13 More than 6 pets in a row (gaps < 2.5 s) = angry: arched/fluffed pose, coral rim, "hss" puff, status "Too much. You were warned."; returns to sit after 1.1 s. `pet() pets>6` — ✓ P3: CDP: 7 pets 2.2 s apart → angry, "hss", "Too much. You were warned."
 - [x] P-ALBA-14 Pet is ignored while she is in the air, preparing a jump, eating or walking to the bowl. `pet guard` — ✓ P3: CDP: click while eating ignored (state stays eat); same guard for air/prep/tobowl
@@ -236,6 +243,7 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-ALBA-17 Backflip trick (`trick()`): straight-up jump with a full rotation; used on nat 20 eclipse end, world level 5, train passing. Not in RM. `trick` — ✓ P3: CDP: eclipse dismiss → air with spinT 1; RM trick no-op
 
 ### Toys
+
 - [x] P-ALBA-18 Toy switch on Desk: **Laser** (default, pressed), **Yarn**, **Nap** — segmented buttons with pixel icons, `aria-pressed`, `role=group` "Alba’s toy"; also set from terminal `laser/yarn/nap`. `toys`, `KOS.setToy` — ✓ P5: e2e play.spec: role=group “Alba’s toy”, aria-pressed Laser/Yarn/Nap, `.os.laser`; terminal `laser/yarn/nap` arrive with P6 (shell bridge `setToy`)
 - [x] P-ALBA-19 Laser: the pointer (mouse or finger) is a red laser dot drawn on an overlay with a short trail; active while the pointer moved in the last 4.2 s and is not over a "quiet" zone (windows, top bar, bottom nav, `[data-quiet]` elements: toys, lift, bowl, dice popup, world meter); leaving the page deactivates it. `stage toy() laser`, `quiet()`, `paint` — ✓ P5: e2e play.spec: the pointer is a red dot on #fx over open sky, none over a quiet zone (toys); 4.2 s activity window in stage.ts as alba.js
 - [x] P-ALBA-20 Laser hunting: far → chase (run), medium & slow dot → stalk (crouch, slow creep), close → wiggle (butt wiggle) → pounce (ballistic jump at the dot; high dot = high leap up to 55% of screen), land → if caught "catch" else chase again; close & low → bat (paw swipes). After 4 catches she takes a 2.6 s break. `think chase/stalk/wiggle/land/bat` — ✓ P5: stage/cat.ts think() identical to alba.js; e2e play.spec: the dot near her wakes her; P3 CDP: pounce/catch lines (P-ALBA-22)
@@ -247,8 +255,9 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-ALBA-26 Nap: no toy, any lure is cleared, she lies down (loaf) and the idle cycle continues. `mode('nap')` — ✓ P3: CDP: nap → lure cleared, loaf/sit/sleep only
 
 ### Windows, surfaces, layering
+
 - [x] P-ALBA-27 When a window is open and she is idle/asleep and not eating, she hops onto the window's top edge (62–85% across on desktop, 42–60% on mobile) and sits there "like every cat" (1.5 s cooldown). `perch` — ✓ P3: CDP: perch at 80 %/63 % desktop, 55 % mobile
-- [x] P-ALBA-28 Layering: on a window top (or above a window's top edge) she is drawn above windows; on the ground she walks *behind* open windows. `animate zi 1050/15` — ✓ P3: CDP: z 15 on the floor with a window open, 1050 on the window
+- [x] P-ALBA-28 Layering: on a window top (or above a window's top edge) she is drawn above windows; on the ground she walks _behind_ open windows. `animate zi 1050/15` — ✓ P3: CDP: z 15 on the floor with a window open, 1050 on the window
 - [x] P-ALBA-29 Surfaces she can stand on: floor of the current floor, headline line 1 (Desk), far (right 58%) half of each dungeon room's bottom edge (the near half has text), top post on the Lab pile, top edges of the open window. On mobile with a window open only the floor and that window. `stage surfaces`, `v2-b-wild.html surfaces` — ✓ P5: P4 shell ledges: floor, headline line 1 (Desk, desktop), far 58 % of each room, top post of the pile; WM window rect; mobile + window → floor and window only (stage filter)
 - [x] P-ALBA-30 Status-line messages per event: wake "One eye. That is all you get for now." · pounce "Physics is doing its best." · catch "She caught it. She has no plan for this." · bonk "The window was always there." · topple "Load-bearing letter. Probably fine." · pet "Approved." · angry "Too much. You were warned." `onEvent L` — ✓ P5: e2e play.spec: pet → “Approved.”, the dot → “One eye. That is all you get for now.”, letter → “Load-bearing letter…”; all lines from alba.lines (EN/TR)
 - [x] P-ALBA-31 Speech puffs (Jersey 26px, cyan, float up 1.1 s; "z" 1.9 s drifting right): `z`, `prrr`, `mrrp`, `hss`, `nom`, `bonk`, `•` (kibble), feeding lines, `who is that?`, `No.`, `Correct.`, `You can read!`. `stage fx` — ✓ P3: CDP: z, prrr, mrrp, hss, nom, bonk, •, who is that?, No., Correct. seen
@@ -256,10 +265,12 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-ALBA-33 Alba is hidden (opacity 0) on the page while she is sitting on the love drawing (there is only one Alba). `.alba-moved #alba-layer` — ✓ P6: e2e terminal.spec: body.alba-moved, #alba-layer opacity 0 while she sits; removed on close
 
 ### Coat change
+
 - [x] P-ALBA-34 In the blog post, clicking the dotted phrase **"a black cat."** turns Alba black + puff "who is that?"; 2.2 s later she turns back to tabby, goes angry for 1 s (if calm state, not RM) and puffs **"No."** `lab.js coat('black')` — ✓ P3: CDP: black + "who is that?" → 2.2 s → tabby, angry, "No."
 - [x] P-ALBA-35 Clicking **"brown tabby with a white chest and a turquoise collar"** keeps/sets tabby, puff **"Correct."** and a 2 s pet pose. `coat('tabby')` — ✓ P3: CDP: "Correct." + pet pose
 
 ### Mobile / RM
+
 - [x] P-ALBA-36 Mobile: floor is above both bottom bars (126px); a finger acts as the laser; perch/bowl positions use mobile ratios. `bot()`, `KOS.small()` — ✓ P3: CDP mobile: floor y 718 (=844−126), finger laser → pounce, perch 55 %, bowl 30 %
 - [x] P-ALBA-37 RM: toys never activate her, no random idle changes, perching/feeding place her instantly, no backflip, no letter kicks, re-entering a floor just places her on the floor, no demo laser. `KOS.still` checks in `alba.js` — ✓ P5: unit idle.test: no random idle changes under RM; P3 CDP: no toy activation, instant perch/feed placement, no backflip, no kicks; stage.demo() returns under RM
 
@@ -310,7 +321,7 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-LOOT-07 Found card: amber border/icon, item name, "<Tier>. <value>". Unfound result card: quest name + "Open it to collect the result" (friend: "A sealed folder"). Unfound curio: its "how" hint + "Curio, not found yet". `card()` — ✓ P4: e2e: found cards get .got (amber); texts from the loot.copy found/unfound templates; unfound state identical to the prototype (screenshot)
 - [x] P-LOOT-08 Every card is actionable: result → opens its quest (friend → Sealed folder); curios → Feed / open Ad Forge / roll / roll / open terminal ×3 / Lab floor (Scholar). `card() act` — ✓ P4: results link to their quest, door → sealed folder, curios feed/roll/Ad Forge/terminal/Lab (e2e opens a quest from a card)
 - [x] P-LOOT-09 Loot window is "live": re-opening it while open re-renders with current counts. `live:true`, `wm.js v.live` — ✓ P4: store-driven (e2e: counts change while open)
-- [x] P-LOOT-10 Terminal `loot` / `ls loot` / `inventory` lists count + found items. (P-TCMD)  — ✓ P6: e2e terminal.spec: loot / ls loot / inventory alias
+- [x] P-LOOT-10 Terminal `loot` / `ls loot` / `inventory` lists count + found items. (P-TCMD) — ✓ P6: e2e terminal.spec: loot / ls loot / inventory alias
 - [x] P-LOOT-11 Loot state lives in memory only (lost on reload). `KOS.state.loot` (decide persistence — see Ambiguities) — ✓ P4: decided by P-DEC-03: persisted (e2e game.spec)
 
 ## 10. WM — window manager (one cat-eared frame with tabs)
@@ -337,6 +348,7 @@ These override a literal copy. They are part of the parity contract.
 ## 11. Q — Dungeon rooms & quest views
 
 ### Dungeon rooms
+
 - [x] P-Q-01 9 rooms: the 8 quests + **The Sealed Door** ("It wants a friend." / "No key needed", door icon). Each room: name button (Jersey), short text, amber number, unlit torch top-right, large pixel icon bottom-right; the whole room is clickable (button pseudo-overlay). `v2-b-wild.html map`, `dungeon.css .room` — ✓ P4: Dungeon screenshots identical; each room a real link (door: button → sealed folder)
 - [x] P-Q-02 Room numbers/shorts: forge "A brief goes in. Finished ads come out." 13 pipelines · dna "Teaching a machine why an ad works." 1.42M tags · mcp "Five servers, one conversation." ~90K calls a month · watch "Agents that read the numbers at night." 5.7% to 1.8% errors · leanbot "E-commerce support with several agents." 12 h to 3 s · mimario "Ask the building code a question." RAG · social "A content team you run from Telegram." Multi-agent · medi "One idea, one weekend, no sleep." 48 hours. `content.js KOS.quests` — ✓ P4: shorts/numbers from the data layer (screenshots)
 - [x] P-Q-03 A room becomes "lit" when its view is opened (amber border, amber icon, flickering torch glow) and stays lit; all lit at world level 5, all unlit at level 0. `KOS.on('open')`, `.room.lit` — ✓ P4: e2e shell.spec: lit on open, all at 5, none at 0
@@ -346,6 +358,7 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-Q-07 Quest "where" lines: forge "NativeMinds, kitUP. Active since December 2025" · dna "NativeMinds" · mcp "NativeMinds. Company knowledge over MCP" · watch "NativeMinds. Performance agents" · leanbot "OBK Automation, 2025" · mimario "Project" · social "Project" · medi "Google ideathon". `content.js KOS.quests` — ✓ P4: where lines from quest.location (screenshots)
 
 ### QF — The Creative Factory (forge)
+
 - [x] P-QF-01 Lead "kitUP has more than 37 million users, and it needs a lot of ads. I build the in-house platform that takes a brief and returns finished video and static creative, around the clock." `quests2.js V.forge` — ✓ P5: lead = quest.bodyMd, server-rendered (e2e routes/quest-forge loads)
 - [x] P-QF-02 "Make one, step by step": 6 stage buttons in a 3×2 grid (Brief, Create, Check, Tag, Launch, Read); clicking a stage shows its description in the box below without running it. `ST`, `sel()` — ✓ P5: e2e quest-forge.spec (desktop+mobile)
 - [x] P-QF-03 Stage descriptions: Brief "A designer or a UA manager describes the ad in chat. That conversation is the interface." · Create "Pipelines turn the brief into finished video and static ads. fal.ai, Gemini, ElevenLabs, MiniMax and Pixabay each sit behind their own MCP server." · Check "Brand rules and compliance are part of the pipeline, so an ad is inside the lines before anyone sees it." · Tag "Creative DNA labels the result across 14 layers, choosing from 565 tags, for about $0.07 a video." · Launch "Upload and publish through the Meta, TikTok and Google Ads APIs, still from the same chat." · Read "Performance agents read campaign data, pick out winners and catch creative fatigue. Then it is time for the next brief." `ST` — ✓ P5: e2e quest-forge.spec (desktop+mobile)
@@ -363,6 +376,7 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-QF-15 Facts "What is real": 13 pipelines / 24/7 (durable, crash-safe… "which is why pulling the plug is not dramatic.") / 3 platforms / 25+ workflows (450+ nodes). Buttons **Make your own ad** (Ad Forge), **Creative DNA**, **The MCP layer**, **The Watchtower**. `facts` — ✓ P5: facts from the quest; e2e adforge.spec: the four buttons after them (Ad Forge opens, the others link to their quests)
 
 ### QD — Creative DNA
+
 - [x] P-QD-01 Lead "“This ad works” is not useful until you can say why. Creative DNA is a taxonomy of 14 layers and 565 tags, and Gemini applies it to every creative." `V.dna` — ✓ P5: lead = quest.bodyMd (server-rendered)
 - [x] P-QD-02 "Scan one": toy ad canvas (seed 21, Yarn palette); **Scan this ad** sweeps a lilac scan line top→bottom over 1.9 s while 10 tag chips pop in (Hook, Words, Layout, Product, Talent, Pose, Palette, Backdrop, Contrast, Button); **Another ad** draws a new random ad and clears tags ("No tags yet."); buttons ignored while scanning. `[data-scan]`, `[data-new]` — ✓ P5: e2e quest-dna.spec (desktop+mobile)
 - [x] P-QD-03 Tapping a tag highlights the evidence box on the ad (cyan frame), tapping again clears; one at a time. `show()` — ✓ P5: e2e quest-dna.spec (desktop+mobile)
@@ -371,6 +385,7 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-QD-06 Facts "So far": 1.42M Tags applied / 50K+ Creatives read / 14 × 565 Layers, and the tags they hold between them. `V.dna facts` — ✓ P5: facts from the quest (server-rendered)
 
 ### QM — The Summoning Circle (MCP)
+
 - [x] P-QM-01 Lead "The company’s knowledge lives behind MCP, so designers and the UA team can produce, upload, analyse and publish ads without leaving the conversation." + "A demonstration. The spells are invented, the servers are not." `V.mcp` — ✓ P5: e2e quest-mcp.spec (desktop+mobile)
 - [x] P-QM-02 Pentagram SVG: two circles + star, centre "chat", 5 server nodes (fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay) as keyboard-focusable `role=button` (Enter/Space). `SRV`, `.circle` — ✓ P5: e2e quest-mcp.spec (desktop+mobile)
 - [x] P-QM-03 Calling one server: amber link line from centre, node border amber + pulse, console `“<role>, please.”` then `<server>: <spell>` then `✓ done`; line fades to 25% after 620 ms. Spells: fal.ai "generate_video → a cat, a moon, four seconds" · Gemini "read_creative → hook, pace, palette, talent" · ElevenLabs "speak → “The bowl was never full.”" · MiniMax "generate_clip → tail, slow swish" · Pixabay "search → “kitchen, night, empty bowl”". Roles: Images and video / Reads what it sees / Voices / More motion / Stock footage. `call()`, `one()` — ✓ P5: e2e quest-mcp.spec (desktop+mobile)
@@ -380,35 +395,41 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-QM-07 Facts "In use": ~90K Agent calls a month / 5 MCP servers: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay / 1 Conversation. No extra tabs. `V.mcp facts` — ✓ P5: facts from the quest (server-rendered)
 
 ### QW — The Watchtower
+
 - [x] P-QW-01 Lead "Agents read campaign data, spot winners and catch creative fatigue. The tower itself also had to get faster, and quieter." `V.watch` — ✓ P5: lead = quest.bodyMd (server-rendered)
 - [x] P-QW-02 "The night shift": canvas of 218 coral squares scattered; **Send the triage agent** animates them (2.2 s, staggered) into 16 coloured clusters which then show numbered labels 1–16; console: "218 unread. 06:58 in the morning." → "Reading, grouping, removing duplicates…" → "16 jobs. Coffee is still warm."; button becomes **Have another night** (re-scatter, "218 unread. Again."). Note "The counts are real. Which dot goes where is not." `[data-tri]` — ✓ P5: e2e quest-watch.spec (desktop+mobile)
 - [x] P-QW-03 "Dashboard load, at true speed": two bars Before (coral, 9 s) / After (cyan, 0.7 s); **Race them** fills both at true duration (restartable). `content.js mountRace` — ✓ P5: e2e quest-watch.spec (desktop+mobile)
 - [x] P-QW-04 Facts "On the record": 5.7% → 1.8% Pipeline error rate / 9 s → 0.7 s Dashboard load / 218 → 16 Overnight incidents, reduced to jobs worth a human’s morning. `V.watch facts` — ✓ P5: facts from the quest (server-rendered)
 
 ### QL — LeanBot
+
 - [x] P-QL-01 Lead "A multi-agent support system for e-commerce, built while I was AI Product Manager at OBK Automation. It was one of 11 AI automation projects there." `V.leanbot` — ✓ P5: lead = quest.bodyMd (server-rendered)
 - [x] P-QL-02 "Ask the same question twice": 3 question chips (Where is my order? / Can I return it? / Does it come in cat size?); two chat panes **Before** (timer from 12:00:00 counting down in real time "HH:MM:SS left") and **With LeanBot** (3.0 s countdown → "answered" + bot reply). Status "Both timers run at true speed. Bring a book for the left one." → "Right: answered. Left: you are welcome to wait." `mount` — ✓ P5: e2e quest-leanbot.spec (desktop+mobile)
 - [x] P-QL-03 Bot answers: "On its way. I checked the carrier, and here is the tracking link." / "Yes. I have started the return and sent you the label." / "It comes in a box. In our experience that is cat size." Asking again resets both chats and timers. `R` — ✓ P5: e2e quest-leanbot.spec (desktop+mobile)
 - [x] P-QL-04 Facts: 12 h → 3 s Response time / 11 AI automation projects at OBK Automation. `V.leanbot` — ✓ P5: facts from the quest (server-rendered)
 
 ### QMI — Mimario
+
 - [x] P-QMI-01 Lead "Building regulations are long, and the answer is always on another page. Mimario is a RAG assistant: ask in plain language, get the part of the code that applies." `V.mimario` — ✓ P5: lead = quest.bodyMd (server-rendered)
 - [x] P-QMI-02 "Ask the shelf": 3 question chips (How wide is this corridor allowed to be? / Do I need a second staircase? / May the cat have a window?); canvas of 40 page thumbnails (10×4); search animation scans each page (34 ms) highlighting matches amber, then picks the applicable page green. `pt()`, `hits` — ✓ P5: e2e quest-mimario.spec (desktop+mobile)
 - [x] P-QMI-03 Console lines: "retrieve: looking for passages that mean the same thing, not just the same words" → "found: pages a, b, c" → "read: page b applies to this question" → "answer: plain words, with the page number attached so you can check it". Initial "Forty pages, no index." Clicking another question cancels the current search. Hits: q1 pages 7,18,29; q2 4,23,32; q3 12,13,36. `con`, `tok` — ✓ P5: e2e quest-mimario.spec (desktop+mobile)
 - [x] P-QMI-04 Note "The pages are drawings. Real answers need the real regulation, so this demo shows how it looks for them and stops there." Built with: Retrieval-augmented generation, LLM assistant. `V.mimario` — ✓ P5: e2e quest-mimario.spec (desktop+mobile)
 
 ### QS — Social Media Agent
+
 - [x] P-QS-01 Lead "A content system made of several agents, managed entirely from Telegram. You text it like a colleague. It does the rest." `V.social` — ✓ P5: lead = quest.bodyMd (server-rendered)
 - [x] P-QS-02 "Text it": chat pane "Content crew" starting with "What are we posting today?"; command chips /idea, /draft, /image, /schedule; each sends the command bubble, shows "typing…" 650 ms, then replies; max 7 bubbles kept; one at a time. `mount` — ✓ P5: e2e quest-social.spec (desktop+mobile)
 - [x] P-QS-03 /idea cycles: "“Things I pushed off a table this week.” Eleven slides." / "“A day in the life.” Sixteen hours of it are a nap." / "“Monday motivation.” The photo is an empty bowl." (prefixed "Idea agent: "). /draft depends on the current idea: "“It was like that when I got here. A thread.”" / "“08:00 nap. 12:00 bigger nap. Consistency is everything.”" / "“Believe in yourself. Also, refill this.”" (prefixed "Writing agent: "). `I` — ✓ P5: e2e quest-social.spec (desktop+mobile)
 - [x] P-QS-04 /image replies with a freshly generated 1:1 toy ad image (secret hook), 200px. /schedule: "Scheduling agent: Booked for 03:00. The audience is awake. So is she." Caption "A toy chat. Its only client is a cat." Built with: Multi-agent orchestration, Telegram. `V.social` — ✓ P5: e2e quest-social.spec (desktop+mobile)
 
 ### QME — Medi AI
+
 - [x] P-QME-01 Lead "Built for a Google ideathon with a 48-hour clock. A good reminder that a deadline is also a design tool." `V.medi` — ✓ P5: lead = quest.bodyMd (server-rendered)
 - [x] P-QME-02 "Two days, one slider": pixel sky canvas with skyline; slider Hour 0–48 changes day/night colour, sun/moon arc, lit windows at night, cyan progress line; label "Hour N of 48"; **Play the weekend** animates 0→48 (240 ms/hour). Note "How 48 hours tend to go, not a transcript." `mount` — ✓ P5: e2e quest-medi.spec (desktop+mobile)
 - [x] P-QME-03 Hour captions: 0 "Hour 0. A theme, a team and a very clean whiteboard." · 6 "The whiteboard is no longer clean." · 12 "First version of the idea. It does too much." · 20 "Second version. It does one thing." · 28 "Somebody says “what if we pivot”. Nobody makes eye contact." · 36 "It works on one laptop. Do not move the laptop." · 43 "Slides. Suddenly it is all slides." · 48 "Hour 48. Hands off the keyboard." `H48` — ✓ P5: e2e quest-medi.spec (desktop+mobile)
 
 ### DOOR — The Sealed Door / secret files
+
 - [x] P-DOOR-01 View "A sealed folder" (lilac): **"Speak, friend, and enter."** + "The inscription is a riddle. It is also, if you read it slowly, the answer." + Password field + **Speak** + **Just push the door**. `content.js V.friend` — ✓ P4: sealed folder identical (screenshot)
 - [x] P-DOOR-02 Password accepted: `mellon` or `friend` (case-insensitive, surrounding spaces and a trailing `.`/`!` allowed); Enter key submits. Wrong: error "The stone does not move. Try the Elvish word for “friend”. It starts with an m." and refocus input. `go()` — ✓ P4: unit (case, spaces, trailing ./!, Turkish İ) + e2e Enter submits
 - [x] P-DOOR-03 "Just push the door" opens it without a password. `[data-push]` — ✓ P4: e2e game.spec
@@ -437,7 +458,7 @@ These override a literal copy. They are part of the parity contract.
 ## 13. AD — Ad Forge
 
 - [x] P-AD-01 Window "Ad Forge" (900, amber): h2 + lead "Pick three things. A tiny pipeline draws the ad in front of you, checks it, and tags it. No AI is called: it is all code and one cat." `ad.js KOS.views.adforge` — ✓ P5: e2e adforge.spec (desktop+mobile) + Playwright pixel compare with the prototype
-- [x] P-AD-02 Entry points: strip Ad Forge, Roof "Project an ad on it", terminal `forge`/`adforge`/`open adforge`, `ls` → adforge*, Creative Factory "Make your own ad", Loot curio.  — ✓ P5: e2e adforge.spec: strip, Roof “Project an ad on it”, Creative Factory “Make your own ad”, Loot curio; terminal `forge` is P6 (bridge `openApp`)
+- [x] P-AD-02 Entry points: strip Ad Forge, Roof "Project an ad on it", terminal `forge`/`adforge`/`open adforge`, `ls` → adforge*, Creative Factory "Make your own ad", Loot curio. — ✓ P5: e2e adforge.spec: strip, Roof “Project an ad on it”, Creative Factory “Make your own ad”, Loot curio; terminal `forge` is P6 (bridge `openApp`)
 - [x] P-AD-03 Product picker (2×2 cards with pixel product art): **The Red Dot** (laser pointer, CTA "Pounce now"), **Endless Yarn** ("Unroll it"), **Second Breakfast** (bowl, "Refill"), **The Box** ("Get in"). `P` — ✓ P5: e2e adforge.spec (desktop+mobile) + Playwright pixel compare with the prototype
 - [x] P-AD-04 Hook picker: Question, Secret, Proof, Offer; below it the live headline preview in quotes. `HOOKS`, `[data-copy]` — ✓ P5: e2e adforge.spec (desktop+mobile) + Playwright pixel compare with the prototype
 - [x] P-AD-05 Headlines (product × hook): Red Dot — "Bored at 3 a.m.?" / "You will never catch it." / "Tested on one very serious cat." / "Buy one dot. Chase it forever." · Endless Yarn — "Who unrolled the living room?" / "It was always about the sofa." / "Nine lives. One ball of yarn." / "One ball. All your furniture." · Second Breakfast — "Already had breakfast?" / "The bowl was never full." / "Approved by Alba. Twice." / "Two breakfasts. One bowl." · The Box — "Why buy the toy?" / "If it fits, she sits." / "Ten out of ten. Sat in it." / "Free toy with every box." `P.copy` — ✓ P5: headlines from adforge.copy; e2e adforge.spec previews (“Bored at 3 a.m.?”, “You will never catch it.”, “It was always about the sofa.”)
@@ -459,6 +480,7 @@ These override a literal copy. They are part of the parity contract.
 ## 14. TERM — Terminal
 
 ### Shell & editor
+
 - [x] P-TERM-01 Window "Terminal" (mint accent), dark CRT pane; welcome line "KazeOS 2.0, kernel: cat. Type / for commands, or start with neofetch." (`/` and `neofetch` clickable). `terminal.js mount` — ✓ P6: e2e terminal.spec: welcome text + mint accent tab; pixel-identical to prototype (Playwright screenshot diff 0 px in the log area)
 - [x] P-TERM-02 Prompt `kaze@kazeos ~ %` (user cyan, path lilac, `%` dim); each run echoes the highlighted command line. `PROMPT` — ✓ P6: e2e terminal.spec: label + echoed line `kaze@kazeos ~ % …` (y-user/y-path/y-op spans)
 - [x] P-TERM-03 Live syntax highlighting of the input: known command cyan, prefix of a known command plain, unknown coral; `"strings"` amber, numbers lilac, `-flags` sky, args ink, `|` and leading `/` dim. Input is transparent over a highlighted copy with a block cursor (blinking when focused). `hl()`, `.ed` — ✓ P6: unit parse.test (highlight kinds) + e2e terminal.spec: .y-cmd/.y-str/.y-num/.y-flag/.y-arg/.y-bad/.y-op; block cursor CSS verbatim
@@ -472,6 +494,7 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-TERM-11 Input max 160 characters, no autocorrect/capitalize/spellcheck, `enterkeyhint=go`. `input attrs` — ✓ P6: e2e terminal.spec: maxlength 160, enterkeyhint go, autocapitalize/autocorrect off, spellcheck false
 
 ### Slash palette
+
 - [x] P-TERM-12 Typing `/` (or the `/` chip, or the `/` link) opens a palette above the input listing commands grouped by category headers: core, art, play, secrets; secrets header shows "N more, not listed" while hidden commands remain. `palette()` — ✓ P6: e2e terminal.spec: `/` chip opens; headers core/art/play/secrets + "3 more, not listed"; 39 options
 - [x] P-TERM-13 Filtering as you type: name prefix matches first, then substring, then description matches (query > 2 chars); matched part underlined in cyan; argument hint shown in italics; description column. `palette()` — ✓ P6: unit paletteOptions (prefix → substring → description > 2) + e2e terminal.spec: `<u>pi</u>`, `/plumb` → pipes, `<quest>` hint
 - [x] P-TERM-14 Empty result: "Nothing on the list by that name. Enter runs it anyway." `palette()` — ✓ P6: e2e terminal.spec: `/zzzz` → "Nothing on the list by that name. Enter runs it anyway."
@@ -480,9 +503,11 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-TERM-17 ARIA: input is a `combobox` with `aria-expanded`, `aria-controls`, `aria-activedescendant`; palette `listbox` with `option`s `aria-selected`. `html` — ✓ P6: e2e terminal.spec: combobox aria-expanded/-controls/-activedescendant, listbox/option aria-selected
 
 ### Chips
+
 - [x] P-TERM-18 Chips row (desktop and mobile, horizontally scrollable): `/` (opens palette) then: neofetch, donut, `figlet hi | lolcat`, sl, matrix, walk, aquarium, fire, nyan, albasay, pipes, fortune, feed alba, roll d20, help. Clicking runs immediately. `CHIPS` — ✓ P6: e2e terminal.spec: 16 chips in order, click runs
 
 ### Command registry (category · name · description · arg)
+
 - [x] P-TCMD-01 core: help "Show every command. Well, almost." · whoami "Who you are, and who I am" · about "The short version of Kaze" · ls "List things. Type it carefully." · quests "The projects, with numbers" · lab "The Research Lab, where posts live" · open `<quest>` "Open a quest" · cv "Print the CV here" · contact "Email, LinkedIn, GitHub" · loot "What you have found so far" · date "Date, plus the nearest meal" · echo `<text>` "Say it back. Good with pipes." · clear "Clean the screen" · exit "Close the terminal". `CMD` — ✓ P6: unit commands order + seed descriptions; e2e palette
 - [x] P-TCMD-02 art: neofetch "System info, with a cat" · albasay `[text]` "Alba says it for you" · figlet `<text>` "Big letters" · lolcat "Rainbow. Pipe things into it." (runs `figlet kazeos | lolcat`) · fortune "One sentence of doubtful wisdom" · donut "A donut, in 3D, in text" · matrix "Digital rain. Also cmatrix." · fire "Warm your cursor" · pipes "Plumbing as a screensaver" · aquarium "Fish. And one spectator." · nyan "Alba, a box and a rainbow" · walk `[percent]` "To Mordor, by progress bar" · sl "You meant ls". `CMD` — ✓ P6: e2e palette/help
 - [x] P-TCMD-03 play: feed alba "Fill the bowl" · pet alba "Gently" · roll d20 "Throw the die" · forge "Make an ad" · laser "Toy: laser" · yarn "Toy: yarn" · nap "Quiet hours" · wake "Open the whole world" · calm "Put it back to sleep". `CMD` — ✓ P6: e2e play test
@@ -495,7 +520,7 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-TCMD-10 `quests` / `ls quests`: one line per quest: id link + `<Name>. <num>` dim. `a==='quests'` — ✓ P6: e2e terminal.spec: id links + dim name/metric
 - [x] P-TCMD-11 `lab`: one line per post (title link → post; "draft, sample" or read time) + "Go down to the lab" link. `a==='lab'` — ✓ P6: e2e terminal.spec: posts + "Go down to the lab" (seed has samples only, P4 note)
 - [x] P-TCMD-12 `open|cd|cat <x>`: resolves quest ids, partial quest names (letters/digits only), and quests/about/cv/contact/loot/adforge/timeline/mordor/alba → prints "Opening <x>…" and opens after 160 ms; unknown → "<cmd>: <x>: you shall not pass. Try “quests”." (`nothing` if empty). `find()` — ✓ P6: unit findTarget + e2e terminal.spec: Opening watchtower… → URL; cd nowhere / open → you shall not pass
-- [x] P-TCMD-13 `cv` / `cat cv`: text CV (KADIR ZEYREK (KAZE), 4 experience lines, "Stage  n8n × fal Meetup İzmir, Oct 2026. n8n workshop İzmir, May 2026") + "Open the full CV" + `cv.pdf` link. `a==='cv'` — ✓ P6: e2e terminal.spec: heading, rows, Open the full CV + /cv.pdf
+- [x] P-TCMD-13 `cv` / `cat cv`: text CV (KADIR ZEYREK (KAZE), 4 experience lines, "Stage n8n × fal Meetup İzmir, Oct 2026. n8n workshop İzmir, May 2026") + "Open the full CV" + `cv.pdf` link. `a==='cv'` — ✓ P6: e2e terminal.spec: heading, rows, Open the full CV + /cv.pdf
 - [x] P-TCMD-14 `contact` / `cat contact`: Email/LinkedIn/GitHub/CV as PDF lines, padded labels, links. `reach()` — ✓ P6: e2e terminal.spec: padded labels, mailto, _blank for http
 - [x] P-TCMD-15 `cat` / `cat alba`: albasay "You asked for a cat." `a==='cat'` — ✓ P6: e2e terminal.spec: albasay "You asked for a cat."
 - [x] P-TCMD-16 `loot`: "N of 18 found. Open the bag" (green) + one line per found item (name + dim value). `a==='loot'` — ✓ P6: e2e terminal.spec: "0 of 18 found. Open the bag"
@@ -517,13 +542,15 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-TCMD-32 Commands from the Research Lab (`KOS.runInTerminal`) open the terminal tab and print "Sent from the Research Lab. Back to the post" (link back) before running. `KOS.termGo` — ✓ P6: terminal side: `runInTerminal(cmd, from)` (unit session.test: lab-run, openApp, queue until mounted; `from` prints the back link). The post buttons are P7
 
 ### Pipes
+
 - [x] P-TERM-19 `|` pipes text between text commands: walk, fortune, echo, date, whoami, figlet, albasay, ls, neofetch (text form). e.g. `fortune | albasay | lolcat`. `pipe()`, `TEXT` — ✓ P6: unit planPipe/runPipe + e2e terminal.spec: fortune|albasay|lolcat, walk|echo (62 %), whoami|ls|neofetch|date|echo
 - [x] P-TERM-20 `… | lolcat` at the end renders the result as an animated rainbow gradient (5 s loop); piping a show (`donut | lolcat` etc.) runs the show in rainbow colours. `bowed`, `.bow`, `Screen rainbow` — ✓ P6: e2e terminal.spec: `p.art.bow` with the `bow` animation; `donut | lolcat` runs the rainbow screen
 - [x] P-TERM-21 Pipe errors: known non-text command → "That pipe does not fit: X is not a text command. Try “fortune | albasay | lolcat”."; unknown → "X: command not found, so the pipe is dry."; nothing before lolcat → "lolcat wants something to read. Try “figlet hi | lolcat”." `pipe()` — ✓ P6: unit + e2e terminal.spec: the three pipe errors verbatim
 - [x] P-TERM-22 `figlet … | albasay` keeps the big letters intact inside Alba's speech bubble. `albasay raw` — ✓ P6: unit prototype.test (albasay raw = prototype) + e2e figlet hi | albasay keeps █
 
 ### ASCII effects (shows)
-- [x] P-TERM-23 Shows (donut, fire, pipes, matrix, aquarium, nyan, sl) take over the terminal pane as a character-cell canvas (IBM Plex Mono 15px desktop, 12.5px mobile, 20px wide); footer "<name>  any key, q or Ctrl+C to stop" (mobile "tap to stop"); any key (not modifiers) or tap after 250 ms stops; opening/closing a window or a panic also stops. `KOS.playFx`, `KOS.session` — ✓ P6: e2e terminal.spec: canvas show, footers ("any key, q or Ctrl+C to stop" / "tap to stop"), key/tap after 250 ms; opening a window stops it; panic via bus (session)
+
+- [x] P-TERM-23 Shows (donut, fire, pipes, matrix, aquarium, nyan, sl) take over the terminal pane as a character-cell canvas (IBM Plex Mono 15px desktop, 12.5px mobile, 20px wide); footer "<name> any key, q or Ctrl+C to stop" (mobile "tap to stop"); any key (not modifiers) or tap after 250 ms stops; opening/closing a window or a panic also stops. `KOS.playFx`, `KOS.session` — ✓ P6: e2e terminal.spec: canvas show, footers ("any key, q or Ctrl+C to stop" / "tap to stop"), key/tap after 250 ms; opening a window stops it; panic via bus (session)
 - [x] P-TERM-24 When a show ends early the log prints `^C`, then the show's goodbye line. `show()` — ✓ P6: e2e terminal.spec: ^C + goodbye per show
 - [x] P-TERM-25 `neofetch`: ASCII Alba logo generated from her real pixels (coat colours as characters, 34 cols or 26 when narrow) next to fields, revealed line by line: kaze@kazeos / OS KazeOS 2.0 / Kernel cat / Host Ankara / Shell Creative Technologist / DE MarTech AI Engineer / Uptime years / Packages n8n, MCP, Claude, fal.ai, Gemini, ElevenLabs / WM Alba (moves windows by hand) / Display <W>x<H>, some glow / CPU Product Brain / GPU Developer Hands / Memory 14 layers, 565 tags / Cat Alba; + 10 colour swatches (line, cyan, mint, lime, amber, coral, rose, lilac, sky, ink). Mobile keeps the cat in view while printing. `INFO`, `neofetch()`, `KOS.asciiAlba` — ✓ P6: e2e terminal.spec: logo from her pixels (`n-*` spans, unit logoFromPixels), fields, Display WxH, 10 swatches; screenshot identical to prototype at 1440 and 390
 - [x] P-TERM-26 `albasay [text]`: speech bubble (wraps 12–46 cols) + ASCII cat; text types in with the mouth animating (o.o/ooo), then the cat blinks (-.-) twice; default text random from 10 cat lines. `albasay()`, `KOS.catLines` — ✓ P6: unit prototype.test (albasay/wrapText = prototype) + e2e bubble; typing mouth + blink ported
@@ -542,7 +569,8 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-TERM-39 Art output never wraps: column count is measured from the actual font. `cols()` — ✓ P6: engine cols() measures the font like terminal.js; e2e mobile: no overflow after neofetch/figlet/cv
 
 ### HACK — hackkaze (unlisted until found)
-- [x] P-HACK-01 Prints dim "SIMULATION. Every host, port and password below is made up." then a green full-pane session (footer "hackkaze  any key to abort" / mobile "tap to abort"). `hack()` — ✓ P6: e2e terminal.spec: SIMULATION line, green session, footers
+
+- [x] P-HACK-01 Prints dim "SIMULATION. Every host, port and password below is made up." then a green full-pane session (footer "hackkaze any key to abort" / mobile "tap to abort"). `hack()` — ✓ P6: e2e terminal.spec: SIMULATION line, green session, footers
 - [x] P-HACK-02 Sequence: typed "Initializing exploit..." → "target: kaze@kazeos (fictional, like most targets)" → "scanning ports" → 22/tcp open "ssh, guarded by cat" · 80/tcp open "you are standing in it" · 1337/tcp filtered "treat jar" · 5678/tcp open "25+ workflows, all awake" · 9999/tcp closed "litter box. do not scan". `hack()` — ✓ P6: e2e terminal.spec: typed init, target note, 5 ports
 - [x] P-HACK-03 "bypassing firewall" `[####…]` bar (700 ms) → 9 hex-dump lines with amber words (..meow.., .kibble., purr.exe, ..n8n..., .box.box, =^.^=...) → "bypassing the purr-wall" bar that stalls at 99% → 3 dumps. `bar()`, `dump()` — ✓ P6: e2e terminal.spec: bars, dumps, purr-wall stall (ported timings)
 - [x] P-HACK-04 "walking to the mainframe" + Mordor text bar. `wp` — ✓ P6: e2e terminal.spec: mainframe walk with the text bar
@@ -553,6 +581,7 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-HACK-09 Abort: "^C" + "Trace cleared. Nobody saw you. There is also a front door: contact." (link). `d.by!=='end'` — ✓ P6: e2e terminal.spec: ^C + Trace cleared + contact link
 
 ### LOVE — love (unlisted until found)
+
 - [x] P-LOVE-01 Session "love" (footer "any key closes the drawing" / "tap to close the drawing"); mobile takes the whole screen between the top bar and the bottom nav. `KOS.love` — ✓ P6: e2e terminal.spec: footers; mobile fixed below the bar (y 48, 390 wide)
 - [x] P-LOVE-02 Typed code (syntax-coloured, char by char, blinking cursor): `const zehra = new Architect("Zehra");` / `kaze.marry(zehra, "2026-11-07");` / `// ✓ build succeeded · 0 warnings · no rollback planned`; then fades out. `CODE` — ✓ P6: e2e terminal.spec: both code lines typed (k-* colours)
 - [x] P-LOVE-03 Blueprint: background becomes blueprint blue with a 20/100px grid; frame lines draw in (double border on desktop). `sheet()`, `.love.bp` — ✓ P6: e2e terminal.spec: `.bp` sheet; screenshot identical to prototype (RM)
@@ -631,7 +660,7 @@ These override a literal copy. They are part of the parity contract.
 - [ ] P-A11Y-03 Live regions: status line `.side`, world status, moon caption, popup die, eclipse, toast, quest logs (`pipe-log`, `console`, `[data-fat]`, `[data-say]`, LeanBot status), Ad Forge `steplog`, Lab `found`, post share/Scholar statuses, bonus die caption (`aria-live=polite`), road caption. `role=status` throughout — P5 (partial): P5 parts live: moon caption, popup die, eclipse, quest logs/consoles, fatigue/medi/leanbot statuses, Ad Forge steplog, bonus die caption; Lab/post statuses are P7
 - [x] P-A11Y-04 Dialogs: frame `role=dialog` + label; panic `role=alertdialog` + `aria-modal` + label, focus moved to Reboot and restored after. `wm.js`, `play.js` — ✓ P4: frame role=dialog + label (panic: P3)
 - [x] P-A11Y-05 Tabs: tablist/tab/tabpanel, `aria-selected`, `aria-controls`, roving tabindex, Arrow/Delete keys. `wm.js` — ✓ P4: e2e: tablist/tab/tabpanel, aria-selected/controls, roving tabindex, arrows/Delete
-- [ ] P-A11Y-06 Toggle buttons use `aria-pressed` (toys, world calm, Ad Forge pickers/tags/variants, filters, before/after, platforms, Lab filters, Table/Bars).  — P5 (partial): P5 parts: toys, Ad Forge pickers/tags/variants, quest filters, before/after, platforms (e2e); Lab filters and Table/Bars are P7
+- [ ] P-A11Y-06 Toggle buttons use `aria-pressed` (toys, world calm, Ad Forge pickers/tags/variants, filters, before/after, platforms, Lab filters, Table/Bars). — P5 (partial): P5 parts: toys, Ad Forge pickers/tags/variants, quest filters, before/after, platforms (e2e); Lab filters and Table/Bars are P7
 - [ ] P-A11Y-07 Canvases that carry meaning have `role=img` + `aria-label` (DNA dots, fatigue curve, triage canvas, book pages, sky48, Ad Forge ad, platform homes, shows, love sheet); decorative canvases/SVGs `aria-hidden` (sky, Alba, fx, dice canvases, ears, eyes, paws, icons). — P5 (partial): P5 canvases labelled: DNA dots, fatigue curve, triage, book pages, sky48, Ad Forge ad, platform homes; shows and the love sheet are P6
 - [ ] P-A11Y-08 Keyboard paths: lift buttons, PageUp/PageDown, Esc closes window, moon is a button, MCP nodes Enter/Space, coat spans Enter/Space, terminal fully keyboard-driven, Sealed door Enter submits, `pre` blocks focusable (`tabindex=0`), terminal log focusable `role=log`. — P5 (partial): MCP nodes Enter/Space (e2e quest-mcp); moon is a button; terminal/coat spans/pre blocks are P6/P7
 - [x] P-A11Y-09 Motto h1 has a text `aria-label`; letters `aria-hidden`. Lift buttons have `aria-label`s; strip is `role=toolbar` "Tools"; nav landmarks "Main", "Floors"; floors are labelled sections (Roof, Desk, Dungeon of quests, Research Lab). `v2-b-wild.html` — ✓ P4: SSR: motto aria-label, lift aria-labels, strip toolbar "Tools", navs "Main"/"Floors", labelled floor sections
@@ -659,7 +688,7 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-MOB-01 Top bar keeps logo, lift (icons only, at right:78px) and clock; main nav moves to a bottom nav (4 equal buttons Quests/About/CV/Contact with icons above labels, safe-area padding). `os.css .botnav` — ✓ P4: 390 screenshots identical (+ the TR/EN link between logo and lift, measured no overlap)
 - [x] P-MOB-02 Tool strip sits above the bottom nav as a 5-column grid with short labels: **Feed**, **Roll**, **Forge**, **Shell**, **Loot** (counter hidden). `v2.css`, `.smx` — ✓ P4: 390 strip identical (5 columns, short labels, counter hidden)
 - [x] P-MOB-03 ≤ 380px: clock hidden, lift flush right. `lab.css` — ✓ P4: measured at 375/360: clock hidden, lift flush right
-- [x] P-MOB-04 Desk: hero at the top under the bar, motto clamp(50px…80px), world meter inside the hero (wraps), status line hidden (it is hidden ≤ 1180px).  — ✓ P4: 390 Desk identical except the status line, now shown under the hero (P-DEC-04)
+- [x] P-MOB-04 Desk: hero at the top under the bar, motto clamp(50px…80px), world meter inside the hero (wraps), status line hidden (it is hidden ≤ 1180px). — ✓ P4: 390 Desk identical except the status line, now shown under the hero (P-DEC-04)
 - [x] P-MOB-05 Moon small at bottom-right; Roof scales it ×1.45; caption centred at the bottom. (P-MOON-10) — ✓ P4: 390 screenshots: moon bottom-right, Roof ×1.45
 - [x] P-MOB-06 Roof sign full width under the bar; chimney moves right (74%). — ✓ P4: 390 Roof identical
 - [x] P-MOB-07 Dungeon: rooms 2 columns ≤ 1000px (forge spans 2), 1 column ≤ 560px; floor scrolls vertically with 140px bottom padding. `dungeon.css`, `.scroll` — ✓ P4: 390 Dungeon identical (1 column), scrolls with 140 px padding
@@ -668,8 +697,8 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-MOB-10 Quest windows: duo layouts stack with the canvas first (max 240px), filter wall 4 columns, before/after stacked, chats stacked, platform canvases 140px. `v2.css` — ✓ P5: e2e play.spec (390×844): duo one column with the canvas first, wall 4 columns, before/after stacked, chats stacked, platform canvases 140 px
 - [x] P-MOB-11 Ad Forge single column; variant thumbnails 120px; tag tap scrolls the ad into view. — ✓ P5: e2e adforge.spec/play.spec (390×844): one column, variant thumbnails 120 px; a tag tap scrolls the ad into view (code)
 - [x] P-MOB-12 Loot grid 2 columns. `.bagx` — ✓ P4: 390 Loot grid 2 columns (screenshot)
-- [x] P-MOB-13 Dice popup 104px die above the bars; toast smaller and higher.  — ✓ P5: e2e play.spec (390×844): popup die canvas 104 px above the bars; toast rule in shell.css (P4)
-- [x] P-MOB-14 Bowl 68×39 at x=58px; served on window at 30%.  — ✓ P3: CDP mobile: 68 px bowl at x 58, served at 30 % of the window
+- [x] P-MOB-13 Dice popup 104px die above the bars; toast smaller and higher. — ✓ P5: e2e play.spec (390×844): popup die canvas 104 px above the bars; toast rule in shell.css (P4)
+- [x] P-MOB-14 Bowl 68×39 at x=58px; served on window at 30%. — ✓ P3: CDP mobile: 68 px bowl at x 58, served at 30 % of the window
 - [x] P-MOB-15 Alba: perch 42–60%, finger = laser, only floor + window surfaces when a window is open. — ✓ P3: CDP mobile: perch 55 %, finger laser
 - [x] P-MOB-16 Lab/Post: TOC dropdown (≤ 1000px), horizontal filter scrollers, prev/next stacked, smaller type, bars layout two rows. — ✓ P7: 390×844 Lab and post screenshots identical to the prototype (TOC dropdown, horizontal filters, stacked prev/next, bars two rows)
 - [x] P-MOB-17 Facts, timeline, quest lists collapse to single column. `os.css` — ✓ P4: 390 About: facts stacked (screenshot)
@@ -710,7 +739,7 @@ These override a literal copy. They are part of the parity contract.
 ## Not in B (for reference — exists only in direction-*.html / v2-a-combined.html)
 
 - [ ] P-NOTB-01 (A) Desktop icons (Quests always; Ad Forge from level 2; Sealed from level 4) that fall from the sky with a spin when unlocked and can be knocked over by Alba/yarn. `v2-a-combined.html .icons`
-- [ ] P-NOTB-02 (A) Toy hints in the status line when switching toy: "Move the light. She does the rest." / "Grab the yarn and throw it." / "Quiet hours. She will watch you read."; laser hides the cursor (`cursor:none`). 
+- [ ] P-NOTB-02 (A) Toy hints in the status line when switching toy: "Move the light. She does the rest." / "Grab the yarn and throw it." / "Quiet hours. She will watch you read."; laser hides the cursor (`cursor:none`).
 - [ ] P-NOTB-03 (A) Different world tips: "The hills noticed you." / "Ad Forge: make an ad in ten seconds." / "Somebody lives on those hills." / "The sealed folder likes friends." / "Wide awake. The clock knows about second breakfast."; cat lines "She caught it. She has no idea what to do with it.", "They spring back. She checked."
 - [ ] P-NOTB-04 (A) Ad on the moon is projected (dithered) onto the painted sky moon: "Your ad is on the moon. Media cost: zero."; sky moon disc and water shimmer drawn (`moon:true`).
 - [ ] P-NOTB-05 (A, also B fallback code) Nat-20 banner: "Critical success / Natural 20. Alba would like you to know she can do this." scrim + slam text + confetti + backflip (instead of eclipse). `play.js win()`

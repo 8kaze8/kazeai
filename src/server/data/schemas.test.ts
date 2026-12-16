@@ -73,15 +73,22 @@ describe("common rules", () => {
 describe("demo content", () => {
   it("has one schema per demo key, and the union discriminates on it", () => {
     expect(Object.keys(demoContentSchemas).sort()).toEqual([
+      "babel",
+      "catapult",
       "dna",
       "forge",
+      "guild",
       "leanbot",
       "mcp",
       "medi",
       "mimario",
+      "night",
       "none",
+      "scrying",
       "social",
+      "treasury",
       "watch",
+      "workshop",
     ]);
     expect(
       questDemoSchema.safeParse({ demoKey: "none", content: {} }).success,

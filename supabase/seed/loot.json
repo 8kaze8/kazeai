@@ -10,14 +10,62 @@
     "icon": "forge",
     "translations": {
       "en": {
-        "name": "Hammer of Thirteen Pipelines",
-        "value": "13 pipelines authored, of 37 in production",
+        "name": "Hammer of Eight Thousand",
+        "value": "Creatives a month: ~1,000 to 8,200",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
-        "name": "On Üç Pipeline'ın Çekici",
-        "value": "Production'daki 37 pipeline'ın 13'ü benden",
+        "name": "Sekiz Binin Çekici",
+        "value": "Ayda üretilen kreatif: ~1.000'den 8.200'e",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "l5",
+    "status": "published",
+    "sortOrder": 1,
+    "kind": "result",
+    "tier": "rare",
+    "trigger": "quest",
+    "questKey": "forge",
+    "icon": "watch",
+    "translations": {
+      "en": {
+        "name": "Ward against Failure",
+        "value": "Pipeline runs: 72% to 98.5% success",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Hataya Karşı Muska",
+        "value": "Pipeline koşuları: %72'den %98,5 başarıya",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "l11",
+    "status": "published",
+    "sortOrder": 2,
+    "kind": "result",
+    "tier": "epic",
+    "trigger": "quest",
+    "questKey": "catapult",
+    "icon": "catapult",
+    "translations": {
+      "en": {
+        "name": "Siege Engine of Seventy Thousand",
+        "value": "70K+ ads launched on Meta and TikTok",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Yetmiş Binlik Kuşatma Makinesi",
+        "value": "Meta ve TikTok'ta 70 bin+ reklam yayında",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }
@@ -26,7 +74,7 @@
   {
     "key": "l2",
     "status": "published",
-    "sortOrder": 1,
+    "sortOrder": 3,
     "kind": "result",
     "tier": "legendary",
     "trigger": "quest",
@@ -35,13 +83,61 @@
     "translations": {
       "en": {
         "name": "Codex of 565 Runes",
-        "value": "1.42M tags on 50K+ creatives",
+        "value": "14 layers on ~74K creatives",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
         "name": "565 Rünlü Kodeks",
-        "value": "50 binden fazla kreatifte 1,42 milyon etiket",
+        "value": "~74 bin kreatifte 14 katman",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "l12",
+    "status": "published",
+    "sortOrder": 4,
+    "kind": "result",
+    "tier": "rare",
+    "trigger": "quest",
+    "questKey": "scrying",
+    "icon": "scrying",
+    "translations": {
+      "en": {
+        "name": "Seeing Stone",
+        "value": "325 rivals, 108K+ of their ads",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Gören Taş",
+        "value": "325 rakip, 108 bin+ reklamları",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "l13",
+    "status": "published",
+    "sortOrder": 5,
+    "kind": "result",
+    "tier": "rare",
+    "trigger": "quest",
+    "questKey": "babel",
+    "icon": "babel",
+    "translations": {
+      "en": {
+        "name": "Tongue of Many Lands",
+        "value": "5,421 creatives, 16,792 language versions",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Çok Diyarın Dili",
+        "value": "5.421 kreatif, 16.792 dil versiyonu",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }
@@ -50,7 +146,7 @@
   {
     "key": "l3",
     "status": "published",
-    "sortOrder": 2,
+    "sortOrder": 6,
     "kind": "result",
     "tier": "legendary",
     "trigger": "quest",
@@ -59,13 +155,13 @@
     "translations": {
       "en": {
         "name": "Horn of Summoning",
-        "value": "~90K agent calls a month",
+        "value": "~115 tools in the company Knowledge Base",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
         "name": "Çağırma Borusu",
-        "value": "Ayda ~90 bin agent çağrısı",
+        "value": "Şirket Knowledge Base'inde ~115 araç",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }
@@ -74,7 +170,7 @@
   {
     "key": "l4",
     "status": "published",
-    "sortOrder": 3,
+    "sortOrder": 7,
     "kind": "result",
     "tier": "rare",
     "trigger": "quest",
@@ -96,24 +192,96 @@
     }
   },
   {
-    "key": "l5",
+    "key": "l14",
     "status": "published",
-    "sortOrder": 4,
+    "sortOrder": 8,
     "kind": "result",
     "tier": "rare",
     "trigger": "quest",
-    "questKey": "watch",
-    "icon": "watch",
+    "questKey": "night",
+    "icon": "night",
     "translations": {
       "en": {
-        "name": "Ward against Failure",
-        "value": "Error rate: 5.7% to 1.8%",
+        "name": "Lantern of the Night Shift",
+        "value": "379 errors read overnight, 69 fix PRs",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
-        "name": "Hataya Karşı Muska",
-        "value": "Hata oranı: %5,7'den %1,8'e",
+        "name": "Gece Vardiyasının Feneri",
+        "value": "Gece okunan 379 hata, 69 düzeltme PR'ı",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "l15",
+    "status": "published",
+    "sortOrder": 9,
+    "kind": "result",
+    "tier": "epic",
+    "trigger": "quest",
+    "questKey": "treasury",
+    "icon": "treasury",
+    "translations": {
+      "en": {
+        "name": "Ledger of the Phantom Coin",
+        "value": "55% phantom costs found in one model’s records",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Hayalet Sikkenin Defteri",
+        "value": "Bir modelin kayıtlarında %55 hayali maliyet bulundu",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "l16",
+    "status": "published",
+    "sortOrder": 10,
+    "kind": "result",
+    "tier": "legendary",
+    "trigger": "quest",
+    "questKey": "workshop",
+    "icon": "workshop",
+    "translations": {
+      "en": {
+        "name": "Gauntlets of the Artificer",
+        "value": "~68% of commits co-written with agents, 2,200+ PRs",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Zanaatkârın Eldivenleri",
+        "value": "Commit'lerin ~%68'i agent'larla, 2.200+ PR",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "l17",
+    "status": "published",
+    "sortOrder": 11,
+    "kind": "result",
+    "tier": "rare",
+    "trigger": "quest",
+    "questKey": "guild",
+    "icon": "guild",
+    "translations": {
+      "en": {
+        "name": "Seal of the Guild",
+        "value": "373 leave requests, 2,200+ applications screened",
+        "how": null,
+        "publishedAt": "2026-12-15T00:00:00Z"
+      },
+      "tr": {
+        "name": "Lonca Mührü",
+        "value": "373 izin talebi, 2.200+ başvuru ön elemeden geçti",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }
@@ -122,7 +290,7 @@
   {
     "key": "l6",
     "status": "published",
-    "sortOrder": 5,
+    "sortOrder": 12,
     "kind": "result",
     "tier": "epic",
     "trigger": "quest",
@@ -146,7 +314,7 @@
   {
     "key": "l7",
     "status": "published",
-    "sortOrder": 6,
+    "sortOrder": 13,
     "kind": "result",
     "tier": "uncommon",
     "trigger": "quest",
@@ -170,7 +338,7 @@
   {
     "key": "l8",
     "status": "published",
-    "sortOrder": 7,
+    "sortOrder": 14,
     "kind": "result",
     "tier": "uncommon",
     "trigger": "quest",
@@ -194,7 +362,7 @@
   {
     "key": "l9",
     "status": "published",
-    "sortOrder": 8,
+    "sortOrder": 15,
     "kind": "result",
     "tier": "uncommon",
     "trigger": "quest",
@@ -218,7 +386,7 @@
   {
     "key": "l10",
     "status": "published",
-    "sortOrder": 9,
+    "sortOrder": 16,
     "kind": "result",
     "tier": "mythic",
     "trigger": "friend",
@@ -242,7 +410,7 @@
   {
     "key": "c1",
     "status": "published",
-    "sortOrder": 10,
+    "sortOrder": 17,
     "kind": "curio",
     "tier": "common",
     "trigger": "fed",
@@ -266,7 +434,7 @@
   {
     "key": "c2",
     "status": "published",
-    "sortOrder": 11,
+    "sortOrder": 18,
     "kind": "curio",
     "tier": "crafted",
     "trigger": "made",
@@ -290,7 +458,7 @@
   {
     "key": "c3",
     "status": "published",
-    "sortOrder": 12,
+    "sortOrder": 19,
     "kind": "curio",
     "tier": "rare",
     "trigger": "nat20",
@@ -314,7 +482,7 @@
   {
     "key": "c4",
     "status": "published",
-    "sortOrder": 13,
+    "sortOrder": 20,
     "kind": "curio",
     "tier": "cursed",
     "trigger": "nat1",
@@ -338,7 +506,7 @@
   {
     "key": "c5",
     "status": "published",
-    "sortOrder": 14,
+    "sortOrder": 21,
     "kind": "curio",
     "tier": "forbidden",
     "trigger": "hacker",
@@ -362,7 +530,7 @@
   {
     "key": "c6",
     "status": "published",
-    "sortOrder": 15,
+    "sortOrder": 22,
     "kind": "curio",
     "tier": "legendary",
     "trigger": "rootbadge",
@@ -386,7 +554,7 @@
   {
     "key": "c7",
     "status": "published",
-    "sortOrder": 16,
+    "sortOrder": 23,
     "kind": "curio",
     "tier": "priceless",
     "trigger": "love",
@@ -410,7 +578,7 @@
   {
     "key": "c8",
     "status": "published",
-    "sortOrder": 17,
+    "sortOrder": 24,
     "kind": "curio",
     "tier": "learned",
     "trigger": "scholar",

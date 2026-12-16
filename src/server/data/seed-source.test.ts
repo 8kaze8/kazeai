@@ -36,19 +36,29 @@ describe("seed source: what the prototype shows", () => {
     ]);
   });
 
-  it("eight quests in Dungeon order, each with its demo copy", async () => {
+  it("fifteen quests in Dungeon order, each with its demo copy", async () => {
     const quests = await source().quests("en");
     expect(quests.map((q) => q.key)).toEqual([
       "forge",
+      "catapult",
       "dna",
+      "scrying",
+      "babel",
       "mcp",
       "watch",
+      "night",
+      "treasury",
+      "workshop",
+      "guild",
       "leanbot",
       "mimario",
       "social",
       "medi",
     ]);
-    expect(quests.map((q) => q.roomSpan)).toEqual([7, 5, 4, 4, 4, 3, 3, 3]);
+    // five rows of 12 columns; the Sealed Door (3) closes the last one
+    expect(quests.map((q) => q.roomSpan)).toEqual([
+      7, 5, 4, 4, 4, 3, 3, 3, 3, 5, 4, 3, 3, 3, 3,
+    ]);
     for (const q of quests) expect(q.demo.demoKey).toBe(q.key);
     const forge = quests[0];
     if (forge?.demo.demoKey !== "forge") throw new Error("forge demo");
@@ -60,7 +70,7 @@ describe("seed source: what the prototype shows", () => {
       "Launch",
       "Read",
     ]);
-    expect(forge.headlineMetric).toBe("13 pipelines");
+    expect(forge.headlineMetric).toBe("15K+ AI creatives");
   });
 
   it("finds a quest by its slug in that language only", async () => {
@@ -69,10 +79,10 @@ describe("seed source: what the prototype shows", () => {
     expect(await source().quest("en", "nope")).toBeNull();
   });
 
-  it("18 loot items; results know their quest", async () => {
+  it("25 loot items; results know their quest", async () => {
     const loot = await source().loot("en");
-    expect(loot).toHaveLength(18);
-    expect(loot.filter((l) => l.kind === "result")).toHaveLength(10);
+    expect(loot).toHaveLength(25);
+    expect(loot.filter((l) => l.kind === "result")).toHaveLength(17);
     expect(loot.find((l) => l.key === "l4")).toMatchObject({
       questKey: "watch",
       tier: "rare",
@@ -174,9 +184,9 @@ describe("seed source: publishing rules (same as RLS)", () => {
     expect(await s.alternates("quest", "medi")).toEqual([]);
     const loot = (await s.loot("en")).map((l) => l.key);
     expect(loot).not.toContain("l4");
-    expect(loot).not.toContain("l5");
+    expect(loot).toContain("l5"); // the Creative Factory's
     expect(loot).not.toContain("l9");
-    expect(loot).toHaveLength(15);
+    expect(loot).toHaveLength(23);
   });
 
   it("an unpublished translation hides only that language", async () => {

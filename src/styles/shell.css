@@ -459,10 +459,12 @@ a.btn {
   --glow-5: #ffc06110;
   --glow-6: #ffc0610a;
 }
+/* Five rows of rooms; they share the floor's height and never get shorter
+   than a readable room (the floor scrolls on short screens instead). */
 .map {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(150px, 1fr));
   gap: 10px;
   min-height: 0;
 }

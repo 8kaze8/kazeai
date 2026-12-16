@@ -15,41 +15,41 @@ export const QUEST_SEO: SeoOverrides = {
   forge: {
     en: {
       seoDescription:
-        "A brief goes in, finished ads come out. I co-lead engineering on NativeMinds’ in-house creative platform: video and static ads for 10+ apps, around the clock.",
+        "A brief goes in, finished ads come out. I co-lead engineering on NativeMinds’ Marketing OS: 15K+ AI creatives, a static ad in about six minutes.",
     },
     tr: {
       seoDescription:
-        "Brief girer, bitmiş reklam çıkar. NativeMinds'ın şirket içi kreatif platformunda co-lead engineer'ım: 10+ uygulamaya gece gündüz video ve statik reklam.",
+        "Brief girer, bitmiş reklam çıkar. NativeMinds'ın Marketing OS'inde co-lead engineer'ım: 15 bin+ AI kreatif, statik reklam yaklaşık altı dakikada.",
     },
   },
   dna: {
     en: {
       seoDescription:
-        "Creative DNA teaches a machine why an ad works: 14 layers and 565 tags, applied by Gemini every night to each creative with ad spend.",
+        "Creative DNA tags every ad on 14 layers (~74K creatives) to find what wins. The best combinations return ~1.6–1.9× the average LTV4 ROAS.",
     },
     tr: {
       seoDescription:
-        "Creative DNA bir makineye reklamın neden işe yaradığını öğretiyor: 14 katman ve 565 etiket; Gemini her gece reklam harcaması olan her kreatife uyguluyor.",
+        "Creative DNA neyin kazandığını bulmak için her reklamı 14 katmanda etiketliyor (~74 bin kreatif). En iyi kombinasyonlar ortalamanın ~1,6–1,9 katı LTV4 ROAS.",
     },
   },
   mcp: {
     en: {
       seoDescription:
-        "Five MCP servers on Cloudflare Workers, one conversation: designers and the UA team produce, upload, analyze and publish ads without leaving the chat.",
+        "The Summoning Circle: the company Knowledge Base over MCP. ~115 tools let every employee’s Claude launch ads, change rules and scan rivals.",
     },
     tr: {
       seoDescription:
-        "Cloudflare Workers üzerinde beş MCP server, tek sohbet: tasarımcılar ve UA ekibi sohbetten çıkmadan reklam üretiyor, yüklüyor, analiz ediyor ve yayınlıyor.",
+        "The Summoning Circle: MCP üzerinden şirket Knowledge Base'i. ~115 araçla her çalışanın Claude'u reklam açıyor, kural değiştiriyor, rakip tarıyor.",
     },
   },
   watch: {
     en: {
       seoDescription:
-        "The Watchtower: agents that read campaign data at night, and the platform under them. Pipeline errors 5.7% → 1.8%, dashboard 9 s → 0.7 s.",
+        "The Watchtower: a rule engine that reads ad metrics every 15 minutes across 22 ad accounts and pauses or scales by rule, with a human on budget.",
     },
     tr: {
       seoDescription:
-        "The Watchtower: geceleri kampanya verisini okuyan agent'lar ve altlarındaki platform. Pipeline hataları %5,7 → %1,8, dashboard 9 sn → 0,7 sn.",
+        "The Watchtower: 22 reklam hesabında metrikleri 15 dakikada bir okuyup kurala göre durduran ya da ölçekleyen kural motoru; bütçe kararı insanda.",
     },
   },
   leanbot: {

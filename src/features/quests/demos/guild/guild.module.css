@@ -1,0 +1,237 @@
+/* The Guild Hall demo: an n8n-style node graph and an application stream. */
+
+.graph {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin-top: var(--s3);
+  shape-rendering: crispEdges;
+}
+.wire {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.lit {
+  stroke: var(--cyan);
+}
+.node rect {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.node text {
+  font: 600 10px var(--mono);
+  fill: var(--dim);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.wait rect {
+  stroke: var(--amber);
+  animation: blink 1s steps(2, jump-none) infinite;
+}
+.wait text {
+  fill: var(--amber);
+}
+.ok rect {
+  fill: var(--raised);
+  stroke: var(--cyan);
+}
+.ok text {
+  fill: var(--cyan);
+}
+.no rect {
+  stroke: var(--coral);
+}
+.no text {
+  fill: var(--coral);
+}
+.token {
+  fill: var(--amber);
+}
+@keyframes blink {
+  50% {
+    stroke: var(--line);
+  }
+}
+.caption {
+  color: var(--dim);
+  font-size: var(--t-sm);
+}
+
+.bubble {
+  display: inline-block;
+  margin-top: var(--s3);
+  padding: var(--s2) var(--s3);
+  border: 2px solid var(--line);
+  background: var(--raised);
+  font: 500 var(--t-sm) / 1.4 var(--mono);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  margin-top: var(--s3);
+}
+.role {
+  font-weight: 600;
+  color: var(--amber);
+}
+.controls [aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.clock {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+.clock > div {
+  border: 2px solid var(--line);
+  background: var(--surface);
+  padding: var(--s2) var(--s3);
+  font: 400 22px/1.1 var(--display);
+  overflow-wrap: anywhere;
+}
+.clock > div + div {
+  color: var(--dim);
+}
+.status {
+  min-height: 3em;
+  margin-top: var(--s3);
+}
+
+/* ── applications ── */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+  margin-top: var(--s3);
+}
+.card,
+.rules {
+  border: 2px solid var(--line);
+  padding: var(--s3);
+  min-height: 132px;
+  font-size: var(--t-sm);
+}
+.card {
+  background: var(--surface);
+  animation: slide 220ms var(--out);
+}
+.rules {
+  background: var(--deep);
+}
+.title {
+  font: 400 22px/1 var(--display);
+  color: var(--ink);
+  margin-bottom: var(--s2);
+}
+.rules .title {
+  color: var(--amber);
+}
+.card dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px var(--s2);
+}
+.card dt {
+  color: var(--dim);
+}
+.rules ul {
+  display: grid;
+  gap: var(--s1);
+}
+.rules li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+.rules b {
+  flex-shrink: 0;
+  font: 600 var(--t-sm) var(--mono);
+}
+.pass {
+  color: var(--cyan);
+}
+.fail {
+  color: var(--coral);
+}
+@keyframes slide {
+  from {
+    transform: translateX(-12px);
+    opacity: 0;
+  }
+}
+
+.bins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+  margin-top: var(--s3);
+}
+.bin {
+  border: 2px solid var(--line);
+  padding: var(--s2) var(--s3);
+  min-height: 96px;
+}
+.bin strong {
+  display: block;
+  font: 400 32px/1 var(--display);
+  color: var(--cyan);
+}
+.bin.out strong {
+  color: var(--amber);
+}
+.bin span {
+  display: block;
+  font-size: var(--t-sm);
+  color: var(--dim);
+}
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: var(--s2);
+}
+.dots i {
+  width: 10px;
+  height: 10px;
+  background: var(--cyan);
+  animation: pop 200ms steps(2, jump-none);
+}
+.out .dots i {
+  background: var(--amber);
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+.facts {
+  margin-top: var(--s3);
+  color: var(--dim);
+  font-size: var(--t-sm);
+}
+
+@media (max-width: 560px) {
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card,
+  .rules {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wait rect,
+  .card,
+  .dots i {
+    animation: none;
+  }
+}

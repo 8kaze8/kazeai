@@ -58,7 +58,7 @@ describe("cached content reads", () => {
   });
 
   it("read the seed when CONTENT_SOURCE is seed", async () => {
-    expect((await data.getQuests("en")).map((q) => q.key)).toHaveLength(8);
+    expect((await data.getQuests("en")).map((q) => q.key)).toHaveLength(15);
     expect((await data.getProfile("tr"))?.locale).toBe("tr");
   });
 

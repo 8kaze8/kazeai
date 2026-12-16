@@ -42,7 +42,7 @@ describe("quest body", () => {
         n++;
       }
     }
-    expect(n).toBe(16);
+    expect(n).toBe(30);
   });
 
   it("renders markdown instead of printing it", async () => {

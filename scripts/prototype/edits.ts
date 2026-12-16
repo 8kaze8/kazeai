@@ -32,46 +32,10 @@ export const EN_EDITS: Edit[] = [
   {
     at: "profile/en/intro",
     from: "Creative Technologist & MarTech AI Engineer. I build AI pipelines that run from ad creative to campaign launch. The cat is Alba. She was here first.",
-    to: "Creative Technologist & MarTech AI Engineer at NativeMinds, an app studio. I build AI pipelines from ad creative to campaign launch for 10+ apps. The cat is Alba. She was here first.",
+    to: "Creative Technologist & MarTech AI Engineer at NativeMinds, an app studio. I build AI pipelines from ad creative to campaign launch for a portfolio of 30 brands. The cat is Alba. She was here first.",
   },
 
-  /* The Creative Factory: co-lead, 13 of 37, launches on Meta and TikTok */
-  {
-    at: `${FORGE}/bodyMd`,
-    from: "kitUP has more than 37 million users, and it needs a lot of ads. I build the in-house platform that takes a brief and returns finished video and static creative, around the clock.",
-    to: "NativeMinds is an app studio with 10+ apps. The best known, kitUP, has more than 37 million users, and every app needs a lot of ads, in 11 languages. I’m co-lead engineer on the in-house platform that takes a brief and returns finished video and static creative, around the clock.",
-  },
-  {
-    at: `${FORGE}/location`,
-    from: "NativeMinds, kitUP. Active since December 2025",
-    to: "NativeMinds. Active since December 2025",
-  },
-  {
-    at: `${FORGE}/facts/items/0/detail`,
-    from: "All written by me, from brief to finished ad.",
-    to: "I authored 13 of the 37 durable pipelines in production: image, storyboard, animate, stitch, localize, replica, DNA auto-tag and more.",
-  },
-  {
-    at: `${FORGE}/facts/items/2`,
-    from: {
-      term: "3 platforms",
-      detail: "Meta, TikTok and Google Ads, through their APIs.",
-    },
-    to: {
-      term: "Meta + TikTok",
-      detail:
-        "Launch automation through their APIs: creative pinning, budget caps, CBO and cost-cap campaigns, carousel ads.",
-    },
-  },
-  {
-    at: `${FORGE}/facts/items/4`,
-    from: undefined,
-    to: {
-      term: "1.93x ROAS",
-      detail:
-        "The best template in a product × language × concept × voice matrix: 54 templates, 33 voices, 11 languages.",
-    },
-  },
+  /* The Creative Factory (its copy is rewritten in rewrites.ts) */
   {
     at: `${PIPE}/0/description`,
     from: "A designer or a UA manager describes the ad in chat. That conversation is the interface.",
@@ -98,9 +62,67 @@ export const EN_EDITS: Edit[] = [
     to: "Tap a card to flip between before and after.",
   },
   {
-    at: `${FORGE}/demoContent/beforeAfter/cards/2/label`,
-    from: "Overnight incidents",
-    to: "Open incidents",
+    at: `${FORGE}/demoContent/beforeAfter/cards/0`,
+    from: {
+      key: "err",
+      label: "Pipeline error rate",
+      before: { value: "5.7%", caption: "57 of every 1,000 runs failed" },
+      after: { value: "1.8%", caption: "18 of every 1,000 runs fail" },
+      scale: { kind: "dots", total: 1000, before: 57, after: 18 },
+    },
+    to: {
+      key: "runs",
+      label: "Failed pipeline runs",
+      before: { value: "28%", caption: "280 of every 1,000 runs, April 2026" },
+      after: {
+        value: "1.5%",
+        caption: "15 of every 1,000 runs, November 2026",
+      },
+      scale: { kind: "dots", total: 1000, before: 280, after: 15 },
+    },
+  },
+  {
+    at: `${FORGE}/demoContent/beforeAfter/cards/2`,
+    from: {
+      key: "tri",
+      label: "Overnight incidents",
+      before: { value: "218", caption: "Things to read before coffee" },
+      after: { value: "16", caption: "Jobs left after the triage agent" },
+      scale: { kind: "dots", total: 218, before: 218, after: 16 },
+    },
+    to: {
+      key: "made",
+      label: "Creatives a month",
+      before: {
+        value: "~1,000",
+        caption: "12-month median. Each dot is 100 creatives",
+      },
+      after: {
+        value: "8,200",
+        caption: "November 2026. Counting only tested ones: 2.8×",
+      },
+      scale: { kind: "dots", total: 82, before: 10, after: 82 },
+    },
+  },
+  {
+    at: `${FORGE}/demoContent/library/text`,
+    from: "Once every ad has tags, “show me what we have” becomes a filter. These twelve are toys. The real library has more than 50K creatives.",
+    to: "Once every ad has tags, “show me what we have” becomes a filter. These twelve are toys. The real library has more than 70K creatives.",
+  },
+  {
+    at: `${FORGE}/demoContent/related`,
+    from: [
+      { label: "Make your own ad", target: "adforge" },
+      { label: "Creative DNA", target: "dna" },
+      { label: "The MCP layer", target: "mcp" },
+      { label: "The Watchtower", target: "watch" },
+    ],
+    to: [
+      { label: "Make your own ad", target: "adforge" },
+      { label: "The C‘ad’apult", target: "catapult" },
+      { label: "Creative DNA", target: "dna" },
+      { label: "The Babel Gate", target: "babel" },
+    ],
   },
   {
     at: `${FORGE}/demoContent/fatigue/text`,
@@ -113,58 +135,11 @@ export const EN_EDITS: Edit[] = [
     to: "Illustrative click-through rate of one ad over 30 days",
   },
 
-  /* Creative DNA: tagged nightly when a creative spends; 14 / 565 */
-  {
-    at: "quests/dna/en/bodyMd",
-    from: "“This ad works” is not useful until you can say why. Creative DNA is a taxonomy of 14 layers and 565 tags, and Gemini applies it to every creative.",
-    to: "“This ad works” is not useful until you can say why. Creative DNA is a taxonomy of 14 layers and 565 tags, and every night Gemini applies it to each creative with ad spend.",
-  },
-  {
-    at: "quests/dna/en/facts/items/2",
-    from: {
-      term: "14 × 565",
-      detail: "Layers, and the tags they hold between them",
-    },
-    to: { term: "14 / 565", detail: "Layers / tags in the taxonomy" },
-  },
-
-  /* The Summoning Circle: what the five servers are */
-  {
-    at: "quests/mcp/en/location",
-    from: "NativeMinds. Company knowledge over MCP",
-    to: "NativeMinds. Five MCP servers on Cloudflare Workers",
-  },
-  {
-    at: "quests/mcp/en/bodyMd",
-    from: "The company’s knowledge lives behind MCP, so designers and the UA team can produce, upload, analyse and publish ads without leaving the conversation.",
-    to: "I built five MCP servers in TypeScript on Cloudflare Workers, so designers and the user acquisition (UA) team can produce, upload, analyze and publish ads without leaving the conversation. The fal.ai one adds per-person endpoints, daily budget caps, a kill-switch and leak detection.",
-  },
+  /* The Summoning Circle */
   {
     at: "quests/mcp/en/demoContent/console/wholeAsk",
     from: "“An ad for second breakfast. Make it dramatic.”",
     to: "“An ad for a full bowl. Make it dramatic.”",
-  },
-
-  /* The Watchtower: the agents, and the platform under them */
-  {
-    at: "quests/watch/en/location",
-    from: "NativeMinds. Performance agents",
-    to: "NativeMinds. Monitoring, triage and performance agents",
-  },
-  {
-    at: "quests/watch/en/bodyMd",
-    from: "Agents read campaign data, spot winners and catch creative fatigue. The tower itself also had to get faster, and quieter.",
-    to: "Performance agents read campaign data, spot winners and catch creative fatigue. The tower itself also had to get faster, and quieter: an in-house monitoring SDK with AI root-cause analysis, and a nightly triage agent.",
-  },
-  {
-    at: "quests/watch/en/facts/items/2/detail",
-    from: "Overnight incidents, reduced to jobs worth a human’s morning",
-    to: "Incidents, clustered by a nightly triage agent into jobs worth a human’s morning",
-  },
-  {
-    at: "quests/watch/en/demoContent/triage/text",
-    from: "218 incidents came in overnight. Send the triage agent before you read them yourself.",
-    to: "218 open incidents. Send the nightly triage agent before you read them yourself.",
   },
 
   /* LeanBot, Mimario, Social Media Agent, Medi AI: the real stacks */
@@ -238,11 +213,6 @@ export const EN_EDITS: Edit[] = [
 
   /* loot, timeline, posts */
   {
-    at: "loot/l1/en/value",
-    from: "13 pipelines, written solo",
-    to: "13 pipelines authored, of 37 in production",
-  },
-  {
     at: "timeline/nativeminds/en/title",
     from: "AI Automation Developer, NativeMinds (kitUP)",
     to: "AI Automation Developer, NativeMinds",
@@ -250,7 +220,7 @@ export const EN_EDITS: Edit[] = [
   {
     at: "timeline/nativeminds/en/detail",
     from: "In-house creative factory and growth platform for an app with more than 37M users. Creative pipelines, Creative DNA, MCP servers, performance agents.",
-    to: "In-house creative factory and growth platform at an app studio: 10+ apps, the best known kitUP (37M+ users), ads in 11 languages. Creative pipelines, Creative DNA, MCP servers, performance agents.",
+    to: "In-house Marketing OS at an app studio: 30 brands and products, the best known kitUP (37M+ users), ads in 20+ languages, 70K+ ads launched automatically. Creative pipelines, Creative DNA, MCP servers, performance agents.",
   },
   {
     at: "timeline/earlier/en/whenLabel",
@@ -272,7 +242,7 @@ export const EN_EDITS: Edit[] = [
   {
     at: "blocks/view.about/en/lead",
     from: "Kadir Zeyrek, mostly called Kaze. AI Automation Developer at NativeMinds, where I build the creative factory behind kitUP.",
-    to: "Kadir Zeyrek, mostly called Kaze. By job title, AI Automation Developer at NativeMinds, an app studio best known for kitUP. I build the creative factory behind its 10+ apps.",
+    to: "Kadir Zeyrek, mostly called Kaze. By job title, AI Automation Developer at NativeMinds, an app studio best known for kitUP. I build the creative factory behind its portfolio of 30 brands.",
   },
   {
     at: "blocks/terminal.cv/en/rows/0/text",

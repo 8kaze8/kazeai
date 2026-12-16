@@ -132,8 +132,11 @@ body {
   padding: 16px;
   overflow: hidden;
 }
+.f2 .scroll {
+  overflow-y: auto;
+}
 .f2 .map {
-  height: 100%;
+  min-height: 100%;
 }
 /* lift */
 .lift {

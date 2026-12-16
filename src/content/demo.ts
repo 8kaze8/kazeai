@@ -1,5 +1,12 @@
 import { z } from "zod";
-import { template, text, viewLinkSchema } from "./common";
+import { keySchema, template, text, viewLinkSchema } from "./common";
+import { catapultDemoSchema } from "./demos/catapult";
+import { scryingDemoSchema } from "./demos/scrying";
+import { babelDemoSchema } from "./demos/babel";
+import { nightDemoSchema } from "./demos/night";
+import { treasuryDemoSchema } from "./demos/treasury";
+import { workshopDemoSchema } from "./demos/workshop";
+import { guildDemoSchema } from "./demos/guild";
 
 /**
  * Copy for each quest's interactive demo (`quest_translations.demo_content`).
@@ -18,6 +25,13 @@ export const DEMO_KEYS = [
   "mimario",
   "social",
   "medi",
+  "catapult",
+  "scrying",
+  "babel",
+  "night",
+  "treasury",
+  "workshop",
+  "guild",
   "none",
 ] as const;
 export const demoKeySchema = z.enum(DEMO_KEYS);
@@ -88,7 +102,8 @@ export const forgeDemoSchema = z.strictObject({
     cards: z
       .array(
         z.strictObject({
-          key: z.enum(["err", "dash", "tri"]),
+          /** Stable id of the card (React key). */
+          key: keySchema,
           label: text(60),
           before: beforeAfterSide,
           after: beforeAfterSide,
@@ -210,20 +225,100 @@ const raceSide = z.strictObject({
   seconds,
 });
 
+/** A verdict: a short tag on the board, a longer line in the run log. */
+const verdictCopy = z.strictObject({ tag: text(24), log: text(120) });
+
+/** One toy ad set on the Sentinel's board. */
+const toySet = z.strictObject({
+  name: text(12),
+  cpa: count.min(1),
+  roas: z.number().nonnegative(),
+  spend: count.min(1),
+  winner: z.boolean(),
+});
+
 export const watchDemoSchema = z.strictObject({
-  triage: z.strictObject({
+  sentinel: z.strictObject({
     heading: text(80),
     text: text(400),
-    canvasLabel: text(),
-    idle: text(),
-    working: text(),
-    done: text(),
-    again: text(),
-    send: text(40),
-    another: text(40),
+    /** Money and ROAS formats, and the decimal mark for ROAS. */
+    money: template("n"),
+    ratio: template("n"),
+    decimal: z.enum([".", ","]),
+    target: z.strictObject({
+      cpa: count.min(1),
+      roas: z.number().positive(),
+      label: template("cpa", "roas"),
+    }),
+    rules: z.strictObject({
+      heading: text(80),
+      pause: template("cpa", "spend"),
+      scale: template("roas"),
+      notify: template("cpa", "roas"),
+    }),
+    /** Actions (pauses) allowed per run. */
+    cap: count.min(1),
+    sets: z.array(toySet).min(3).max(8),
+    boardLabel: text(),
+    columns: z.strictObject({
+      set: text(12),
+      cpa: text(12),
+      roas: text(12),
+      spend: text(12),
+      verdict: text(12),
+    }),
+    winner: text(16),
+    verdicts: z.strictObject({
+      ok: verdictCopy,
+      pause: verdictCopy,
+      scale: verdictCopy,
+      notify: verdictCopy,
+      protected: verdictCopy,
+      capped: verdictCopy,
+      braked: verdictCopy,
+      paused: verdictCopy,
+      pending: verdictCopy,
+      approved: verdictCopy,
+    }),
+    /** What shadow mode logs instead of acting. */
+    shadow: z.strictObject({ pause: verdictCopy, scale: verdictCopy }),
+    /** read, decide, log, act. */
+    steps: z.array(text(16)).length(4),
+    clock: z.strictObject({
+      /** Minutes after midnight of the first run's clock. */
+      start: count.max(1439),
+      every: count.min(1),
+      label: text(40),
+      next: template("time"),
+    }),
+    controls: z.strictObject({
+      run: text(40),
+      auto: text(40),
+      shadow: text(40),
+      kill: text(40),
+      reset: text(40),
+      approve: template("set"),
+    }),
+    status: z.strictObject({
+      idle: text(),
+      reading: text(),
+      deciding: text(),
+      logging: text(),
+      acting: text(),
+      done: template("time", "n"),
+      shadow: template("time", "n"),
+      killed: template("time"),
+      approved: template("set"),
+      reset: text(),
+    }),
+    log: z.strictObject({
+      heading: text(80),
+      empty: text(),
+      run: template("time", "n"),
+      line: template("time", "set", "what"),
+      killed: template("time"),
+    }),
     note: text(),
-    incidents: count.min(1),
-    jobs: count.min(1),
   }),
   race: z.strictObject({
     heading: text(80),
@@ -353,6 +448,13 @@ export const demoContentSchemas = {
   mimario: mimarioDemoSchema,
   social: socialDemoSchema,
   medi: mediDemoSchema,
+  catapult: catapultDemoSchema,
+  scrying: scryingDemoSchema,
+  babel: babelDemoSchema,
+  night: nightDemoSchema,
+  treasury: treasuryDemoSchema,
+  workshop: workshopDemoSchema,
+  guild: guildDemoSchema,
   none: noneDemoSchema,
 } as const satisfies Record<DemoKey, z.ZodType>;
 
@@ -378,6 +480,22 @@ export const questDemoSchema = z.discriminatedUnion("demoKey", [
     content: socialDemoSchema,
   }),
   z.strictObject({ demoKey: z.literal("medi"), content: mediDemoSchema }),
+  z.strictObject({
+    demoKey: z.literal("catapult"),
+    content: catapultDemoSchema,
+  }),
+  z.strictObject({ demoKey: z.literal("scrying"), content: scryingDemoSchema }),
+  z.strictObject({ demoKey: z.literal("babel"), content: babelDemoSchema }),
+  z.strictObject({ demoKey: z.literal("night"), content: nightDemoSchema }),
+  z.strictObject({
+    demoKey: z.literal("treasury"),
+    content: treasuryDemoSchema,
+  }),
+  z.strictObject({
+    demoKey: z.literal("workshop"),
+    content: workshopDemoSchema,
+  }),
+  z.strictObject({ demoKey: z.literal("guild"), content: guildDemoSchema }),
   z.strictObject({ demoKey: z.literal("none"), content: noneDemoSchema }),
 ]);
 

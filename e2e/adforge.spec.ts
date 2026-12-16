@@ -88,7 +88,7 @@ test("pick, forge, read the tags, other homes, another take, PNG", async ({
     "Generated ad for The Red Dot. Headline: You will never catch it.",
   );
   await expect.poll(toasts).toContain("Your First Creative");
-  await expect(page.locator(".strip .tools b")).toHaveText("1/18");
+  await expect(page.locator(".strip .tools b")).toHaveText("1/25");
 
   // Creative DNA (P-AD-13)
   const tags = pane.locator(".tags button");
@@ -210,9 +210,9 @@ test("the Creative Factory's buttons and the Loot curio open it too", async ({
   const row = page.locator("#pane-forge .facts + .row");
   await expect(row.locator(".btn")).toHaveText([
     "Make your own ad",
+    "The C‘ad’apult",
     "Creative DNA",
-    "The MCP layer",
-    "The Watchtower",
+    "The Babel Gate",
   ]);
   await expect(row.locator("a", { hasText: "Creative DNA" })).toHaveAttribute(
     "href",

@@ -1,0 +1,205 @@
+/* The Sentinel: clock, the four steps, rules, the board, toggles, run log. */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2) var(--s3);
+}
+:global(.win) p.clock {
+  margin: 0;
+  font: 400 var(--d-lg) / 1 var(--display);
+  color: var(--coral);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+:global(.win) p.next {
+  margin: 0;
+  display: grid;
+  gap: var(--s1);
+  font: 500 var(--t-sm) / 1.4 var(--mono);
+  color: var(--dim);
+}
+.tick {
+  display: block;
+  height: 4px;
+  background: var(--coral);
+  transform-origin: 0 50%;
+  animation: tick var(--ms) linear both;
+}
+@keyframes tick {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tick {
+    animation: none;
+  }
+}
+
+/* read → decide → log → act */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: var(--s3) 0 0;
+  padding: 0;
+  list-style: none;
+  border: 2px solid var(--line);
+}
+.steps li {
+  padding: var(--s2) var(--s1);
+  text-align: center;
+  font: 400 20px/1 var(--display);
+  color: var(--dim);
+  background: var(--night);
+}
+.steps li + li {
+  border-left: 2px solid var(--line);
+}
+.steps li.on {
+  color: var(--on-cyan);
+  background: var(--coral);
+}
+
+:global(.win) h3.sub {
+  margin: var(--s4) 0 0;
+  font: 400 var(--d-sm) / 1 var(--display);
+}
+:global(.win) p.meta {
+  margin: var(--s1) 0 0;
+  color: var(--dim);
+  font: 500 var(--t-sm) / 1.5 var(--mono);
+}
+.rules {
+  display: grid;
+  gap: var(--s1);
+  margin: var(--s2) 0 0;
+  padding: 0;
+  list-style: none;
+  font: 500 var(--t-sm) / 1.5 var(--mono);
+  color: var(--amber);
+}
+.rules li {
+  padding: var(--s1) var(--s2);
+  border-left: 4px solid var(--amber);
+  background: var(--night);
+}
+
+/* the board: a real table that scrolls inside itself if it must */
+.wrap {
+  margin-top: var(--s3);
+  overflow-x: auto;
+  border: 2px solid var(--line);
+}
+.board {
+  width: 100%;
+  border-collapse: collapse;
+  font: 500 13px/1.3 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.board th,
+.board td {
+  padding: 6px var(--s2);
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.board thead th {
+  font: 600 11px/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  background: var(--night);
+}
+.board tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.board tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.board tr.reading {
+  background: var(--raised);
+  box-shadow: inset 4px 0 0 var(--coral);
+}
+.board tr.off > :not(:last-child) {
+  color: var(--dim);
+  text-decoration: line-through;
+}
+.win {
+  display: block;
+  width: fit-content;
+  margin-top: 2px;
+  padding: 0 4px;
+  font: 600 10px/1.6 var(--mono);
+  text-transform: uppercase;
+  color: var(--night);
+  background: var(--mint);
+}
+.v {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 2px solid currentColor;
+  font-weight: 600;
+}
+.v[data-v="ok"],
+.v[data-v="paused"] {
+  border-color: transparent;
+  color: var(--dim);
+}
+.v[data-v="pause"] {
+  color: var(--coral);
+}
+.v[data-v="scale"],
+.v[data-v="pending"],
+.v[data-v="approved"] {
+  color: var(--cyan);
+}
+.v[data-v="notify"] {
+  color: var(--sky);
+}
+.v[data-v="protected"] {
+  color: var(--mint);
+}
+.v[data-v="capped"],
+.v[data-v="braked"] {
+  color: var(--lilac);
+}
+.v[data-v="shadow"] {
+  color: var(--amber);
+  border-style: dashed;
+}
+
+/* toggles: shadow mode amber, kill-switch coral when on */
+.toggle[aria-pressed="true"] {
+  border-color: var(--amber);
+  background: var(--raised);
+  color: var(--amber);
+}
+.toggle[aria-pressed="true"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+}
+.toggle.kill[aria-pressed="true"] {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+.log {
+  margin: var(--s2) 0 0;
+  padding: var(--s2) var(--s3);
+  list-style: none;
+  background: var(--night);
+  border: 2px solid var(--line);
+  font: 500 13px/1.6 var(--mono);
+  color: var(--amber);
+}
+.log li {
+  overflow-wrap: anywhere;
+}

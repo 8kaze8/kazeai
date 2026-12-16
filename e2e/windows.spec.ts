@@ -109,6 +109,7 @@ test("tab limit: 5 on desktop, 4 on phones, the oldest goes", async ({
   await expect(page).toHaveURL(/\/en\/inventory$/);
   await page
     .locator("#pane-inventory a", { hasText: "The Creative Factory" })
+    .first() // two of its loot items link there
     .click();
   await expect(page).toHaveURL(/\/en\/quests\/creative-factory$/);
   await nav(page, "about").click();

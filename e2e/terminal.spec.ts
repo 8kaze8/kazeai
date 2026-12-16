@@ -319,9 +319,9 @@ test.describe("commands", () => {
     await expect(lastLine(page).locator("button")).toHaveCount(7);
     await run(page, "quests");
     await expect(lastLine(page)).toContainText(
-      "forge    The Creative Factory. 13 pipelines",
+      "forge    The Creative Factory. 15K+ AI creatives",
     );
-    await expect(lastLine(page).locator("button")).toHaveCount(8);
+    await expect(lastLine(page).locator("button")).toHaveCount(15);
     await run(page, "ls quests");
     await expect(lastLine(page).locator("button").first()).toHaveText("forge");
     await run(page, "lab");
@@ -347,7 +347,7 @@ test.describe("commands", () => {
       lastLine(page).locator('a[href^="https://github.com"]'),
     ).toHaveAttribute("target", "_blank");
     await run(page, "loot");
-    await expect(lastLine(page)).toHaveText("0 of 18 found. Open the bag");
+    await expect(lastLine(page)).toHaveText("0 of 25 found. Open the bag");
     await run(page, "date");
     await expect(lastLine(page)).toHaveText(
       /^\w{3} \w{3} \d{2} \d{4} \d{2}:\d{2}:\d{2}\. Somewhere between breakfasts\.$/,
@@ -545,7 +545,7 @@ test.describe("commands", () => {
       "The whole world is open. Close this window to look at it.",
     );
     await expect(page.locator(".world .pips i.on").first()).toBeAttached();
-    await expect(page.locator(".f2 .room.lit")).toHaveCount(9, {
+    await expect(page.locator(".f2 .room.lit")).toHaveCount(16, {
       timeout: 5000,
     });
     await run(page, "calm");
@@ -564,7 +564,7 @@ test.describe("commands", () => {
     await run(page, "roll 20 20");
     await expect(lastLine(page)).toHaveText("d20 → 20. Critical success!");
     await expect(lastLine(page)).toHaveClass("hot");
-    await expect(counter(page)).toHaveText("1/18");
+    await expect(counter(page)).toHaveText("1/25");
   });
 
   test("rude commands: sudo and rm -rf / (P-TCMD-26/27, P-HEAD-10)", async ({
@@ -577,7 +577,7 @@ test.describe("commands", () => {
       "She has reviewed your request and is now sitting on it.",
     );
     // Root Access, Revoked (the toast is too quick to catch under load)
-    await expect(counter(page)).toHaveText("1/18");
+    await expect(counter(page)).toHaveText("1/25");
     await expect.poll(() => lootKeys(page)).toContain("c5");
     await run(page, "rm -rf /", { wait: false });
     await expect(page.locator(".f1 .hero.quake")).toHaveCount(1, {
@@ -743,7 +743,7 @@ test.describe("secrets", () => {
     await run(page, "speak friend");
     await expect(page.locator("#pane-friend h2")).toHaveText("Well met.");
     await expect.poll(() => lootKeys(page)).toContain("l10");
-    await expect(counter(page)).toHaveText("1/18");
+    await expect(counter(page)).toHaveText("1/25");
   });
 
   test("a door opened before the grant existed still hands it out (D-02)", async ({
@@ -755,7 +755,7 @@ test.describe("secrets", () => {
     await ready(page);
     await page.locator('[data-room="friend"] .enter').click();
     await expect(page.locator("#pane-friend h2")).toHaveText("Well met.");
-    await expect(counter(page)).toHaveText("1/18");
+    await expect(counter(page)).toHaveText("1/25");
     await expect.poll(() => lootKeys(page)).toContain("l10");
   });
 
@@ -825,7 +825,7 @@ test.describe("secrets", () => {
       "She needed the socket for her heated blanket. Try again",
     ]);
     await expect(page.locator(".f1 .hero.quake")).toHaveCount(1);
-    await expect(counter(page)).toHaveText("0/18");
+    await expect(counter(page)).toHaveText("0/25");
     await expect.poll(() => lootKeys(page)).not.toContain("c6");
     await lastLine(page).locator("button", { hasText: "Try again" }).click();
     await expect(
@@ -1009,7 +1009,7 @@ test("Turkish: localized output, English command names", async ({ page }) => {
   await expect(page.locator(".term-log .hp").first()).toContainText("whoami");
   await run(page, "loot");
   await expect(lastLine(page)).toHaveText(
-    "18 parçadan 0 tanesi bulundu. Çantayı aç",
+    "25 parçadan 0 tanesi bulundu. Çantayı aç",
   );
   await run(page, "date");
   await expect(lastLine(page)).toContainText("İki kahvaltı arası bir yer.");

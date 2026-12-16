@@ -22,7 +22,7 @@ test("Wake the whole world / Keep the world asleep (P-WORLD-05/06)", async ({
   await expect(page.locator(".side")).toHaveText(
     "Wide awake. Every torch is lit.",
   );
-  await expect(page.locator(".f2 .room.lit")).toHaveCount(9);
+  await expect(page.locator(".f2 .room.lit")).toHaveCount(16);
   await calm.click();
   await expect(calm).toHaveAttribute("aria-pressed", "true");
   await expect(calm).toHaveText("Let it wake up");

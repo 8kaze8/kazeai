@@ -179,12 +179,16 @@ test("before/after cards, fatigue and platforms", async ({ page }) => {
   const pane = await open(page);
   const err = pane.locator(".swap button").first();
   await expect(err).toHaveAttribute("aria-pressed", "false");
-  await expect(err).toContainText("5.7%");
-  await expect(err).toContainText("Before. 57 of every 1,000 runs failed.");
+  await expect(err).toContainText("28%");
+  await expect(err).toContainText(
+    "Before. 280 of every 1,000 runs, April 2026.",
+  );
   await err.click();
   await expect(err).toHaveAttribute("aria-pressed", "true");
-  await expect(err).toContainText("1.8%");
-  await expect(err).toContainText("After. 18 of every 1,000 runs fail.");
+  await expect(err).toContainText("1.5%");
+  await expect(err).toContainText(
+    "After. 15 of every 1,000 runs, November 2026.",
+  );
   const dash = pane.locator(".swap button").nth(1);
   await dash.click();
   await expect(dash).toContainText("0.7 s");

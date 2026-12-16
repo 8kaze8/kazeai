@@ -352,7 +352,7 @@ test.describe("the reading view", () => {
       .poll(() => page.evaluate(() => localStorage.getItem("kazeos:game")))
       .toContain('"c8"');
     if (!isMobile(page)) {
-      await expect(page.locator(".strip .tools b")).toHaveText("1/18");
+      await expect(page.locator(".strip .tools b")).toHaveText("1/25");
     }
     await expect(p.locator(".toc li .seen")).toHaveCount(8);
   });
