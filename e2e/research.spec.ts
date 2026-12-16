@@ -191,7 +191,7 @@ test.describe("the reading view", () => {
     const p = pane(page);
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(p.locator("h1")).toHaveText(
-      "I Hired an AI to Design My Portfolio. Then I Argued With It.",
+      "I Hired an AI to Design My Portfolio. Then I Argued with It.",
     );
     await expect(p.locator(".r-meta")).toContainText("15 December 2026");
     await expect(p.locator(".r-meta")).toContainText("7 min read");

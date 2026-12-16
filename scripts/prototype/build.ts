@@ -1,9 +1,11 @@
 /**
- * Builds the complete seed bundle: English from the prototype (en.ts) plus
- * the hand-written Turkish (tr.ts), validated against src/content.
+ * Builds the complete seed bundle: English from the prototype (en.ts) with
+ * the later copy edits (edits.ts), plus the hand-written Turkish (tr.ts),
+ * validated against src/content.
  */
 import { BLOCK_KEYS } from "@/content/blocks";
 import { seedBundleSchema, type SeedBundle } from "@/content/seed";
+import { applyEdits, EN_EDITS } from "./edits";
 import { buildEnglish } from "./en";
 import { loadPrototype, type Kos } from "./sandbox";
 import { POST_SEO, QUEST_SEO, withSeo } from "./seo";
@@ -42,6 +44,7 @@ export function buildSeed(): {
   const kos = loadPrototype();
   const en = buildEnglish(kos);
   const mismatches = verifyEnglish(en, renderedViews(kos));
+  applyEdits(en, EN_EDITS);
 
   for (const k of Object.keys(tr.blocks)) {
     if (!(BLOCK_KEYS as string[]).includes(k))

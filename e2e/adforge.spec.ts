@@ -67,7 +67,7 @@ test("pick, forge, read the tags, other homes, another take, PNG", async ({
   await go.click();
   await expect(go).toBeDisabled();
   await expect(log).toHaveText(
-    /^check: contrast \d+\.\d:1 (pass|fail), safe area (pass|fail)$/,
+    /^check: contrast \d+\.\d:1 (pass|fail), margins (pass|fail)$/,
     { timeout: 8000 },
   );
   await expect(go).toHaveText("Forge another", { timeout: 4000 });
@@ -234,7 +234,7 @@ test("Turkish Ad Forge forges with Turkish words", async ({ page }) => {
   );
   await pane.locator(".forge .btn.main").click();
   await expect(pane.locator(".steplog")).toHaveText(
-    /^kontrol: kontrast \d+\.\d:1 (geçti|kaldı), güvenli alan (geçti|kaldı)$/,
+    /^kontrol: kontrast \d+\.\d:1 (geçti|kaldı), kenar payı (geçti|kaldı)$/,
     { timeout: 8000 },
   );
   await expect(pane.locator(".tags button small").first()).toHaveText("Hook");

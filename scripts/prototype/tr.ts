@@ -45,10 +45,10 @@ export const tr: {
     tagline:
       "Agentic AI, LLM agent'ları, MCP. Reklam kreatifinden kampanya lansmanına AI pipeline'ları.",
     intro:
-      "Creative Technologist & MarTech AI Engineer. Reklam kreatifinden kampanya lansmanına uzanan AI pipeline'ları kuruyorum. Kedinin adı Alba. Buraya ilk o geldi.",
-    seoTitle: "KazeOS · Kadir Zeyrek (Kaze)",
+      "Creative Technologist & MarTech AI Engineer. Şu sıralar kitUP'ın 37 milyonu aşkın kullanıcısı için reklam kreatifinden kampanya lansmanına uzanan AI pipeline'ları kuruyorum. Kedinin adı Alba. Buraya ilk o geldi.",
+    seoTitle: "Kadir Zeyrek · Creative Technologist & MarTech AI Engineer",
     seoDescription:
-      "Kadir Zeyrek (Kaze), Creative Technologist ve MarTech AI Engineer. Product Brain, Developer Hands.",
+      "Kadir Zeyrek (Kaze), Creative Technologist ve MarTech AI Engineer. kitUP'ın 37 milyon+ kullanıcısı için kreatiften lansmana AI pipeline'ları kuruyorum.",
     ...pub,
   },
 
@@ -60,7 +60,7 @@ export const tr: {
       ...pub,
     },
     github: { label: "GitHub", text: "github.com/8kaze8", ...pub },
-    cv: { label: "PDF olarak CV", text: "cv.pdf", ...pub },
+    cv: { label: "CV (PDF)", text: "cv.pdf", ...pub },
   },
 
   quests: {
@@ -71,13 +71,14 @@ export const tr: {
       summary: "İçeri bir brief girer. Dışarı bitmiş reklamlar çıkar.",
       headlineMetric: "13 pipeline",
       bodyMd:
-        "kitUP'ın 37 milyondan fazla kullanıcısı var ve bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi platformu ben geliştiriyorum.",
+        "kitUP'ın 37 milyondan fazla kullanıcısı var ve bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi platformun co-lead engineer'ıyım.",
       facts: {
         heading: "Gerçek olan",
         items: [
           {
             term: "13 pipeline",
-            detail: "Brief'ten bitmiş reklama kadar hepsini ben yazdım.",
+            detail:
+              "Production'daki 37 durable pipeline'ın 13'ünü ben yazdım: görsel, storyboard, animasyon, birleştirme, lokalizasyon, replica, DNA otomatik etiketleme ve dahası.",
           },
           {
             term: "7/24",
@@ -85,12 +86,18 @@ export const tr: {
               "Durable workflow'lar. Çökmeye dayanıklı ve kaldığı yerden devam ediyor; fişi çekmenin hiç dramatik olmamasının sebebi bu.",
           },
           {
-            term: "3 platform",
-            detail: "Meta, TikTok ve Google Ads, API'leri üzerinden.",
+            term: "Meta + TikTok",
+            detail:
+              "API'leri üzerinden lansman otomasyonu: kreatif sabitleme, bütçe limitleri, CBO ve cost-cap kampanyaları, carousel reklamlar.",
           },
           {
             term: "25+ workflow",
             detail: "n8n üzerinde production'da, 450'den fazla node ile.",
+          },
+          {
+            term: "1,93x ROAS",
+            detail:
+              "Ürün × dil × konsept × ses matrisindeki en iyi şablon: 54 şablon, 33 ses, 11 dil.",
           },
         ],
       },
@@ -104,17 +111,17 @@ export const tr: {
             {
               name: "Brief",
               description:
-                "Bir tasarımcı ya da UA yöneticisi reklamı sohbette anlatır. Arayüz o sohbetin ta kendisi.",
+                "Bir tasarımcı ya da user acquisition (UA) yöneticisi reklamı sohbette anlatır. Arayüz o sohbetin ta kendisi.",
               result: "brief.md kaydedildi",
             },
             {
               name: "Üret",
               description:
-                "Pipeline'lar brief'i bitmiş video ve statik reklamlara dönüştürür. fal.ai, Gemini, ElevenLabs, MiniMax ve Pixabay'in her biri kendi MCP server'ının arkasında durur.",
+                "Pipeline'lar brief'i fal.ai, Gemini ve ElevenLabs ile bitmiş video ve statik reklamlara dönüştürür. Tasarımcılar aynı modellere sohbetten, beş MCP server üzerinden ulaşır.",
               result: "kreatif render edildi",
             },
             {
-              name: "Kontrol",
+              name: "Kontrol et",
               description:
                 "Marka kuralları ve uyumluluk pipeline'ın bir parçası; reklam daha kimse görmeden çizginin içinde kalır.",
               result: "kurallardan geçti",
@@ -128,8 +135,8 @@ export const tr: {
             {
               name: "Yayınla",
               description:
-                "Meta, TikTok ve Google Ads API'leri üzerinden yükle ve yayınla; yine aynı sohbetten.",
-              result: "üç yükleme onaylandı",
+                "Meta ve TikTok'a API'leri üzerinden yükle ve yayınla; yine aynı sohbetten.",
+              result: "iki yükleme onaylandı",
             },
             {
               name: "Oku",
@@ -167,7 +174,7 @@ export const tr: {
           roadName: "Kreatif pipeline'ı",
         },
         library: {
-          heading: "Sorgulanabilen bir kütüphane",
+          heading: "Soru sorabileceğin bir kütüphane",
           text: "Her reklamın etiketi olunca “elimizde ne var?” sorusu bir filtreye dönüşür. Bu on iki tanesi oyuncak. Gerçek kütüphanede 50 binden fazla kreatif var.",
           count: "{n}/{total}",
           empty: "0/{total}. O reklamı henüz kimse yapmamış. Bu da bir cevap.",
@@ -175,7 +182,7 @@ export const tr: {
         },
         beforeAfter: {
           heading: "Önce ve sonra",
-          text: "Yılı değiştirmek için bir sayıya dokun.",
+          text: "Önce ile sonra arasında geçmek için bir karta dokun.",
           before: "Önce",
           after: "Sonra",
           captionFormat: "{state}. {caption}.",
@@ -195,14 +202,14 @@ export const tr: {
             },
             {
               key: "dash",
-              label: "Dashboard yüklenmesi",
+              label: "Dashboard açılış süresi",
               before: { value: "9 sn", caption: "Bir yudum kahvelik süre" },
               after: { value: "0,7 sn", caption: "Kahveye vakit yok" },
               scale: { kind: "bar", beforeSeconds: 9, afterSeconds: 0.7 },
             },
             {
               key: "tri",
-              label: "Gece gelen olaylar",
+              label: "Açık alarmlar",
               before: { value: "218", caption: "Kahveden önce okunacaklar" },
               after: {
                 value: "16",
@@ -214,8 +221,8 @@ export const tr: {
         },
         fatigue: {
           heading: "Reklamlar yorulur",
-          text: "İnsanlar bir reklamı görür, sonra yine görür, sonra artık görmez olur. Performans agent'ları o anı kollar.",
-          label: "Bir reklamın zamanla dikkat kaybını gösteren temsili eğri",
+          text: "İnsanlar bir reklamı görür, sonra yine görür, sonra tıklamayı bırakır. Performans agent'ları o anı kollar.",
+          label: "Tek bir reklamın 30 günlük temsili tıklama oranı",
           day: "Gün {n}",
           fresh: "Agent: taze. Dokunma.",
           past: "Agent: en iyi günleri geride ama hâlâ yerini hak ediyor.",
@@ -247,17 +254,17 @@ export const tr: {
       name: "Creative DNA",
       location: "NativeMinds",
       summary: "Bir makineye reklamın neden işe yaradığını öğretmek.",
-      headlineMetric: "1,42M etiket",
+      headlineMetric: "1,42 milyon etiket",
       bodyMd:
-        "“Bu reklam işe yarıyor” demek, nedenini söyleyemedikçe pek bir işe yaramaz. Creative DNA 14 katman ve 565 etiketten oluşan bir taksonomi; Gemini bunu her kreatife uyguluyor.",
+        "“Bu reklam işe yarıyor” demek, nedenini söyleyemedikçe pek bir işe yaramaz. Creative DNA 14 katman ve 565 etiketten oluşan bir taksonomi; Gemini de her gece bunu reklam harcaması olan her kreatife uyguluyor.",
       facts: {
         heading: "Şimdiye kadar",
         items: [
-          { term: "1,42M", detail: "Uygulanan etiket" },
-          { term: "50K+", detail: "Okunan kreatif" },
+          { term: "1,42 milyon", detail: "Uygulanan etiket" },
+          { term: "50 bin+", detail: "Okunan kreatif" },
           {
-            term: "14 × 565",
-            detail: "Katmanlar ve aralarında taşıdıkları etiketler",
+            term: "14 / 565",
+            detail: "Taksonomideki katman / etiket",
           },
         ],
       },
@@ -297,15 +304,15 @@ export const tr: {
     mcp: {
       slug: "summoning-circle",
       name: "The Summoning Circle",
-      location: "NativeMinds. MCP üzerinden şirket bilgisi",
+      location: "NativeMinds. Cloudflare Workers üzerinde beş MCP server",
       summary: "Beş server, tek sohbet.",
-      headlineMetric: "Ayda ~90K çağrı",
+      headlineMetric: "Ayda ~90 bin çağrı",
       bodyMd:
-        "Şirketin bilgisi MCP'nin arkasında duruyor; böylece tasarımcılar ve UA ekibi sohbetten hiç çıkmadan reklam üretiyor, yüklüyor, analiz ediyor ve yayınlıyor.",
+        "TypeScript ile Cloudflare Workers üzerinde beş MCP server geliştirdim; böylece tasarımcılar ve user acquisition (UA) ekibi sohbetten hiç çıkmadan reklam üretiyor, yüklüyor, analiz ediyor ve yayınlıyor. fal.ai server'ında kişiye özel endpoint'ler, günlük bütçe limitleri, bir kill-switch ve sızıntı tespiti de var.",
       facts: {
         heading: "Kullanımda",
         items: [
-          { term: "~90K", detail: "Ayda agent çağrısı" },
+          { term: "~90 bin", detail: "Ayda agent çağrısı" },
           {
             term: "5",
             detail: "MCP server: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay",
@@ -353,7 +360,7 @@ export const tr: {
           ask: "“{role}, lütfen.”",
           line: "{name}: {spell}",
           done: "✓ tamam",
-          wholeAsk: "“İkinci kahvaltı için bir reklam. Dramatik olsun.”",
+          wholeAsk: "“Dolu bir mama kabı için reklam. Dramatik olsun.”",
           wholeDone: "✓ bir reklam, beş server, sıfır sekme",
         },
         whole: "Koca bir reklam yap",
@@ -365,20 +372,20 @@ export const tr: {
     watch: {
       slug: "watchtower",
       name: "The Watchtower",
-      location: "NativeMinds. Performans agent'ları",
+      location: "NativeMinds. İzleme, triage ve performans agent'ları",
       summary: "Geceleri sayıları okuyan agent'lar.",
       headlineMetric: "%5,7'den %1,8'e hata",
       bodyMd:
-        "Agent'lar kampanya verisini okuyor, kazananları fark ediyor ve kreatif yorgunluğunu yakalıyor. Kulenin kendisinin de hızlanması ve biraz susması gerekiyordu.",
+        "Performans agent'ları kampanya verisini okuyor, kazananları fark ediyor ve kreatif yorgunluğunu yakalıyor. Kulenin kendisinin de hızlanması ve biraz susması gerekiyordu: AI ile kök neden analizi yapan şirket içi bir monitoring SDK'sı ve her gece çalışan bir triage agent'ı.",
       facts: {
         heading: "Kayıtlarda",
         items: [
           { term: "%5,7 → %1,8", detail: "Pipeline hata oranı" },
-          { term: "9 sn → 0,7 sn", detail: "Dashboard yüklenmesi" },
+          { term: "9 sn → 0,7 sn", detail: "Dashboard açılış süresi" },
           {
             term: "218 → 16",
             detail:
-              "Gece gelen olaylar, bir insanın sabahına değecek işlere indirildi",
+              "Alarmlar; her gece çalışan bir triage agent'ı bunları bir insanın sabahına değecek işlere topladı",
           },
         ],
       },
@@ -388,20 +395,20 @@ export const tr: {
       demoContent: {
         triage: {
           heading: "Gece vardiyası",
-          text: "Gece 218 olay geldi. Kendin okumadan önce triage agent'ını gönder.",
-          canvasLabel: "218 olayın 16 işe ayrılması",
+          text: "218 açık alarm. Kendin okumadan önce gece çalışan triage agent'ını gönder.",
+          canvasLabel: "218 alarmın 16 işe ayrılması",
           idle: "218 okunmamış. Sabahın 06:58'i.",
           working: "Okunuyor, gruplanıyor, tekrarlar ayıklanıyor…",
           done: "16 iş. Kahve hâlâ sıcak.",
           again: "218 okunmamış. Yine.",
           send: "Triage agent'ını gönder",
-          another: "Bir gece daha yaşa",
+          another: "Bir gece daha geçsin",
           note: "Sayılar gerçek. Hangi noktanın nereye gittiği değil.",
           incidents: 218,
           jobs: 16,
         },
         race: {
-          heading: "Dashboard yüklenmesi, gerçek hızında",
+          heading: "Dashboard açılışı, gerçek hızında",
           before: { label: "Önce", value: "9 sn", seconds: 9 },
           after: { label: "Sonra", value: "0,7 sn", seconds: 0.7 },
           button: "Yarıştır",
@@ -422,9 +429,21 @@ export const tr: {
         items: [
           { term: "12 sa → 3 sn", detail: "Yanıt süresi" },
           { term: "11", detail: "OBK Automation'daki AI otomasyon projesi" },
+          {
+            term: "4,3 / 5",
+            detail: "Doğruluk; LLM-as-a-judge QA ile puanlandı",
+          },
         ],
       },
-      builtWith: null,
+      builtWith: {
+        heading: "Neyle yapıldı",
+        items: [
+          "Next.js generative UI",
+          "n8n + Gemini 2.5 Flash",
+          "Supabase pgvector",
+          "Cohere reranking'li hibrit arama",
+        ],
+      },
       ...noSeo,
       ...pub,
       demoContent: {
@@ -468,7 +487,12 @@ export const tr: {
       facts: null,
       builtWith: {
         heading: "Neyle yapıldı",
-        items: ["Retrieval-augmented generation", "LLM asistanı"],
+        items: [
+          "Supabase pgvector",
+          "Hibrit arama",
+          "LangChain (OpenAI, Gemini, Cohere)",
+          "RBAC'li JWT kimlik doğrulama",
+        ],
       },
       ...noSeo,
       ...pub,
@@ -513,11 +537,18 @@ export const tr: {
       summary: "Telegram'dan yönettiğin bir içerik ekibi.",
       headlineMetric: "Çoklu agent",
       bodyMd:
-        "Birkaç agent'tan oluşan, tamamen Telegram'dan yönetilen bir içerik sistemi. Ona bir iş arkadaşına yazar gibi yazıyorsun. Gerisini o hallediyor.",
+        "Birkaç agent'tan oluşan, tamamen Telegram'dan yönetilen bir içerik sistemi. Ona bir iş arkadaşına yazar gibi yazıyorsun, hazırladığı taslağı onaylıyorsun, o da Instagram ve LinkedIn'de paylaşıyor.",
       facts: null,
       builtWith: {
         heading: "Neyle yapıldı",
-        items: ["Çoklu agent orkestrasyonu", "Telegram"],
+        items: [
+          "Telegram",
+          "n8n",
+          "OpenRouter",
+          "Replicate",
+          "Meta Graph API",
+          "LinkedIn API",
+        ],
       },
       ...noSeo,
       ...pub,
@@ -550,7 +581,7 @@ export const tr: {
         ideaReply: "Fikir agent'ı: {text}",
         draftReply: "Yazı agent'ı: {text}",
         scheduleReply:
-          "Planlama agent'ı: 03:00'e ayarlandı. Kitle uyanık. O da öyle.",
+          "Planlama agent'ı: Onayladın. 03:00'e ayarlandı. Kitle uyanık. O da öyle.",
         imageLabel: "Üretilmiş bir gönderi görseli",
         caption: "Oyuncak bir sohbet. Tek müşterisi bir kedi.",
       },
@@ -560,19 +591,22 @@ export const tr: {
       slug: "medi-ai",
       name: "Medi AI",
       location: "Google ideathon",
-      summary: "Bir fikir, bir hafta sonu, sıfır uyku.",
+      summary: "Bir fikir, iki gün, sıfır uyku.",
       headlineMetric: "48 saat",
       bodyMd:
-        "Saati 48 saate kurulu bir Google ideathon'u için yapıldı. Deadline'ın da bir tasarım aracı olduğunu güzelce hatırlattı.",
+        "Gemini ve LangChain ile yapılmış bir sağlık asistanı; 48 saatlik bir Google ideathon'unda geliştirildi. Deadline'ın da bir tasarım aracı olduğunu güzelce hatırlattı.",
       facts: null,
-      builtWith: null,
+      builtWith: {
+        heading: "Neyle yapıldı",
+        items: ["Gemini", "LangChain", "React + TypeScript"],
+      },
       ...noSeo,
       ...pub,
       demoContent: {
         heading: "İki gün, tek slider",
         canvasLabel: "Pencerenin dışındaki gökyüzü, saate göre değişiyor",
         hourLabel: "Saat {h} / {total}",
-        play: "Hafta sonunu oynat",
+        play: "48 saati oynat",
         note: "48 saat genelde böyle geçer; birebir döküm değil.",
         hours: 48,
         captions: [
@@ -589,10 +623,10 @@ export const tr: {
           },
           {
             hour: 36,
-            text: "Bir laptopta çalışıyor. Laptopu yerinden oynatmayın.",
+            text: "Bir laptopta çalışıyor. Laptopu yerinden oynatma.",
           },
           { hour: 43, text: "Slaytlar. Birden her şey slayt." },
-          { hour: 48, text: "48. saat. Eller klavyeden." },
+          { hour: 48, text: "48. saat. Eller klavyeden çekilsin." },
         ],
       },
     },
@@ -601,19 +635,19 @@ export const tr: {
   loot: {
     l1: {
       name: "On Üç Pipeline'ın Çekici",
-      value: "13 pipeline, tek başına yazıldı",
+      value: "Production'daki 37 pipeline'ın 13'ü benden",
       how: null,
       ...pub,
     },
     l2: {
       name: "565 Rünlü Kodeks",
-      value: "50K+ kreatifte 1,42M etiket",
+      value: "50 binden fazla kreatifte 1,42 milyon etiket",
       how: null,
       ...pub,
     },
     l3: {
       name: "Çağırma Borusu",
-      value: "Ayda ~90K agent çağrısı",
+      value: "Ayda ~90 bin agent çağrısı",
       how: null,
       ...pub,
     },
@@ -730,7 +764,7 @@ export const tr: {
       ...pub,
     },
     earlier: {
-      whenLabel: "Önceki görevler",
+      whenLabel: "Daha önce",
       title: "Kurucu ortak, Albatros Caravan. Proje Direktörü, ADABTE",
       detail: null,
       ...pub,
@@ -795,7 +829,7 @@ export const tr: {
     },
     "desktop-environment-in-html": {
       slug: "html-ile-masaustu-ortami",
-      title: "HTML/Tailwind ile bir 'Masaüstü Ortamı' Yapmak",
+      title: "HTML/Tailwind ile Bir ‘Masaüstü Ortamı’ Yapmak",
       subtitle: null,
       category: "Kreatif Teknoloji",
       tags: ["#DESIGN", "#BUILD"],
@@ -848,7 +882,7 @@ export const tr: {
         feed: { full: "Alba'yı besle", short: "Besle" },
         roll: { full: "D20 at", short: "Zar" },
         forge: { full: "Ad Forge", short: "Forge" },
-        terminal: { full: "Terminal", short: "Kabuk" },
+        terminal: { full: "Terminal", short: "Terminal" },
         loot: { full: "Loot", short: "Loot" },
       },
       toys: {
@@ -878,14 +912,14 @@ export const tr: {
         "Uyanık",
       ],
       tips: [
-        "Bir şeyler kıpırdıyor. Harfler olabilir.",
+        "Harflere tıklayabilirsin. Aya da.",
         "Bir çatı var. Bir de bodrum.",
         "O tepelerde biri yaşıyor.",
         "Mühürlü kapı bodrumda.",
         "Tamamen uyanık. Bütün meşaleler yanıyor.",
       ],
-      openAll: "Bütün dünyayı aç",
-      calm: "Sakin kalsın",
+      openAll: "Bütün dünyayı uyandır",
+      calm: "Dünya uykuda kalsın",
       wake: "Uyansın artık",
     },
     "quests.shell": { back: "← Bütün görevler" },
@@ -899,7 +933,7 @@ export const tr: {
     albaFile: {
       title: "alba.personnel",
       heading: "Alba",
-      meta: "Sınıf: Rogue. Yönelim: kaotik, sonra uykulu.",
+      meta: "Sınıf: Haydut. Hizalanma: kaotik, sonra uykuda.",
       review: {
         heading: "Değerlendirme dönemi: hepsi",
         items: [
@@ -940,29 +974,29 @@ export const tr: {
         quote: "Alba: “{line}”",
         lines: [
           "Kabul edilebilir.",
-          "Beş dakika sonra aynı saatte.",
-          "Bu kahvaltıydı. Sırada ikinci kahvaltı var.",
+          "Beş dakika sonra yine buradayım.",
+          "Bu kahvaltıydı. Devamı bekleniyor.",
           "Onu işe almaya devam edebilirsin.",
           "Dört yıldız. Porsiyonlar küçük.",
         ],
       },
       coat: { black: "bu da kim?", no: "Hayır.", correct: "Doğru." },
       scholar: "Okuyabiliyorsun!",
-      classic: { doubleClick: "Mrrow?", angry: "HISSSS! 😾" },
+      classic: { doubleClick: "Mrrow?", angry: "HISSSS!" },
     },
     "dice.notes": {
       notes: [
         {
           upTo: 1,
-          text: "Kritik ıska. Alba klavyenin üstüne oturdu. Workflow yine de son checkpoint'inden devam etti.",
+          text: "Kritik başarısızlık. Alba klavyenin üstüne oturdu. Workflow yine de son checkpoint'inden devam etti.",
         },
         {
           upTo: 4,
-          text: "Gece gelen 218 olay bir triage agent'ına girdi. 16 iş olarak çıktı.",
+          text: "218 alarm, gece çalışan bir triage agent'ına girdi. 16 iş olarak çıktı.",
         },
         {
           upTo: 7,
-          text: "Production'da 25'ten fazla n8n workflow'u çalışıyor. Hepsi toplam 450'den fazla node ediyor.",
+          text: "Production'da 25'ten fazla n8n workflow'u çalışıyor; toplamda 450'yi aşkın node.",
         },
         {
           upTo: 10,
@@ -1011,9 +1045,9 @@ export const tr: {
         ],
         body: [
           "*** KazeOS KERNEL PANIC ***  critical_failure: 0x01",
-          "process   1 (alba)  state: smug",
-          "whiskers  0xCAFEBABE   tail 0x000PUFF   paws 4/4 on keyboard",
-          "stack     table → edge → floor → nobody saw anything",
+          "process   1 (alba)  state: kendini beğenmiş",
+          "whiskers  0xCAFEBABE   tail 0x000PUFF   paws 4/4 klavyede",
+          "stack     masa → kenar → yer → kimse bir şey görmedi",
         ],
         collecting: "Tüy yumakları toplanıyor… %{n}",
         collected: "Tüy yumakları toplanıyor… bitti. 37 tane bulundu.",
@@ -1029,11 +1063,11 @@ export const tr: {
     "mordor.quips": {
       quips: [
         { at: 0, text: "Shire'dan çıkılıyor. Hiçbir şey unutulmadı, galiba." },
-        { at: 0.16, text: "İkinci kahvaltı. Build cache sıcak." },
+        { at: 0.16, text: "Kısa bir mola. Build cache sıcak." },
         { at: 0.36, text: "Madenlerden uzak duruluyor. Madenlere giriliyor." },
-        { at: 0.56, text: "Prod'a öylece ship edilmez." },
+        { at: 0.56, text: "Prod'a öylece çıkılmaz." },
         { at: 0.82, text: "%99. Bir süredir %99." },
-        { at: 1, text: "Teslim edildi. Yüzük içeride, build yeşil." },
+        { at: 1, text: "Teslim edildi. Yüzük ateşte, build yeşil." },
       ],
       defaultName: "İlerleme",
       road: {
@@ -1042,7 +1076,7 @@ export const tr: {
         barName: "Mordor'a yürüyüş",
         captions: [
           { below: 0.16, text: "Shire'dan çıkılıyor" },
-          { below: 0.36, text: "İkinci kahvaltı molası" },
+          { below: 0.36, text: "Mantarlara kestirme yol" },
           {
             below: 0.58,
             text: "Madenlerden uzak duruluyor. Madenlere giriliyor.",
@@ -1071,7 +1105,7 @@ export const tr: {
       toast: "{tier} loot. {value}",
       tiers: {
         common: "Sıradan",
-        uncommon: "Sıra dışı",
+        uncommon: "Az bulunur",
         rare: "Nadir",
         epic: "Destansı",
         legendary: "Efsanevi",
@@ -1086,7 +1120,7 @@ export const tr: {
     "view.about": {
       title: "Hakkımda",
       heading: "Product Brain, Developer Hands.",
-      lead: "Kadir Zeyrek, çoğu zaman Kaze. NativeMinds'ta AI Automation Developer'ım; kitUP'ın arkasındaki kreatif fabrikayı kuruyorum.",
+      lead: "Kadir Zeyrek, kısaca Kaze. Unvanım NativeMinds'ta AI Automation Developer; kitUP'ın arkasındaki kreatif fabrikayı kuruyorum.",
       quote:
         "Agent'lara reklam yazmayı, dashboard okumayı ve kampanya başlatmayı öğrettim. Bu Hakkımda yazısını ise kendim yazdım. Çoğunu.",
       classes: {
@@ -1095,17 +1129,17 @@ export const tr: {
           {
             term: "Creative Technologist",
             detail:
-              "Kanıtın tam içindesin. Kedinin bir iskeleti var, sprite sheet'i yok.",
+              "Kanıtın tam içindesin. Alba kare kare çizilmedi, kodla, kemik kemik canlandırıldı; Ad Forge da tarayıcında gerçek bir reklam kuruyor.",
           },
           {
             term: "MarTech AI Engineer",
             detail:
-              "Reklam kreatifinden kampanya lansmanına: Meta, TikTok ve Google Ads API'leri, Creative DNA, performans agent'ları.",
+              "Reklam kreatifinden kampanya lansmanına: Meta ve TikTok lansman otomasyonu, Creative DNA, performans agent'ları.",
           },
           {
             term: "AI Engineer",
             detail:
-              "Agent'lar, MCP server'ları, durable workflow'lar, RAG. İşin içinde AI varsa büyük ihtimalle varım.",
+              "Agent'lar, MCP server'ları, durable workflow'lar, RAG. Şimdiye kadar yaptıklarım: çoklu agent'lı bir destek botu (LeanBot), yapı yönetmelikleri için bir RAG asistanı (Mimario), beş MCP server ve pazarlama, tasarım, İK için n8n otomasyonları.",
           },
         ],
       },
@@ -1121,19 +1155,21 @@ export const tr: {
       contact: "İletişim",
       experience: "Deneyim",
       results: {
-        heading: "Seçme sonuçlar",
+        heading: "Öne çıkan sonuçlar",
         items: [
           {
             term: "13",
-            detail: "AI kreatif pipeline'ı, brief'ten bitmiş reklama",
+            detail:
+              "Production'daki 37 durable AI pipeline'ından benim yazdıklarım",
           },
           {
-            term: "1,42M",
-            detail: "50K+ kreatifte etiket, video başına yaklaşık 0,07 $",
+            term: "1,42 milyon",
+            detail:
+              "50 binden fazla kreatifte etiket, video başına yaklaşık 0,07 $",
           },
-          { term: "~90K", detail: "MCP üzerinden ayda agent çağrısı" },
+          { term: "~90 bin", detail: "MCP üzerinden ayda agent çağrısı" },
           { term: "%5,7 → %1,8", detail: "Pipeline hata oranı" },
-          { term: "9 sn → 0,7 sn", detail: "Dashboard yüklenmesi" },
+          { term: "9 sn → 0,7 sn", detail: "Dashboard açılış süresi" },
           { term: "25+", detail: "Production'da n8n workflow'u, 450+ node" },
         ],
       },
@@ -1145,14 +1181,17 @@ export const tr: {
             term: "Social Media Agent",
             detail: "Telegram'dan yönetilen çoklu agent'lı içerik sistemi",
           },
-          { term: "Medi AI", detail: "48 saatlik Google ideathon" },
+          {
+            term: "Medi AI",
+            detail: "Gemini ile sağlık asistanı, 48 saatlik Google ideathon",
+          },
         ],
       },
     },
     "view.contact": {
       title: "İletişim",
       heading: "İnsanı işe al.",
-      lead: "Kedi müsait değil. Taahhütleri var.",
+      lead: "Kedi müsait değil. Programı dolu. Ankara'dan uzaktan çalışıyorum (UTC+3).",
       readCv: "Bunun yerine CV'yi burada oku",
     },
     friendDoor: {
@@ -1162,16 +1201,16 @@ export const tr: {
         metric: "Anahtar gerekmez",
       },
       title: "Mühürlü bir klasör",
-      heading: "Konuş, dost, ve gir.",
+      heading: "Dost de ve gir.",
       lead: "Yazıt bir bilmece. Yavaşça okursan aynı zamanda cevabın kendisi.",
       passwordLabel: "Parola",
       error:
         "Taş kıpırdamıyor. “Dost” kelimesinin Elfçesini dene. m ile başlıyor.",
-      speak: "Konuş",
+      speak: "Söyle",
       push: "Kapıyı itiver",
       passwords: ["mellon", "friend", "dost"],
       inside: {
-        heading: "Hoş bulduk.",
+        heading: "Hoş geldin, dost.",
         lead: "Kapının ardında: hazine yok, üç dosya ve biraz kedi tüyü var.",
         files: [
           {
@@ -1221,7 +1260,7 @@ export const tr: {
           name: "İkinci Kahvaltı",
           cta: "Doldur",
           copy: {
-            question: "Kahvaltını ettin mi bile?",
+            question: "Kahvaltını çoktan ettin mi?",
             secret: "Kap hiç dolu değildi.",
             proof: "Alba onayladı. İki kez.",
             offer: "İki kahvaltı. Tek kap.",
@@ -1283,8 +1322,8 @@ export const tr: {
       wordsValue: "Başlıkta {n} kelime",
       talentValue: "Kedi",
       contrastValue: "{ratio} : 1",
-      forge: "Dövüver",
-      again: "Bir tane daha döv",
+      forge: "Kalıba dök",
+      again: "Bir tane daha dök",
       benchEmpty: "Tezgâh boş.",
       canvasEmpty: "Reklamın burada belirecek",
       canvasDone: "{product} için üretilmiş reklam. Başlık: {headline}",
@@ -1294,7 +1333,7 @@ export const tr: {
         talent: "oyuncu: bir kedi, {pose}",
         copy: "metin: yazılıyor…",
         button: "buton, marka satırı",
-        check: "kontrol: kontrast {ratio}:1 {contrast}, güvenli alan {safe}",
+        check: "kontrol: kontrast {ratio}:1 {contrast}, kenar payı {safe}",
         pass: "geçti",
         fail: "kaldı",
       },
@@ -1332,7 +1371,7 @@ export const tr: {
         open: { description: "Bir görevi aç", arg: "<görev>" },
         cv: { description: "CV'yi buraya yazdır" },
         contact: { description: "E-posta, LinkedIn, GitHub" },
-        loot: { description: "Şimdiye kadar bulduklarım" },
+        loot: { description: "Şimdiye kadar bulduğun her şey" },
         date: { description: "Tarih, artı en yakın öğün" },
         echo: {
           description: "Geri söyle. Pipe'larla iyi anlaşır.",
@@ -1344,7 +1383,7 @@ export const tr: {
         albasay: { description: "Senin yerine Alba söylesin", arg: "[metin]" },
         figlet: { description: "Büyük harfler", arg: "<metin>" },
         lolcat: { description: "Gökkuşağı. İçine bir şeyler pipe'la." },
-        fortune: { description: "Şüpheli bilgelikte tek bir cümle" },
+        fortune: { description: "Tek cümlelik şüpheli bilgelik" },
         donut: { description: "Bir donut, 3B, yazıyla" },
         matrix: { description: "Dijital yağmur. cmatrix de olur." },
         fire: { description: "İmlecini ısıt" },
@@ -1360,7 +1399,7 @@ export const tr: {
         laser: { description: "Oyuncak: lazer" },
         yarn: { description: "Oyuncak: yün" },
         nap: { description: "Sessiz saatler" },
-        wake: { description: "Bütün dünyayı aç" },
+        wake: { description: "Bütün dünyayı uyandır" },
         calm: { description: "Yeniden uyut" },
         sudo: { description: "Daha fazla yetki iste" },
         "rm -rf /": { description: "Lütfen yapma" },
@@ -1415,12 +1454,12 @@ export const tr: {
         sealed: "sealed/",
         alba: "alba (kullanımda)",
       },
-      lab: { draftSample: "taslak, örnek", goDown: "Laba in" },
+      lab: { draftSample: "taslak, örnek", goDown: "Lab'a in" },
       loot: {
         count: "{total} parçadan {found} tanesi bulundu.",
         open: "Çantayı aç",
       },
-      date: "{date}. Aşağı yukarı ikinci kahvaltı.",
+      date: "{date}. İki kahvaltı arası bir yer.",
       opening: "{target} açılıyor…",
       noPass: "{cmd}: {target}: geçemezsin. “quests” dene.",
       nothing: "hiçbir şey",
@@ -1473,7 +1512,7 @@ export const tr: {
         unsupported: "O harfler kutuda yok. Düz harfler dene.",
       },
       walk: { scenic: "Bir de {link} var.", link: "manzaralı yol" },
-      labSent: "Research Lab'den gönderildi. {link}",
+      labSent: "Research Lab'dan gönderildi. {link}",
       backToPost: "Yazıya dön",
       cat: "Kedi istedin.",
       hackAlias: "hack → hackkaze",
@@ -1488,7 +1527,7 @@ export const tr: {
         { label: "2025", text: "AI Product Manager, OBK Automation" },
         { label: "2021 – 2025", text: "Kurucu ortak ve TPM, TradeWizz" },
         {
-          label: "Önce",
+          label: "Daha önce",
           text: "Kurucu ortak, Albatros Caravan. Proje Direktörü, ADABTE",
         },
         {
@@ -1523,16 +1562,16 @@ export const tr: {
     "terminal.fortunes": {
       lines: [
         "Her dolaşan kaybolmuş değildir. Bazıları bir webhook bekliyor.",
-        "Cuma günü öylece ship edilmez.",
-        "Geçemezsin. En azından testsiz.",
+        "Cuma günü öylece prod'a çıkılmaz.",
+        "Geçemezsin. Testsiz hiç geçemezsin.",
         "İkinci kahvaltı, backoff'lu bir retry'dan ibarettir.",
         "Yol uzar gider. Backlog da öyle.",
         "En küçük model bile pipeline'ın gidişatını değiştirebilir.",
-        "Bir büyücü asla geç kalmaz. Kuyruğu durable'dır.",
+        "Bir büyücü asla geç kalmaz. Kuyruğu kalıcıdır.",
         "Gizli tut, güvende tut, repodan uzak tut.",
         "Bir sandık buldun. Şeması olmayan bir JSON dosyası. İnisiyatif için zar at.",
         "Zindan efendisi evet diyor. Product ise gelecek çeyrek diyor.",
-        "Partiyi asla bölme. Workflow'u böl.",
+        "Grubu asla bölme. Workflow'u böl.",
         "Ejderha baştan beri eksik bir noktalı virgülmüş.",
         "Elbette deneyebilirsin. (20'de 1 ihtimal.)",
         "Karizma, stakeholder toplantısına kadar feda edilecek bir stat'tır.",
@@ -1601,7 +1640,7 @@ export const tr: {
         desktop: "iptal için bir tuşa bas",
         mobile: "iptal için dokun",
       },
-      init: "Exploit başlatılıyor...",
+      init: "Exploit başlatılıyor…",
       target: "hedef: kaze@kazeos",
       targetNote: "(hayali, çoğu hedef gibi)",
       scanning: "portlar taranıyor",
@@ -1610,7 +1649,7 @@ export const tr: {
         { port: "80/tcp", state: "open", note: "şu an içinde duruyorsun" },
         { port: "1337/tcp", state: "filtered", note: "ödül maması kavanozu" },
         { port: "5678/tcp", state: "open", note: "25+ workflow, hepsi uyanık" },
-        { port: "9999/tcp", state: "closed", note: "kum kabı. tarama." },
+        { port: "9999/tcp", state: "closed", note: "kum kabı. sakın tarama." },
       ],
       firewall: "firewall aşılıyor",
       purrwall: "mırr-wall aşılıyor",
@@ -1623,7 +1662,7 @@ export const tr: {
         "=^.^=...",
       ],
       mainframe: "mainframe'e yürünüyor",
-      stealth: "gizlilik kontrolü: d20 → ",
+      stealth: "gizlenme zarı: d20 → ",
       signalLost: "sinyal kayboldu",
       noCarrier: "NO CARRIER",
       cracking: "parola kırılıyor (sahte)",
@@ -1640,7 +1679,7 @@ export const tr: {
       paw: "asdfghjkl;;;;;;;;;;;;;;;;;;;;",
       success: {
         result: "d20 → {n}. ERİŞİM VERİLDİ",
-        kidding: "...şaka şaka. Kaze'yi hack'leyemezsin. Ama işe alabilirsin.",
+        kidding: "…şaka şaka. Kaze'yi hack'leyemezsin. Ama işe alabilirsin.",
         albasay: "O benim klavyemdi.",
         contact: "İletişimi aç",
         cv: "CV'yi aç",
@@ -1747,7 +1786,7 @@ export const tr: {
         draftSuffix: ", taslak",
       },
       sample: {
-        lead: "Yakında. Bu ipin altındaki sayfalar boş.",
+        lead: "Yakında. Bu hâlâ iple bağlı, sayfaları boş.",
         body: "Bu bir örnek kayıt. Bir taslağın, biri onu yazana kadar yığında nasıl durduğunu gösteriyor. Tarihi ve okuma süresi yok, çünkü henüz okunacak bir şey yok.",
         readFinished: "Bitmiş birini oku",
         back: "Yığına dön",

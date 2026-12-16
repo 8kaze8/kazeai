@@ -53,7 +53,7 @@ test("the content crew answers every command", async ({ page }) => {
 
   await cmd("/schedule").click();
   await expect(last).toHaveText(
-    "Scheduling agent: Booked for 03:00. The audience is awake. So is she.",
+    "Scheduling agent: Approved by you. Booked for 03:00. The audience is awake. So is she.",
   );
   // 1 + 5 × 2 = 11 bubbles were sent; only the last seven stay
   await expect(bubs).toHaveCount(7);

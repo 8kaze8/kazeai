@@ -22,6 +22,10 @@ export const ALLOWED: Record<string, string> = {
     "love.js builds it as `uptime: ${n} ${n===1?'day':'days'} together`",
   "blocks.lab.copy.en.around.previous":
     "lab.js builds `${d<0?'Previous':'Next'} on the pile`",
+  "posts.0.translations.en.title":
+    "docs/v2/blog is the post's source; title case fixed after the copy audit",
+  "posts.0.translations.en.bodyMd":
+    "docs/v2/blog is the post's source; US spelling after the copy audit",
   "blocks.adforge.copy.en.backdrops.*":
     "ad.js capitalises the backdrop key for its tag (`s.bg[0].toUpperCase()+…`)",
 };

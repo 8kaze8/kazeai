@@ -15,31 +15,35 @@
         "location": "NativeMinds, kitUP. Active since December 2025",
         "summary": "A brief goes in. Finished ads come out.",
         "headlineMetric": "13 pipelines",
-        "bodyMd": "kitUP has more than 37 million users, and it needs a lot of ads. I build the in-house platform that takes a brief and returns finished video and static creative, around the clock.",
+        "bodyMd": "kitUP has more than 37 million users, and it needs a lot of ads. I’m co-lead engineer on the in-house platform that takes a brief and returns finished video and static creative, around the clock.",
         "facts": {
           "heading": "What is real",
           "items": [
             {
               "term": "13 pipelines",
-              "detail": "All written by me, from brief to finished ad."
+              "detail": "I authored 13 of the 37 durable pipelines in production: image, storyboard, animate, stitch, localize, replica, DNA auto-tag and more."
             },
             {
               "term": "24/7",
               "detail": "Durable workflows. Crash-safe and resumable, which is why pulling the plug is not dramatic."
             },
             {
-              "term": "3 platforms",
-              "detail": "Meta, TikTok and Google Ads, through their APIs."
+              "term": "Meta + TikTok",
+              "detail": "Launch automation through their APIs: creative pinning, budget caps, CBO and cost-cap campaigns, carousel ads."
             },
             {
               "term": "25+ workflows",
               "detail": "In production on n8n, with over 450 nodes."
+            },
+            {
+              "term": "1.93x ROAS",
+              "detail": "The best template in a product × language × concept × voice matrix: 54 templates, 33 voices, 11 languages."
             }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "A brief goes in, finished ads come out. The in-house platform I build for kitUP (37M+ users) turns a brief into video and static creative, around the clock.",
+        "seoDescription": "A brief goes in, finished ads come out. I co-lead engineering on kitUP’s in-house platform (37M+ users): video and static creative, around the clock.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "pipeline": {
@@ -47,12 +51,12 @@
             "stages": [
               {
                 "name": "Brief",
-                "description": "A designer or a UA manager describes the ad in chat. That conversation is the interface.",
+                "description": "A designer or a user acquisition (UA) manager describes the ad in chat. That conversation is the interface.",
                 "result": "brief.md saved"
               },
               {
                 "name": "Create",
-                "description": "Pipelines turn the brief into finished video and static ads. fal.ai, Gemini, ElevenLabs, MiniMax and Pixabay each sit behind their own MCP server.",
+                "description": "Pipelines turn the brief into finished video and static ads with fal.ai, Gemini and ElevenLabs. Designers reach the same models from chat, through five MCP servers.",
                 "result": "creative rendered"
               },
               {
@@ -67,8 +71,8 @@
               },
               {
                 "name": "Launch",
-                "description": "Upload and publish through the Meta, TikTok and Google Ads APIs, still from the same chat.",
-                "result": "three uploads confirmed"
+                "description": "Upload and launch on Meta and TikTok through their APIs, still from the same chat.",
+                "result": "two uploads confirmed"
               },
               {
                 "name": "Read",
@@ -112,7 +116,7 @@
           },
           "beforeAfter": {
             "heading": "Before and after",
-            "text": "Tap a number to change the year.",
+            "text": "Tap a card to flip between before and after.",
             "before": "Before",
             "after": "After",
             "captionFormat": "{state}. {caption}.",
@@ -151,7 +155,7 @@
               },
               {
                 "key": "tri",
-                "label": "Overnight incidents",
+                "label": "Open incidents",
                 "before": {
                   "value": "218",
                   "caption": "Things to read before coffee"
@@ -171,8 +175,8 @@
           },
           "fatigue": {
             "heading": "Ads get tired",
-            "text": "People see an ad, then see it again, then stop seeing it. Performance agents watch for that moment.",
-            "label": "Illustrative curve of an ad losing attention over time",
+            "text": "People see an ad, then see it again, then stop clicking. Performance agents watch for that moment.",
+            "label": "Illustrative click-through rate of one ad over 30 days",
             "day": "Day {n}",
             "fresh": "Agent: fresh. Leave it alone.",
             "past": "Agent: past its best, still earning its place.",
@@ -204,31 +208,35 @@
         "location": "NativeMinds, kitUP. Aralık 2025'ten beri aktif",
         "summary": "İçeri bir brief girer. Dışarı bitmiş reklamlar çıkar.",
         "headlineMetric": "13 pipeline",
-        "bodyMd": "kitUP'ın 37 milyondan fazla kullanıcısı var ve bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi platformu ben geliştiriyorum.",
+        "bodyMd": "kitUP'ın 37 milyondan fazla kullanıcısı var ve bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi platformun co-lead engineer'ıyım.",
         "facts": {
           "heading": "Gerçek olan",
           "items": [
             {
               "term": "13 pipeline",
-              "detail": "Brief'ten bitmiş reklama kadar hepsini ben yazdım."
+              "detail": "Production'daki 37 durable pipeline'ın 13'ünü ben yazdım: görsel, storyboard, animasyon, birleştirme, lokalizasyon, replica, DNA otomatik etiketleme ve dahası."
             },
             {
               "term": "7/24",
               "detail": "Durable workflow'lar. Çökmeye dayanıklı ve kaldığı yerden devam ediyor; fişi çekmenin hiç dramatik olmamasının sebebi bu."
             },
             {
-              "term": "3 platform",
-              "detail": "Meta, TikTok ve Google Ads, API'leri üzerinden."
+              "term": "Meta + TikTok",
+              "detail": "API'leri üzerinden lansman otomasyonu: kreatif sabitleme, bütçe limitleri, CBO ve cost-cap kampanyaları, carousel reklamlar."
             },
             {
               "term": "25+ workflow",
               "detail": "n8n üzerinde production'da, 450'den fazla node ile."
+            },
+            {
+              "term": "1,93x ROAS",
+              "detail": "Ürün × dil × konsept × ses matrisindeki en iyi şablon: 54 şablon, 33 ses, 11 dil."
             }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "İçeri bir brief girer, dışarı bitmiş reklamlar çıkar. kitUP (37 milyon+ kullanıcı) için geliştirdiğim platform günün her saati video ve statik kreatif üretir.",
+        "seoDescription": "Brief girer, bitmiş reklam çıkar. kitUP'ın (37 milyon+ kullanıcı) şirket içi platformunda co-lead engineer'ım: günün her saati video ve statik kreatif.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "pipeline": {
@@ -236,16 +244,16 @@
             "stages": [
               {
                 "name": "Brief",
-                "description": "Bir tasarımcı ya da UA yöneticisi reklamı sohbette anlatır. Arayüz o sohbetin ta kendisi.",
+                "description": "Bir tasarımcı ya da user acquisition (UA) yöneticisi reklamı sohbette anlatır. Arayüz o sohbetin ta kendisi.",
                 "result": "brief.md kaydedildi"
               },
               {
                 "name": "Üret",
-                "description": "Pipeline'lar brief'i bitmiş video ve statik reklamlara dönüştürür. fal.ai, Gemini, ElevenLabs, MiniMax ve Pixabay'in her biri kendi MCP server'ının arkasında durur.",
+                "description": "Pipeline'lar brief'i fal.ai, Gemini ve ElevenLabs ile bitmiş video ve statik reklamlara dönüştürür. Tasarımcılar aynı modellere sohbetten, beş MCP server üzerinden ulaşır.",
                 "result": "kreatif render edildi"
               },
               {
-                "name": "Kontrol",
+                "name": "Kontrol et",
                 "description": "Marka kuralları ve uyumluluk pipeline'ın bir parçası; reklam daha kimse görmeden çizginin içinde kalır.",
                 "result": "kurallardan geçti"
               },
@@ -256,8 +264,8 @@
               },
               {
                 "name": "Yayınla",
-                "description": "Meta, TikTok ve Google Ads API'leri üzerinden yükle ve yayınla; yine aynı sohbetten.",
-                "result": "üç yükleme onaylandı"
+                "description": "Meta ve TikTok'a API'leri üzerinden yükle ve yayınla; yine aynı sohbetten.",
+                "result": "iki yükleme onaylandı"
               },
               {
                 "name": "Oku",
@@ -293,7 +301,7 @@
             "roadName": "Kreatif pipeline'ı"
           },
           "library": {
-            "heading": "Sorgulanabilen bir kütüphane",
+            "heading": "Soru sorabileceğin bir kütüphane",
             "text": "Her reklamın etiketi olunca “elimizde ne var?” sorusu bir filtreye dönüşür. Bu on iki tanesi oyuncak. Gerçek kütüphanede 50 binden fazla kreatif var.",
             "count": "{n}/{total}",
             "empty": "0/{total}. O reklamı henüz kimse yapmamış. Bu da bir cevap.",
@@ -301,7 +309,7 @@
           },
           "beforeAfter": {
             "heading": "Önce ve sonra",
-            "text": "Yılı değiştirmek için bir sayıya dokun.",
+            "text": "Önce ile sonra arasında geçmek için bir karta dokun.",
             "before": "Önce",
             "after": "Sonra",
             "captionFormat": "{state}. {caption}.",
@@ -326,7 +334,7 @@
               },
               {
                 "key": "dash",
-                "label": "Dashboard yüklenmesi",
+                "label": "Dashboard açılış süresi",
                 "before": {
                   "value": "9 sn",
                   "caption": "Bir yudum kahvelik süre"
@@ -340,7 +348,7 @@
               },
               {
                 "key": "tri",
-                "label": "Gece gelen olaylar",
+                "label": "Açık alarmlar",
                 "before": {
                   "value": "218",
                   "caption": "Kahveden önce okunacaklar"
@@ -360,8 +368,8 @@
           },
           "fatigue": {
             "heading": "Reklamlar yorulur",
-            "text": "İnsanlar bir reklamı görür, sonra yine görür, sonra artık görmez olur. Performans agent'ları o anı kollar.",
-            "label": "Bir reklamın zamanla dikkat kaybını gösteren temsili eğri",
+            "text": "İnsanlar bir reklamı görür, sonra yine görür, sonra tıklamayı bırakır. Performans agent'ları o anı kollar.",
+            "label": "Tek bir reklamın 30 günlük temsili tıklama oranı",
             "day": "Gün {n}",
             "fresh": "Agent: taze. Dokunma.",
             "past": "Agent: en iyi günleri geride ama hâlâ yerini hak ediyor.",
@@ -405,21 +413,18 @@
         "location": "NativeMinds",
         "summary": "Teaching a machine why an ad works.",
         "headlineMetric": "1.42M tags",
-        "bodyMd": "“This ad works” is not useful until you can say why. Creative DNA is a taxonomy of 14 layers and 565 tags, and Gemini applies it to every creative.",
+        "bodyMd": "“This ad works” is not useful until you can say why. Creative DNA is a taxonomy of 14 layers and 565 tags, and every night Gemini applies it to each creative with ad spend.",
         "facts": {
           "heading": "So far",
           "items": [
             { "term": "1.42M", "detail": "Tags applied" },
             { "term": "50K+", "detail": "Creatives read" },
-            {
-              "term": "14 × 565",
-              "detail": "Layers, and the tags they hold between them"
-            }
+            { "term": "14 / 565", "detail": "Layers / tags in the taxonomy" }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "Creative DNA teaches a machine why an ad works: a taxonomy of 14 layers and 565 tags that Gemini applies to every creative.",
+        "seoDescription": "Creative DNA teaches a machine why an ad works: 14 layers and 565 tags, applied by Gemini every night to each creative with ad spend.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "scan": {
@@ -454,22 +459,19 @@
         "name": "Creative DNA",
         "location": "NativeMinds",
         "summary": "Bir makineye reklamın neden işe yaradığını öğretmek.",
-        "headlineMetric": "1,42M etiket",
-        "bodyMd": "“Bu reklam işe yarıyor” demek, nedenini söyleyemedikçe pek bir işe yaramaz. Creative DNA 14 katman ve 565 etiketten oluşan bir taksonomi; Gemini bunu her kreatife uyguluyor.",
+        "headlineMetric": "1,42 milyon etiket",
+        "bodyMd": "“Bu reklam işe yarıyor” demek, nedenini söyleyemedikçe pek bir işe yaramaz. Creative DNA 14 katman ve 565 etiketten oluşan bir taksonomi; Gemini de her gece bunu reklam harcaması olan her kreatife uyguluyor.",
         "facts": {
           "heading": "Şimdiye kadar",
           "items": [
-            { "term": "1,42M", "detail": "Uygulanan etiket" },
-            { "term": "50K+", "detail": "Okunan kreatif" },
-            {
-              "term": "14 × 565",
-              "detail": "Katmanlar ve aralarında taşıdıkları etiketler"
-            }
+            { "term": "1,42 milyon", "detail": "Uygulanan etiket" },
+            { "term": "50 bin+", "detail": "Okunan kreatif" },
+            { "term": "14 / 565", "detail": "Taksonomideki katman / etiket" }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "Creative DNA bir makineye reklamın neden işe yaradığını öğretiyor: 14 katman ve 565 etiketlik bir taksonomi; Gemini bunu her kreatife uyguluyor.",
+        "seoDescription": "Creative DNA bir makineye reklamın neden işe yaradığını öğretiyor: 14 katman ve 565 etiket; Gemini her gece reklam harcaması olan her kreatife uyguluyor.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "scan": {
@@ -514,10 +516,10 @@
       "en": {
         "slug": "summoning-circle",
         "name": "The Summoning Circle",
-        "location": "NativeMinds. Company knowledge over MCP",
+        "location": "NativeMinds. Five MCP servers on Cloudflare Workers",
         "summary": "Five servers, one conversation.",
         "headlineMetric": "~90K calls a month",
-        "bodyMd": "The company’s knowledge lives behind MCP, so designers and the UA team can produce, upload, analyse and publish ads without leaving the conversation.",
+        "bodyMd": "I built five MCP servers in TypeScript on Cloudflare Workers, so designers and the user acquisition (UA) team can produce, upload, analyze and publish ads without leaving the conversation. The fal.ai one adds per-person endpoints, daily budget caps, a kill-switch and leak detection.",
         "facts": {
           "heading": "In use",
           "items": [
@@ -531,7 +533,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "Five MCP servers, one conversation: designers and the UA team produce, upload, analyse and publish ads without leaving the chat.",
+        "seoDescription": "Five MCP servers on Cloudflare Workers, one conversation: designers and the UA team produce, upload, analyze and publish ads without leaving the chat.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Summon one. Or all five.",
@@ -570,7 +572,7 @@
             "ask": "“{role}, please.”",
             "line": "{name}: {spell}",
             "done": "✓ done",
-            "wholeAsk": "“An ad for second breakfast. Make it dramatic.”",
+            "wholeAsk": "“An ad for a full bowl. Make it dramatic.”",
             "wholeDone": "✓ one ad, five servers, zero tabs"
           },
           "whole": "Make a whole ad",
@@ -581,14 +583,14 @@
       "tr": {
         "slug": "summoning-circle",
         "name": "The Summoning Circle",
-        "location": "NativeMinds. MCP üzerinden şirket bilgisi",
+        "location": "NativeMinds. Cloudflare Workers üzerinde beş MCP server",
         "summary": "Beş server, tek sohbet.",
-        "headlineMetric": "Ayda ~90K çağrı",
-        "bodyMd": "Şirketin bilgisi MCP'nin arkasında duruyor; böylece tasarımcılar ve UA ekibi sohbetten hiç çıkmadan reklam üretiyor, yüklüyor, analiz ediyor ve yayınlıyor.",
+        "headlineMetric": "Ayda ~90 bin çağrı",
+        "bodyMd": "TypeScript ile Cloudflare Workers üzerinde beş MCP server geliştirdim; böylece tasarımcılar ve user acquisition (UA) ekibi sohbetten hiç çıkmadan reklam üretiyor, yüklüyor, analiz ediyor ve yayınlıyor. fal.ai server'ında kişiye özel endpoint'ler, günlük bütçe limitleri, bir kill-switch ve sızıntı tespiti de var.",
         "facts": {
           "heading": "Kullanımda",
           "items": [
-            { "term": "~90K", "detail": "Ayda agent çağrısı" },
+            { "term": "~90 bin", "detail": "Ayda agent çağrısı" },
             {
               "term": "5",
               "detail": "MCP server: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay"
@@ -598,7 +600,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "Beş MCP server, tek sohbet: tasarımcılar ve UA ekibi sohbetten çıkmadan reklam üretiyor, yüklüyor, analiz ediyor ve yayınlıyor.",
+        "seoDescription": "Cloudflare Workers üzerinde beş MCP server, tek sohbet: tasarımcılar ve UA ekibi sohbetten çıkmadan reklam üretiyor, yüklüyor, analiz ediyor ve yayınlıyor.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Birini çağır. Ya da beşini birden.",
@@ -637,7 +639,7 @@
             "ask": "“{role}, lütfen.”",
             "line": "{name}: {spell}",
             "done": "✓ tamam",
-            "wholeAsk": "“İkinci kahvaltı için bir reklam. Dramatik olsun.”",
+            "wholeAsk": "“Dolu bir mama kabı için reklam. Dramatik olsun.”",
             "wholeDone": "✓ bir reklam, beş server, sıfır sekme"
           },
           "whole": "Koca bir reklam yap",
@@ -660,10 +662,10 @@
       "en": {
         "slug": "watchtower",
         "name": "The Watchtower",
-        "location": "NativeMinds. Performance agents",
+        "location": "NativeMinds. Monitoring, triage and performance agents",
         "summary": "Agents that read the numbers at night.",
         "headlineMetric": "5.7% to 1.8% errors",
-        "bodyMd": "Agents read campaign data, spot winners and catch creative fatigue. The tower itself also had to get faster, and quieter.",
+        "bodyMd": "Performance agents read campaign data, spot winners and catch creative fatigue. The tower itself also had to get faster, and quieter: an in-house monitoring SDK with AI root-cause analysis, and a nightly triage agent.",
         "facts": {
           "heading": "On the record",
           "items": [
@@ -671,18 +673,18 @@
             { "term": "9 s → 0.7 s", "detail": "Dashboard load" },
             {
               "term": "218 → 16",
-              "detail": "Overnight incidents, reduced to jobs worth a human’s morning"
+              "detail": "Incidents, clustered by a nightly triage agent into jobs worth a human’s morning"
             }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": null,
+        "seoDescription": "The Watchtower: agents that read campaign data at night, and the platform under them. Pipeline errors 5.7% → 1.8%, dashboard 9 s → 0.7 s.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "triage": {
             "heading": "The night shift",
-            "text": "218 incidents came in overnight. Send the triage agent before you read them yourself.",
+            "text": "218 open incidents. Send the nightly triage agent before you read them yourself.",
             "canvasLabel": "218 incidents being sorted into 16 jobs",
             "idle": "218 unread. 06:58 in the morning.",
             "working": "Reading, grouping, removing duplicates…",
@@ -705,42 +707,42 @@
       "tr": {
         "slug": "watchtower",
         "name": "The Watchtower",
-        "location": "NativeMinds. Performans agent'ları",
+        "location": "NativeMinds. İzleme, triage ve performans agent'ları",
         "summary": "Geceleri sayıları okuyan agent'lar.",
         "headlineMetric": "%5,7'den %1,8'e hata",
-        "bodyMd": "Agent'lar kampanya verisini okuyor, kazananları fark ediyor ve kreatif yorgunluğunu yakalıyor. Kulenin kendisinin de hızlanması ve biraz susması gerekiyordu.",
+        "bodyMd": "Performans agent'ları kampanya verisini okuyor, kazananları fark ediyor ve kreatif yorgunluğunu yakalıyor. Kulenin kendisinin de hızlanması ve biraz susması gerekiyordu: AI ile kök neden analizi yapan şirket içi bir monitoring SDK'sı ve her gece çalışan bir triage agent'ı.",
         "facts": {
           "heading": "Kayıtlarda",
           "items": [
             { "term": "%5,7 → %1,8", "detail": "Pipeline hata oranı" },
-            { "term": "9 sn → 0,7 sn", "detail": "Dashboard yüklenmesi" },
+            { "term": "9 sn → 0,7 sn", "detail": "Dashboard açılış süresi" },
             {
               "term": "218 → 16",
-              "detail": "Gece gelen olaylar, bir insanın sabahına değecek işlere indirildi"
+              "detail": "Alarmlar; her gece çalışan bir triage agent'ı bunları bir insanın sabahına değecek işlere topladı"
             }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "Geceleri sayıları okuyan agent'lar: kampanya verisini okuyor, kazananları fark ediyor ve kreatif yorgunluğunu yakalıyor.",
+        "seoDescription": "The Watchtower: geceleri kampanya verisini okuyan agent'lar ve altlarındaki platform. Pipeline hataları %5,7 → %1,8, dashboard 9 sn → 0,7 sn.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "triage": {
             "heading": "Gece vardiyası",
-            "text": "Gece 218 olay geldi. Kendin okumadan önce triage agent'ını gönder.",
-            "canvasLabel": "218 olayın 16 işe ayrılması",
+            "text": "218 açık alarm. Kendin okumadan önce gece çalışan triage agent'ını gönder.",
+            "canvasLabel": "218 alarmın 16 işe ayrılması",
             "idle": "218 okunmamış. Sabahın 06:58'i.",
             "working": "Okunuyor, gruplanıyor, tekrarlar ayıklanıyor…",
             "done": "16 iş. Kahve hâlâ sıcak.",
             "again": "218 okunmamış. Yine.",
             "send": "Triage agent'ını gönder",
-            "another": "Bir gece daha yaşa",
+            "another": "Bir gece daha geçsin",
             "note": "Sayılar gerçek. Hangi noktanın nereye gittiği değil.",
             "incidents": 218,
             "jobs": 16
           },
           "race": {
-            "heading": "Dashboard yüklenmesi, gerçek hızında",
+            "heading": "Dashboard açılışı, gerçek hızında",
             "before": { "label": "Önce", "value": "9 sn", "seconds": 9 },
             "after": { "label": "Sonra", "value": "0,7 sn", "seconds": 0.7 },
             "button": "Yarıştır"
@@ -773,10 +775,22 @@
             {
               "term": "11",
               "detail": "AI automation projects at OBK Automation"
+            },
+            {
+              "term": "4.3 / 5",
+              "detail": "Accuracy, scored by an LLM-as-a-judge QA"
             }
           ]
         },
-        "builtWith": null,
+        "builtWith": {
+          "heading": "Built with",
+          "items": [
+            "Next.js generative UI",
+            "n8n + Gemini 2.5 Flash",
+            "Supabase pgvector",
+            "Hybrid search with Cohere reranking"
+          ]
+        },
         "seoTitle": null,
         "seoDescription": "LeanBot: a multi-agent e-commerce support system I built as AI Product Manager at OBK Automation, one of 11 AI automation projects there.",
         "publishedAt": "2026-12-15T00:00:00Z",
@@ -823,10 +837,22 @@
             {
               "term": "11",
               "detail": "OBK Automation'daki AI otomasyon projesi"
+            },
+            {
+              "term": "4,3 / 5",
+              "detail": "Doğruluk; LLM-as-a-judge QA ile puanlandı"
             }
           ]
         },
-        "builtWith": null,
+        "builtWith": {
+          "heading": "Neyle yapıldı",
+          "items": [
+            "Next.js generative UI",
+            "n8n + Gemini 2.5 Flash",
+            "Supabase pgvector",
+            "Cohere reranking'li hibrit arama"
+          ]
+        },
         "seoTitle": null,
         "seoDescription": "LeanBot: OBK Automation'da AI Product Manager'ken geliştirdiğim, e-ticaret için çoklu agent'lı destek sistemi; oradaki 11 AI otomasyon projesinden biri.",
         "publishedAt": "2026-12-15T00:00:00Z",
@@ -881,7 +907,12 @@
         "facts": null,
         "builtWith": {
           "heading": "Built with",
-          "items": ["Retrieval-augmented generation", "LLM assistant"]
+          "items": [
+            "Supabase pgvector",
+            "Hybrid search",
+            "LangChain (OpenAI, Gemini, Cohere)",
+            "JWT auth with RBAC"
+          ]
         },
         "seoTitle": null,
         "seoDescription": "Mimario is a RAG assistant for building regulations: ask in plain language, get the part of the code that applies.",
@@ -927,7 +958,12 @@
         "facts": null,
         "builtWith": {
           "heading": "Neyle yapıldı",
-          "items": ["Retrieval-augmented generation", "LLM asistanı"]
+          "items": [
+            "Supabase pgvector",
+            "Hibrit arama",
+            "LangChain (OpenAI, Gemini, Cohere)",
+            "RBAC'li JWT kimlik doğrulama"
+          ]
         },
         "seoTitle": null,
         "seoDescription": "Mimario, yapı yönetmelikleri için bir RAG asistanı: sade bir dille sor, yönetmeliğin geçerli kısmını al.",
@@ -981,14 +1017,21 @@
         "location": "Project",
         "summary": "A content team you run from Telegram.",
         "headlineMetric": "Multi-agent",
-        "bodyMd": "A content system made of several agents, managed entirely from Telegram. You text it like a colleague. It does the rest.",
+        "bodyMd": "A content system made of several agents, managed entirely from Telegram. You text it like a colleague, approve what it drafts, and it posts to Instagram and LinkedIn.",
         "facts": null,
         "builtWith": {
           "heading": "Built with",
-          "items": ["Multi-agent orchestration", "Telegram"]
+          "items": [
+            "Telegram",
+            "n8n",
+            "OpenRouter",
+            "Replicate",
+            "Meta Graph API",
+            "LinkedIn API"
+          ]
         },
         "seoTitle": null,
-        "seoDescription": null,
+        "seoDescription": "Social Media Agent: a content team of several agents, run from Telegram. You text it like a colleague, approve its drafts, and it posts.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Text it",
@@ -1017,7 +1060,7 @@
           ],
           "ideaReply": "Idea agent: {text}",
           "draftReply": "Writing agent: {text}",
-          "scheduleReply": "Scheduling agent: Booked for 03:00. The audience is awake. So is she.",
+          "scheduleReply": "Scheduling agent: Approved by you. Booked for 03:00. The audience is awake. So is she.",
           "imageLabel": "A generated post image",
           "caption": "A toy chat. Its only client is a cat."
         }
@@ -1028,14 +1071,21 @@
         "location": "Proje",
         "summary": "Telegram'dan yönettiğin bir içerik ekibi.",
         "headlineMetric": "Çoklu agent",
-        "bodyMd": "Birkaç agent'tan oluşan, tamamen Telegram'dan yönetilen bir içerik sistemi. Ona bir iş arkadaşına yazar gibi yazıyorsun. Gerisini o hallediyor.",
+        "bodyMd": "Birkaç agent'tan oluşan, tamamen Telegram'dan yönetilen bir içerik sistemi. Ona bir iş arkadaşına yazar gibi yazıyorsun, hazırladığı taslağı onaylıyorsun, o da Instagram ve LinkedIn'de paylaşıyor.",
         "facts": null,
         "builtWith": {
           "heading": "Neyle yapıldı",
-          "items": ["Çoklu agent orkestrasyonu", "Telegram"]
+          "items": [
+            "Telegram",
+            "n8n",
+            "OpenRouter",
+            "Replicate",
+            "Meta Graph API",
+            "LinkedIn API"
+          ]
         },
         "seoTitle": null,
-        "seoDescription": "Telegram'dan yönettiğin bir içerik ekibi: birkaç agent'tan oluşan bu sisteme bir iş arkadaşına yazar gibi yazıyorsun, gerisini o hallediyor.",
+        "seoDescription": "Social Media Agent: Telegram'dan yönetilen, birkaç agent'lı bir içerik ekibi. İş arkadaşına yazar gibi yazıyor, taslakları onaylıyorsun; o paylaşıyor.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Yaz ona",
@@ -1064,7 +1114,7 @@
           ],
           "ideaReply": "Fikir agent'ı: {text}",
           "draftReply": "Yazı agent'ı: {text}",
-          "scheduleReply": "Planlama agent'ı: 03:00'e ayarlandı. Kitle uyanık. O da öyle.",
+          "scheduleReply": "Planlama agent'ı: Onayladın. 03:00'e ayarlandı. Kitle uyanık. O da öyle.",
           "imageLabel": "Üretilmiş bir gönderi görseli",
           "caption": "Oyuncak bir sohbet. Tek müşterisi bir kedi."
         }
@@ -1085,19 +1135,22 @@
         "slug": "medi-ai",
         "name": "Medi AI",
         "location": "Google ideathon",
-        "summary": "One idea, one weekend, no sleep.",
+        "summary": "One idea, two days, no sleep.",
         "headlineMetric": "48 hours",
-        "bodyMd": "Built for a Google ideathon with a 48-hour clock. A good reminder that a deadline is also a design tool.",
+        "bodyMd": "A Gemini and LangChain health assistant, built in a 48-hour Google ideathon. A good reminder that a deadline is also a design tool.",
         "facts": null,
-        "builtWith": null,
+        "builtWith": {
+          "heading": "Built with",
+          "items": ["Gemini", "LangChain", "React + TypeScript"]
+        },
         "seoTitle": null,
-        "seoDescription": null,
+        "seoDescription": "Medi AI: a Gemini and LangChain health assistant, built in a 48-hour Google ideathon.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Two days, one slider",
           "canvasLabel": "Sky outside the window, changing with the hour",
           "hourLabel": "Hour {h} of {total}",
-          "play": "Play the weekend",
+          "play": "Play the 48 hours",
           "note": "How 48 hours tend to go, not a transcript.",
           "hours": 48,
           "captions": [
@@ -1128,19 +1181,22 @@
         "slug": "medi-ai",
         "name": "Medi AI",
         "location": "Google ideathon",
-        "summary": "Bir fikir, bir hafta sonu, sıfır uyku.",
+        "summary": "Bir fikir, iki gün, sıfır uyku.",
         "headlineMetric": "48 saat",
-        "bodyMd": "Saati 48 saate kurulu bir Google ideathon'u için yapıldı. Deadline'ın da bir tasarım aracı olduğunu güzelce hatırlattı.",
+        "bodyMd": "Gemini ve LangChain ile yapılmış bir sağlık asistanı; 48 saatlik bir Google ideathon'unda geliştirildi. Deadline'ın da bir tasarım aracı olduğunu güzelce hatırlattı.",
         "facts": null,
-        "builtWith": null,
+        "builtWith": {
+          "heading": "Neyle yapıldı",
+          "items": ["Gemini", "LangChain", "React + TypeScript"]
+        },
         "seoTitle": null,
-        "seoDescription": null,
+        "seoDescription": "Medi AI: 48 saatlik bir Google ideathon'unda Gemini ve LangChain ile yapılmış bir sağlık asistanı.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "İki gün, tek slider",
           "canvasLabel": "Pencerenin dışındaki gökyüzü, saate göre değişiyor",
           "hourLabel": "Saat {h} / {total}",
-          "play": "Hafta sonunu oynat",
+          "play": "48 saati oynat",
           "note": "48 saat genelde böyle geçer; birebir döküm değil.",
           "hours": 48,
           "captions": [
@@ -1157,10 +1213,10 @@
             },
             {
               "hour": 36,
-              "text": "Bir laptopta çalışıyor. Laptopu yerinden oynatmayın."
+              "text": "Bir laptopta çalışıyor. Laptopu yerinden oynatma."
             },
             { "hour": 43, "text": "Slaytlar. Birden her şey slayt." },
-            { "hour": 48, "text": "48. saat. Eller klavyeden." }
+            { "hour": 48, "text": "48. saat. Eller klavyeden çekilsin." }
           ]
         }
       }

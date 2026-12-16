@@ -1,6 +1,6 @@
 /**
  * Medi AI (P-QME-02/03): one slider through a 48-hour ideathon; the sky
- * and the caption follow the hour, "Play the weekend" runs it.
+ * and the caption follow the hour, "Play the 48 hours" runs it.
  */
 import type { Page } from "@playwright/test";
 import { expect, ready, test } from "./helpers";
@@ -40,7 +40,7 @@ test("the slider sets the hour, the sky and the caption", async ({ page }) => {
   expect(await sky()).toBe("13,28,28,255");
 });
 
-test("Play the weekend runs at 240 ms an hour", async ({ page }) => {
+test("Play the 48 hours runs at 240 ms an hour", async ({ page }) => {
   await page.goto("/en/quests/medi-ai");
   await ready(page);
   const pane = page.locator("#pane-medi");
@@ -48,7 +48,7 @@ test("Play the weekend runs at 240 ms an hour", async ({ page }) => {
   // measured in the page: 1.2 s of playback from hour 0 is about 5 hours
   const h = await pane.evaluate(async (el) => {
     [...el.querySelectorAll("button")]
-      .find((b) => b.textContent === "Play the weekend")
+      .find((b) => b.textContent === "Play the 48 hours")
       ?.click();
     await new Promise((r) => setTimeout(r, 1200));
     return Number(el.querySelector("label[for=medi-hr] b")?.textContent);
@@ -61,12 +61,12 @@ test("Play the weekend runs at 240 ms an hour", async ({ page }) => {
   await expect(label(page)).toHaveText("Hour 40 of 48");
 });
 
-test("reduced motion: the weekend plays fast to hour 48", async ({ page }) => {
+test("reduced motion: the 48 hours play fast to hour 48", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en/quests/medi-ai");
   await ready(page);
   const pane = page.locator("#pane-medi");
-  await pane.getByRole("button", { name: "Play the weekend" }).click();
+  await pane.getByRole("button", { name: "Play the 48 hours" }).click();
   await expect(label(page)).toHaveText("Hour 48 of 48", { timeout: 4000 });
   await expect(pane.locator(".lab [role=status]")).toHaveText(
     "Hour 48. Hands off the keyboard.",
