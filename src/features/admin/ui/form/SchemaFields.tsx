@@ -53,13 +53,36 @@ export function SchemaField({
   name,
   label,
   depth = 0,
+  bare = false,
 }: {
   schema: z.ZodType;
   name: string;
   label: string;
   depth?: number;
+  /** A row of a list: its fields without a collapsible group around them. */
+  bare?: boolean;
 }) {
   const node = describe(schema);
+  if (bare && node.kind === "object") {
+    return (
+      <div
+        role="group"
+        aria-label={label}
+        className="flex flex-col gap-2 rounded-md border border-line bg-bg/30 p-2"
+      >
+        {node.fields.map((f) => (
+          <SchemaField
+            key={f.name}
+            schema={f.schema}
+            name={join(name, f.name)}
+            label={humanize(f.name)}
+            depth={depth + 1}
+          />
+        ))}
+        <GroupError name={name} />
+      </div>
+    );
+  }
   switch (node.kind) {
     case "string":
       return (
@@ -305,6 +328,7 @@ function ObjectList({
                 name={join(name, i)}
                 label={`${label} ${i + 1}`}
                 depth={depth + 1}
+                bare
               />
             </div>
             <RowButtons

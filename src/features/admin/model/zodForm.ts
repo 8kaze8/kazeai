@@ -77,7 +77,7 @@ function lengthBounds(schema: z.ZodType): Bounds {
  * Shown as help text under the field.
  */
 function stringHints(schema: z.ZodType): string[] {
-  const probe = schema.safeParse("\u0001");
+  const probe = schema.safeParse(" x ");
   const messages = (probe.error?.issues ?? [])
     .filter((i) => i.code === "custom")
     .map((i) => i.message);
