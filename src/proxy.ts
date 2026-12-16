@@ -39,7 +39,14 @@ async function handleAdmin(
   const { response, isAdmin } = await refreshAdminSession(request, next);
 
   const onLogin = internalPath === LOGIN;
-  if (isAdmin === onLogin) {
+  // Server Action and RSC (client navigation / prefetch) requests are not
+  // redirected here: a 307 replays them against the login URL, which the
+  // client cannot use (a failed save, 404s for RSC payloads). They reach
+  // the action or page, whose requireAdmin() redirect() Next turns into a
+  // proper client navigation to the login page.
+  const fromRouter =
+    request.headers.has("next-action") || request.headers.has("rsc");
+  if (isAdmin === onLogin && !fromRouter) {
     const dest = onLogin ? "/admin" : LOGIN;
     const target = request.nextUrl.clone();
     target.pathname = onAdminHost ? dest.slice("/admin".length) || "/" : dest;
