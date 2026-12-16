@@ -242,7 +242,7 @@ export const EN_EDITS: Edit[] = [
   {
     at: "blocks/view.about/en/lead",
     from: "Kadir Zeyrek, mostly called Kaze. AI Automation Developer at NativeMinds, where I build the creative factory behind kitUP.",
-    to: "Kadir Zeyrek, mostly called Kaze. By job title, AI Automation Developer at NativeMinds, an app studio best known for kitUP. I build the creative factory behind its portfolio of 30 brands.",
+    to: "Kadir Zeyrek, mostly called Kaze. AI Automation Developer at NativeMinds, an app studio best known for kitUP. I build its creative factory.",
   },
   {
     at: "blocks/terminal.cv/en/rows/0/text",

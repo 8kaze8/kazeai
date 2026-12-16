@@ -1291,7 +1291,7 @@ export const tr: {
     "view.about": {
       title: "Hakkımda",
       heading: "Product Brain, Developer Hands.",
-      lead: "Kadir Zeyrek, kısaca Kaze. Unvanım AI Automation Developer; en bilinen uygulaması kitUP olan uygulama stüdyosu NativeMinds'ta, 30 markalık bir portföyün arkasındaki kreatif fabrikayı kuruyorum.",
+      lead: "Kadir Zeyrek, kısaca Kaze. En bilinen uygulaması kitUP olan uygulama stüdyosu NativeMinds'ta AI Automation Developer'ım; kreatif fabrikasını kuruyorum.",
       quote:
         "Agent'lara reklam yazmayı, dashboard okumayı ve kampanya başlatmayı öğrettim. Bu Hakkımda yazısını ise kendim yazdım. Çoğunu.",
       classes: {
