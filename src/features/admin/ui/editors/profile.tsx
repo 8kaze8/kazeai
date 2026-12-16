@@ -44,12 +44,22 @@ export function ProfileEditor({
         formPrefix="profile"
         translations={translations}
         schema={() => profileTranslationSchema}
-        save={(locale, v) =>
-          saveProfileTranslation({
+        alwaysPublished
+        save={(locale, v) => {
+          const t = v as ProfileTranslation;
+          // Always published: a new language (or one left as a draft or
+          // scheduled before this rule) goes live on save. The server
+          // stamps its own clock for "now".
+          const live =
+            t.publishedAt !== null && Date.parse(t.publishedAt) <= Date.now();
+          return saveProfileTranslation({
             locale,
-            translation: v as ProfileTranslation,
-          })
-        }
+            translation: {
+              ...t,
+              publishedAt: live ? t.publishedAt : new Date().toISOString(),
+            },
+          });
+        }}
         publicUrl={(locale) => `${siteUrl}/${locale}`}
         fields={() => (
           <>

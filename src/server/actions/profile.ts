@@ -15,6 +15,7 @@ import {
 } from "@/features/admin/model/schemas";
 import { requireAdmin } from "@/server/auth/admin";
 import { dbFail } from "./lib/db";
+import { stampPublishedAt } from "./lib/publish";
 import { invalidate } from "./lib/invalidate";
 import { plan } from "./lib/tags";
 
@@ -40,6 +41,11 @@ export async function saveProfileBase(
   return ok();
 }
 
+/**
+ * Every page of a language needs its profile, so a profile translation is
+ * always published: a draft (null) or a future time is refused. The admin
+ * shows no publish controls for it; "now" is stamped by the server clock.
+ */
 export async function saveProfileTranslation(
   input: z.input<typeof profileTranslationInput>,
 ): Promise<ActionResult> {
@@ -47,10 +53,22 @@ export async function saveProfileTranslation(
   const p = profileTranslationInput.safeParse(input);
   if (!p.success) return invalid(p.error);
   const { locale, translation } = p.data;
+  const now = Date.now();
+  const publishedAt = stampPublishedAt(translation.publishedAt, now);
+  if (publishedAt === null || Date.parse(publishedAt) > now) {
+    return fail("The profile is always published.", {
+      "translation.publishedAt":
+        "The profile cannot be a draft or scheduled. Leave it published.",
+    });
+  }
   const { data, error } = await supabase
     .from("site_profile_translations")
     .upsert(
-      { ...snakeKeys(translation), profile_id: PROFILE_ID, locale },
+      {
+        ...snakeKeys({ ...translation, publishedAt }),
+        profile_id: PROFILE_ID,
+        locale,
+      },
       { onConflict: "profile_id,locale" },
     )
     .select("profile_id");

@@ -129,6 +129,7 @@ export function TranslationForm<T>({
   save,
   remove,
   publicUrl,
+  alwaysPublished = false,
   children,
 }: {
   formId: string;
@@ -140,6 +141,11 @@ export function TranslationForm<T>({
   remove?: () => Promise<ActionResult<null>>;
   /** Where this translation is visible on the site, when it is. */
   publicUrl?: string | null;
+  /**
+   * No draft or schedule for this entity (the profile): the publish
+   * controls are hidden and `save` keeps it published.
+   */
+  alwaysPublished?: boolean;
   children: ReactNode;
 }) {
   const router = useRouter();
@@ -153,7 +159,7 @@ export function TranslationForm<T>({
       success={`${LOCALE_LABELS[locale]} saved.`}
       footer={
         <>
-          <PublishButtons />
+          {alwaysPublished ? null : <PublishButtons />}
           {remove ? (
             <ConfirmButton
               label={`Delete ${locale.toUpperCase()}`}
@@ -167,7 +173,7 @@ export function TranslationForm<T>({
       }
     >
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-        <PublishState />
+        {alwaysPublished ? null : <PublishState />}
         {publicUrl ? (
           <a
             href={publicUrl}
@@ -180,11 +186,13 @@ export function TranslationForm<T>({
         ) : null}
       </div>
       {children}
-      <DateTimeField
-        name="publishedAt"
-        label="Published at"
-        hint="Empty = draft. A future time schedules it. Shown in your local time."
-      />
+      {alwaysPublished ? null : (
+        <DateTimeField
+          name="publishedAt"
+          label="Published at"
+          hint="Empty = draft. A future time schedules it. Shown in your local time."
+        />
+      )}
     </ActionForm>
   );
 }

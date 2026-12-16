@@ -8,6 +8,7 @@ import { questSchema, type Quest } from "@/content/quest";
 import type { SeedBundle } from "@/content/seed";
 import { skillSchema, type Skill } from "@/content/skill";
 import { timelineEntrySchema, type TimelineEntry } from "@/content/timeline";
+import { seedNextPublishAt } from "./schedule";
 import {
   comparePosts,
   isLive,
@@ -223,6 +224,11 @@ export function createSeedSource(
       }
       const p = bundle.posts.find((x) => x.key === key);
       return p ? alternatesOf(p) : [];
+    },
+
+    async nextPublishAt() {
+      // Drafts mode already serves every translation, scheduled or not.
+      return drafts ? null : seedNextPublishAt(bundle, now());
     },
   };
 }

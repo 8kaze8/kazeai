@@ -38,6 +38,11 @@ export interface ContentSource {
     key: K,
   ): Promise<Block<K> | null>;
   alternates(kind: RoutedKind, key: string): Promise<Alternate[]>;
+  /**
+   * When the next scheduled translation goes live (ISO UTC), or null: how
+   * long a read may be cached (./schedule.ts).
+   */
+  nextPublishAt(): Promise<string | null>;
 }
 
 /** A translation is public once `publishedAt` is set and not in the future. */

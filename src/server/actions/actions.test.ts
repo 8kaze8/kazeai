@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import blocksSeed from "../../../supabase/seed/blocks.json";
 import linksSeed from "../../../supabase/seed/links.json";
 import lootSeed from "../../../supabase/seed/loot.json";
@@ -820,5 +820,81 @@ describe("cache tags", () => {
       translation: curioTr,
     });
     expect(tags()).toEqual(["loot:tr"]);
+  });
+});
+
+describe("publication time", () => {
+  const NOW = Date.parse("2026-12-20T12:00:00Z");
+  const iso = (ms: number) => new Date(NOW + ms).toISOString();
+  const upserted = () =>
+    (ops.find((o) => o.action === "upsert")?.payload ?? {}) as Record<
+      string,
+      unknown
+    >;
+
+  beforeEach(() => {
+    vi.setSystemTime(new Date(NOW));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("stamps 'publish now' with the server clock, even from a fast browser", async () => {
+    allow(reads);
+    await skills.saveSkillTranslation({
+      id: ID,
+      locale: "tr",
+      translation: { ...skillTr, publishedAt: iso(90_000) }, // 90 s ahead
+    });
+    expect(upserted().published_at).toBe(iso(0));
+  });
+
+  it("keeps drafts, past times and real schedules as they are", async () => {
+    for (const publishedAt of [null, iso(-3_600_000), iso(3_600_000)]) {
+      allow(reads);
+      await skills.saveSkillTranslation({
+        id: ID,
+        locale: "tr",
+        translation: { ...skillTr, publishedAt },
+      });
+      expect(upserted().published_at).toBe(publishedAt);
+    }
+  });
+
+  it("refuses a draft or scheduled profile", async () => {
+    for (const publishedAt of [null, iso(3_600_000)]) {
+      allow(reads);
+      const r = await profile.saveProfileTranslation({
+        locale: "tr",
+        translation: { ...profileTr, publishedAt },
+      });
+      expect(r).toMatchObject({
+        ok: false,
+        fieldErrors: { "translation.publishedAt": expect.any(String) },
+      });
+      expect(writes()).toEqual([]);
+      expect(tags()).toEqual([]);
+    }
+  });
+
+  it("saves a published profile, 'now' by the server clock", async () => {
+    allow(reads);
+    await expect(
+      profile.saveProfileTranslation({
+        locale: "tr",
+        translation: { ...profileTr, publishedAt: iso(30_000) },
+      }),
+    ).resolves.toMatchObject({ ok: true });
+    expect(upserted()).toMatchObject({
+      profile_id: 1,
+      locale: "tr",
+      published_at: iso(0),
+    });
+    allow(reads);
+    await profile.saveProfileTranslation({
+      locale: "en",
+      translation: profileEn,
+    });
+    expect(upserted().published_at).toBe(profileEn.publishedAt);
   });
 });

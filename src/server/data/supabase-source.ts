@@ -13,6 +13,7 @@ import { profileSchema, type Profile } from "@/content/profile";
 import { questSchema, type Quest } from "@/content/quest";
 import { skillSchema, type Skill } from "@/content/skill";
 import { timelineEntrySchema, type TimelineEntry } from "@/content/timeline";
+import { dbNextPublishAt } from "./schedule";
 import {
   comparePosts,
   isLive,
@@ -470,5 +471,7 @@ export function createSupabaseSource(
       );
       return list[0] === undefined ? [] : mapAlternates(list[0], now());
     },
+
+    nextPublishAt: () => dbNextPublishAt(db),
   };
 }

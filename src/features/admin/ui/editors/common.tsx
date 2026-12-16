@@ -37,6 +37,7 @@ export function TranslationsEditor({
   publicUrl,
   fields,
   baseHidden,
+  alwaysPublished,
 }: {
   formPrefix: string;
   translations: Translations;
@@ -48,6 +49,8 @@ export function TranslationsEditor({
   fields(locale: ContentLocale): ReactNode;
   /** The base row is a draft: no language is public whatever its state. */
   baseHidden?: boolean;
+  /** No draft or schedule (the profile): see `TranslationForm`. */
+  alwaysPublished?: boolean;
 }) {
   const fallback = translations[DEFAULT_CONTENT_LOCALE];
   return (
@@ -93,6 +96,7 @@ export function TranslationsEditor({
                           : undefined
                       }
                       publicUrl={baseHidden ? null : live}
+                      alwaysPublished={alwaysPublished}
                     >
                       {fields(locale)}
                     </TranslationForm>

@@ -7,6 +7,7 @@ import {
   ENTITIES,
   type EntityName,
 } from "@/features/admin/model/entities";
+import { stampPublishedAt } from "./publish";
 import {
   fail,
   ok,
@@ -131,8 +132,9 @@ const sameInstant = (a: string | null, b: string | null) =>
   a === b || (a !== null && b !== null && Date.parse(a) === Date.parse(b));
 
 /**
- * Inserts or replaces the `locale` translation of one row. Reports whether
- * its routing (slug or publication) changed, which decides how widely the
+ * Inserts or replaces the `locale` translation of one row. "Publish now"
+ * is stamped with the server's clock (./publish.ts). Reports whether its
+ * routing (slug or publication) changed, which decides how widely the
  * cache is expired (see ./tags.ts).
  */
 export async function upsertTranslation(
@@ -150,19 +152,24 @@ export async function upsertTranslation(
     .eq("locale", locale);
   if (readError) return dbFail(readError);
   const prev = z.array(routing).parse(before ?? [])[0];
+  const nextPublished = stampPublishedAt(
+    z
+      .string()
+      .nullable()
+      .parse(row.published_at ?? null),
+  );
 
   const { data, error } = await db
     .from(translations)
-    .upsert({ ...row, [fk]: id, locale }, { onConflict: `${fk},locale` })
+    .upsert(
+      { ...row, published_at: nextPublished, [fk]: id, locale },
+      { onConflict: `${fk},locale` },
+    )
     .select(fk);
   if (error) return dbFail(error, { slug: "translation.slug" });
   if (z.array(z.unknown()).parse(data ?? []).length !== 1) {
     return fail("Not allowed.");
   }
-  const nextPublished = z
-    .string()
-    .nullable()
-    .parse(row.published_at ?? null);
   const routingChanged =
     prev === undefined ||
     !sameInstant(prev.published_at, nextPublished) ||

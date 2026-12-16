@@ -6,6 +6,7 @@ import type { ContentLocale } from "@/content/common";
 import type { SeedBundle } from "@/content/seed";
 import { env } from "@/lib/env";
 import { createPublicClient } from "@/lib/supabase/public";
+import { contentLife, dbNextPublishAt, seedNextPublishAt } from "./schedule";
 import { loadSeedBundle } from "./seed-bundle";
 import { isLive } from "./source";
 import { contentTags } from "./tags";
@@ -187,12 +188,17 @@ async function cachedFreshness(
   locale: ContentLocale,
 ): Promise<Freshness> {
   "use cache";
-  cacheLife("max");
   // Any content write may move a date: file it under every content tag.
   cacheTag(contentTags.all);
-  return from === "seed"
-    ? seedFreshness(await loadSeedBundle(), locale)
-    : supabaseFreshness(createPublicClient(), locale);
+  // …and so may a scheduled translation going live (./schedule.ts).
+  if (from === "seed") {
+    const bundle = await loadSeedBundle();
+    cacheLife(contentLife(seedNextPublishAt(bundle, Date.now()), Date.now()));
+    return seedFreshness(bundle, locale);
+  }
+  const db = createPublicClient();
+  cacheLife(contentLife(await dbNextPublishAt(db), Date.now()));
+  return supabaseFreshness(db, locale);
 }
 
 /** Last-change dates of the public content in `locale`. */

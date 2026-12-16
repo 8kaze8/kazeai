@@ -5,6 +5,7 @@ import type { ContentLocale } from "@/content/common";
 import { env } from "@/lib/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import { loadSeedBundle } from "./seed-bundle";
+import { contentLife, type ContentLife } from "./schedule";
 import { createSeedSource } from "./seed-source";
 import type { ContentSource, RoutedKind } from "./source";
 import { createSupabaseSource } from "./supabase-source";
@@ -14,8 +15,11 @@ import { contentTags, tagsFor } from "./tags";
  * Public content reads. Every function:
  *   - takes the locale as an argument (works from pages, route handlers,
  *     sitemap and metadata alike; nothing here reads cookies or headers);
- *   - is cached forever ("use cache" + cacheLife("max")) and tagged, so an
- *     admin write invalidates it with `updateTag(...)` from ./tags;
+ *   - is cached ("use cache") and tagged, so an admin write invalidates it
+ *     with `updateTag(...)` from ./tags;
+ *   - lives forever ("max" life) unless a translation is scheduled to
+ *     go live: then only until that moment (./schedule.ts). Blocks have no
+ *     publication date and always live forever;
  *   - returns zod-validated domain types, published content only, whichever
  *     source (`CONTENT_SOURCE`) answered.
  *
@@ -54,38 +58,63 @@ async function open(from: Origin): Promise<ContentSource> {
     : createSupabaseSource(createPublicClient());
 }
 
+/**
+ * How long a read from `src` may be cached. Asked BEFORE the read, so a
+ * translation that goes live in between shortens the life (harmless) instead
+ * of being missed.
+ */
+async function lifeOf(src: ContentSource): Promise<ContentLife> {
+  return contentLife(await src.nextPublishAt(), Date.now());
+}
+
 async function cachedProfile(from: Origin, locale: ContentLocale) {
   "use cache";
-  cacheLife("max");
-  cacheTag(...tagsFor("profile", locale));
-  return (await open(from)).profile(locale);
+  cacheTag(
+    ...tagsFor("profile", locale),
+    // The fallback below reads the default language.
+    contentTags.locale("profile", DEFAULT_LOCALE),
+  );
+  const src = await open(from);
+  cacheLife(await lifeOf(src));
+  return (
+    (await src.profile(locale)) ??
+    (locale === DEFAULT_LOCALE ? null : await src.profile(DEFAULT_LOCALE))
+  );
 }
+/**
+ * The profile in `locale`. The profile is always published (the admin has
+ * no unpublish for it); should a language's row still be missing, the
+ * default language stands in rather than every page of that locale failing.
+ */
 export const getProfile = (locale: ContentLocale) =>
   cachedProfile(origin(), locale);
 
 async function cachedLinks(from: Origin, locale: ContentLocale) {
   "use cache";
-  cacheLife("max");
   cacheTag(...tagsFor("links", locale));
-  return (await open(from)).links(locale);
+  const src = await open(from);
+  cacheLife(await lifeOf(src));
+  return src.links(locale);
 }
 export const getLinks = (locale: ContentLocale) =>
   cachedLinks(origin(), locale);
 
 async function cachedQuests(from: Origin, locale: ContentLocale) {
   "use cache";
-  cacheLife("max");
   cacheTag(...tagsFor("quests", locale));
-  return (await open(from)).quests(locale);
+  const src = await open(from);
+  cacheLife(await lifeOf(src));
+  return src.quests(locale);
 }
 export const getQuests = (locale: ContentLocale) =>
   cachedQuests(origin(), locale);
 
 async function cachedQuest(from: Origin, locale: ContentLocale, slug: string) {
   "use cache";
-  cacheLife("max");
   cacheTag(...tagsFor("quests", locale, slug));
-  return (await open(from)).quest(locale, slug);
+  const src = await open(from);
+  cacheLife(await lifeOf(src));
+  return src.quest(locale, slug);
 }
 /** One quest by its slug in `locale`, or null (the page should 404). */
 export const getQuest = (locale: ContentLocale, slug: string) =>
@@ -93,36 +122,40 @@ export const getQuest = (locale: ContentLocale, slug: string) =>
 
 async function cachedLoot(from: Origin, locale: ContentLocale) {
   "use cache";
-  cacheLife("max");
   // Loot visibility follows its quest, so quest edits invalidate it too.
   cacheTag(...tagsFor("loot", locale), contentTags.entity("quests"));
-  return (await open(from)).loot(locale);
+  const src = await open(from);
+  cacheLife(await lifeOf(src));
+  return src.loot(locale);
 }
 export const getLoot = (locale: ContentLocale) => cachedLoot(origin(), locale);
 
 async function cachedTimeline(from: Origin, locale: ContentLocale) {
   "use cache";
-  cacheLife("max");
   cacheTag(...tagsFor("timeline", locale));
-  return (await open(from)).timeline(locale);
+  const src = await open(from);
+  cacheLife(await lifeOf(src));
+  return src.timeline(locale);
 }
 export const getTimeline = (locale: ContentLocale) =>
   cachedTimeline(origin(), locale);
 
 async function cachedSkills(from: Origin, locale: ContentLocale) {
   "use cache";
-  cacheLife("max");
   cacheTag(...tagsFor("skills", locale));
-  return (await open(from)).skills(locale);
+  const src = await open(from);
+  cacheLife(await lifeOf(src));
+  return src.skills(locale);
 }
 export const getSkills = (locale: ContentLocale) =>
   cachedSkills(origin(), locale);
 
 async function cachedPosts(from: Origin, locale: ContentLocale) {
   "use cache";
-  cacheLife("max");
   cacheTag(...tagsFor("posts", locale));
-  return (await open(from)).posts(locale);
+  const src = await open(from);
+  cacheLife(await lifeOf(src));
+  return src.posts(locale);
 }
 /** The Research Lab pile: finished posts newest first, then the samples. */
 export const getPosts = (locale: ContentLocale) =>
@@ -130,9 +163,10 @@ export const getPosts = (locale: ContentLocale) =>
 
 async function cachedPost(from: Origin, locale: ContentLocale, slug: string) {
   "use cache";
-  cacheLife("max");
   cacheTag(...tagsFor("posts", locale, slug));
-  return (await open(from)).post(locale, slug);
+  const src = await open(from);
+  cacheLife(await lifeOf(src));
+  return src.post(locale, slug);
 }
 /** One post by its slug in `locale`, or null (the page should 404). */
 export const getPost = (locale: ContentLocale, slug: string) =>
@@ -140,9 +174,10 @@ export const getPost = (locale: ContentLocale, slug: string) =>
 
 async function cachedPostsMissingIn(from: Origin, locale: ContentLocale) {
   "use cache";
-  cacheLife("max");
   cacheTag(...tagsFor("posts"));
-  return (await open(from)).postsMissingIn(locale);
+  const src = await open(from);
+  cacheLife(await lifeOf(src));
+  return src.postsMissingIn(locale);
 }
 /**
  * Posts that exist in other languages but not in `locale` (for the list
@@ -180,9 +215,10 @@ export const getBlock = <K extends BlockKey>(locale: ContentLocale, key: K) =>
 
 async function cachedAlternates(from: Origin, kind: RoutedKind, key: string) {
   "use cache";
-  cacheLife("max");
   cacheTag(...tagsFor(kind === "quest" ? "quests" : "posts"));
-  return (await open(from)).alternates(kind, key);
+  const src = await open(from);
+  cacheLife(await lifeOf(src));
+  return src.alternates(kind, key);
 }
 /**
  * Every published language of a quest or post, with its slug there: the
