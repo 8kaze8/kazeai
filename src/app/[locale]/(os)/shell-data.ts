@@ -156,6 +156,11 @@ export async function loadShell(locale: Locale) {
       },
       // next-intl would read {i} and {n} as its own arguments: raw template
       resultOf: fix.raw("loot.resultOf") as string,
+      adFormats: {
+        "4:5": fix("adforge.formats.feed"),
+        "9:16": fix("adforge.formats.story"),
+        "1:1": fix("adforge.formats.square"),
+      },
     },
   };
 

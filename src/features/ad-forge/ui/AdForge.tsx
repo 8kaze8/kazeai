@@ -385,7 +385,7 @@ export function AdForge() {
                   aria-pressed={pick.fmt === f}
                   onClick={() => choose("fmt", f)}
                 >
-                  {f}
+                  {shellCopy.ui.adFormats[f]}
                 </button>
               ))}
             </div>
@@ -447,7 +447,7 @@ export function AdForge() {
               }}
             >
               <canvas data-f={f} aria-hidden="true" />
-              <span>{f}</span>
+              <span>{shellCopy.ui.adFormats[f]}</span>
             </button>
           ))}
         </div>

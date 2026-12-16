@@ -4,6 +4,7 @@ import { getBlock } from "@/server/data";
 import { SectionJsonLd } from "@/server/seo/PageJsonLd";
 import { pageLocale } from "../locale";
 import { routeMeta } from "../meta";
+import { sectionSeo } from "@/server/seo/pages";
 
 export async function generateMetadata({
   params,
@@ -13,6 +14,8 @@ export async function generateMetadata({
   return routeMeta(locale, {
     paths: samePathEverywhere("/quests"),
     title: chrome.nav.quests,
+    // the same words as the sitemap, JSON-LD and OG card (server/seo)
+    description: (await sectionSeo(locale, "/quests")).description,
   });
 }
 

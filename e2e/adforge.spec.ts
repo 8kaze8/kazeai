@@ -119,7 +119,11 @@ test("pick, forge, read the tags, other homes, another take, PNG", async ({
 
   // other homes (P-AD-14) and a format switch after forging (P-AD-06)
   const variants = pane.locator(".variants button");
-  await expect(variants).toHaveText(["4:5", "9:16", "1:1"]);
+  await expect(variants).toHaveText([
+    "4:5 Feed",
+    "9:16 Reels · TikTok",
+    "1:1 Square",
+  ]);
   await expect(variants.nth(0)).toHaveAttribute("aria-pressed", "true");
   await expect
     .poll(() => size(variants.nth(2).locator("canvas")))

@@ -28,9 +28,9 @@ export interface WorldMeter extends Engine {
   readonly calm: boolean;
   bump(key: string): void;
   set(level: number): void;
-  /** "Open the whole world" (P-WORLD-05). */
+  /** "Wake the whole world" (P-WORLD-05). */
   wakeAll(): void;
-  /** "Keep it calm" / "Let it wake up" toggle (P-WORLD-06). */
+  /** "Keep the world asleep" / "Let it wake up" toggle (P-WORLD-06). */
   toggleCalm(): void;
   /** Terminal `calm`: only if not already calm (P-WORLD-12). */
   calmDown(): void;

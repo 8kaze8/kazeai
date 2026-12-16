@@ -14,7 +14,7 @@ describe("Mordor text variant", () => {
   it("quips by threshold (P-MDR-14)", () => {
     expect(mordorQuip(0)).toMatch(/^Leaving the Shire/);
     expect(mordorQuip(0.159)).toMatch(/^Leaving the Shire/);
-    expect(mordorQuip(0.16)).toMatch(/^Second breakfast/);
+    expect(mordorQuip(0.16)).toMatch(/^Short rest/);
     expect(mordorQuip(0.5)).toMatch(/^Avoiding the mines/);
     expect(mordorQuip(0.56)).toMatch(/^One does not simply/);
     expect(mordorQuip(0.99)).toMatch(/^99%/);

@@ -1024,6 +1024,18 @@ body {
     display: none;
   }
 }
+/* The meter's buttons say what they do ("Wake the whole world"): on a
+   narrower strip they wrap to two lines instead of pushing the tools off
+   screen. */
+@media (min-width: 761px) and (max-width: 1400px) {
+  .strip .world button {
+    white-space: normal;
+    text-wrap: balance;
+    max-width: 128px;
+    line-height: 1.1;
+    text-align: left;
+  }
+}
 @media (min-width: 761px) and (max-width: 1000px) {
   .strip .tools button > span {
     position: absolute;

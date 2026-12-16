@@ -44,6 +44,22 @@
     },
     "loot": {
       "resultOf": "Open it to collect result {i} of {n}"
+    },
+    "meta": {
+      "quests": "Eight quests from real work: AI creative pipelines, Creative DNA, MCP servers, performance agents, LeanBot, Mimario and more.",
+      "archives": "Career of Kadir Zeyrek (Kaze): AI Automation Developer at NativeMinds (kitUP), AI PM at OBK Automation, co-founder of TradeWizz, talks in İzmir.",
+      "inventory": "Loot from real work: 13 pipelines, 1.42M tags, ~90K agent calls a month, error rate 5.7% to 1.8%. Plus a shelf of curios.",
+      "contact": "Email, LinkedIn, GitHub and CV for Kadir Zeyrek (Kaze). Hire the human; the cat is not available."
+    },
+    "timeline": {
+      "talks": "Talks"
+    },
+    "adforge": {
+      "formats": {
+        "feed": "4:5 Feed",
+        "story": "9:16 Reels · TikTok",
+        "square": "1:1 Square"
+      }
     }
   }
 }

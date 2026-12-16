@@ -8,6 +8,7 @@ import { PixelIcon } from "@/features/os/ui/PixelIcon";
 import { Pane } from "@/features/windows/ui/Pane";
 import { pageLocale } from "../locale";
 import { routeMeta } from "../meta";
+import { sectionSeo } from "@/server/seo/pages";
 
 export async function generateMetadata({
   params,
@@ -17,7 +18,8 @@ export async function generateMetadata({
   return routeMeta(locale, {
     paths: samePathEverywhere("/contact"),
     title: v.title,
-    description: `${v.heading} ${v.lead}`,
+    // the same words as the sitemap, JSON-LD and OG card (server/seo)
+    description: (await sectionSeo(locale, "/contact")).description,
   });
 }
 

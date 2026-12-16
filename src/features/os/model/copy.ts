@@ -26,6 +26,8 @@ export interface ShellUiCopy {
   world: { label: string; openAllHint: string; calmHint: string };
   /** An unfound result of a quest with several: "result {i} of {n}". */
   resultOf: string;
+  /** Ad Forge format names: "4:5 Feed", "9:16 Reels · TikTok" (C-20). */
+  adFormats: Record<"4:5" | "9:16" | "1:1", string>;
 }
 
 export interface ShellCopy {

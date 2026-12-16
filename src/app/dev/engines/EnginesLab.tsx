@@ -65,7 +65,7 @@ const WORLD_NAMES = [
 ];
 const TIPS = [
   "",
-  "Something stirs. It might be the letters.",
+  "Letters are clickable. So is the moon.",
   "There is a roof. And a basement.",
   "Somebody lives on those hills.",
   "The sealed door is in the basement.",
@@ -593,14 +593,14 @@ export function EnginesLab() {
         hidden={world === 5}
         onClick={() => meter.current?.wakeAll()}
       >
-        Open the whole world
+        Wake the whole world
       </button>
       <button
         type="button"
         aria-pressed={calm}
         onClick={() => meter.current?.toggleCalm()}
       >
-        {calm ? "Let it wake up" : "Keep it calm"}
+        {calm ? "Let it wake up" : "Keep the world asleep"}
       </button>
     </div>
   );

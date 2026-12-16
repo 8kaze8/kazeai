@@ -8,7 +8,7 @@
  *   `surfaces.addLedge`) and measured lazily on invalidation, never per frame;
  * - reduced motion is read live;
  * - P-DEC-01: drag & drop with a pendulum sway, double click "Mrrow?",
- *   hover → curious look, triple click (2 s) → angry "HISSSS! 😾" + aura 5 s.
+ *   hover → curious look, triple click (2 s) → angry "HISSSS!" + aura 5 s.
  */
 import { createScope, type Engine } from "@/engine/lifecycle";
 import { onFrame } from "@/engine/scheduler";
@@ -478,7 +478,7 @@ export function createAlbaStage(
     lastClick = t;
     if (clicks >= 3) {
       clicks = 0;
-      if (cat.hiss(o.hissText ?? "HISSSS! 😾", 5)) aura(5000);
+      if (cat.hiss(o.hissText ?? "HISSSS!", 5)) aura(5000);
       return;
     }
     cat.pet(clicks === 2 ? (o.mrrowText ?? "Mrrow?") : undefined);

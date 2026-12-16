@@ -10,7 +10,7 @@ export type Quips = ReadonlyArray<readonly [number, string]>;
 /** Prototype quips (P-MDR-14). Real copy comes from the data layer. */
 export const PROTOTYPE_QUIPS: Quips = [
   [0, "Leaving the Shire. Forgot nothing, probably."],
-  [0.16, "Second breakfast. Build cache is warm."],
+  [0.16, "Short rest. Build cache is warm."],
   [0.36, "Avoiding the mines. Entering the mines."],
   [0.56, "One does not simply ship to prod."],
   [0.82, "99%. It has been 99% for a while."],

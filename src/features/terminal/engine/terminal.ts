@@ -84,9 +84,10 @@ export function dateLine(locale: string, d: Date = new Date()): string {
   const part = (o: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(locale, o).format(d).replace(/\.$/, "");
   const two = (n: number) => String(n).padStart(2, "0");
-  return `${part({ weekday: "short" })} ${part({ month: "short" })} ${two(
-    d.getDate(),
-  )} ${d.getFullYear()} ${two(d.getHours())}:${two(d.getMinutes())}:${two(
+  // Turkish order: weekday, day, month ("Çar 16 Ara 2026 14:03:05").
+  return `${part({ weekday: "short" })} ${d.getDate()} ${part({
+    month: "short",
+  })} ${d.getFullYear()} ${two(d.getHours())}:${two(d.getMinutes())}:${two(
     d.getSeconds(),
   )}`;
 }
@@ -725,7 +726,11 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
       if (a === "sl") out(T.train, "dim");
       return show(a);
     }
-    if (a === "help") help_();
+    // `man kaze` (B-27): the manual page is the person, not the help.
+    if (a0 === "man" && /^(kaze|kadir)\b/i.test(arg)) {
+      out(T.whoami.join("\n"));
+      out([T.about, " ", link("about", T.more)]);
+    } else if (a === "help") help_();
     else if (a === "neofetch") await neofetch();
     else if (a === "albasay") await albasayCmd(rest);
     else if (a === "figlet") {

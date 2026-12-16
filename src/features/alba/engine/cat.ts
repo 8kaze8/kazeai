@@ -310,7 +310,7 @@ export class Cat {
     return true;
   }
 
-  /** P-DEC-01: angry mode (`HISSSS! 😾`) for `secs`. */
+  /** P-DEC-01: angry mode (`HISSSS!`) for `secs`. */
   hiss(text: string, secs = 5): boolean {
     if (NO_TOUCH.has(this.state) || this.state === "held") return false;
     this.pets = 0;

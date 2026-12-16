@@ -56,7 +56,7 @@ describe("pity rule (P-DICE-07/08)", () => {
 
 describe("notes", () => {
   it("picks the first threshold ≥ n", () => {
-    expect(noteFor(1, PROTOTYPE_NOTES)).toMatch(/^Critical miss/);
+    expect(noteFor(1, PROTOTYPE_NOTES)).toMatch(/^Critical failure/);
     expect(noteFor(4, PROTOTYPE_NOTES)).toMatch(/^218/);
     expect(noteFor(5, PROTOTYPE_NOTES)).toMatch(/^More than 25/);
     expect(noteFor(19, PROTOTYPE_NOTES)).toMatch(/^134/);

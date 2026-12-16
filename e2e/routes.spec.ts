@@ -135,7 +135,7 @@ test.describe("server-rendered routes", () => {
     const res = await request.get("/cv.pdf", { maxRedirects: 0 });
     expect(res.status()).toBe(307);
     expect(res.headers().location).toMatch(
-      /^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/documents\/cv\.pdf$/,
+      /^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/documents\/cv\.pdf\?download=Kadir-Zeyrek-CV\.pdf$/,
     );
   });
 

@@ -47,7 +47,7 @@ export function noteFor(n: number, notes: DiceNotes): string {
 export const PROTOTYPE_NOTES: DiceNotes = [
   [
     1,
-    "Critical miss. Alba sat on the keyboard. The workflow resumed from its last checkpoint anyway.",
+    "Critical failure. Alba sat on the keyboard. The workflow resumed from its last checkpoint anyway.",
   ],
   [
     4,

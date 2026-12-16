@@ -6,7 +6,8 @@ import { SectionJsonLd } from "@/server/seo/PageJsonLd";
 import { PrintButton } from "@/features/windows/ui/buttons";
 import { Facts } from "@/features/windows/ui/Facts";
 import { Pane } from "@/features/windows/ui/Pane";
-import { Timeline } from "@/features/windows/ui/Timeline";
+import { TimelineWithTalks } from "@/features/windows/ui/Timeline";
+import { getTranslations } from "next-intl/server";
 import { pageLocale } from "../locale";
 import { routeMeta } from "../meta";
 import { requireProfile } from "../shell-data";
@@ -30,11 +31,12 @@ export async function generateMetadata({
 /** Curriculum vitae (content.js `V.cv`, P-VIEW-06…09). Printable. */
 export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
   const locale = await pageLocale(params);
-  const [v, profile, links, entries] = await Promise.all([
+  const [v, profile, links, entries, fix] = await Promise.all([
     getBlock(locale, "view.cv"),
     requireProfile(locale),
     getLinks(locale),
     getTimeline(locale),
+    getTranslations({ locale, namespace: "a11yfix" }),
   ]);
   const reach = links
     .filter((l) => l.kind !== "document")
@@ -57,7 +59,7 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
       </div>
       <p className="meta cvlinks">{reach}</p>
       <h2 className="h3">{v.experience}</h2>
-      <Timeline entries={entries} />
+      <TimelineWithTalks entries={entries} talks={fix("timeline.talks")} />
       <h2 className="h3">{v.results.heading}</h2>
       <Facts items={v.results.items} />
       <h2 className="h3">{v.projects.heading}</h2>

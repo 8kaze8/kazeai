@@ -61,8 +61,9 @@ export interface PageSeo {
 }
 
 async function shared(locale: Locale) {
-  const [t, profile, chrome, lab, freshness] = await Promise.all([
+  const [t, fix, profile, chrome, lab, freshness] = await Promise.all([
     getTranslations({ locale, namespace: "meta" }),
+    getTranslations({ locale, namespace: "a11yfix" }),
     getProfile(locale),
     getBlock(locale, "os.chrome"),
     getBlock(locale, "lab.copy"),
@@ -81,6 +82,9 @@ async function shared(locale: Locale) {
     full: (title: string) => `${title} · ${siteName}`,
     /** The description pages fall back to (routeMeta). */
     fallback: profile.seoDescription ?? profile.tagline,
+    /** A section's own description (raw: they hold "%" and quotes). */
+    described: (k: "quests" | "archives" | "inventory" | "contact") =>
+      fix.raw(`meta.${k}`) as string,
   };
 }
 
@@ -128,7 +132,7 @@ async function section(
       return {
         ...base,
         title: s.full(chrome.nav.quests),
-        description: s.fallback,
+        description: s.described("quests"),
         type: "CollectionPage",
         crumbs: [{ name: chrome.nav.quests, path }],
         lastModified: since(f, "quests", "blocks"),
@@ -182,7 +186,7 @@ async function section(
       return {
         ...base,
         title: s.full(v.title),
-        description: `${v.heading} ${v.lead}`,
+        description: s.described("contact"),
         type: "ContactPage",
         aboutKaze: true,
         crumbs: [{ name: v.title, path }],
@@ -195,7 +199,7 @@ async function section(
       return {
         ...base,
         title: s.full(v.title),
-        description: s.fallback,
+        description: s.described("archives"),
         crumbs: [{ name: v.title, path }],
         lastModified: since(f, "timeline", "blocks"),
         og: og(v.heading, "folder", "sky"),
@@ -206,7 +210,7 @@ async function section(
       return {
         ...base,
         title: s.full(c.title),
-        description: s.fallback,
+        description: s.described("inventory"),
         crumbs: [{ name: c.title, path }],
         lastModified: since(f, "loot", "blocks"),
         og: og(c.title, "loot", "amber"),

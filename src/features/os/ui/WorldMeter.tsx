@@ -1,7 +1,7 @@
 "use client";
 /**
  * "Wake the world" (play.js `KOS.world`, P-WORLD-01/02/05/06): five pips,
- * the level name (a live status), "Open the whole world" and the calm
+ * the level name (a live status), "Wake the whole world" and the calm
  * toggle. Rendered twice (tool strip on desktop, Desk hero on mobile) and
  * shown by CSS, so the server render is already right for both.
  */
