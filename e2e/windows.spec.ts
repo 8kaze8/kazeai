@@ -116,6 +116,7 @@ test("tab limit: 5 on desktop, 4 on phones, the oldest goes", async ({
   await expect(page).toHaveURL(/\/en\/cv$/);
   expect(await tabTitles(page)).toHaveLength(4);
   await nav(page, "contact").click(); // the 5th
+  await expect(page).toHaveURL(/\/en\/contact$/);
   if (isMobile(page)) {
     expect(await tabTitles(page)).toEqual([
       "The Creative Factory",
