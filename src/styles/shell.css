@@ -1,0 +1,1268 @@
+/* The desktop shell: top bar, bottom nav, windows and their content
+   (os.css), the quest dungeon (dungeon.css) and round 2 chrome: tool strip,
+   world meter, the cat-eared frame, loot (v2.css). Ported verbatim; the only
+   changes are noted inline (window headings are h1 on their own route,
+   P-DEC-04/05, the locale switch). Quest-demo and Ad Forge styles arrive
+   with P5, the terminal with P6, the reading view with P7. */
+
+/* ───────── os.css ───────── */
+.btn.bad {
+  border-color: var(--coral);
+}
+.crt {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  pointer-events: none;
+  opacity: 0.2;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.55) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+/* top bar, bottom nav */
+.topbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: var(--bar);
+  z-index: 1000;
+  display: flex;
+  align-items: stretch;
+  background: var(--deep);
+  border-bottom: 2px solid var(--line);
+}
+.topbar .logo {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--s4);
+  font: 400 26px/1 var(--display);
+  color: var(--cyan);
+  text-decoration: none;
+}
+.topbar nav {
+  display: flex;
+}
+.topbar nav a {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 0 var(--s4);
+  font-weight: 600;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.topbar .clock {
+  margin-left: auto;
+  padding: 0 var(--s4);
+  font: 500 var(--t-sm) / 1 var(--mono);
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  white-space: nowrap;
+}
+.topbar [aria-current="true"],
+.botnav [aria-current="true"] {
+  color: var(--cyan);
+  box-shadow: inset 0 -4px 0 var(--cyan);
+}
+@media (hover: hover) {
+  .topbar :is(a, button):hover {
+    background: var(--raised);
+  }
+}
+.botnav {
+  display: none;
+}
+
+/* windows */
+.win {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: min(var(--w, 760px), calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 2px solid var(--cyan);
+  box-shadow: 8px 8px 0 rgba(3, 10, 10, 0.7);
+  animation: win-in var(--mid) var(--out);
+}
+.win.bye {
+  animation: win-out 150ms ease-in forwards;
+}
+@keyframes win-out {
+  to {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+.win-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--s5);
+  min-height: 0;
+  flex: 1;
+}
+.win-body:focus {
+  outline: none;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  color: var(--cyan);
+  font-weight: 600;
+  margin: -12px 0 var(--s2);
+  text-decoration: none;
+}
+
+/* shared content (the prototype's window h2 is the route's h1 here) */
+.win :is(h1, h2) {
+  font: 400 var(--d-lg) / 1 var(--display);
+  text-wrap: balance;
+}
+/* section headings: h3 in the prototype, h2.h3 under a route's h1 */
+.win :is(h3, h2.h3) {
+  font: 400 28px/1.1 var(--display);
+  margin: var(--s6) 0 var(--s3);
+}
+.win p {
+  max-width: 68ch;
+}
+.win p + p {
+  margin-top: var(--s3);
+}
+.meta {
+  color: var(--dim);
+  font-size: var(--t-md);
+}
+.quote {
+  font: 400 28px/1.15 var(--display);
+  color: var(--lilac);
+  margin: var(--s5) 0;
+  max-width: 34ch !important;
+}
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  border-top: 2px solid var(--line);
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1/-1;
+  gap: var(--s5);
+  align-items: baseline;
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+}
+.facts dt {
+  font: 400 var(--d-md) / 1 var(--display);
+  color: var(--amber);
+  white-space: nowrap;
+}
+.qlist {
+  border-top: 2px solid var(--line);
+  margin-top: var(--s4);
+}
+.qlist :is(button, a) {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: var(--s4);
+  align-items: center;
+  width: 100%;
+  padding: var(--s3) var(--s2);
+  border-bottom: 1px solid var(--line);
+  min-height: 72px;
+  color: inherit;
+  text-decoration: none;
+}
+.qlist .od-icon {
+  --od-icon-size: 36px;
+  color: var(--cyan);
+}
+.qlist b {
+  display: block;
+  font: 400 26px/1.05 var(--display);
+}
+.qlist small {
+  display: block;
+  font-size: var(--t-md);
+  color: var(--dim);
+  line-height: 1.4;
+}
+.qlist .num {
+  font: 400 24px/1 var(--display);
+  color: var(--amber);
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .qlist :is(button, a):hover {
+    background: var(--raised);
+  }
+}
+.tl li {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: var(--s4);
+  padding: var(--s4) 0;
+  border-bottom: 1px solid var(--line);
+}
+.tl .when {
+  font: 400 24px/1.1 var(--display);
+  color: var(--amber);
+}
+.tl b {
+  display: block;
+}
+.inv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.inv li {
+  border: 2px solid var(--line);
+  padding: var(--s1) var(--s3);
+  background: var(--deep);
+}
+.reach {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s5);
+}
+.reach a {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  min-height: 64px;
+  padding: var(--s2) var(--s4);
+  border: 2px solid var(--line);
+  background: var(--deep);
+  color: var(--ink);
+  text-decoration: none;
+}
+.reach .od-icon {
+  --od-icon-size: 30px;
+  color: var(--cyan);
+}
+.reach b {
+  display: block;
+  font: 400 24px/1.1 var(--display);
+}
+.reach small {
+  display: block;
+  font-size: var(--t-md);
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) {
+  .reach a:hover {
+    border-color: var(--cyan);
+    background: var(--raised);
+  }
+}
+a.btn {
+  text-decoration: none;
+}
+
+/* bonus roll */
+.roll {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  margin-top: var(--s6);
+  padding-top: var(--s4);
+  border-top: 2px dashed var(--line);
+}
+.roll canvas {
+  width: 96px;
+  height: 96px;
+  flex: none;
+}
+.roll button {
+  flex: none;
+}
+.roll p {
+  min-height: 3.2em;
+  display: flex;
+  align-items: center;
+}
+.field {
+  display: grid;
+  gap: var(--s2);
+  max-width: 360px;
+  margin-top: var(--s4);
+}
+.field input {
+  min-height: 48px;
+  padding: 0 var(--s3);
+  background: var(--deep);
+  border: 2px solid var(--line);
+  font-family: var(--mono);
+}
+.err {
+  color: var(--coral);
+}
+.toast {
+  position: fixed;
+  z-index: 1100;
+  right: 16px;
+  top: calc(var(--bar) + 16px);
+  max-width: min(340px, calc(100vw - 32px));
+  padding: var(--s3) var(--s4);
+  background: var(--amber);
+  color: #241500;
+  box-shadow: 6px 6px 0 rgba(3, 10, 10, 0.7);
+  animation: win-in var(--mid) var(--out);
+  pointer-events: none;
+}
+.toast b {
+  display: block;
+  font: 400 24px/1.1 var(--display);
+}
+
+@media (max-width: 760px) {
+  .topbar nav {
+    display: none;
+  }
+  .botnav {
+    position: fixed;
+    inset: auto 0 0 0;
+    height: calc(var(--nav) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    z-index: 1000;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--deep);
+    border-top: 2px solid var(--line);
+  }
+  .botnav a {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: inherit;
+    text-decoration: none;
+  }
+  .botnav .od-icon {
+    --od-icon-size: 24px;
+  }
+  .win {
+    left: 0 !important;
+    width: 100vw;
+    max-height: none !important;
+    border-width: 2px 0 0;
+    box-shadow: none;
+  }
+  .win-body {
+    padding: var(--s4);
+  }
+  .facts {
+    display: block;
+  }
+  .facts > div {
+    display: block;
+  }
+  .facts dt {
+    margin-bottom: var(--s1);
+    white-space: normal;
+  }
+  .qlist :is(button, a) {
+    grid-template-columns: 40px 1fr;
+  }
+  .qlist .num {
+    grid-column: 2;
+  }
+  .tl li {
+    grid-template-columns: 1fr;
+    gap: var(--s1);
+  }
+  .roll {
+    flex-wrap: wrap;
+  }
+  .roll p {
+    flex: 1 1 100%;
+    min-height: 0;
+  }
+}
+@media print {
+  .os.print-cv {
+    overflow: visible;
+    background: #fff;
+    color: #111;
+  }
+  body:has(.print-cv) {
+    overflow: visible;
+    background: #fff;
+  }
+  .print-cv > *:not(.win),
+  body:has(.print-cv) > *:not(.os) {
+    display: none !important;
+  }
+  .print-cv .win:not([data-id="cv"]) {
+    display: none !important;
+  }
+  .print-cv .win[data-id="cv"] {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    background: #fff;
+    color: #111;
+    border: 0;
+    box-shadow: none;
+    visibility: visible !important;
+  }
+  .print-cv .noprint {
+    display: none !important;
+  }
+  .print-cv .win-body {
+    overflow: visible;
+    padding: 0;
+  }
+  .print-cv .win * {
+    color: #111 !important;
+    background: none !important;
+  }
+}
+
+/* ───────── dungeon.css (B uses the map only) ───────── */
+:root {
+  --rock: #12282880;
+  --slab: #3c6b66;
+  --veil: #13282899;
+  --mortar: #1d3a3a;
+  --room-text: #bcd6d2;
+  --torch-off: #24403f;
+  --torch-wood: #6b5232;
+  --lit-line: #8a6a35;
+  --lit-slab: #a07a3c;
+  --lit-room: #3a2e18;
+  --glow-1: #ffc06122;
+  --glow-2: #ffc06114;
+  --glow-3: #ffc0610c;
+  --glow-4: #ffc06126;
+  --glow-5: #ffc06110;
+  --glow-6: #ffc0610a;
+}
+.map {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  min-height: 0;
+}
+.room {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 14px 16px 24px;
+  border: 2px solid var(--line);
+  border-bottom: 10px solid var(--slab);
+  background:
+    linear-gradient(var(--veil), var(--veil)),
+    repeating-linear-gradient(0deg, var(--mortar) 0 2px, transparent 2px 22px),
+    repeating-linear-gradient(90deg, var(--mortar) 0 2px, transparent 2px 46px),
+    var(--bg);
+  transition:
+    background-color var(--mid),
+    border-color var(--mid);
+}
+.room .enter {
+  display: block;
+  font: 400 clamp(24px, 2.2vw, 34px) / 0.95 var(--display);
+  min-height: 28px;
+  color: var(--ink);
+  text-wrap: balance;
+  text-decoration: none;
+}
+.room .enter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.room > * {
+  position: relative;
+}
+.room .enter {
+  position: static;
+}
+.room p {
+  max-width: 30ch;
+  line-height: 1.35;
+  margin-top: 6px;
+  color: var(--room-text);
+  pointer-events: none;
+}
+.room .num {
+  font: 400 24px/1 var(--display);
+  color: var(--amber);
+  margin-top: 8px;
+}
+.room .art {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  --od-icon-size: clamp(52px, 6vw, 88px);
+  color: var(--slab);
+  pointer-events: none;
+  transition: color var(--mid);
+}
+.room .torch {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 10px;
+  height: 22px;
+  background: linear-gradient(var(--torch-off) 0 45%, var(--torch-wood) 45%);
+  pointer-events: none;
+}
+.room.lit {
+  border-color: var(--lit-line);
+  border-bottom-color: var(--lit-slab);
+  background-color: var(--lit-room);
+}
+.room.lit .art {
+  color: var(--amber);
+}
+.room.lit .torch {
+  background: linear-gradient(var(--amber) 0 45%, var(--lit-line) 45%);
+  box-shadow:
+    0 0 0 6px var(--glow-1),
+    0 0 0 18px var(--glow-2),
+    0 0 0 40px var(--glow-3);
+  animation: flick 1.4s steps(3) infinite;
+}
+@keyframes flick {
+  50% {
+    box-shadow:
+      0 0 0 4px var(--glow-4),
+      0 0 0 22px var(--glow-5),
+      0 0 0 46px var(--glow-6);
+  }
+}
+@media (hover: hover) {
+  .room:hover {
+    border-color: var(--cyan);
+  }
+  .room:hover .art {
+    color: var(--cyan);
+  }
+}
+.room:has(.enter:focus-visible) {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+.room .enter:focus-visible {
+  outline: none;
+}
+.s7 {
+  grid-column: span 7;
+}
+.s5 {
+  grid-column: span 5;
+}
+.s4 {
+  grid-column: span 4;
+}
+.s3 {
+  grid-column: span 3;
+}
+@media (max-height: 740px) and (min-width: 1001px) {
+  .room p {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  .map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: minmax(210px, auto);
+  }
+  .map .room {
+    grid-column: span 1;
+  }
+  .map .s7 {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 560px) {
+  .map {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(196px, auto);
+  }
+  .map .room,
+  .map .s7 {
+    grid-column: auto;
+  }
+  .room .enter {
+    font-size: 30px;
+  }
+}
+
+/* ───────── v2.css: strip, world, frame, loot ───────── */
+body {
+  --quest: var(--cyan);
+}
+.strip {
+  position: fixed;
+  inset: auto 0 var(--nav) 0;
+  height: var(--strip);
+  z-index: 1000;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  background: var(--deep);
+  border-top: 4px solid var(--line);
+}
+.strip .tools {
+  display: flex;
+  margin-left: auto;
+}
+.strip .tools button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  font-weight: 600;
+  border-left: 2px solid var(--line);
+  white-space: nowrap;
+}
+.strip .tools .od-icon {
+  --od-icon-size: 24px;
+  color: var(--cyan);
+}
+.strip .tools b {
+  font: 400 22px/1 var(--display);
+  color: var(--amber);
+}
+@media (hover: hover) {
+  .strip .tools button:hover {
+    background: var(--raised);
+  }
+}
+.world {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+.strip .world {
+  padding-left: 16px;
+}
+.world .pips {
+  display: flex;
+  gap: 4px;
+}
+.world .pips i {
+  width: 12px;
+  height: 16px;
+  border: 2px solid var(--line);
+  transition: background var(--mid);
+}
+.world .pips i.on {
+  background: var(--amber);
+  border-color: var(--amber);
+}
+.world .st {
+  color: var(--dim);
+  white-space: nowrap;
+}
+.world button {
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--cyan);
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .world button:hover {
+    background: var(--raised);
+  }
+}
+
+/* window = cat head: ears, eyes, ear-coloured tabs, paw prints that follow
+   your reading. Placement mirrors wm.js `build` (features/windows/model/
+   frame.ts) so the server-rendered window is already in place. */
+.frame {
+  --w: 900px;
+  left: calc((100vw - min(var(--w), calc(100vw - 32px))) * 0.4);
+  top: 110px;
+  height: min(760px, calc(100dvh - 110px - 16px - var(--bot)));
+  border: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+  z-index: 20;
+}
+.frame.read {
+  --w: 1000px;
+  top: 100px;
+  height: min(980px, calc(100dvh - 100px - 16px - var(--bot)));
+}
+@media (min-height: 701px) {
+  .frame {
+    top: 150px;
+    height: min(760px, calc(100dvh - 150px - 16px - var(--bot)));
+  }
+  .frame.read {
+    top: 132px;
+    height: min(980px, calc(100dvh - 132px - 16px - var(--bot)));
+  }
+}
+@media (min-height: 821px) {
+  .frame {
+    top: 200px;
+    height: min(760px, calc(100dvh - 200px - 16px - var(--bot)));
+  }
+  .frame.read {
+    top: 152px;
+    height: min(980px, calc(100dvh - 152px - 16px - var(--bot)));
+  }
+}
+.frame[hidden] {
+  display: none;
+}
+.frame .ear {
+  position: absolute;
+  top: -26px;
+  width: 52px;
+  height: 28px;
+  fill: var(--acc);
+}
+.frame .ear path + path {
+  fill: var(--deep);
+}
+.frame .ear.l {
+  left: 14px;
+}
+.frame .ear.r {
+  right: 14px;
+  transform: scaleX(-1);
+}
+.fr-top {
+  position: relative;
+  flex: none;
+  display: flex;
+  height: 48px;
+  background: var(--acc);
+  color: var(--on-cyan);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background var(--mid);
+}
+.fr-top:active {
+  cursor: grabbing;
+}
+.tabs {
+  display: flex;
+  min-width: 0;
+  padding: 6px 0 0 10px;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 0 1 auto;
+}
+.tab {
+  --acc: var(--cyan);
+  display: flex;
+  align-items: center;
+  height: 42px;
+  background: color-mix(in srgb, var(--deep) 82%, var(--acc));
+  color: var(--ink);
+  flex: none;
+  clip-path: polygon(
+    0 8px,
+    4px 8px,
+    4px 4px,
+    8px 4px,
+    8px 0,
+    calc(100% - 8px) 0,
+    calc(100% - 8px) 4px,
+    calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px,
+    100% 8px,
+    100% 100%,
+    0 100%
+  );
+}
+.tab > [role="tab"] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 12px;
+  font: 400 22px/1 var(--display);
+  white-space: nowrap;
+}
+.tab .od-icon {
+  color: var(--acc);
+  --od-icon-size: 20px;
+}
+.tab > .tx {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 100%;
+  --od-icon-size: 12px;
+}
+.tab > .tx .od-icon {
+  color: inherit;
+  --od-icon-size: 14px;
+}
+.tab.on {
+  background: var(--surface);
+}
+.tab:not(.on) .tl-n {
+  max-width: 92px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+.tab [role="tab"]:focus-visible,
+.tab .tx:focus-visible {
+  outline-offset: -4px;
+}
+@media (hover: hover) {
+  .tab:not(.on):hover {
+    background: var(--raised);
+  }
+  .tab .tx:hover {
+    background: var(--coral);
+    color: var(--panic-ink);
+  }
+}
+.eyes {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 76px;
+}
+.eyes i {
+  width: 26px;
+  height: 20px;
+  background: var(--deep);
+  display: grid;
+  place-items: center;
+  clip-path: polygon(
+    0 30%,
+    20% 0,
+    80% 0,
+    100% 30%,
+    100% 70%,
+    80% 100%,
+    20% 100%,
+    0 70%
+  );
+}
+.eyes i::before {
+  content: "";
+  width: 8px;
+  height: 14px;
+  background: var(--acc);
+  transform: translate(calc(var(--ex, 0) * 7px), calc(var(--ey, 0) * 3px));
+}
+.eyes {
+  animation: blink 5.2s steps(1) infinite;
+}
+@keyframes blink {
+  0%,
+  96% {
+    scale: 1 1;
+  }
+  97%,
+  99% {
+    scale: 1 0.15;
+  }
+}
+.frame:has(.fr-x:hover) .eyes {
+  animation: none;
+  scale: 1 0.15;
+}
+.fr-x {
+  width: 56px;
+  display: grid;
+  place-items: center;
+  background: var(--deep);
+  color: var(--ink);
+  --od-icon-size: 22px;
+  flex: none;
+}
+@media (hover: hover) {
+  .fr-x:hover {
+    background: var(--panic);
+    color: var(--panic-ink);
+  }
+}
+.fr-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--surface);
+  border: solid var(--acc);
+  border-width: 0 4px;
+  display: flex;
+}
+.fr-body .win-body {
+  width: 100%;
+  scrollbar-color: var(--line) transparent;
+}
+.fr-paws {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 26px;
+  padding: 0 18px;
+  background: var(--deep);
+  border: 4px solid var(--acc);
+  border-top: 2px solid var(--line);
+  box-shadow: 8px 8px 0 color-mix(in srgb, var(--night) 70%, transparent);
+  color: var(--line);
+}
+.fr-paws .od-icon {
+  --od-icon-size: 14px;
+  rotate: 90deg;
+}
+.fr-paws .od-icon:nth-child(even) {
+  translate: 0 -3px;
+}
+.fr-paws .od-icon:nth-child(odd) {
+  translate: 0 3px;
+}
+.fr-paws .on {
+  color: var(--acc);
+}
+
+/* loot window */
+.bagx {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 8px;
+}
+.bagx :is(button, a) {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 12px;
+  min-height: 150px;
+  border: 2px solid var(--line);
+  background: var(--deep);
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.bagx .od-icon {
+  --od-icon-size: 40px;
+  color: var(--line);
+}
+.bagx .got {
+  border-color: var(--amber);
+}
+.bagx .got .od-icon {
+  color: var(--amber);
+}
+.bagx b {
+  font: 400 24px/1 var(--display);
+}
+.bagx small {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--dim);
+}
+@media (hover: hover) {
+  .bagx :is(button, a):hover {
+    border-color: var(--cyan);
+  }
+}
+
+/* The prototype hid the level text only up to 1100px and kept the tools'
+   labels down to 761px, so the strip ran off screen at 761–985px and
+   1101–1212px (Terminal and Loot clipped). Here the text waits for 1261px
+   and 761–1000px shows the tools as icons (names stay for screen readers). */
+@media (max-width: 1260px) {
+  .strip .world .st {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .strip .tools button > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .strip .tools button {
+    padding: 0 10px !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .strip .tools button {
+    padding: 0 8px;
+  }
+  .strip .world {
+    gap: 6px;
+  }
+}
+@media (max-width: 760px) {
+  .strip {
+    bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+  .botnav {
+    height: calc(64px + env(safe-area-inset-bottom));
+  }
+  .strip .tools {
+    flex: 1;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .strip .tools button {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.1;
+    border-left: 0;
+  }
+  .strip .tools button + button {
+    border-left: 2px solid var(--line);
+  }
+  .strip .tools b {
+    display: none;
+  }
+  .strip .tools .lg {
+    display: none;
+  }
+  .frame {
+    top: 172px !important;
+    height: calc(
+      100dvh - 172px - 64px - env(safe-area-inset-bottom)
+    ) !important;
+    z-index: 1001 !important;
+  }
+  .frame .ear {
+    top: -22px;
+    width: 42px;
+    height: 24px;
+  }
+  .fr-top {
+    cursor: default;
+  }
+  .fr-body {
+    border-width: 0;
+  }
+  .fr-paws {
+    border-width: 2px 0 0;
+    box-shadow: none;
+    height: 20px;
+  }
+  .tab:not(.on) .tl-n,
+  .tab .tx {
+    display: none;
+  }
+  /* P-DEC-05: on mobile each tab can be closed on its own (the current
+     tab keeps its ×; the others are icons, tap one to bring it forward) */
+  .tab.on .tx {
+    display: grid;
+  }
+  .tab > [role="tab"] {
+    padding: 0 14px;
+  }
+  .tab.on .tl-n {
+    max-width: 40vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+  }
+  .eyes {
+    min-width: 60px;
+    gap: 6px;
+  }
+  .eyes i {
+    width: 22px;
+  }
+  .world {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .world .st {
+    order: 0;
+  }
+  .world button {
+    padding: 0 8px 0 0;
+    margin-right: 8px;
+    color: var(--cyan);
+  }
+  .bagx {
+    grid-template-columns: 1fr 1fr;
+  }
+  .toast {
+    top: calc(var(--bar) + 6px);
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .toast b {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eyes {
+    animation: none;
+  }
+}
+@media print {
+  .print-cv .frame > :not(.fr-body),
+  .print-cv .pane[hidden] {
+    display: none !important;
+  }
+  .print-cv .fr-body {
+    border: 0;
+    background: none;
+  }
+  .print-cv .win * {
+    background: none !important;
+  }
+}
+.smx {
+  display: none;
+}
+@media (max-width: 760px) {
+  .smx {
+    display: inline;
+  }
+}
+.cvlinks {
+  margin-top: var(--s4);
+}
+
+/* ───────── lab.css: chrome rules that are not about posts ───────── */
+@media (min-width: 761px) {
+  .tab.on .tl-n {
+    max-width: 320px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+  }
+}
+.os:has(.frame[data-id^="post-"]:not([hidden])) .crt {
+  opacity: 0.05;
+}
+.frame[data-id^="post-"] .fr-paws {
+  height: 8px;
+  border-top: 0;
+  background: var(--surface);
+  padding: 0;
+}
+.frame[data-id^="post-"] .fr-paws > * {
+  display: none;
+}
+@media (max-width: 760px) {
+  .lift button {
+    min-width: 44px;
+  }
+}
+@media (max-width: 380px) {
+  .topbar .clock {
+    display: none;
+  }
+  .lift {
+    right: 0 !important;
+  }
+}
+
+/* ───────── shell additions (not in the prototype) ───────── */
+/* EN/TR switch: right after the main nav. Up to 900px only the other
+   language is offered (one 44px link), so the bar never runs into the lift:
+   on phones it sits between the logo and the lift (the logo gives up 6px
+   of right padding), and at 761–900px the nav drops its icons. That also
+   fixes the prototype's own nav/lift overlap at 761–792px. */
+.topbar .lang {
+  display: flex;
+  align-items: stretch;
+  margin-left: var(--s2);
+}
+.topbar .lang a {
+  display: flex;
+  align-items: center;
+  min-width: 44px;
+  justify-content: center;
+  padding: 0 var(--s2);
+  font: 500 var(--t-sm) / 1 var(--mono);
+  color: var(--dim);
+  text-decoration: none;
+}
+.topbar .lang a[aria-current="true"] {
+  color: var(--cyan);
+  box-shadow: none;
+}
+@media (max-width: 900px) {
+  .topbar .lang a[aria-current="true"] {
+    display: none;
+  }
+  .topbar .lang {
+    margin-left: 0;
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .topbar nav .od-icon {
+    display: none;
+  }
+  .topbar nav a {
+    padding: 0 var(--s3);
+  }
+}
+@media (max-width: 760px) {
+  .topbar .logo {
+    padding-right: 10px;
+  }
+}
+/* "Reset progress" (P-DEC-03) at the foot of the Loot window */
+.reset {
+  margin-top: var(--s6);
+  padding-top: var(--s4);
+  border-top: 2px dashed var(--line);
+}
+.reset p {
+  color: var(--dim);
+}
+/* tool placeholders until P5 (Ad Forge) and P6 (terminal) */
+.later {
+  color: var(--dim);
+}
+/* an app tab is in front: the route's pane waits behind it */
+.frame[data-app] .fr-body .pane[data-route] {
+  display: none;
+}
+/* the world meter lives in the strip on desktop and in the Desk hero on
+   mobile (play.js `home()`); both are rendered, CSS shows one */
+.hero .world {
+  display: none;
+}
+@media (max-width: 760px) {
+  .hero .world {
+    display: flex;
+  }
+  .strip .world {
+    display: none;
+  }
+}

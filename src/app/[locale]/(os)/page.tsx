@@ -1,12 +1,21 @@
-import { getTranslations } from "next-intl/server";
+import type { Metadata } from "next";
+import { samePathEverywhere } from "@/lib/seo/pageMeta";
+import { pageLocale } from "./locale";
+import { routeMeta } from "./meta";
+import { requireProfile } from "./shell-data";
 
-/** Temporary P1 placeholder — replaced by the desktop shell in P4. */
-export default async function DesktopPage() {
-  const t = await getTranslations("boot");
-  return (
-    <main>
-      <h1>{t("motto")}</h1>
-      <p>{t("booting")}</p>
-    </main>
-  );
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]">): Promise<Metadata> {
+  const locale = await pageLocale(params);
+  const profile = await requireProfile(locale);
+  return routeMeta(locale, {
+    paths: samePathEverywhere("/"),
+    absoluteTitle: profile.seoTitle ?? profile.name,
+  });
+}
+
+/** The Desk with no window open. Its h1 is the motto, in the shell. */
+export default function DeskPage() {
+  return null;
 }

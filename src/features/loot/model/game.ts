@@ -8,29 +8,24 @@
  */
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { z } from "zod";
 import { pityRoll } from "@/features/dice/model/rolls";
 import { WORLD_MAX } from "./world";
 
 export const GAME_STORAGE_KEY = "kazeos:game";
 export const GAME_VERSION = 1;
 
-const coat = z.enum(["tabby", "black"]);
-
-/** Persisted shape. Unknown/invalid fields fall back to defaults. */
-const gameData = z.object({
-  loot: z.array(z.string()).catch([]),
-  world: z.number().int().min(0).max(WORLD_MAX).catch(0),
-  worldSeen: z.array(z.string()).catch([]),
-  calm: z.boolean().catch(false),
-  secrets: z.array(z.string()).catch([]),
-  door: z.boolean().catch(false),
-  coat: coat.catch("tabby"),
-  fed: z.number().int().min(0).catch(0),
-  rollsSinceCrit: z.number().int().min(0).catch(0),
-});
-
-export type GameData = z.infer<typeof gameData>;
+/** Persisted shape. */
+export interface GameData {
+  loot: string[];
+  world: number;
+  worldSeen: string[];
+  calm: boolean;
+  secrets: string[];
+  door: boolean;
+  coat: "tabby" | "black";
+  fed: number;
+  rollsSinceCrit: number;
+}
 
 export const GAME_DEFAULTS: GameData = {
   loot: [],
@@ -44,10 +39,35 @@ export const GAME_DEFAULTS: GameData = {
   rollsSinceCrit: 0,
 };
 
+/*
+ * Storage is user-editable, so every field is checked; an invalid field
+ * falls back to its default and unknown fields are dropped. Hand-written
+ * (not zod) on purpose: this ships to every visitor and zod would add ~20 KB
+ * gzip to the first load for one object.
+ */
+const strings = (v: unknown): string[] =>
+  Array.isArray(v) && v.every((x) => typeof x === "string") ? [...v] : [];
+const count = (v: unknown, max: number, d: number): number =>
+  typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= max ? v : d;
+const flag = (v: unknown, d: boolean): boolean =>
+  typeof v === "boolean" ? v : d;
+
 /** Parses anything (old/tampered storage) into valid game data. */
 export function sanitizeGame(raw: unknown): GameData {
-  const r = gameData.safeParse(raw);
-  return r.success ? r.data : { ...GAME_DEFAULTS };
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw))
+    return { ...GAME_DEFAULTS, loot: [], worldSeen: [], secrets: [] };
+  const r = raw as Record<string, unknown>;
+  return {
+    loot: strings(r.loot),
+    world: count(r.world, WORLD_MAX, 0),
+    worldSeen: strings(r.worldSeen),
+    calm: flag(r.calm, false),
+    secrets: strings(r.secrets),
+    door: flag(r.door, false),
+    coat: r.coat === "black" || r.coat === "tabby" ? r.coat : "tabby",
+    fed: count(r.fed, Number.MAX_SAFE_INTEGER, 0),
+    rollsSinceCrit: count(r.rollsSinceCrit, Number.MAX_SAFE_INTEGER, 0),
+  };
 }
 
 export interface GameActions {

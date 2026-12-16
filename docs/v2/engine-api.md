@@ -121,7 +121,8 @@ the cat line first and then the level tip, as in the prototype.
 - key `kazeos:game`, version 1, `skipHydration`;
 - **writes are ignored until hydration starts**, so nothing can overwrite saved
   progress before `rehydrateGame()`;
-- tampered storage is sanitized with zod.
+- tampered storage is sanitized field by field (`sanitizeGame`, hand-written
+  since P4: zod would add ~20 KB gzip to every visitor's first load).
 
 ```ts
 GameData = {
@@ -145,7 +146,9 @@ Call `rehydrateGame()` once, in an effect after mount, then announce the level:
 `meter.set(useGame.getState().world)`.
 
 **World meter.** `createWorldMeter({ bus, isQuest, now? })` returns
-`{ level, calm, bump, set, wakeAll, toggleCalm, calmDown, destroy }`.
+`{ level, calm, bump, set, wakeAll, toggleCalm, calmDown, reset, destroy }`
+(`reset()`, P4: drops queued bumps and announces level 0, for "Reset
+progress").
 
 - It listens to `open fed rolled made ship cat floor`.
 - Each new kind counts once, and level-ups are queued 2.2 s apart.
@@ -178,6 +181,7 @@ It appends `#fx` (the laser/yarn overlay, half resolution) and `#alba-layer`
 | `bus`                                                               | app bus (see §2)                                      |
 | `quietSelector`                                                     | default `.win,.topbar,.botnav,[data-quiet]`           |
 | `mrrowText`, `hissText`                                             | P-DEC-01 copy ("Mrrow?", "HISSSS! 😾")                |
+| `puffs`                                                             | localized puffs keyed by the prototype's strings (P4) |
 | `onEvent(name)`, `rnd()`                                            | hooks                                                 |
 
 `AlbaStage` members:
@@ -401,3 +405,104 @@ with a control panel (`?bare=1` hides it) and `window.__lab` for CDP.
 7. **Boot progress.** The bar's 80 % step is "the page's scripts have run"
    (hydration) instead of counting 13 `<script>` loads, which do not exist in
    Next.
+
+## 11. Shell (P4): windows, routes, floors
+
+The persistent shell is `src/app/[locale]/(os)/layout.tsx` → `<Shell>`
+(`features/os/ui/Shell.tsx`). Everything below is what P5–P9 plug into.
+
+**Window = route.** Paths are locale-less (`features/os/model/routes.ts`).
+
+- Floor routes, no window: `/` (Desk), `/quests` (Dungeon), `/research`
+  (Lab). The Roof has no route.
+- Window routes: `/about`, `/cv`, `/contact`, `/archives`, `/inventory`,
+  `/quests/<slug>`, `/research/<slug>`, and any unknown path (the 404
+  window). The page renders the tab body: wrap it in
+  `<Pane id="<view id>">` (`features/windows/ui/Pane.tsx`) and give it the
+  route's only `<h1 tabIndex={-1}>`.
+- App tabs have no route: `terminal`, `adforge`, `alba`, `road`, `friend`
+  (`features/windows/model/views.ts` `APP_IDS`). While one is in front the
+  URL is the current floor's URL.
+- History: opening/switching/closing windows pushes; moving floors with no
+  window replaces. Back/Forward re-activate tabs. Next keeps up to three
+  routes alive in `<Activity>`, so a tab's DOM state survives switches.
+- A direct visit lands on the floor where the content lives (quests →
+  Dungeon, posts → Lab); in-site navigation keeps the visitor's floor.
+- Tab rules (5, 4 on phones; oldest neither new nor current goes) are pure
+  functions in `features/windows/model/tabs.ts`; placement in `frame.ts`
+  mirrors the CSS in `styles/shell.css`.
+- The frame is a non-modal `role="dialog"` (not `<dialog>.showModal()`):
+  nav, lift, strip, moon and Alba stay usable, and Alba must draw above it.
+
+**Hooks for later phases.**
+
+- `features/windows/ui/apps/registry.tsx` `APP_PANES`: TODO(P6) terminal,
+  TODO(P5) Ad Forge. Panes take no props; copy comes from `useShell()` or
+  their own data.
+- `features/quests/demos/registry.ts` `DEMOS`: TODO(P5), one lazy loader per
+  `demoKey`; `<QuestDemo demo>` renders it inside the quest window (between
+  the lead and the facts).
+- `features/os/model/shell-bridge.ts` `getShellBridge()`: `openRoute(href)`,
+  `openApp(id)`, `closeWindow()`, `go(floor, { quiet })`, `floor()`,
+  `world()` (the meter: `wakeAll`, `calmDown`), `setToy(mode)` — for the
+  terminal (`open`, `wake`, `calm`, `sl` → `go(1, { quiet: true })`).
+- `features/os/ui/shell-context.ts` `useShell()`: `copy` (all shell copy),
+  `catalog` (loot triggers for `grantTrigger`), `loot`, `go`, `printCv`,
+  `resetProgress`. `useWindowsApi()` (`features/windows/ui/context.ts`):
+  `activate`, `closeTab`, `closeAll`, `openApp(id, opener)`.
+- Bus events the shell handles: `say`, `cat` (status lines), `world`
+  (tips, torches, backflip at 5), `calm`, `quake`/`router`/`rmrf`, `train`
+  (letter knocks + backflip), `moon` (→ Roof, "Your ad is on the moon."),
+  `lab-run` (`sl` → Desk, quietly), `open` (lit rooms, quest loot).
+- P7: `features/research/ui/LabFloor.tsx` (the pile, links only) and
+  `research/[slug]/page.tsx` (sample view complete; articles show a header
+  and carry a TODO(P7) for the reading view) are the places to extend.
+- Links: `@/i18n/link` (`Link`, `usePathname`, `useRouter`, `useLocale`) —
+  locale-less hrefs, no next-intl on the client. A language switch is a full
+  document load (the old language's shell would otherwise stay mounted,
+  hidden, by `<Activity>`).
+
+**404s.** A page-level `notFound()` is caught by a client error boundary,
+which React cannot render on the server, so Next 16 + Cache Components
+answers with an empty `<html id="__next_error__">` shell. Pages for unknown
+slugs (and the `[...rest]` catch-all) therefore return
+`<NotFoundWindow locale>` (`features/windows/ui/NotFoundWindow.tsx`): the
+localized 404 window is server-rendered, and `notFound()` is thrown inside
+its own `<Suspense>`, which Next turns into the 404 status while keeping the
+HTML (`app-render.js` `htmlRendererErrorHandler`). The `(os)` layout's
+`ensureStatic = "navigation"` makes unknown slugs render completely before
+the response starts. `generateMetadata` never throws (it returns
+`noindex`). Verified: `curl` → 404, `<html lang="tr">`, the Turkish heading
+and lead in the HTML, no client error on hydration.
+
+**SEO.** Every route's `generateMetadata` uses `pageMeta()`
+(`src/lib/seo/pageMeta.ts`): canonical self, `hreflang` only for published
+translations (`getAlternates`), `x-default` → site root, `og:locale` and
+alternates. P9 adds OG images, JSON-LD and the sitemap.
+
+**Deviations from the prototype (P4, deliberate).**
+
+1. Headings: a window's title is its route's only `<h1>` (prototype: h2);
+   the motto is the h1 on `/` and an h2 elsewhere; `/quests` has a
+   visually hidden h1, `/research` uses the Lab card heading.
+2. Tool strip: the prototype overflowed at 761–985 px and 1101–1212 px
+   (Terminal/Loot clipped; worse in Turkish). The level text is hidden up to
+   1260 px (was 1100) and the tools are icons at 761–1000 px (names stay for
+   screen readers, 44 px targets).
+3. Top bar: an EN/TR switch after the nav (one link to the other language
+   up to 900 px). To fit it: phones use lab.css's 44 px lift buttons (the
+   page's 48 px rule used to override them) and the logo's right padding is
+   10 px; at 761–900 px the nav drops its icons and uses 12 px padding
+   (this also fixes the prototype's own nav/lift overlap at 761–792 px).
+4. Status line (P-DEC-04): bottom-right as before up to 1180 px; on phones
+   it sits right under the hero (the hero joins the flow at the same spot)
+   with a sky-coloured backing where it crosses the moon.
+5. Unknown paths under a language open the 404 window in the desktop with a
+   real 404 (catch-all `[...rest]`); the friend door's "a page that is not
+   here" is the URL `/404`. Paths outside the locales still get
+   `global-not-found`.
+6. A language switch reloads the page (see above); tabs other than the
+   current route are not carried over, game progress is.
+7. Lab floor (until P7): index card and the pile as links; no filters,
+   wall canvas or clickable tags yet; the "found" line says "N of N" while
+   no finished post is published (the seed's article is unpublished).

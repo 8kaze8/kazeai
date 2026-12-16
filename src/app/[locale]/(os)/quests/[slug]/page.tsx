@@ -1,0 +1,102 @@
+import type { Metadata } from "next";
+import { Link } from "@/i18n/link";
+import { pathsFromAlternates } from "@/lib/seo/pageMeta";
+import { getAlternates, getBlock, getQuest, getQuests } from "@/server/data";
+import { Facts } from "@/features/windows/ui/Facts";
+import { NotFoundWindow } from "@/features/windows/ui/NotFoundWindow";
+import { Pane } from "@/features/windows/ui/Pane";
+import { BonusDie } from "@/features/quests/ui/BonusDie";
+import { QuestDemo } from "@/features/quests/ui/QuestDemo";
+import { pageLocale } from "../../locale";
+import { routeMeta } from "../../meta";
+
+/**
+ * An unknown slug must render completely before the response starts (that
+ * is what makes its 404 real), so navigating to one is allowed to block.
+ * Known slugs are prerendered and stay instant.
+ */
+export const instant = false;
+
+const notFoundMeta: Metadata = { title: "404", robots: { index: false } };
+
+/**
+ * Every published quest in this language is built ahead of time. Any other
+ * slug renders (and is stored) on its first request; with the layout's
+ * `ensureStatic = "navigation"` that render finishes before the response
+ * starts, so an unknown slug gets a real 404 with the 404 window
+ * server-rendered (see NotFoundWindow for why it is not a bare notFound()).
+ */
+export async function generateStaticParams({
+  params,
+}: {
+  params: { locale: string };
+}) {
+  const quests = await getQuests(params.locale === "tr" ? "tr" : "en");
+  return quests.map((q) => ({ slug: q.slug }));
+}
+
+async function load(params: PageProps<"/[locale]/quests/[slug]">["params"]) {
+  const locale = await pageLocale(params);
+  const { slug } = await params;
+  return { locale, quest: await getQuest(locale, slug) };
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/quests/[slug]">): Promise<Metadata> {
+  const { locale, quest } = await load(params);
+  if (!quest) return notFoundMeta;
+  const alternates = await getAlternates("quest", quest.key);
+  return routeMeta(locale, {
+    paths: pathsFromAlternates("/quests", alternates),
+    title: quest.seoTitle ?? quest.name,
+    description: quest.seoDescription ?? `${quest.summary} ${quest.bodyMd}`,
+    type: "article",
+  });
+}
+
+/** A quest window (quests2.js `head` … `roll`, P-Q-06/07). */
+export default async function QuestPage({
+  params,
+}: PageProps<"/[locale]/quests/[slug]">) {
+  const { locale, quest } = await load(params);
+  if (!quest) return <NotFoundWindow locale={locale} />;
+  const [shell, dice] = await Promise.all([
+    getBlock(locale, "quests.shell"),
+    getBlock(locale, "dice.notes"),
+  ]);
+  return (
+    <Pane id={quest.key}>
+      <Link className="back noprint" href="/quests">
+        {shell.back}
+      </Link>
+      <h1 tabIndex={-1}>{quest.name}</h1>
+      <p className="meta">{quest.location}</p>
+      {/* TODO(P7): bodyMd through the markdown pipeline (server/markdown).
+          Quest leads hold plain sentences today, one paragraph each. */}
+      {quest.bodyMd.split(/\n{2,}/).map((p) => (
+        <p key={p} className="lead">
+          {p}
+        </p>
+      ))}
+      <QuestDemo demo={quest.demo} />
+      {quest.facts ? (
+        <>
+          <h2 className="h3">{quest.facts.heading}</h2>
+          <Facts items={quest.facts.items} />
+        </>
+      ) : null}
+      {quest.builtWith ? (
+        <>
+          <h2 className="h3">{quest.builtWith.heading}</h2>
+          <ul className="inv">
+            {quest.builtWith.items.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+      <BonusDie copy={dice} />
+    </Pane>
+  );
+}

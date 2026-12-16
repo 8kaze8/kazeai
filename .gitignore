@@ -14,3 +14,5 @@ tasks/
 .mcp.json
 * 2.*
 .vercel
+test-results/
+playwright-report/

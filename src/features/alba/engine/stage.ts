@@ -85,6 +85,12 @@ export interface AlbaStageOptions {
   quietSelector?: string;
   /** P-DEC-01 copy. */
   mrrowText?: string;
+  /**
+   * Localized speech puffs, keyed by the prototype's own strings ("z",
+   * "prrr", "mrrp", "hss", "nom", "bonk", "•"). Timing rules still key on
+   * the original ("z" drifts right for 1.9 s).
+   */
+  puffs?: Readonly<Partial<Record<string, string>>>;
   hissText?: string;
   onEvent?: (name: CatEventName) => void;
   rnd?: () => number;
@@ -325,7 +331,7 @@ export function createAlbaStage(
   const fx = (txt: string, x: number, y: number) => {
     const e = document.createElement("span");
     e.className = "puff";
-    e.textContent = txt;
+    e.textContent = o.puffs?.[txt] ?? txt;
     layerEl.append(e);
     x = clamp(x, 16, VW - 70);
     if (typeof e.animate !== "function") {

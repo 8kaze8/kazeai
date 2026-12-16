@@ -16,15 +16,15 @@ These override a literal copy. They are part of the parity contract.
   - hover → curious look
   - triple click (within 2s) → angry mode "HISSSS! 😾" with a red aura for 5s
 - [ ] P-DEC-02 `/cv.pdf` = `~/Downloads/Kadir-Zeyrek-Resume.pdf` **as is**. It goes to the Storage `documents` bucket and is replaceable from admin.
-- [ ] P-DEC-03 Loot, world level, discovered secrets, door state and coat are **persisted** (localStorage, versioned, with a "reset progress" control).
+- [x] P-DEC-03 Loot, world level, discovered secrets, door state and coat are **persisted** (localStorage, versioned, with a "reset progress" control). — ✓ P4: e2e game.spec: loot 2/18 + world level survive reload; Loot window "Reset progress" (confirm) → 0/18, level 0, door closed; door stays open after reload
 
 **Prototype bugs: fixed, not copied**
-- [ ] P-DEC-04 The status line (`.side`) is also visible at ≤1180px (tablet/mobile placement), so cat lines, tips, "Your ad is on the moon." and feeding quotes reach everyone.
-- [ ] P-DEC-05 Mobile: each tab can be closed on its own; Esc on desktop keeps its current behaviour.
-- [ ] P-DEC-06 Mobile: swipe up/down changes floors (in addition to the lift buttons).
+- [x] P-DEC-04 The status line (`.side`) is also visible at ≤1180px (tablet/mobile placement), so cat lines, tips, "Your ad is on the moon." and feeding quotes reach everyone. — ✓ P4: e2e floors.spec on 1440 and 390; measured at 761/1024/1180 (bottom-right, clear of hero) and phones (under the hero, sky-top backing over the moon)
+- [x] P-DEC-05 Mobile: each tab can be closed on its own; Esc on desktop keeps its current behaviour. — ✓ P4: mobile keeps the × on the current tab; e2e windows.spec (mobile project) closes a tab on its own, URL follows
+- [x] P-DEC-06 Mobile: swipe up/down changes floors (in addition to the lift buttons). — ✓ P4: e2e floors.spec (CDP touch events, 390×844): swipe up → Dungeon (/en/quests), swipe down from the top of the Dungeon list → Desk; respects inner scroll
 - [ ] P-DEC-07 The TOC shows minutes left (the styled-but-unused `.toc .left` is implemented).
 - [ ] P-DEC-08 The love uptime counter works for any date: no stalled interval at 0, and it counts days correctly across the date.
-- [ ] P-DEC-09 URLs always reflect the active window: every content window is a real route; tab switch/close updates the URL. This replaces the stale `#lab/<slug>` hash.
+- [x] P-DEC-09 URLs always reflect the active window: every content window is a real route; tab switch/close updates the URL. This replaces the stale `#lab/<slug>` hash. — ✓ P4: every content window is a route; e2e windows.spec: open/switch/close/Back/Forward keep URL and tabs in step; app tabs → floor URL
 
 **Kept as designed**
 - The D20 pity rule.
@@ -90,13 +90,13 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-BOOT-03 After `DOMContentLoaded` + fonts ready (or 1.5 s, whichever first) the bar goes to 100% (ring-drop moment, see P-MDR-08) and the overlay fades out (200 ms opacity) no earlier than 1350 ms after boot start. `mordorBoot fin` — ✓ P3: prod CDP: fade starts 1387 ms after nav (≥1350), removed 208 ms later
 - [ ] P-BOOT-04 Any `pointerdown`, `keydown` or `wheel` (captured) dismisses the boot overlay immediately. `mordorBoot off`
 - [ ] P-BOOT-05 Hard timeout: the boot overlay is always gone after 4 s. `mordorBoot setTimeout(off,4000)`
-- [ ] P-BOOT-06 Boot is skipped entirely when the URL hash starts with `#lab` (deep link to Research Lab / a post). `mordorBoot /^#lab/`
+- [x] P-BOOT-06 Boot is skipped entirely when the URL hash starts with `#lab` (deep link to Research Lab / a post). `mordorBoot /^#lab/` — ✓ P4: deep links into the Lab (/…/research*) skip the boot walk; e2e shell.spec
 - [x] P-BOOT-07 Boot overlay is an ARIA `progressbar` named "Loading KazeOS" with `aria-valuenow`/`aria-valuetext` ("NN%. Waking the cat"). `KOS.mordor aria()` — ✓ P3: prod CDP: role=progressbar, aria-label "Loading KazeOS", valuetext "100%. Waking the cat"
 - [ ] P-BOOT-08 RM: boot never animates to 100%; overlay is removed instantly at "fin". `mordorBoot fin if(still)`
 - [x] P-BOOT-09 Reboot overlay: after leaving a kernel panic (P-DICE-20) a full-screen overlay shows a cyan paw icon (132px) that "presses" twice, heading **"Alba is holding / the power button."** and a Mordor bar named "Restarting" (no %), set straight to 100%. `v2-b-wild.html KOS.on('reboot')`, `.boot`, `@keyframes press` — ✓ P3: prod CDP screenshot after panic exit (paw, two lines, "Restarting" bar)
 - [x] P-BOOT-10 Reboot overlay disappears after 1.5 s or on click; it is not shown at all under RM. `v2-b-wild.html KOS.on('reboot')` — ✓ P3: prod CDP: gone after 1.5 s, click dismisses, not shown under emulated RM
-- [ ] P-BOOT-11 Document `<title>` is "KazeOS · Kadir Zeyrek (Kaze)", `lang="en"`, meta description "Kadir Zeyrek (Kaze), Creative Technologist and MarTech AI Engineer. Product Brain, Developer Hands.", `theme-color` #0a1717, `viewport-fit=cover`. `v2-b-wild.html <head>`
-- [ ] P-BOOT-12 When the browser tab is hidden the title changes to **"Alba is judging your other tabs"** and is restored on return. `play.js visibilitychange`
+- [x] P-BOOT-11 Document `<title>` is "KazeOS · Kadir Zeyrek (Kaze)", `lang="en"`, meta description "Kadir Zeyrek (Kaze), Creative Technologist and MarTech AI Engineer. Product Brain, Developer Hands.", `theme-color` #0a1717, `viewport-fit=cover`. `v2-b-wild.html <head>` — ✓ P4: /en head: title "KazeOS · Kadir Zeyrek (Kaze)", lang en, description from profile.seoDescription, theme-color #0a1717, viewport-fit=cover (Playwright read)
+- [x] P-BOOT-12 When the browser tab is hidden the title changes to **"Alba is judging your other tabs"** and is restored on return. `play.js visibilitychange` — ✓ P4: e2e shell.spec (emulated visibilitychange): title swaps and is restored
 
 ## 2. MDR — the Mordor progress bar component ("the one progress bar KazeOS has")
 
@@ -118,65 +118,65 @@ These override a literal copy. They are part of the parity contract.
 
 ## 3. LAY — layout, floors, camera, chrome
 
-- [ ] P-LAY-01 The world is one tall tower of 4 floors (top → bottom): **Roof** (0), **Desk** (1), **Dungeon** (2), **Research Lab** (3). Page loads on Desk. `v2-b-wild.html .tower .f0–.f3`, `lab.css .f3`
-- [ ] P-LAY-02 Moving floors is a camera move: tower translates by 100vh per floor with 820 ms `cubic-bezier(.6,0,.15,1)`; sky canvas and moon move with their own parallax offsets per floor. `--cam`, `[data-scene] .tower/#sky/.moon`
-- [ ] P-LAY-03 Only the current floor is interactive; the others are `inert`. `go()` `floors.forEach(f=>f.inert=i!==n)`
-- [ ] P-LAY-04 Lift (floor switcher) in the top bar, right side: 4 buttons **Roof** (moon icon), **Desk** (desk icon), **Dungeon** (quests icon), **Lab** (flask icon); current one is cyan with `aria-current=true`; text labels hidden ≤ 1180px (icons only). `v2-b-wild.html .lift`
-- [ ] P-LAY-05 Mouse wheel / trackpad switches floors one at a time (≥ 12 delta, 1 s cooldown), ignored when the pointer is over a window, panic screen or dice popup. `addEventListener('wheel')`
-- [ ] P-LAY-06 Wheel respects inner scroll: if the current floor has a scrollable `.scroll` area that is not at its top/bottom edge, the wheel scrolls it instead of switching floor. `wheel handler s.scrollHeight>…`
-- [ ] P-LAY-07 `PageDown` / `PageUp` switch floors (only when no window is open). `keydown PageDown/PageUp`
+- [x] P-LAY-01 The world is one tall tower of 4 floors (top → bottom): **Roof** (0), **Desk** (1), **Dungeon** (2), **Research Lab** (3). Page loads on Desk. `v2-b-wild.html .tower .f0–.f3`, `lab.css .f3` — ✓ P4: four floors in one tower, a load of / lands on the Desk (data-scene 1); deep links land where the content lives (e2e floors.spec)
+- [x] P-LAY-02 Moving floors is a camera move: tower translates by 100vh per floor with 820 ms `cubic-bezier(.6,0,.15,1)`; sky canvas and moon move with their own parallax offsets per floor. `--cam`, `[data-scene] .tower/#sky/.moon` — ✓ P4: page.css/lab.css ported verbatim (tower translate per floor, --cam); screenshots identical to the prototype on all four floors
+- [x] P-LAY-03 Only the current floor is interactive; the others are `inert`. `go()` `floors.forEach(f=>f.inert=i!==n)` — ✓ P4: e2e floors.spec: only the current floor lacks `inert`
+- [x] P-LAY-04 Lift (floor switcher) in the top bar, right side: 4 buttons **Roof** (moon icon), **Desk** (desk icon), **Dungeon** (quests icon), **Lab** (flask icon); current one is cyan with `aria-current=true`; text labels hidden ≤ 1180px (icons only). `v2-b-wild.html .lift` — ✓ P4: lift buttons with aria-label/aria-current; labels hidden ≤1180 (screenshots 1440 vs 1024); e2e floors.spec
+- [x] P-LAY-05 Mouse wheel / trackpad switches floors one at a time (≥ 12 delta, 1 s cooldown), ignored when the pointer is over a window, panic screen or dice popup. `addEventListener('wheel')` — ✓ P4: e2e floors.spec: one floor per notch, 1 s cooldown, ignored over the window
+- [x] P-LAY-06 Wheel respects inner scroll: if the current floor has a scrollable `.scroll` area that is not at its top/bottom edge, the wheel scrolls it instead of switching floor. `wheel handler s.scrollHeight>…` — ✓ P4: Playwright 900×700: wheel over the scrollable Dungeon scrolls it (scrollTop 150) and stays on floor 2
+- [x] P-LAY-07 `PageDown` / `PageUp` switch floors (only when no window is open). `keydown PageDown/PageUp` — ✓ P4: e2e floors.spec PageDown/PageUp
 - [ ] P-LAY-08 Other ways to change floor: "Quests" nav/any `data-open="quests"` → Dungeon (P-NAV-04); `lab` route/any `data-open="lab"` → Lab (P-LAB-14); Ad on the moon → Roof (P-AD-17); post `sl` button → Desk (P-POST-15); `#lab…` hash → Lab (P-POST-23).
-- [ ] P-LAY-09 Changing floor closes any open window (except "quiet" moves from hash/`sl`). `go(n,quiet)`
-- [ ] P-LAY-10 Changing floor makes Alba re-enter: going down she falls in from above, going up she leaps in from below; on the Lab floor she lands on the top post of the pile (78% across) after 700 ms. `go()` `stage.enter`, `alba.js enter`
-- [ ] P-LAY-11 Entering Roof, Dungeon or Lab counts as a world "bump" (`floor0/2/3`). `go()` `w.bump('floor'+n)`
-- [ ] P-LAY-12 Roof floor content: sign "The moon is a D20." (Jersey, big), lead "Go on, throw it. It always lands on something true, except when it lands on a one.", buttons **Throw the moon** (rolls) and **Project an ad on it** (opens Ad Forge); pixel roof tiles + chimney along the bottom. `.f0 .sign`, `.roof`
-- [ ] P-LAY-13 On Roof the moon is enlarged (scale 1.22) and shifted left; Alba's floor is the roof top (66px above the bottom bar). `[data-scene="0"] .moon`, `floor()`
-- [ ] P-LAY-14 Desk floor content: falling-letter motto h1, "Kadir Zeyrek (Kaze)", role line "Creative Technologist & MarTech AI Engineer. I build AI pipelines that run from ad creative to campaign launch. The cat is Alba. She was here first.", the toy switch (Laser/Yarn/Nap), and the status line bottom-right. `.f1 .hero`, `.side`
-- [ ] P-LAY-15 Dungeon floor: checker-rock background, 9 quest rooms on a 12-column/3-row grid (spans forge 7, dna 5, mcp/watch/leanbot 4, mimario/social/medi/friend 3). `.f2 .map`, `span` map, `dungeon.css`
+- [x] P-LAY-09 Changing floor closes any open window (except "quiet" moves from hash/`sl`). `go(n,quiet)` — ✓ P4: Playwright flow: lift → Desk from a quest window closes it (URL /en)
+- [x] P-LAY-10 Changing floor makes Alba re-enter: going down she falls in from above, going up she leaps in from below; on the Lab floor she lands on the top post of the pile (78% across) after 700 ms. `go()` `stage.enter`, `alba.js enter` — ✓ P4: Playwright (motion): Lab via lift → Alba lands on the top post of the pile (screenshot); enter(n>was) wired per engine-api §5 checklist
+- [x] P-LAY-11 Entering Roof, Dungeon or Lab counts as a world "bump" (`floor0/2/3`). `go()` `w.bump('floor'+n)` — ✓ P4: world level rises on floor moves (Playwright flow: floor0/2/3 bumps)
+- [x] P-LAY-12 Roof floor content: sign "The moon is a D20." (Jersey, big), lead "Go on, throw it. It always lands on something true, except when it lands on a one.", buttons **Throw the moon** (rolls) and **Project an ad on it** (opens Ad Forge); pixel roof tiles + chimney along the bottom. `.f0 .sign`, `.roof` — ✓ P4: Roof screenshot 1440 and 390 identical to the prototype; Throw → throwDie, Project → Ad Forge tab
+- [x] P-LAY-13 On Roof the moon is enlarged (scale 1.22) and shifted left; Alba's floor is the roof top (66px above the bottom bar). `[data-scene="0"] .moon`, `floor()` — ✓ P4: Roof screenshots identical (moon ×1.22 shifted, Alba on the roof top)
+- [x] P-LAY-14 Desk floor content: falling-letter motto h1, "Kadir Zeyrek (Kaze)", role line "Creative Technologist & MarTech AI Engineer. I build AI pipelines that run from ad creative to campaign launch. The cat is Alba. She was here first.", the toy switch (Laser/Yarn/Nap), and the status line bottom-right. `.f1 .hero`, `.side` — ✓ P4: Desk screenshots 1440/390 identical; motto/who/role from the profile, toys, status line
+- [x] P-LAY-15 Dungeon floor: checker-rock background, 9 quest rooms on a 12-column/3-row grid (spans forge 7, dna 5, mcp/watch/leanbot 4, mimario/social/medi/friend 3). `.f2 .map`, `span` map, `dungeon.css` — ✓ P4: Dungeon screenshots 1440/390 identical (12-col grid, spans from data)
 - [ ] P-LAY-16 Lab floor: dusty bookshelf wall canvas behind, index card on the left, pile of posts on a wooden bench on the right (see §11). `lab.css`, `lab.js KOS.lab`
-- [ ] P-LAY-17 Top bar (48px, `--deep`): logo **KazeOS** (Jersey, cyan), main nav **Quests / About / CV / Contact** with pixel icons (desktop only), lift, clock at far right. `os.js KOS.chrome`
-- [ ] P-LAY-18 Main nav buttons show `aria-current` (cyan underline) for the view in the current window tab; any quest view marks "Quests". `wm.js mark`
-- [ ] P-LAY-19 Clock shows local time `HH:MM` (en-GB, 24h), refreshes every 10 s. `os.js tick`
-- [ ] P-LAY-20 Bottom tool strip (desktop 56px): left = world meter (§3b); right = tools **Feed Alba** (bowl), **Roll D20** (d20), **Ad Forge** (adforge), **Terminal** (terminal), **Loot** (loot) + amber counter `n/18`. `play.js KOS.strip`
-- [ ] P-LAY-21 Strip Feed → feed flow (P-FEED-01); Roll → `KOS.throwDie()`; Ad Forge/Terminal/Loot open those windows. `play.js data-do`
-- [ ] P-LAY-22 Loot counter updates live on every grant. `KOS.on('loot',n)`
-- [ ] P-LAY-23 CRT scanline overlay over the whole page (20% opacity), reduced to 5% while a post is being read. `.crt`, `lab.css body:has(.frame[data-id^="post-"]) .crt`
-- [ ] P-LAY-24 Status line ("side", Desk only, bottom-right, dim, `role=status`): initial text **"Letters are clickable. So is the moon."** `v2-b-wild.html say(...)`
+- [x] P-LAY-17 Top bar (48px, `--deep`): logo **KazeOS** (Jersey, cyan), main nav **Quests / About / CV / Contact** with pixel icons (desktop only), lift, clock at far right. `os.js KOS.chrome` — ✓ P4: top bar screenshots identical (+ EN/TR switch); nav links are real links
+- [x] P-LAY-18 Main nav buttons show `aria-current` (cyan underline) for the view in the current window tab; any quest view marks "Quests". `wm.js mark` — ✓ P4: e2e windows.spec: nav aria-current follows the active tab; any quest marks Quests
+- [x] P-LAY-19 Clock shows local time `HH:MM` (en-GB, 24h), refreshes every 10 s. `os.js tick` — ✓ P4: e2e shell.spec: HH:MM; unit: hobbit meals match os.js for all 24 hours
+- [x] P-LAY-20 Bottom tool strip (desktop 56px): left = world meter (§3b); right = tools **Feed Alba** (bowl), **Roll D20** (d20), **Ad Forge** (adforge), **Terminal** (terminal), **Loot** (loot) + amber counter `n/18`. `play.js KOS.strip` — ✓ P4: strip screenshots identical at 1440/390 (deviation: icons-only at 761–1000, see §Shell notes)
+- [x] P-LAY-21 Strip Feed → feed flow (P-FEED-01); Roll → `KOS.throwDie()`; Ad Forge/Terminal/Loot open those windows. `play.js data-do` — ✓ P4: Playwright: Feed → "Alba heard that." → eats → Alba: “Acceptable.”; Roll → moon / popup die with a window; Ad Forge/Terminal open their tabs; Loot opens /inventory
+- [x] P-LAY-22 Loot counter updates live on every grant. `KOS.on('loot',n)` — ✓ P4: e2e game.spec: counter 2/18 right after opening the Watchtower
+- [x] P-LAY-23 CRT scanline overlay over the whole page (20% opacity), reduced to 5% while a post is being read. `.crt`, `lab.css body:has(.frame[data-id^="post-"]) .crt` — ✓ P4: Playwright: .crt opacity 0.2 on the Desk, 0.05 with a post window open
+- [x] P-LAY-24 Status line ("side", Desk only, bottom-right, dim, `role=status`): initial text **"Letters are clickable. So is the moon."** `v2-b-wild.html say(...)` — ✓ P4: SSR text "Letters are clickable. So is the moon." (status.lines.initial), role=status
 - [ ] P-LAY-25 Status line messages: cat events (P-ALBA-30), world tips (P-WORLD-07), "Your ad is on the moon.", "Alba heard that." (feed), `Alba: “<line>”` (after eating). `say`, `KOS.on('say')`
-- [ ] P-LAY-26 Self-play demo: 1.9 s after load, if the world is not calm, no window is open and camera is on Desk, a laser dot moves by itself for 5.5 s so Alba wakes even for visitors who don't move. `setTimeout(stage.demo,1900)`, `alba.js demo`
-- [ ] P-LAY-27 On the Desk floor the body has a crosshair cursor while the toy is Laser. `[data-scene="1"].laser{cursor:crosshair}`
+- [x] P-LAY-26 Self-play demo: 1.9 s after load, if the world is not calm, no window is open and camera is on Desk, a laser dot moves by itself for 5.5 s so Alba wakes even for visitors who don't move. `setTimeout(stage.demo,1900)`, `alba.js demo` — ✓ P4: Playwright: with no input, the status line turns to cat lines within seconds (self-play laser at 1.9 s)
+- [x] P-LAY-27 On the Desk floor the body has a crosshair cursor while the toy is Laser. `[data-scene="1"].laser{cursor:crosshair}` — ✓ P4: computed cursor on the Desk with the laser: crosshair
 
 ### 3b. WORLD — "wake the world" meter
 
-- [ ] P-WORLD-01 World meter = 5 pips + status text + **Open the whole world** + **Keep it calm** (toggle, `aria-pressed`). Level names: 0 "The world is asleep", 1 "Something stirs", 2 "The desk fills up", 3 "Lights on the hills", 4 "There is a door", 5 "Wide awake". `play.js KOS.world names`
-- [ ] P-WORLD-02 Pips light amber up to the level; status text has `role=status`; status text hidden ≤ 1100px in the strip. `.world .pips`, `v2.css @media(max-width:1100px)`
+- [x] P-WORLD-01 World meter = 5 pips + status text + **Open the whole world** + **Keep it calm** (toggle, `aria-pressed`). Level names: 0 "The world is asleep", 1 "Something stirs", 2 "The desk fills up", 3 "Lights on the hills", 4 "There is a door", 5 "Wide awake". `play.js KOS.world names` — ✓ P4: e2e shell.spec: pips, level names (world.levels), both buttons
+- [x] P-WORLD-02 Pips light amber up to the level; status text has `role=status`; status text hidden ≤ 1100px in the strip. `.world .pips`, `v2.css @media(max-width:1100px)` — ✓ P4: amber pips per level, role=status text (hidden up to 1260 px in the strip, deviation: was 1100, see notes)
 - [x] P-WORLD-03 Each *new kind* of interaction raises the level by 1 (each key counts once): opening any quest (`quest`), opening any other view (by id), `fed`, `rolled`, `made` (Ad Forge), `ship` (pipeline finished), cat events `wake/pounce/catch/bonk/pet/topple`, floors `floor0/floor2/floor3`. `play.js bump`, `KOS.catEvent COUNT` — ✓ P3: unit (world.test)
 - [x] P-WORLD-04 Level-ups are spaced at least 2.2 s apart (queued, not dropped). `bump t-last>2200` — ✓ P3: unit: queued 2.2 s apart (see engine-api.md deviations)
-- [ ] P-WORLD-05 **Open the whole world**: jumps to level 5, turns calm off, moves focus to the calm button; the button hides at level 5. `[data-w=all]`
-- [ ] P-WORLD-06 **Keep it calm**: freezes bumps, resets to level 0, switches toy to Nap, label becomes **Let it wake up**; clicking again re-enables waking, sets toy Laser and clears the "already counted" set. `[data-w=calm]`, `onCalm`
-- [ ] P-WORLD-07 Status-line tips on level up (only when rising): 1 "Something stirs. It might be the letters." · 2 "There is a roof. And a basement." · 3 "Somebody lives on those hills." · 4 "The sealed door is in the basement." · 5 "Wide awake. Every torch is lit." `v2-b-wild.html tips`
+- [x] P-WORLD-05 **Open the whole world**: jumps to level 5, turns calm off, moves focus to the calm button; the button hides at level 5. `[data-w=all]` — ✓ P4: e2e shell.spec: level 5, button hidden, focus on the calm toggle
+- [x] P-WORLD-06 **Keep it calm**: freezes bumps, resets to level 0, switches toy to Nap, label becomes **Let it wake up**; clicking again re-enables waking, sets toy Laser and clears the "already counted" set. `[data-w=calm]`, `onCalm` — ✓ P4: e2e shell.spec: calm → level 0, toy Nap, "Let it wake up"; again → Laser
+- [x] P-WORLD-07 Status-line tips on level up (only when rising): 1 "Something stirs. It might be the letters." · 2 "There is a roof. And a basement." · 3 "Somebody lives on those hills." · 4 "The sealed door is in the basement." · 5 "Wide awake. Every torch is lit." `v2-b-wild.html tips` — ✓ P4: e2e shell.spec: "Wide awake. Every torch is lit."; Playwright: "Something stirs. It might be the letters." after the first bump
 - [x] P-WORLD-08 Sky per level: world 0→sky 1, 1→2, 2→2, 3→3, 4→4, 5→5, crossfaded with an ordered-dither dissolve (~900 ms). `SKY=[1,2,2,3,4,5]`, `sky.js level/draw fade` — ✓ P3: per-level sky hash identical to prototype
-- [ ] P-WORLD-09 Level 5 reached: all dungeon torches light one after another (90 ms stagger) and Alba does a backflip. `onLevel n===5`
-- [ ] P-WORLD-10 Level 0: all dungeon rooms are unlit again. `onLevel n===0`
-- [ ] P-WORLD-11 Meter location: desktop = left part of the bottom strip; mobile = inside the Desk hero under the toys (re-homed on resize). `home()`
+- [x] P-WORLD-09 Level 5 reached: all dungeon torches light one after another (90 ms stagger) and Alba does a backflip. `onLevel n===5` — ✓ P4: e2e shell.spec: all 9 rooms lit (90 ms stagger), alba:trick emitted
+- [x] P-WORLD-10 Level 0: all dungeon rooms are unlit again. `onLevel n===0` — ✓ P4: e2e shell.spec: calm (level 0) unlights every room
+- [x] P-WORLD-11 Meter location: desktop = left part of the bottom strip; mobile = inside the Desk hero under the toys (re-homed on resize). `home()` — ✓ P4: both placements rendered, CSS shows one (strip > 760, Desk hero ≤ 760); screenshots match
 - [ ] P-WORLD-12 Terminal `wake` = Open the whole world; `calm` = Keep it calm (only if not already calm). `KOS.w.wakeAll/calmDown`
 
 ### 3c. NAV — navigation & routing specifics (B)
 
-- [ ] P-NAV-01 Any element with `data-open="<id>"` opens that view (delegated click). `os.js document click`
-- [ ] P-NAV-02 Any element with `data-close` closes the window. `os.js`
-- [ ] P-NAV-03 Unknown view id opens the 404 view. `wm.js KOS.open !KOS.views[id]`
-- [ ] P-NAV-04 `quests` is not a window in B: it closes any open window, moves the camera to the Dungeon and focuses the first room's button. `KOS.hooks.route id==='quests'`
-- [ ] P-NAV-05 `lab` is not a window: closes any window, moves to the Lab floor, focuses the first visible post (or "Put everything back"). `KOS.hooks.route id==='lab'`
-- [ ] P-NAV-06 Clock click toggles "hobbit time" (meal names instead of digits): <6 "asleep, obviously", <9 "breakfast", <11 "second breakfast", <12 "elevenses", <15 "luncheon", <17 "afternoon tea", <20 "dinner", <22 "supper", else "one last snack". `aria-label="Clock. Switch to hobbit time"`. `os.js meal`
+- [x] P-NAV-01 Any element with `data-open="<id>"` opens that view (delegated click). `os.js document click` — ✓ P4: replaced by real links/buttons (window = route); every prototype data-open target is reachable (e2e)
+- [x] P-NAV-02 Any element with `data-close` closes the window. `os.js` — ✓ P4: × (frame) and "Turn around" close the window (e2e windows.spec)
+- [x] P-NAV-03 Unknown view id opens the 404 view. `wm.js KOS.open !KOS.views[id]` — ✓ P4: unknown paths/slugs → 404 window with a real 404 status and server-rendered localized body (e2e routes.spec)
+- [x] P-NAV-04 `quests` is not a window in B: it closes any open window, moves the camera to the Dungeon and focuses the first room's button. `KOS.hooks.route id==='quests'` — ✓ P4: e2e floors.spec: Quests closes the window, Dungeon, first room focused
+- [x] P-NAV-05 `lab` is not a window: closes any window, moves to the Lab floor, focuses the first visible post (or "Put everything back"). `KOS.hooks.route id==='lab'` — ✓ P4: Playwright: post "Back to the pile" → /en/research, first post focused
+- [x] P-NAV-06 Clock click toggles "hobbit time" (meal names instead of digits): <6 "asleep, obviously", <9 "breakfast", <11 "second breakfast", <12 "elevenses", <15 "luncheon", <17 "afternoon tea", <20 "dinner", <22 "supper", else "one last snack". `aria-label="Clock. Switch to hobbit time"`. `os.js meal` — ✓ P4: e2e shell.spec + unit (meals, aria-label)
 
 ## 4. HEAD — headline / motto
 
-- [ ] P-HEAD-01 Motto "Product Brain, / Developer / Hands." on three lines; every character is its own element (spaces kept); h1 keeps `aria-label="Product Brain, Developer Hands."` and letters are `aria-hidden`. `v2-b-wild.html $('h1').innerHTML`
+- [x] P-HEAD-01 Motto "Product Brain, / Developer / Hands." on three lines; every character is its own element (spaces kept); h1 keeps `aria-label="Product Brain, Developer Hands."` and letters are `aria-hidden`. `v2-b-wild.html $('h1').innerHTML` — ✓ P4: SSR: motto lines from the profile, every character a .word, aria-label = motto (h1 on /, h2 elsewhere)
 - [x] P-HEAD-02 Clicking a letter kicks it: it flies off with random horizontal speed (±300), tumbles (rotation), falls with gravity, bounces on the floor (−0.38 restitution) and walls. `letters click → stage.kick`, `alba.js kick/propStep` — ✓ P3: CDP: clicked letter flies (translate + rotate)
 - [x] P-HEAD-03 Recovery: after ~1.7 s of free flight the letter springs back to its original place (damped spring), then re-locks (transform cleared). `propStep else-branch` — ✓ P3: CDP: transform back to ~0 after 2.6 s
 - [ ] P-HEAD-04 A kicked letter cannot be kicked again for 2.4 s (cooldown). `kick q.cool=2.4`
-- [ ] P-HEAD-05 Kicking a letter emits `topple` → status "Load-bearing letter. Probably fine." `onEvent L.topple`
+- [x] P-HEAD-05 Kicking a letter emits `topple` → status "Load-bearing letter. Probably fine." `onEvent L.topple` — ✓ P4: Playwright: clicking a letter → "Load-bearing letter. Probably fine."
 - [x] P-HEAD-06 Alba running/jumping fast (>180 px/s) through letters knocks them over. `alba.js knock` — ✓ P3: CDP: letters knocked by Alba jumping through the motto
 - [ ] P-HEAD-07 Yarn ball moving fast (>320) knocks letters and bounces back; the yarn thread drapes over letters. `ballStep props`
 - [ ] P-HEAD-08 Train knock: wide `sl` train passing across Desk knocks each letter it reaches once per pass (letters below train height always, others 40% chance), kicked to the left. `KOS.on('train')`
@@ -302,48 +302,48 @@ These override a literal copy. They are part of the parity contract.
 ## 9. LOOT — 18 items
 
 - [ ] P-LOOT-01 Results shelf (10): `l1` forge **Hammer of Thirteen Pipelines** — "13 pipelines, written solo" — Epic · `l2` dna **Codex of 565 Runes** — "1.42M tags on 50K+ creatives" — Legendary · `l3` mcp **Horn of Summoning** — "~90K agent calls a month" — Legendary · `l4` watch **Boots of Haste** — "Dashboard: 9 s to 0.7 s" — Rare · `l5` watch **Ward against Failure** — "Error rate: 5.7% to 1.8%" — Rare · `l6` leanbot **Quickened Tongue** — "Replies: 12 hours to 3 seconds" — Epic · `l7` mimario **Scroll of Regulations** — "Building code, in plain answers" — Uncommon · `l8` social **Paper Plane of Command** — "A content crew run from Telegram" — Uncommon · `l9` medi **Hourglass, Two Days** — "48-hour Google ideathon" — Uncommon · `l10` friend **Alba’s Trust** — "Not a metric. Harder to earn." — Mythic. `content.js KOS.loot`
-- [ ] P-LOOT-02 Results are granted by opening the quest window (l4+l5 both by Watchtower) and l10 by opening the Sealed Door (password or push). `wm.js open v.quest→grant`, `friend mount`
+- [x] P-LOOT-02 Results are granted by opening the quest window (l4+l5 both by Watchtower) and l10 by opening the Sealed Door (password or push). `wm.js open v.quest→grant`, `friend mount` — ✓ P4: e2e: Watchtower grants l4+l5, the door grants l10
 - [ ] P-LOOT-03 Curios shelf (8): `c1` **Licked-Clean Bowl** — "Alba has eaten. Alba claims otherwise." — Common — how "Feed someone" · `c2` **Your First Creative** — "Forged by you, starring a cat." — Crafted — "Use the Ad Forge" · `c3` **Golden Hairball** — "Natural 20. Please do not touch it." — Rare — "Roll a 20" · `c4` **The Reverted PR** — "Natural 1. It had two approvals." — Cursed — "Roll a 1" · `c5` **Root Access, Revoked** — "Alba is the root user." — Forbidden — "Be rude in the terminal" (sudo or rm -rf) · `c6` **Root Access Badge** — "You can’t hack Kaze. You can hire him." — Legendary — "An unlisted command. Very cinematic." (hackkaze success) · `c7` **Sheet A-01** — "REV: forever." — Priceless — "An unlisted command. Four letters." (love, after closing the drawing) · `c8` **Scholar’s Bookmark** — "Every chapter. Alba checked." — Learned — "Read a post, all of it". `play.js KOS.loot.push`, `lab.js KOS.loot.push`
-- [ ] P-LOOT-04 Each item can only be granted once; a grant emits `loot` and shows a toast. `os.js KOS.grant`
-- [ ] P-LOOT-05 Toast: amber card top-right under the top bar (`role=status`), `<b>Name</b>` + "<Tier> loot. <value>"; multiple items in one toast; replaces previous toast; 3.6 s. `KOS.grant`, `.toast`
-- [ ] P-LOOT-06 Loot window ("Loot", amber accent): "N of 18 found. The first shelf holds real results from real work. The second shelf does not." then **Results** and **Curios** card grids. `play.js KOS.views.inventory`
-- [ ] P-LOOT-07 Found card: amber border/icon, item name, "<Tier>. <value>". Unfound result card: quest name + "Open it to collect the result" (friend: "A sealed folder"). Unfound curio: its "how" hint + "Curio, not found yet". `card()`
-- [ ] P-LOOT-08 Every card is actionable: result → opens its quest (friend → Sealed folder); curios → Feed / open Ad Forge / roll / roll / open terminal ×3 / Lab floor (Scholar). `card() act`
-- [ ] P-LOOT-09 Loot window is "live": re-opening it while open re-renders with current counts. `live:true`, `wm.js v.live`
+- [x] P-LOOT-04 Each item can only be granted once; a grant emits `loot` and shows a toast. `os.js KOS.grant` — ✓ P4: each key once (store), toast on fresh keys only
+- [x] P-LOOT-05 Toast: amber card top-right under the top bar (`role=status`), `<b>Name</b>` + "<Tier> loot. <value>"; multiple items in one toast; replaces previous toast; 3.6 s. `KOS.grant`, `.toast` — ✓ P4: toast "<b>name</b><tier> loot. <value>" (loot.copy), 3.6 s (e2e game.spec)
+- [x] P-LOOT-06 Loot window ("Loot", amber accent): "N of 18 found. The first shelf holds real results from real work. The second shelf does not." then **Results** and **Curios** card grids. `play.js KOS.views.inventory` — ✓ P4: Loot window screenshot identical
+- [x] P-LOOT-07 Found card: amber border/icon, item name, "<Tier>. <value>". Unfound result card: quest name + "Open it to collect the result" (friend: "A sealed folder"). Unfound curio: its "how" hint + "Curio, not found yet". `card()` — ✓ P4: e2e: found cards get .got (amber); texts from the loot.copy found/unfound templates; unfound state identical to the prototype (screenshot)
+- [x] P-LOOT-08 Every card is actionable: result → opens its quest (friend → Sealed folder); curios → Feed / open Ad Forge / roll / roll / open terminal ×3 / Lab floor (Scholar). `card() act` — ✓ P4: results link to their quest, door → sealed folder, curios feed/roll/Ad Forge/terminal/Lab (e2e opens a quest from a card)
+- [x] P-LOOT-09 Loot window is "live": re-opening it while open re-renders with current counts. `live:true`, `wm.js v.live` — ✓ P4: store-driven (e2e: counts change while open)
 - [ ] P-LOOT-10 Terminal `loot` / `ls loot` / `inventory` lists count + found items. (P-TCMD) 
-- [ ] P-LOOT-11 Loot state lives in memory only (lost on reload). `KOS.state.loot` (decide persistence — see Ambiguities)
+- [x] P-LOOT-11 Loot state lives in memory only (lost on reload). `KOS.state.loot` (decide persistence — see Ambiguities) — ✓ P4: decided by P-DEC-03: persisted (e2e game.spec)
 
 ## 10. WM — window manager (one cat-eared frame with tabs)
 
-- [ ] P-WM-01 There is only ever one window ("frame"); every view opens as a tab inside it. `wm.js build/open`
-- [ ] P-WM-02 Tab limit: 5 on desktop, 4 on mobile; when exceeded, the oldest tab that is neither the new nor the current one is closed. `tabs.length>(KOS.small()?4:5)`
-- [ ] P-WM-03 Opening an already-open view switches to its tab (no duplicate); live views (Loot) re-render. `tabs.find`
-- [ ] P-WM-04 Cat-ear chrome: two pixel ears above the frame (accent colour with dark inner ear), top bar in accent colour, accent side borders, paw strip at the bottom with offset shadow. `EAR`, `.frame .ear`, `.fr-top`, `.fr-paws`
-- [ ] P-WM-05 Eyes in the top bar follow the cursor anywhere on the page, blink every 5.2 s, and squint while hovering the close button (RM: no blink). `pointermove --ex/--ey`, `.eyes`
-- [ ] P-WM-06 Paw-print reading progress: 14 paw icons in the bottom strip light up in accent colour proportional to the current tab's scroll position (all lit if not scrollable). Hidden for post views (the Mordor road replaces it). `paws()`, `lab.css .frame[data-id^="post-"] .fr-paws`
-- [ ] P-WM-07 Accent colour per view: forge amber, dna lilac, mcp cyan, watch coral, leanbot sky, mimario mint, social rose, medi lime, adforge amber, terminal mint, inventory amber, friend lilac, 404 coral, about/cv/contact/quests/archives cyan, alba rose, road coral; finished posts amber, sample drafts lilac. Frame accent follows the active tab; each tab's icon uses its own accent. `ACC`, `v.acc`
-- [ ] P-WM-08 Tabs: icon + title (Jersey 22px), close × per tab; inactive titles truncated to 92px; active tab title up to 320px (desktop); horizontally scrollable tab strip that scrolls the active tab into view. `.tab`, `show()`
-- [ ] P-WM-09 Frame close button (×, right) closes the whole window and all tabs (150 ms fade/scale out). `fr-x data-close`, `KOS.close`
-- [ ] P-WM-10 Keyboard: in the tab list ArrowLeft/ArrowRight cycle tabs (wrapping), Delete closes the current tab; Esc anywhere closes the whole window. Tabs are `role=tablist/tab/tabpanel` with roving tabindex. `wm.js tabs keydown`, `os.js Escape`
-- [ ] P-WM-11 Drag: the top bar drags the frame on desktop (not from buttons), kept partly on screen (≥120px visible, top ≥ 74px); no dragging on mobile. `bar pointerdown`
-- [ ] P-WM-12 Placement: width min(900px — 1000px for reading views, viewport−32); left at 40% of free space (`KOS.winSide=.4`); top 200/150/110px by viewport height (152/132/100 for reading); height min(760/980px, viewport − top − 16 − bottom bars); re-clamped on resize. `build`
-- [ ] P-WM-13 Focus: opening focuses the pane (or the view's own `focus`, e.g. terminal input on desktop); closing returns focus to the element that opened the window (if outside a window and still visible), else to the first visible Quests button. `show focus`, `KOS.close`
-- [ ] P-WM-14 "Paw-in" frame animation (B, first open only): window slides in from the right edge (520 ms overshoot) with Alba's striped pixel arm + paw pushing it, the arm then pulls back off screen; mobile slides up from the bottom with the arm rotated. Not under RM. `KOS.hooks.frame`, `ARM`, `.win.paw-in`, `.arm`
-- [ ] P-WM-15 Opening any view: emits `open` (dungeon room lights, world bump, laser goes quiet, demo lure cancelled, running terminal show stops). `KOS.emit('open')`
-- [ ] P-WM-16 Frame is `role=dialog` labelled with the active view's title; close buttons labelled "Close window" / "Close <title>". `build`
-- [ ] P-WM-17 404 view (coral): **"404. You shall not pass."** + "The bridge is out, the page is gone, and there is a cat sitting exactly where you wanted to walk." + **Back to the quest log** (→ Dungeon) + **Turn around** (closes). `content.js V[404]`
-- [ ] P-WM-18 Mobile: frame pinned at top 172px, full width, fills to the bottom nav; ears smaller; inactive tab titles and per-tab × hidden (icons only); active title max 40vw; paw strip 20px; z-index above strip. `v2.css @media(max-width:760px) .frame`
+- [x] P-WM-01 There is only ever one window ("frame"); every view opens as a tab inside it. `wm.js build/open` — ✓ P4: one frame, views as tabs (e2e windows.spec)
+- [x] P-WM-02 Tab limit: 5 on desktop, 4 on mobile; when exceeded, the oldest tab that is neither the new nor the current one is closed. `tabs.length>(KOS.small()?4:5)` — ✓ P4: unit tabs.test + e2e: 5 desktop / 4 mobile, oldest neither new nor current goes
+- [x] P-WM-03 Opening an already-open view switches to its tab (no duplicate); live views (Loot) re-render. `tabs.find` — ✓ P4: unit + e2e: re-opening switches to the tab; Loot window is live (store-driven)
+- [x] P-WM-04 Cat-ear chrome: two pixel ears above the frame (accent colour with dark inner ear), top bar in accent colour, accent side borders, paw strip at the bottom with offset shadow. `EAR`, `.frame .ear`, `.fr-top`, `.fr-paws` — ✓ P4: ears/accent bar/paw strip identical in screenshots
+- [x] P-WM-05 Eyes in the top bar follow the cursor anywhere on the page, blink every 5.2 s, and squint while hovering the close button (RM: no blink). `pointermove --ex/--ey`, `.eyes` — ✓ P4: e2e shell.spec: --ex follows the pointer; blink/squint CSS verbatim
+- [x] P-WM-06 Paw-print reading progress: 14 paw icons in the bottom strip light up in accent colour proportional to the current tab's scroll position (all lit if not scrollable). Hidden for post views (the Mordor road replaces it). `paws()`, `lab.css .frame[data-id^="post-"] .fr-paws` — ✓ P4: e2e shell.spec: 0 → 7 → 14 paws with scroll; hidden for post views (CSS)
+- [x] P-WM-07 Accent colour per view: forge amber, dna lilac, mcp cyan, watch coral, leanbot sky, mimario mint, social rose, medi lime, adforge amber, terminal mint, inventory amber, friend lilac, 404 coral, about/cv/contact/quests/archives cyan, alba rose, road coral; finished posts amber, sample drafts lilac. Frame accent follows the active tab; each tab's icon uses its own accent. `ACC`, `v.acc` — ✓ P4: accents per view in screenshots (forge amber, medi lime, friend lilac, 404 coral, loot amber, road coral, sample lilac)
+- [x] P-WM-08 Tabs: icon + title (Jersey 22px), close × per tab; inactive titles truncated to 92px; active tab title up to 320px (desktop); horizontally scrollable tab strip that scrolls the active tab into view. `.tab`, `show()` — ✓ P4: tab CSS verbatim; active tab scrolled into view
+- [x] P-WM-09 Frame close button (×, right) closes the whole window and all tabs (150 ms fade/scale out). `fr-x data-close`, `KOS.close` — ✓ P4: × closes all tabs (e2e); `.bye` fade then removal after 150 ms, instant under RM (e2e)
+- [x] P-WM-10 Keyboard: in the tab list ArrowLeft/ArrowRight cycle tabs (wrapping), Delete closes the current tab; Esc anywhere closes the whole window. Tabs are `role=tablist/tab/tabpanel` with roving tabindex. `wm.js tabs keydown`, `os.js Escape` — ✓ P4: e2e windows.spec: arrows wrap, Delete closes, Esc closes; roving tabindex
+- [x] P-WM-11 Drag: the top bar drags the frame on desktop (not from buttons), kept partly on screen (≥120px visible, top ≥ 74px); no dragging on mobile. `bar pointerdown` — ✓ P4: e2e shell.spec: drag by the bar, clamped (≥120 px visible, top ≥ 74); no drag on phones
+- [x] P-WM-12 Placement: width min(900px — 1000px for reading views, viewport−32); left at 40% of free space (`KOS.winSide=.4`); top 200/150/110px by viewport height (152/132/100 for reading); height min(760/980px, viewport − top − 16 − bottom bars); re-clamped on resize. `build` — ✓ P4: unit frame.ts vs wm.js numbers + screenshots identical at 1440×900 and 390×844
+- [x] P-WM-13 Focus: opening focuses the pane (or the view's own `focus`, e.g. terminal input on desktop); closing returns focus to the element that opened the window (if outside a window and still visible), else to the first visible Quests button. `show focus`, `KOS.close` — ✓ P4: e2e: pane focused on open; Esc returns focus to the opener
+- [x] P-WM-14 "Paw-in" frame animation (B, first open only): window slides in from the right edge (520 ms overshoot) with Alba's striped pixel arm + paw pushing it, the arm then pulls back off screen; mobile slides up from the bottom with the arm rotated. Not under RM. `KOS.hooks.frame`, `ARM`, `.win.paw-in`, `.arm` — ✓ P4: e2e windows.spec: arm + paw-in on the first open, gone after 920 ms; none under RM
+- [x] P-WM-15 Opening any view: emits `open` (dungeon room lights, world bump, laser goes quiet, demo lure cancelled, running terminal show stops). `KOS.emit('open')` — ✓ P4: open → world bump, lit room, quest loot (e2e game/shell specs)
+- [x] P-WM-16 Frame is `role=dialog` labelled with the active view's title; close buttons labelled "Close window" / "Close <title>". `build` — ✓ P4: role=dialog labelled with the active title, "Close window" / "Close <title>" (non-modal on purpose, see engine-api §11)
+- [x] P-WM-17 404 view (coral): **"404. You shall not pass."** + "The bridge is out, the page is gone, and there is a cat sitting exactly where you wanted to walk." + **Back to the quest log** (→ Dungeon) + **Turn around** (closes). `content.js V[404]` — ✓ P4: 404 window identical to the prototype (screenshot), Back to the quest log → /quests, Turn around closes
+- [x] P-WM-18 Mobile: frame pinned at top 172px, full width, fills to the bottom nav; ears smaller; inactive tab titles and per-tab × hidden (icons only); active title max 40vw; paw strip 20px; z-index above strip. `v2.css @media(max-width:760px) .frame` — ✓ P4: mobile screenshots identical (top 172, full width, icon tabs)
 
 ## 11. Q — Dungeon rooms & quest views
 
 ### Dungeon rooms
-- [ ] P-Q-01 9 rooms: the 8 quests + **The Sealed Door** ("It wants a friend." / "No key needed", door icon). Each room: name button (Jersey), short text, amber number, unlit torch top-right, large pixel icon bottom-right; the whole room is clickable (button pseudo-overlay). `v2-b-wild.html map`, `dungeon.css .room`
-- [ ] P-Q-02 Room numbers/shorts: forge "A brief goes in. Finished ads come out." 13 pipelines · dna "Teaching a machine why an ad works." 1.42M tags · mcp "Five servers, one conversation." ~90K calls a month · watch "Agents that read the numbers at night." 5.7% to 1.8% errors · leanbot "E-commerce support with several agents." 12 h to 3 s · mimario "Ask the building code a question." RAG · social "A content team you run from Telegram." Multi-agent · medi "One idea, one weekend, no sleep." 48 hours. `content.js KOS.quests`
-- [ ] P-Q-03 A room becomes "lit" when its view is opened (amber border, amber icon, flickering torch glow) and stays lit; all lit at world level 5, all unlit at level 0. `KOS.on('open')`, `.room.lit`
-- [ ] P-Q-04 Hover: cyan border/icon; keyboard focus outlines the whole room. `.room:hover`, `.room:has(.enter:focus-visible)`
-- [ ] P-Q-05 Room descriptions hidden when the viewport is short (≤ 740px high, desktop). `dungeon.css`
-- [ ] P-Q-06 Every quest window starts with **← All quests** (→ Dungeon), title (Jersey h2, focus target), "where" meta line, and ends with the bonus die (P-DICE-06). `quests2.js head/roll`
-- [ ] P-Q-07 Quest "where" lines: forge "NativeMinds, kitUP. Active since December 2025" · dna "NativeMinds" · mcp "NativeMinds. Company knowledge over MCP" · watch "NativeMinds. Performance agents" · leanbot "OBK Automation, 2025" · mimario "Project" · social "Project" · medi "Google ideathon". `content.js KOS.quests`
+- [x] P-Q-01 9 rooms: the 8 quests + **The Sealed Door** ("It wants a friend." / "No key needed", door icon). Each room: name button (Jersey), short text, amber number, unlit torch top-right, large pixel icon bottom-right; the whole room is clickable (button pseudo-overlay). `v2-b-wild.html map`, `dungeon.css .room` — ✓ P4: Dungeon screenshots identical; each room a real link (door: button → sealed folder)
+- [x] P-Q-02 Room numbers/shorts: forge "A brief goes in. Finished ads come out." 13 pipelines · dna "Teaching a machine why an ad works." 1.42M tags · mcp "Five servers, one conversation." ~90K calls a month · watch "Agents that read the numbers at night." 5.7% to 1.8% errors · leanbot "E-commerce support with several agents." 12 h to 3 s · mimario "Ask the building code a question." RAG · social "A content team you run from Telegram." Multi-agent · medi "One idea, one weekend, no sleep." 48 hours. `content.js KOS.quests` — ✓ P4: shorts/numbers from the data layer (screenshots)
+- [x] P-Q-03 A room becomes "lit" when its view is opened (amber border, amber icon, flickering torch glow) and stays lit; all lit at world level 5, all unlit at level 0. `KOS.on('open')`, `.room.lit` — ✓ P4: e2e shell.spec: lit on open, all at 5, none at 0
+- [x] P-Q-04 Hover: cyan border/icon; keyboard focus outlines the whole room. `.room:hover`, `.room:has(.enter:focus-visible)` — ✓ P4: dungeon.css hover/focus rules ported verbatim (.room:has(.enter:focus-visible))
+- [x] P-Q-05 Room descriptions hidden when the viewport is short (≤ 740px high, desktop). `dungeon.css` — ✓ P4: dungeon.css short-screen rule ported verbatim
+- [x] P-Q-06 Every quest window starts with **← All quests** (→ Dungeon), title (Jersey h2, focus target), "where" meta line, and ends with the bonus die (P-DICE-06). `quests2.js head/roll` — ✓ P4: quest window: ← All quests (link to /quests), h1 title, where line, bonus die (screenshots + e2e shell.spec)
+- [x] P-Q-07 Quest "where" lines: forge "NativeMinds, kitUP. Active since December 2025" · dna "NativeMinds" · mcp "NativeMinds. Company knowledge over MCP" · watch "NativeMinds. Performance agents" · leanbot "OBK Automation, 2025" · mimario "Project" · social "Project" · medi "Google ideathon". `content.js KOS.quests` — ✓ P4: where lines from quest.location (screenshots)
 
 ### QF — The Creative Factory (forge)
 - [ ] P-QF-01 Lead "kitUP has more than 37 million users, and it needs a lot of ads. I build the in-house platform that takes a brief and returns finished video and static creative, around the clock." `quests2.js V.forge`
@@ -409,30 +409,30 @@ These override a literal copy. They are part of the parity contract.
 - [ ] P-QME-03 Hour captions: 0 "Hour 0. A theme, a team and a very clean whiteboard." · 6 "The whiteboard is no longer clean." · 12 "First version of the idea. It does too much." · 20 "Second version. It does one thing." · 28 "Somebody says “what if we pivot”. Nobody makes eye contact." · 36 "It works on one laptop. Do not move the laptop." · 43 "Slides. Suddenly it is all slides." · 48 "Hour 48. Hands off the keyboard." `H48`
 
 ### DOOR — The Sealed Door / secret files
-- [ ] P-DOOR-01 View "A sealed folder" (lilac): **"Speak, friend, and enter."** + "The inscription is a riddle. It is also, if you read it slowly, the answer." + Password field + **Speak** + **Just push the door**. `content.js V.friend`
-- [ ] P-DOOR-02 Password accepted: `mellon` or `friend` (case-insensitive, surrounding spaces and a trailing `.`/`!` allowed); Enter key submits. Wrong: error "The stone does not move. Try the Elvish word for “friend”. It starts with an m." and refocus input. `go()`
-- [ ] P-DOOR-03 "Just push the door" opens it without a password. `[data-push]`
-- [ ] P-DOOR-04 Opened: **"Well met."** + "Behind the door: no treasure, three files and some cat hair." + three files: **progress.bar** ("One does not simply finish loading." → road view), **a page that is not here** ("It was here a minute ago." → 404), **alba.personnel** ("Confidential. She reads it nightly." → Alba file). Grants **Alba’s Trust**; door stays open for the session (re-opens directly inside). `open()`, `KOS.state.door`
+- [x] P-DOOR-01 View "A sealed folder" (lilac): **"Speak, friend, and enter."** + "The inscription is a riddle. It is also, if you read it slowly, the answer." + Password field + **Speak** + **Just push the door**. `content.js V.friend` — ✓ P4: sealed folder identical (screenshot)
+- [x] P-DOOR-02 Password accepted: `mellon` or `friend` (case-insensitive, surrounding spaces and a trailing `.`/`!` allowed); Enter key submits. Wrong: error "The stone does not move. Try the Elvish word for “friend”. It starts with an m." and refocus input. `go()` — ✓ P4: unit (case, spaces, trailing ./!, Turkish İ) + e2e Enter submits
+- [x] P-DOOR-03 "Just push the door" opens it without a password. `[data-push]` — ✓ P4: e2e game.spec
+- [x] P-DOOR-04 Opened: **"Well met."** + "Behind the door: no treasure, three files and some cat hair." + three files: **progress.bar** ("One does not simply finish loading." → road view), **a page that is not here** ("It was here a minute ago." → 404), **alba.personnel** ("Confidential. She reads it nightly." → Alba file). Grants **Alba’s Trust**; door stays open for the session (re-opens directly inside). `open()`, `KOS.state.door` — ✓ P4: e2e windows.spec: Well met. focused, Alba’s Trust toast, files open road/alba tabs and a real 404 URL; door persisted
 - [ ] P-DOOR-05 Terminal `speak friend` / `speak mellon` / `mellon` sets the door open, prints "The stone moves." and opens the folder. (P-TCMD)
 
 ## 12. VIEW — other windows
 
-- [ ] P-VIEW-01 About (cyan): title **"Product Brain, Developer Hands."**, lead "Kadir Zeyrek, mostly called Kaze. AI Automation Developer at NativeMinds, where I build the creative factory behind kitUP." `content.js V.about`
-- [ ] P-VIEW-02 About quote (lilac, Jersey): "I’ve taught agents to write ads, read dashboards and launch campaigns. Writing this About section, I did myself. Mostly." `V.about`
-- [ ] P-VIEW-03 About "One character, three classes": Creative Technologist — "You are inside the evidence. The cat has a skeleton and no sprite sheet." · MarTech AI Engineer — "From ad creative to campaign launch: Meta, TikTok and Google Ads APIs, Creative DNA, performance agents." · AI Engineer — "Agents, MCP servers, durable workflows, RAG. If it involves AI, I am probably up for it." `V.about`
-- [ ] P-VIEW-04 About "Inventory" chips: Agentic AI, LLM agents, MCP servers, Durable workflows, RAG, n8n, fal.ai, Gemini, ElevenLabs, MiniMax, Meta Ads API, TikTok Ads API, Google Ads API; buttons **Get in touch** (Contact), **Timeline archives**. `V.about`
-- [ ] P-VIEW-05 Timeline archives (cyan): ordered list (amber "when" column): Dec 2025 – now — AI Automation Developer, NativeMinds (kitUP) — "In-house creative factory and growth platform for an app with more than 37M users. Creative pipelines, Creative DNA, MCP servers, performance agents." · 2025 — AI Product Manager, OBK Automation — "11 AI automation projects, including LeanBot." · 2021 – 2025 — Co-founder and TPM, TradeWizz — "SaaS for Amazon sellers." · Earlier quests — Co-founder, Albatros Caravan. Project Director, ADABTE · Oct 2026 — Speaker, n8n × fal Meetup İzmir — "134 registrations." · May 2026 — Workshop: “Storyboard to Video” — "At the first official n8n workshop in İzmir." `content.js timeline()`
-- [ ] P-VIEW-06 CV "Curriculum vitae" (820, cyan): h2 "Kadir Zeyrek (Kaze)", lead "Creative Technologist & MarTech AI Engineer", meta "Agentic AI, LLM agents, MCP. AI pipelines from ad creative to campaign launch.", contact line "hey@kazeai.dev · linkedin.com/in/kadir-zeyrek · github.com/8kaze8". `V.cv`
-- [ ] P-VIEW-07 CV buttons: **Download PDF** (`/cv.pdf`), **Print this page**, **Contact**. `V.cv`
-- [ ] P-VIEW-08 CV sections: Experience (same timeline), Selected results (13 AI creative pipelines… / 1.42M tags on 50K+ creatives, about $0.07 a video / ~90K agent calls a month through MCP / 5.7% → 1.8% pipeline error rate / 9 s → 0.7 s dashboard load / 25+ production n8n workflows, 450+ nodes), Projects (Mimario, Social Media Agent, Medi AI). `V.cv`
-- [ ] P-VIEW-09 CV is printable: Print adds `print-cv` to body and calls `window.print()`; print stylesheet shows only the CV pane in black-on-white, hides all chrome (top bar, frame ears/tabs/paws, buttons marked `noprint`). `V.cv mount`, `os.css @media print`, `v2.css @media print`
-- [ ] P-VIEW-10 Contact (600, cyan): **"Hire the human."** + "The cat is not available. She has commitments." + 4 link cards (icon + name + text): Email hey@kazeai.dev (`mailto:`), LinkedIn linkedin.com/in/kadir-zeyrek (new tab), GitHub github.com/8kaze8 (new tab), CV as PDF cv.pdf (`/cv.pdf`) + **Read the CV here instead**. `content.js KOS.links`, `V.contact`
-- [ ] P-VIEW-11 alba.personnel (rose): "Alba" / "Class: Rogue. Alignment: chaotic, then asleep." / "Review period: all of them" facts: Strengths "Lasers. Yarn. Sitting on whichever window you are reading." · To improve "Judging the width of windows." · Salary "Second breakfast." `V.alba`
-- [ ] P-VIEW-12 Facts lists render as 2-column definition lists (amber Jersey term) on desktop, stacked on mobile. `.facts`
-- [ ] P-VIEW-13 progress.bar (coral): "Walking to Mordor", full-size Mordor bar with 5 camps and %; status line; **Start walking** / **Take the eagles**. `mordor.js KOS.mordorRoad`
-- [ ] P-VIEW-14 Walking: 50 ms ticks +0.85% (slows to +0.16% between 84% and 90%); button becomes **Keep walking** (restart from current), at arrival **Walk it again** (resets to Shire). `mordorRoad`
-- [ ] P-VIEW-15 Road captions: <16% "Leaving the Shire" · <36% "Stopping for second breakfast" · <58% "Avoiding the mines. Entering the mines." · <82% "Nobody brings up the eagles" · <100% "99%. One does not simply finish loading." · 100% "Delivered. Crash-safe and resumable, like everything else here." `line()`
-- [ ] P-VIEW-16 Take the eagles: flies straight to 100% by eagle (counts as arrival → ring drop), caption "Oh. That was an option the whole time." `[data-eagle]`
+- [x] P-VIEW-01 About (cyan): title **"Product Brain, Developer Hands."**, lead "Kadir Zeyrek, mostly called Kaze. AI Automation Developer at NativeMinds, where I build the creative factory behind kitUP." `content.js V.about` — ✓ P4: About screenshot identical (view.about)
+- [x] P-VIEW-02 About quote (lilac, Jersey): "I’ve taught agents to write ads, read dashboards and launch campaigns. Writing this About section, I did myself. Mostly." `V.about` — ✓ P4: About screenshot identical
+- [x] P-VIEW-03 About "One character, three classes": Creative Technologist — "You are inside the evidence. The cat has a skeleton and no sprite sheet." · MarTech AI Engineer — "From ad creative to campaign launch: Meta, TikTok and Google Ads APIs, Creative DNA, performance agents." · AI Engineer — "Agents, MCP servers, durable workflows, RAG. If it involves AI, I am probably up for it." `V.about` — ✓ P4: About screenshot identical (facts from view.about.classes)
+- [x] P-VIEW-04 About "Inventory" chips: Agentic AI, LLM agents, MCP servers, Durable workflows, RAG, n8n, fal.ai, Gemini, ElevenLabs, MiniMax, Meta Ads API, TikTok Ads API, Google Ads API; buttons **Get in touch** (Contact), **Timeline archives**. `V.about` — ✓ P4: skills chips + Get in touch / Timeline archives links
+- [x] P-VIEW-05 Timeline archives (cyan): ordered list (amber "when" column): Dec 2025 – now — AI Automation Developer, NativeMinds (kitUP) — "In-house creative factory and growth platform for an app with more than 37M users. Creative pipelines, Creative DNA, MCP servers, performance agents." · 2025 — AI Product Manager, OBK Automation — "11 AI automation projects, including LeanBot." · 2021 – 2025 — Co-founder and TPM, TradeWizz — "SaaS for Amazon sellers." · Earlier quests — Co-founder, Albatros Caravan. Project Director, ADABTE · Oct 2026 — Speaker, n8n × fal Meetup İzmir — "134 registrations." · May 2026 — Workshop: “Storyboard to Video” — "At the first official n8n workshop in İzmir." `content.js timeline()` — ✓ P4: Timeline screenshot identical (timeline_entries)
+- [x] P-VIEW-06 CV "Curriculum vitae" (820, cyan): h2 "Kadir Zeyrek (Kaze)", lead "Creative Technologist & MarTech AI Engineer", meta "Agentic AI, LLM agents, MCP. AI pipelines from ad creative to campaign launch.", contact line "hey@kazeai.dev · linkedin.com/in/kadir-zeyrek · github.com/8kaze8". `V.cv` — ✓ P4: CV screenshot identical
+- [x] P-VIEW-07 CV buttons: **Download PDF** (`/cv.pdf`), **Print this page**, **Contact**. `V.cv` — ✓ P4: Download PDF → /cv.pdf (307 → Storage, application/pdf 200), Print, Contact
+- [x] P-VIEW-08 CV sections: Experience (same timeline), Selected results (13 AI creative pipelines… / 1.42M tags on 50K+ creatives, about $0.07 a video / ~90K agent calls a month through MCP / 5.7% → 1.8% pipeline error rate / 9 s → 0.7 s dashboard load / 25+ production n8n workflows, 450+ nodes), Projects (Mimario, Social Media Agent, Medi AI). `V.cv` — ✓ P4: CV sections from view.cv + timeline
+- [x] P-VIEW-09 CV is printable: Print adds `print-cv` to body and calls `window.print()`; print stylesheet shows only the CV pane in black-on-white, hides all chrome (top bar, frame ears/tabs/paws, buttons marked `noprint`). `V.cv mount`, `os.css @media print`, `v2.css @media print` — ✓ P4: e2e shell.spec: print media shows only the CV pane, black on white, no chrome
+- [x] P-VIEW-10 Contact (600, cyan): **"Hire the human."** + "The cat is not available. She has commitments." + 4 link cards (icon + name + text): Email hey@kazeai.dev (`mailto:`), LinkedIn linkedin.com/in/kadir-zeyrek (new tab), GitHub github.com/8kaze8 (new tab), CV as PDF cv.pdf (`/cv.pdf`) + **Read the CV here instead**. `content.js KOS.links`, `V.contact` — ✓ P4: Contact screenshot identical; external links new tab, mailto, /cv.pdf
+- [x] P-VIEW-11 alba.personnel (rose): "Alba" / "Class: Rogue. Alignment: chaotic, then asleep." / "Review period: all of them" facts: Strengths "Lasers. Yarn. Sitting on whichever window you are reading." · To improve "Judging the width of windows." · Salary "Second breakfast." `V.alba` — ✓ P4: alba.personnel identical (screenshot)
+- [x] P-VIEW-12 Facts lists render as 2-column definition lists (amber Jersey term) on desktop, stacked on mobile. `.facts` — ✓ P4: facts two-column desktop, stacked mobile (screenshots)
+- [x] P-VIEW-13 progress.bar (coral): "Walking to Mordor", full-size Mordor bar with 5 camps and %; status line; **Start walking** / **Take the eagles**. `mordor.js KOS.mordorRoad` — ✓ P4: progress.bar identical (screenshot)
+- [x] P-VIEW-14 Walking: 50 ms ticks +0.85% (slows to +0.16% between 84% and 90%); button becomes **Keep walking** (restart from current), at arrival **Walk it again** (resets to Shire). `mordorRoad` — ✓ P4: Playwright: Start → Keep walking (20 % after 1.2 s, "Stopping for second breakfast"), Walk it again at arrival
+- [x] P-VIEW-15 Road captions: <16% "Leaving the Shire" · <36% "Stopping for second breakfast" · <58% "Avoiding the mines. Entering the mines." · <82% "Nobody brings up the eagles" · <100% "99%. One does not simply finish loading." · 100% "Delivered. Crash-safe and resumable, like everything else here." `line()` — ✓ P4: captions from mordor.quips.road (Playwright)
+- [x] P-VIEW-16 Take the eagles: flies straight to 100% by eagle (counts as arrival → ring drop), caption "Oh. That was an option the whole time." `[data-eagle]` — ✓ P4: Playwright: eagles → 100 %, "Oh. That was an option the whole time.", Walk it again
 
 ## 13. AD — Ad Forge
 
@@ -613,29 +613,29 @@ These override a literal copy. They are part of the parity contract.
 
 ## 17. EGG — LOTR / D&D / cat easter eggs (not covered above)
 
-- [ ] P-EGG-01 Hobbit clock (P-NAV-06).
+- [x] P-EGG-01 Hobbit clock (P-NAV-06). — ✓ P4: hobbit clock (e2e + unit)
 - [ ] P-EGG-02 404 "You shall not pass." + terminal "you shall not pass" for unknown `open` targets.
-- [ ] P-EGG-03 Sealed door riddle "Speak, friend, and enter." / mellon.
+- [x] P-EGG-03 Sealed door riddle "Speak, friend, and enter." / mellon. — ✓ P4: e2e windows.spec (mellon)
 - [ ] P-EGG-04 Mordor quips everywhere (second breakfast, the mines, the eagles, "One does not simply…").
 - [ ] P-EGG-05 Feeding line "This was breakfast. Second breakfast is next."; Alba's salary "Second breakfast."; `date` "Roughly second breakfast."
 - [ ] P-EGG-06 D20 everywhere: moon = D20, notes, pity, nat 20 eclipse, nat 1 kernel panic, hackkaze stealth check, fortunes "Roll for initiative", "It is a 1 in 20", "Roll with advantage", "Charisma is a fine dump stat…".
-- [ ] P-EGG-07 Alba file: "Class: Rogue. Alignment: chaotic, then asleep."
-- [ ] P-EGG-08 Tab title "Alba is judging your other tabs".
+- [x] P-EGG-07 Alba file: "Class: Rogue. Alignment: chaotic, then asleep." — ✓ P4: alba.personnel screenshot
+- [x] P-EGG-08 Tab title "Alba is judging your other tabs". — ✓ P4: e2e shell.spec
 - [ ] P-EGG-09 Hidden commands love / hackkaze / speak friend and their palette teaser "N more, not listed".
 - [ ] P-EGG-10 Wide train knocking the headline; aquarium cat; nyan box; matrix "FOLLOWTHEWHITEPAW".
 
 ## 18. A11Y — accessibility behaviours
 
 - [ ] P-A11Y-01 Global `:focus-visible` = 3px amber outline (white inside the panic screen); all interactive targets ≥ 44px (lift ≥ 44, chips, tags, toolbar). `os.css`
-- [ ] P-A11Y-02 Inactive floors are `inert`; filtered-out Lab posts are `inert`. `go()`, `apply()`
+- [x] P-A11Y-02 Inactive floors are `inert`; filtered-out Lab posts are `inert`. `go()`, `apply()` — ✓ P4: inactive floors inert (e2e)
 - [ ] P-A11Y-03 Live regions: status line `.side`, world status, moon caption, popup die, eclipse, toast, quest logs (`pipe-log`, `console`, `[data-fat]`, `[data-say]`, LeanBot status), Ad Forge `steplog`, Lab `found`, post share/Scholar statuses, bonus die caption (`aria-live=polite`), road caption. `role=status` throughout
-- [ ] P-A11Y-04 Dialogs: frame `role=dialog` + label; panic `role=alertdialog` + `aria-modal` + label, focus moved to Reboot and restored after. `wm.js`, `play.js`
-- [ ] P-A11Y-05 Tabs: tablist/tab/tabpanel, `aria-selected`, `aria-controls`, roving tabindex, Arrow/Delete keys. `wm.js`
+- [x] P-A11Y-04 Dialogs: frame `role=dialog` + label; panic `role=alertdialog` + `aria-modal` + label, focus moved to Reboot and restored after. `wm.js`, `play.js` — ✓ P4: frame role=dialog + label (panic: P3)
+- [x] P-A11Y-05 Tabs: tablist/tab/tabpanel, `aria-selected`, `aria-controls`, roving tabindex, Arrow/Delete keys. `wm.js` — ✓ P4: e2e: tablist/tab/tabpanel, aria-selected/controls, roving tabindex, arrows/Delete
 - [ ] P-A11Y-06 Toggle buttons use `aria-pressed` (toys, world calm, Ad Forge pickers/tags/variants, filters, before/after, platforms, Lab filters, Table/Bars). 
 - [ ] P-A11Y-07 Canvases that carry meaning have `role=img` + `aria-label` (DNA dots, fatigue curve, triage canvas, book pages, sky48, Ad Forge ad, platform homes, shows, love sheet); decorative canvases/SVGs `aria-hidden` (sky, Alba, fx, dice canvases, ears, eyes, paws, icons).
 - [ ] P-A11Y-08 Keyboard paths: lift buttons, PageUp/PageDown, Esc closes window, moon is a button, MCP nodes Enter/Space, coat spans Enter/Space, terminal fully keyboard-driven, Sealed door Enter submits, `pre` blocks focusable (`tabindex=0`), terminal log focusable `role=log`.
-- [ ] P-A11Y-09 Motto h1 has a text `aria-label`; letters `aria-hidden`. Lift buttons have `aria-label`s; strip is `role=toolbar` "Tools"; nav landmarks "Main", "Floors"; floors are labelled sections (Roof, Desk, Dungeon of quests, Research Lab). `v2-b-wild.html`
-- [ ] P-A11Y-10 Focus management: window opener focus return; quests route focuses first room; lab route focuses first post; door opening focuses "Well met." heading; post TOC focuses section heading; world "Open the whole world" moves focus to calm button.
+- [x] P-A11Y-09 Motto h1 has a text `aria-label`; letters `aria-hidden`. Lift buttons have `aria-label`s; strip is `role=toolbar` "Tools"; nav landmarks "Main", "Floors"; floors are labelled sections (Roof, Desk, Dungeon of quests, Research Lab). `v2-b-wild.html` — ✓ P4: SSR: motto aria-label, lift aria-labels, strip toolbar "Tools", navs "Main"/"Floors", labelled floor sections
+- [x] P-A11Y-10 Focus management: window opener focus return; quests route focuses first room; lab route focuses first post; door opening focuses "Well met." heading; post TOC focuses section heading; world "Open the whole world" moves focus to calm button. — ✓ P4: e2e: opener focus return, Quests → first room, door → Well met., world → calm toggle; Playwright: Lab → first post
 - [x] P-A11Y-11 Progress bars expose value/text (Mordor). `aria()` — ✓ P3: unit (Mordor aria)
 
 ## 19. RM — reduced-motion behaviour per feature
@@ -647,7 +647,7 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-RM-05 Moon/dice: no idle wobble, rolls land instantly. `die.idle(0)`, `KOS.still` — ✓ P3: CDP: RM rest/landed hashes; instant roll
 - [x] P-RM-06 No confetti, no eclipse rise animation timing (overlay still shown), Alba no backflip. — ✓ P3: CDP (RM): eclipse shown, no #party, trick no-op
 - [ ] P-RM-07 Alba static-ish (P-ALBA-37); letters not kickable (P-HEAD-12); no demo laser.
-- [ ] P-RM-08 Window: no paw-in arm, close removes instantly, eyes don't blink.
+- [x] P-RM-08 Window: no paw-in arm, close removes instantly, eyes don't blink. — ✓ P4: e2e windows.spec (RM): no arm, no paw-in, instant close; eyes CSS stops blinking
 - [ ] P-RM-09 Terminal: waits shortened to 20 ms, reveals instant, shows render one still frame (warmed for each show's `still` seconds) until a key is pressed; no wide variants; lolcat, cursor, paw, cut glitch not animated.
 - [ ] P-RM-10 Quest demos: `anim()` jumps to end, waits ≤ 60 ms (MCP, Mimario, Social), DNA dots appear at once, no heat map, Medi play 20 ms per hour. `quests2.js still`
 - [ ] P-RM-11 Ad Forge: steps complete instantly; scrolls are not smooth.
@@ -656,25 +656,25 @@ These override a literal copy. They are part of the parity contract.
 
 ## 20. MOB — responsive (≤ 760px unless stated)
 
-- [ ] P-MOB-01 Top bar keeps logo, lift (icons only, at right:78px) and clock; main nav moves to a bottom nav (4 equal buttons Quests/About/CV/Contact with icons above labels, safe-area padding). `os.css .botnav`
-- [ ] P-MOB-02 Tool strip sits above the bottom nav as a 5-column grid with short labels: **Feed**, **Roll**, **Forge**, **Shell**, **Loot** (counter hidden). `v2.css`, `.smx`
-- [ ] P-MOB-03 ≤ 380px: clock hidden, lift flush right. `lab.css`
-- [ ] P-MOB-04 Desk: hero at the top under the bar, motto clamp(50px…80px), world meter inside the hero (wraps), status line hidden (it is hidden ≤ 1180px). 
-- [ ] P-MOB-05 Moon small at bottom-right; Roof scales it ×1.45; caption centred at the bottom. (P-MOON-10)
-- [ ] P-MOB-06 Roof sign full width under the bar; chimney moves right (74%).
-- [ ] P-MOB-07 Dungeon: rooms 2 columns ≤ 1000px (forge spans 2), 1 column ≤ 560px; floor scrolls vertically with 140px bottom padding. `dungeon.css`, `.scroll`
-- [ ] P-MOB-08 Window: fixed under the top area (172px), full width, no drag, paw-up entrance; tab limit 4; inactive tab titles/close buttons hidden. (P-WM-18)
+- [x] P-MOB-01 Top bar keeps logo, lift (icons only, at right:78px) and clock; main nav moves to a bottom nav (4 equal buttons Quests/About/CV/Contact with icons above labels, safe-area padding). `os.css .botnav` — ✓ P4: 390 screenshots identical (+ the TR/EN link between logo and lift, measured no overlap)
+- [x] P-MOB-02 Tool strip sits above the bottom nav as a 5-column grid with short labels: **Feed**, **Roll**, **Forge**, **Shell**, **Loot** (counter hidden). `v2.css`, `.smx` — ✓ P4: 390 strip identical (5 columns, short labels, counter hidden)
+- [x] P-MOB-03 ≤ 380px: clock hidden, lift flush right. `lab.css` — ✓ P4: measured at 375/360: clock hidden, lift flush right
+- [x] P-MOB-04 Desk: hero at the top under the bar, motto clamp(50px…80px), world meter inside the hero (wraps), status line hidden (it is hidden ≤ 1180px).  — ✓ P4: 390 Desk identical except the status line, now shown under the hero (P-DEC-04)
+- [x] P-MOB-05 Moon small at bottom-right; Roof scales it ×1.45; caption centred at the bottom. (P-MOON-10) — ✓ P4: 390 screenshots: moon bottom-right, Roof ×1.45
+- [x] P-MOB-06 Roof sign full width under the bar; chimney moves right (74%). — ✓ P4: 390 Roof identical
+- [x] P-MOB-07 Dungeon: rooms 2 columns ≤ 1000px (forge spans 2), 1 column ≤ 560px; floor scrolls vertically with 140px bottom padding. `dungeon.css`, `.scroll` — ✓ P4: 390 Dungeon identical (1 column), scrolls with 140 px padding
+- [x] P-MOB-08 Window: fixed under the top area (172px), full width, no drag, paw-up entrance; tab limit 4; inactive tab titles/close buttons hidden. (P-WM-18) — ✓ P4: 390 window identical; no drag; tab limit 4 (e2e)
 - [ ] P-MOB-09 Terminal: smaller fonts (15/16px input to avoid zoom), palette one column, 48px options, "tap to stop"/"tap to abort"/"tap to close the drawing" footers, neofetch keeps the cat visible, love full-screen, show font 12.5px.
 - [ ] P-MOB-10 Quest windows: duo layouts stack with the canvas first (max 240px), filter wall 4 columns, before/after stacked, chats stacked, platform canvases 140px. `v2.css`
 - [ ] P-MOB-11 Ad Forge single column; variant thumbnails 120px; tag tap scrolls the ad into view.
-- [ ] P-MOB-12 Loot grid 2 columns. `.bagx`
+- [x] P-MOB-12 Loot grid 2 columns. `.bagx` — ✓ P4: 390 Loot grid 2 columns (screenshot)
 - [ ] P-MOB-13 Dice popup 104px die above the bars; toast smaller and higher. 
 - [x] P-MOB-14 Bowl 68×39 at x=58px; served on window at 30%.  — ✓ P3: CDP mobile: 68 px bowl at x 58, served at 30 % of the window
 - [x] P-MOB-15 Alba: perch 42–60%, finger = laser, only floor + window surfaces when a window is open. — ✓ P3: CDP mobile: perch 55 %, finger laser
 - [ ] P-MOB-16 Lab/Post: TOC dropdown (≤ 1000px), horizontal filter scrollers, prev/next stacked, smaller type, bars layout two rows.
-- [ ] P-MOB-17 Facts, timeline, quest lists collapse to single column. `os.css`
+- [x] P-MOB-17 Facts, timeline, quest lists collapse to single column. `os.css` — ✓ P4: 390 About: facts stacked (screenshot)
 - [ ] P-MOB-18 Intermediate widths: ≤ 1180px lift labels & status line hidden; ≤ 1100px world status text hidden; 761–1100 strip buttons tighter; 761–1000 floors scroll with 140px bottom padding; 1001–1240 Lab two-column compact (tags hidden on items).
-- [ ] P-MOB-19 There is no touch-swipe to change floors on mobile (only lift buttons) — keep or add (see Ambiguities).
+- [x] P-MOB-19 There is no touch-swipe to change floors on mobile (only lift buttons) — keep or add (see Ambiguities). — ✓ P4: superseded by P-DEC-06 (swipe added, e2e)
 
 ## 21. COPY — where user-visible strings live (for translation coverage)
 
@@ -697,13 +697,13 @@ These override a literal copy. They are part of the parity contract.
 ## 22. ASSET — fonts, icons, palettes, tokens
 
 - [ ] P-ASSET-01 Fonts (self-hosted woff2, `font-display:swap`, latin + latin-ext subsets): **Jersey 10** 400 (display), **IBM Plex Sans** 400/600 (body), **IBM Plex Mono** 500 (mono) + a "pi" subset for arrows, ∞, box drawing (U+2500–25FF), ✓. `kazeos/fonts/`, `os.css @font-face`
-- [ ] P-ASSET-02 Pixel icon family (12×12, `#` solid + `+` 45% tone, `currentColor`): quests, about, cv, contact, folder, forge, dna, mcp, watch, leanbot, mimario, social, medi, door, d20, loot, x, laser, yarn, nap, flask, paw, bowl, terminal, adforge, moon, desk (27; unknown name falls back to quests). `content.js PIX`, `KOS.pix`
+- [x] P-ASSET-02 Pixel icon family (12×12, `#` solid + `+` 45% tone, `currentColor`): quests, about, cv, contact, folder, forge, dna, mcp, watch, leanbot, mimario, social, medi, door, d20, loot, x, laser, yarn, nap, flask, paw, bowl, terminal, adforge, moon, desk (27; unknown name falls back to quests). `content.js PIX`, `KOS.pix` — ✓ P4: features/os/ui/PixelIcon + pixels.ts: the 27 icons, JSX paths (no innerHTML), unknown → quests
 - [ ] P-ASSET-03 Inline pixel SVGs: window ears, bowl (4 kibble layers), Alba's arm/paw (B), Mordor art (Shire, Doom small/big, flame, campfire, walker 3 frames, eagle 2 frames), sample-draft pages, ASCII art (train, aquarium cat, nyan box, albasay cat, panic cat).
 - [ ] P-ASSET-04 Core tokens: `--bg #102222`, `--deep #0a1717`, `--surface #152a2a`, `--raised #1c3838`, `--line #2f5a57`, `--cyan #25f4f4`, `--ink #e8f6f3`, `--dim #a3c4bf`, `--amber #ffc061`, `--coral #ff7566`, `--lilac #bda0ff`, `--mint #7ee6a1`, `--rose #ff9ec4`, `--sky #8fc1ff`, `--lime #cdf463`, `--on-cyan #062020`, `--night #081212`, `--panic #ff7566`, `--panic-ink #2a0703`, `--crt-green #7ee6a1`; type scale `--t-sm 14/--t-md 16/--t-lg 18`, `--d-sm 24/--d-md 32/--d-lg 44 (38 mobile)`; spacing `--s1..--s7` 4–48px; `--bar 48px`, `--strip 56/60`, `--bot 56/124`, `--fast 160ms`, `--mid 240ms`, `--out cubic-bezier(.2,.9,.3,1)`. `os.css :root`, `v2.css :root`
 - [ ] P-ASSET-05 Page tokens (B): `--cam 820ms cubic-bezier(.6,0,.15,1)`, `--sky-top #0d1c1c`, `--tile-a #173534`, `--tile-b #0f2625`, `--tile-c #3c6b66`, `--sun #ffc061`. `v2-b-wild.html :root`
 - [ ] P-ASSET-06 Dungeon tokens (rock, slab, veil, mortar, room-text, torch, lit, glow-1..6), Lab tokens (wall-1..4, plank, bench, cover, cover-edge, cover-ink, page-1/2, string, read), blueprint tokens (`--bp #0b2344`, `--bp-deep`, `--bp-grid`). `dungeon.css`, `lab.css`, `terminal.css`
 - [ ] P-ASSET-07 Palettes in code: Alba coats tabby/black + eye/rim colours (`alba.js`), sky palette (`sky.js C`), Mordor palette (`mordor.js C`), Ad Forge palettes Moonlight #8ff0e6 / Midnight #12302f / Alarm #ff7a66 / Lantern #ffc95e / Yarn #c3a8ff / Catnip #8be8a8 (`ad.js PALS`), confetti colours, rainbow order coral→amber→lime→mint→cyan→sky→lilac→rose (`ascii.js BOW`), DNA dot palette.
-- [ ] P-ASSET-08 `/cv.pdf` must exist (linked from CV, Contact, terminal).
+- [x] P-ASSET-08 `/cv.pdf` must exist (linked from CV, Contact, terminal). — ✓ P4: /cv.pdf → 307 → Storage documents/cv.pdf (200, application/pdf, 89 821 bytes)
 
 ---
 

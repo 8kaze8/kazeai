@@ -39,12 +39,7 @@ export const rawTemplate = (...names: string[]) =>
     `must contain ${names.map((n) => `{${n}}`).join(", ")}`,
   );
 
-/** Fills `{name}` placeholders. Unknown placeholders are left as they are. */
-export function fill(tpl: string, values: Record<string, string | number>) {
-  return tpl.replace(/\{([a-zA-Z0-9]+)\}/g, (m, k: string) =>
-    Object.hasOwn(values, k) ? String(values[k]) : m,
-  );
-}
+export { fill } from "./fill";
 
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 

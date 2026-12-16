@@ -23,7 +23,8 @@ const SERVER = {
 const OUTSIDE_CONTENT = {
   // Anything that is not zod, a relative sibling inside content/, or @/content.
   regex: "^(?!zod$|zod/|@/content(/|$)|\\./)(.*)$",
-  message: "content/ holds pure zod schemas only (cross-folder: use @/content/*).",
+  message:
+    "content/ holds pure zod schemas only (cross-folder: use @/content/*).",
 };
 
 const restrict = (...patterns) => ["error", { patterns }];
@@ -56,6 +57,8 @@ export default defineConfig([
     rules: { "no-restricted-imports": restrict(OUTSIDE_CONTENT) },
   },
   globalIgnores([
+    // other agents' git worktrees live here; they lint themselves
+    ".claude/**",
     ".next/**",
     "node_modules/**",
     "docs/**",

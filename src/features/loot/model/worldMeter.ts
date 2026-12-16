@@ -34,6 +34,8 @@ export interface WorldMeter extends Engine {
   toggleCalm(): void;
   /** Terminal `calm`: only if not already calm (P-WORLD-12). */
   calmDown(): void;
+  /** "Reset progress" (P-DEC-03): drop queued bumps, back to level 0. */
+  reset(): void;
 }
 
 export function createWorldMeter(o: WorldMeterOptions): WorldMeter {
@@ -139,6 +141,11 @@ export function createWorldMeter(o: WorldMeterOptions): WorldMeter {
     },
     calmDown() {
       if (!game.getState().calm) this.toggleCalm();
+    },
+    reset() {
+      clearQueue();
+      last = -1e9;
+      set(0);
     },
     destroy: () => scope.destroy(),
   };

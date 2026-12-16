@@ -18,7 +18,8 @@
     "db:extract": "tsx scripts/extract-prototype.ts",
     "db:seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
     "db:types": "supabase gen types typescript --linked --schema public > src/lib/database.types.ts",
-    "db:check-rls": "tsx --env-file-if-exists=.env.local scripts/check-rls.ts"
+    "db:check-rls": "tsx --env-file-if-exists=.env.local scripts/check-rls.ts",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
@@ -32,6 +33,7 @@
     "zustand": "5.1.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "22.20.8",
     "@types/react": "19.3.4",

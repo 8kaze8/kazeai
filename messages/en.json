@@ -12,5 +12,17 @@
     "title": "You shall not pass.",
     "body": "This path does not exist. Not even in Middle-earth.",
     "home": "Back to the desk"
+  },
+  "shell": {
+    "language": "Language",
+    "reset": {
+      "heading": "Start over",
+      "lead": "Your loot, the world level, the secrets you found, the open door and Alba’s coat are kept in this browser.",
+      "button": "Reset progress",
+      "confirm": "Yes, forget everything",
+      "cancel": "Keep it",
+      "done": "Progress reset. The world is asleep again."
+    },
+    "soon": "This tool is still on the workbench. It arrives with the next update."
   }
 }

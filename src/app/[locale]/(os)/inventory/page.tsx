@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import { samePathEverywhere } from "@/lib/seo/pageMeta";
+import { getBlock } from "@/server/data";
+import { Inventory } from "@/features/loot/ui/Inventory";
+import { Pane } from "@/features/windows/ui/Pane";
+import { pageLocale } from "../locale";
+import { routeMeta } from "../meta";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/inventory">): Promise<Metadata> {
+  const locale = await pageLocale(params);
+  const c = await getBlock(locale, "loot.copy");
+  return routeMeta(locale, {
+    paths: samePathEverywhere("/inventory"),
+    title: c.title,
+  });
+}
+
+/** The Loot window (P-LOOT-06…09). Its state lives in the browser. */
+export default async function InventoryPage({
+  params,
+}: PageProps<"/[locale]/inventory">) {
+  await pageLocale(params);
+  return (
+    <Pane id="inventory">
+      <Inventory />
+    </Pane>
+  );
+}

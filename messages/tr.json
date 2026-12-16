@@ -12,5 +12,17 @@
     "title": "You shall not pass.",
     "body": "Böyle bir yol yok. Orta Dünya'da bile.",
     "home": "Masaya dön"
+  },
+  "shell": {
+    "language": "Dil",
+    "reset": {
+      "heading": "Baştan başla",
+      "lead": "Loot'un, dünya seviyesi, bulduğun sırlar, açık kapı ve Alba'nın tüyü bu tarayıcıda saklanıyor.",
+      "button": "İlerlemeyi sıfırla",
+      "confirm": "Evet, hepsini unut",
+      "cancel": "Kalsın",
+      "done": "İlerleme sıfırlandı. Dünya yine uykuda."
+    },
+    "soon": "Bu araç hâlâ tezgâhta. Bir sonraki güncellemeyle geliyor."
   }
 }

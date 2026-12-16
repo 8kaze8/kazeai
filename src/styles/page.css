@@ -1,0 +1,297 @@
+/* The B page itself (v2-b-wild.html <style>): one tall world, one camera.
+   `[data-scene]` sits on the shell root (`.os`) instead of <body>, and the
+   motto is `.motto` (it is an h1 only on the Desk's own route). The moon,
+   sky, eclipse, quake and reboot rules live in dice.css / sky.css. */
+body {
+  background: var(--sky-top);
+}
+.tower {
+  position: fixed;
+  inset: 0;
+  height: 300vh;
+  margin: 0;
+  transform: translateY(-100vh);
+  transition: transform var(--cam);
+  pointer-events: none;
+}
+[data-scene="0"] .tower {
+  transform: none;
+}
+[data-scene="2"] .tower {
+  transform: translateY(-200vh);
+}
+.floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  padding: var(--bar) 0 var(--bot);
+}
+.floor :is(button, a, .seg, .world, .word),
+.floor .scroll {
+  pointer-events: auto;
+}
+.f0 {
+  top: 0;
+}
+.f1 {
+  top: 100vh;
+}
+.f2 {
+  top: 200vh;
+}
+[data-scene="1"].laser {
+  cursor: crosshair;
+}
+/* desk */
+.hero {
+  position: absolute;
+  left: clamp(16px, 4vw, 64px);
+  bottom: calc(var(--bot) + 40px);
+  max-width: min(720px, 56vw);
+}
+.motto {
+  font: 400 clamp(56px, min(9.4vw, 15.5vh), 150px) / 0.78 var(--display);
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+.motto .line {
+  display: block;
+  white-space: nowrap;
+}
+.motto .word {
+  display: inline-block;
+  cursor: grab;
+  will-change: transform;
+}
+.who {
+  font-weight: 600;
+  font-size: var(--t-lg);
+}
+.role {
+  max-width: 52ch;
+}
+.toys {
+  margin-top: 16px;
+}
+.side {
+  position: absolute;
+  right: 20px;
+  bottom: calc(var(--bot) + 12px);
+  color: var(--dim);
+  font-weight: 600;
+  max-width: 44vw;
+  text-align: right;
+}
+/* roof */
+.roof {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--bot);
+  height: 72px;
+  background:
+    repeating-linear-gradient(90deg, var(--tile-b) 0 4px, transparent 4px 32px)
+      0 0 / auto 24px,
+    linear-gradient(var(--tile-c) 0 6px, var(--tile-a) 6px);
+}
+.roof::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  bottom: 100%;
+  width: 56px;
+  height: 92px;
+  background: linear-gradient(var(--tile-c) 0 10px, var(--tile-a) 10px);
+}
+.sign {
+  position: absolute;
+  left: clamp(16px, 4vw, 64px);
+  top: calc(var(--bar) + 8vh);
+  width: min(440px, 38vw);
+}
+.sign h2 {
+  font: 400 clamp(48px, 6.4vw, 96px) / 0.82 var(--display);
+  margin-bottom: 16px;
+}
+.sign .lead {
+  background: var(--sky-top);
+}
+/* dungeon */
+.f2 {
+  background: conic-gradient(
+      var(--rock) 25%,
+      transparent 0 50%,
+      var(--rock) 0 75%,
+      transparent 0
+    )
+    0 0/8px 8px var(--deep);
+}
+.scroll {
+  height: 100%;
+  padding: 16px;
+  overflow: hidden;
+}
+.f2 .map {
+  height: 100%;
+}
+/* lift */
+.lift {
+  position: fixed;
+  top: 0;
+  right: 96px;
+  height: var(--bar);
+  z-index: 1001;
+  display: flex;
+}
+.lift button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 48px;
+  justify-content: center;
+  padding: 0 12px;
+  height: 46px;
+  font-weight: 600;
+}
+.lift button[aria-current="true"] {
+  background: var(--cyan);
+  color: var(--on-cyan);
+}
+@media (hover: hover) {
+  .lift button:not([aria-current="true"]):hover {
+    background: var(--raised);
+  }
+}
+/* Alba pushes windows in with her own paw */
+.win.paw-in {
+  animation: paw-in 520ms cubic-bezier(0.2, 0.9, 0.25, 1.08);
+}
+@keyframes paw-in {
+  from {
+    translate: 105vw 0;
+  }
+}
+.arm {
+  position: absolute;
+  left: calc(100% - 26px);
+  top: 36%;
+  width: min(620px, 60vw);
+  height: 104px;
+  pointer-events: none;
+  animation: arm-out 360ms 520ms ease-in both;
+}
+@keyframes arm-out {
+  0% {
+    transform: none;
+  }
+  20% {
+    transform: translateX(-10px);
+  }
+  100% {
+    transform: translateX(110vw);
+  }
+}
+@media (max-width: 1180px) {
+  .lift span {
+    display: none;
+  }
+}
+/* P-DEC-04: the status line stays visible at ≤1180px (the prototype hid it,
+   so cat lines, tips and feeding quotes never reached tablets and phones) */
+@media (max-width: 760px) {
+  .lift {
+    right: 78px;
+  }
+  .lift button {
+    padding: 0;
+    /* lab.css asks for 44px here; the page's 48px rule used to win. 44px
+       (still a full touch target) leaves room for the EN/TR switch. */
+    min-width: 44px;
+  }
+  .hero {
+    bottom: auto;
+    max-width: none;
+  }
+  .motto {
+    font-size: clamp(50px, min(16.6vw, 9.2vh), 80px);
+    margin-bottom: 14px;
+  }
+  .toys {
+    margin-top: 12px;
+  }
+  .hero .world {
+    margin-top: 6px;
+  }
+  .who,
+  .role {
+    font-size: 16px;
+  }
+  /* P-DEC-04 on phones: the hero joins the flow (same place as before) so
+     the status line can sit right under it, in the sky left of the moon,
+     where neither the bowl nor Alba covers it */
+  .hero {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    margin: 18px 16px 0;
+  }
+  .side {
+    position: static;
+    width: fit-content;
+    max-width: none;
+    margin: 10px 16px 0;
+    text-align: left;
+    font-size: var(--t-sm);
+    line-height: 1.35;
+    /* legible where it crosses the moon, like the Roof sign's lead */
+    background: var(--sky-top);
+  }
+  .sign {
+    width: auto;
+    right: 16px;
+    top: calc(var(--bar) + 20px);
+  }
+  .roof::before {
+    left: 74%;
+  }
+  .scroll {
+    overflow-y: auto;
+    padding: 12px 12px 140px;
+  }
+  .f2 .map {
+    height: auto;
+  }
+  .win.paw-in {
+    animation-name: paw-up;
+  }
+  @keyframes paw-up {
+    from {
+      translate: 0 100vh;
+    }
+  }
+  .arm {
+    left: 50%;
+    top: calc(100% - 20px);
+    transform-origin: 0 0;
+    rotate: 90deg;
+    translate: 52px 0;
+    width: 60vh;
+    animation-name: arm-down;
+  }
+  @keyframes arm-down {
+    to {
+      transform: translateX(100vh);
+    }
+  }
+}
+@media (max-width: 1000px) and (min-width: 761px) {
+  .scroll {
+    overflow-y: auto;
+    padding-bottom: 140px;
+  }
+  .f2 .map {
+    height: auto;
+  }
+}

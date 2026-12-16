@@ -58,6 +58,32 @@ describe("game store", () => {
     });
     expect(sanitizeGame(null)).toEqual(GAME_DEFAULTS);
   });
+  it("checks every persisted field", () => {
+    expect(
+      sanitizeGame({
+        loot: ["l1", 2],
+        world: 2.5,
+        worldSeen: ["quest"],
+        calm: "yes",
+        secrets: ["love"],
+        door: true,
+        coat: "black",
+        fed: -1,
+        rollsSinceCrit: 3,
+        extra: "dropped",
+      }),
+    ).toEqual({
+      ...GAME_DEFAULTS,
+      worldSeen: ["quest"],
+      secrets: ["love"],
+      door: true,
+      coat: "black",
+      rollsSinceCrit: 3,
+    });
+    expect(sanitizeGame([1])).toEqual(GAME_DEFAULTS);
+    expect(sanitizeGame({ world: 5 }).world).toBe(5);
+    expect(sanitizeGame({ world: 6 }).world).toBe(0);
+  });
   it("rolls with the persisted pity counter", () => {
     const g = useGame.getState();
     const face = (n: number) => () => (n - 1) / 20 + 0.001;

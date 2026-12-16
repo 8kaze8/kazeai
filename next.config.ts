@@ -13,7 +13,7 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+    value: "camera=(), microphone=(), geolocation=()",
   },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -26,6 +26,29 @@ const nextConfig: NextConfig = {
   typedRoutes: true,
   experimental: { globalNotFound: true },
   poweredByHeader: false,
+  async redirects() {
+    // v1 URLs (an English-only site, no locale prefix) → their v2 English
+    // equivalents, permanently and in one hop. v1's /about was the research
+    // lab; its /research/<id> ids were database ids with no v2 counterpart,
+    // so they land on the Lab. The locale switch and hreflang lead on.
+    const v1: Array<[string, string]> = [
+      ["/projects", "/en/quests"],
+      ["/skills", "/en/about"],
+      ["/timeline", "/en/archives"],
+      ["/about", "/en/research"],
+      ["/research", "/en/research"],
+      [
+        "/research/:id(\\d+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+        "/en/research",
+      ],
+      ["/contact", "/en/contact"],
+    ];
+    return v1.map(([source, destination]) => ({
+      source,
+      destination,
+      permanent: true,
+    }));
+  },
   async rewrites() {
     // `afterFiles` runs AFTER public files and static routes but BEFORE the
     // dynamic `[locale]` segment. Any path whose first segment is not a

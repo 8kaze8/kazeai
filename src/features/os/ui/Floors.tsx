@@ -1,0 +1,201 @@
+"use client";
+/**
+ * The floors' own content: the Roof sign, the Desk hero (falling-letter
+ * motto, who, role, toys, status line) and the Dungeon's rooms
+ * (v2-b-wild.html). The Research Lab's list is rendered on the server and
+ * passed in by the layout.
+ */
+import type { ReactNode } from "react";
+import { Link, usePathname } from "@/i18n/link";
+import type { Block } from "@/content/blocks";
+import { getAlba } from "@/features/alba/model/registry";
+import type { ToyMode } from "../model/bus";
+import type { Room, ShellCopy } from "../model/copy";
+import { normalizePath } from "../model/routes";
+import { PixelIcon } from "./PixelIcon";
+
+/** An h1 on its own route, an h2 everywhere else (one h1 per page). */
+export function RouteHeading({
+  route,
+  className,
+  children,
+  ...rest
+}: {
+  route: string;
+  className?: string;
+  children: ReactNode;
+  "aria-label"?: string;
+}) {
+  const Tag = normalizePath(usePathname()) === route ? "h1" : "h2";
+  return (
+    <Tag className={className} {...rest}>
+      {children}
+    </Tag>
+  );
+}
+
+export function Roof({
+  copy,
+  onThrow,
+  onProject,
+}: {
+  copy: Block<"roof.sign">;
+  onThrow: () => void;
+  onProject: (el: Element) => void;
+}) {
+  return (
+    <>
+      <div className="sign">
+        <h2>{copy.heading}</h2>
+        <p className="lead" style={{ marginBottom: 20 }}>
+          {copy.lead}
+        </p>
+        <div className="row">
+          <button type="button" className="btn main" onClick={onThrow}>
+            {copy.throw}
+          </button>
+          <button
+            type="button"
+            className="btn"
+            onClick={(e) => onProject(e.currentTarget)}
+          >
+            {copy.project}
+          </button>
+        </div>
+      </div>
+      <div className="roof" />
+    </>
+  );
+}
+
+const TOYS: readonly ToyMode[] = ["laser", "yarn", "nap"];
+
+export function Desk({
+  copy,
+  toy,
+  onToy,
+  heroRef,
+  line1Ref,
+  world,
+  say,
+}: {
+  copy: ShellCopy;
+  toy: ToyMode;
+  onToy: (m: ToyMode) => void;
+  heroRef: React.RefObject<HTMLDivElement | null>;
+  line1Ref: React.RefObject<HTMLSpanElement | null>;
+  /** The world meter, re-homed here on mobile (P-WORLD-11). */
+  world: ReactNode;
+  say: string;
+}) {
+  const { profile, chrome } = copy;
+  return (
+    <>
+      <div className="hero" ref={heroRef}>
+        <RouteHeading route="/" className="motto" aria-label={profile.motto}>
+          {profile.mottoLines.map((l, i) => (
+            <span
+              key={`${i}-${l}`}
+              className="line"
+              aria-hidden="true"
+              ref={i === 0 ? line1Ref : undefined}
+            >
+              {[...l].map((c, j) =>
+                c === " " ? (
+                  " "
+                ) : (
+                  <span
+                    key={j}
+                    className="word"
+                    onClick={(e) =>
+                      getAlba()?.kick(
+                        e.currentTarget,
+                        (Math.random() - 0.5) * 600,
+                        700,
+                      )
+                    }
+                  >
+                    {c}
+                  </span>
+                ),
+              )}
+            </span>
+          ))}
+        </RouteHeading>
+        <p className="who">{profile.name}</p>
+        <p className="role">{profile.intro}</p>
+        <div
+          className="toys seg"
+          data-quiet=""
+          role="group"
+          aria-label={chrome.toys.label}
+        >
+          {TOYS.map((m) => (
+            <button
+              key={m}
+              type="button"
+              aria-pressed={toy === m}
+              onClick={() => onToy(m)}
+            >
+              <PixelIcon name={m} />
+              {chrome.toys[m]}
+            </button>
+          ))}
+        </div>
+        {world}
+      </div>
+      <p className="side" role="status">
+        {say}
+      </p>
+    </>
+  );
+}
+
+const SPAN: Record<number, string> = { 7: "s7", 5: "s5", 4: "s4", 3: "s3" };
+
+export function Dungeon({
+  rooms,
+  lit,
+  heading,
+  onDoor,
+}: {
+  rooms: readonly Room[];
+  lit: ReadonlySet<string>;
+  heading: string;
+  onDoor: (el: Element) => void;
+}) {
+  return (
+    <div className="scroll">
+      <RouteHeading route="/quests" className="sr">
+        {heading}
+      </RouteHeading>
+      <div className="map">
+        {rooms.map((r) => (
+          <article
+            key={r.key}
+            className={`room ${SPAN[r.span] ?? "s3"}${lit.has(r.key) ? " lit" : ""}`}
+            data-room={r.key}
+          >
+            {r.href ? (
+              <Link className="enter" href={r.href}>
+                {r.name}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                className="enter"
+                onClick={(e) => onDoor(e.currentTarget)}
+              >
+                {r.name}
+              </button>
+            )}
+            <p>{r.summary}</p>
+            <p className="num">{r.metric}</p>
+            <span className="torch" />
+            <PixelIcon name={r.icon} className="art" />
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
