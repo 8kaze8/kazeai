@@ -164,13 +164,17 @@ export function Moon({ active = true, copy = PROTOTYPE_DICE_COPY }: MoonProps) {
     }
   });
 
-  useBusEvent("quake", () => {
+  const shake = () => {
     const c = hostRef.current;
     if (!c) return;
     c.classList.remove("quake");
     void c.offsetWidth;
     c.classList.add("quake");
-  });
+  };
+  useBusEvent("quake", shake);
+  // the terminal's `rm -rf` and hackkaze's unplugged router (P-HEAD-10)
+  useBusEvent("router", shake);
+  useBusEvent("rmrf", shake);
 
   return (
     <>

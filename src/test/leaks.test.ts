@@ -8,6 +8,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { installCanvasStub, trackListeners, type ListenerTracker } from "./dom";
 import type { Engine } from "@/engine/lifecycle";
+import type { TerminalData } from "@/features/terminal/model/data";
 
 type Raf = (t: number) => void;
 let queue = new Map<number, Raf>();
@@ -265,6 +266,74 @@ describe("engines do not leak (100× mount/destroy)", () => {
         bus.emit("rolled", { n: 4, source: "moon", forced: false });
         bus.emit("cat", { name: "pet" });
       },
+    );
+  });
+  it("terminal (typing, palette, a command)", async () => {
+    const { createTerminal } =
+      await import("@/features/terminal/engine/terminal");
+    const { bus } = await import("@/features/os/model/bus");
+    const seed = (await import("../../supabase/seed/blocks.json")).default;
+    const data = {
+      help: seed["terminal.help"].en,
+      chips: seed["terminal.chips"].en.chips,
+      outputs: seed["terminal.outputs"].en,
+      cv: seed["terminal.cv"].en,
+      neofetch: seed["terminal.neofetch"].en,
+      fortunes: seed["terminal.fortunes"].en.lines,
+      catLines: seed["terminal.catLines"].en.lines,
+      shows: seed["terminal.shows"].en,
+      hackkaze: seed["terminal.hackkaze"].en,
+      love: seed.love.en,
+      quips: [] as Array<[number, string]>,
+      links: [],
+      quests: [{ id: "forge", name: "Forge", num: "13", href: "/q" }],
+      posts: [],
+    } as unknown as TerminalData;
+    await cycle(
+      "terminal",
+      () => {
+        const host = document.createElement("div");
+        document.body.append(host);
+        const t = createTerminal(host, {
+          data,
+          locale: "en",
+          bus,
+          small: () => false,
+          still: () => true,
+          coat: () => "tabby",
+          found: () => false,
+          grant: () => {},
+          loot: () => ({ total: 18, found: [] }),
+          diceNote: () => "",
+          doorWords: ["mellon"],
+          openDoor: () => {},
+          throwDie: () => Promise.resolve(0),
+          feed: () => false,
+          pet: () => {},
+          party: () => {},
+          open: () => {},
+          close: () => {},
+          wake: () => {},
+          calm: () => {},
+          setToy: () => {},
+          wideHost: () => document.body,
+        });
+        return {
+          destroy() {
+            t.destroy();
+            host.remove();
+          },
+        };
+      },
+      () => {
+        const i = document.querySelector<HTMLInputElement>("#term-cmd");
+        if (!i) throw new Error("no input");
+        i.value = "/wh";
+        i.dispatchEvent(new Event("input"));
+        i.value = "whoami";
+        i.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+      },
+      5,
     );
   });
 });
