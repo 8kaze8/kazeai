@@ -91,7 +91,7 @@ Only after verify does anything open: the campaign and ad sets, under a tiered b
 
 The last step links each creative to its ad. If the system can't verify a creative→ad link, it stops. No skipping that ad and carrying on. A launch that half-succeeds quietly is worse than one that fails loudly, because the half nobody noticed keeps spending.
 
-The Marketing OS runs its pipelines on durable workflows, which pick up from the last finished step after a crash; they have their own post, [durable workflows for AI pipelines](/en/research/durable-workflows-ai-pipelines). The [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) and [TikTok API for Business](https://business-api.tiktok.com/portal/docs) are the two ends it writes to.
+The launch itself is a durable workflow, like every pipeline in the Marketing OS (all on Vercel Workflow), so it picks up from the last finished step after a crash. Durable workflows have their own post: [durable workflows for AI pipelines](/en/research/durable-workflows-ai-pipelines). The [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) and [TikTok API for Business](https://business-api.tiktok.com/portal/docs) are the two ends it writes to.
 
 ## Results, May to December 2026
 

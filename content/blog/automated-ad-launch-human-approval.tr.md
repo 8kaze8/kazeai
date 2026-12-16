@@ -91,7 +91,7 @@ Bir şey ancak doğrulamadan sonra açılıyor: kampanya ve reklam setleri, kade
 
 Son adım her kreatifi reklamına bağlıyor. Sistem bir kreatif→reklam bağlantısını doğrulayamazsa duruyor, o reklamı atlayıp devam etmiyor. Sessizce yarı yarıya başarılı olan lansman, gürültüyle patlayandan kötü; kimsenin fark etmediği yarı para harcamaya devam ediyor.
 
-Marketing OS pipeline'larını durable workflow'larla çalıştırıyor; çökmeden sonra baştan değil, bitmiş son adımdan devam ediyorlar. Onların ayrı bir yazısı var: [yapay zeka pipeline'ları için durable workflow](/tr/research/yapay-zeka-pipeline-durable-workflow). Yazdığı iki uç [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) ve [TikTok API for Business](https://business-api.tiktok.com/portal/docs).
+Yayın akışının kendisi de Marketing OS'teki her pipeline gibi Vercel Workflow üzerinde çalışan bir durable workflow; çökmeden sonra baştan değil, bitmiş son adımdan devam ediyor. Onların ayrı bir yazısı var: [yapay zeka pipeline'ları için durable workflow](/tr/research/yapay-zeka-pipeline-durable-workflow). Yazdığı iki uç [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) ve [TikTok API for Business](https://business-api.tiktok.com/portal/docs).
 
 ## Mayıs–Aralık 2026 sonuçları
 

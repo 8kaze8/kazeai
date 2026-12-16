@@ -119,7 +119,7 @@ var. Birine 12 dil sözü vermeden önce hangisi olacağına karar ver.
 
 ## İnsan nerede duruyor, ana dil kontrolü nerede şart
 
-Bizim hatta onay akışın parçası; yukarıdaki iki medyan süre de onu içeriyor.
+Bizim hatta her dil versiyonu yayına çıkmadan önce bir insanın onayından geçiyor; yukarıdaki iki medyan süre de bu onayı içeriyor.
 Kulağa yavaş geliyor. Pipeline'ın geri kalanının hızlı olabilmesinin sebebi de
 bu.
 

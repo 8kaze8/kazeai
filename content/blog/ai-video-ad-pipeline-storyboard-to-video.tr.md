@@ -91,7 +91,7 @@ Videodan önce durağan kareleri üret. Bir kare ucuz, bakması hızlı, bir ins
 saniyeler içinde onaylayabiliyor. Pahalı olan video. O yüzden video ancak
 birinin evet dediği karelerden başlamalı.
 
-Burada kullandığım iki model de bunu yapabiliyor. fal'ın kendi
+İkisini de production'da kullandım, ikisi de bunu yapabiliyor. fal'ın kendi
 [Seedance 2.0 vs Kling 3.0 karşılaştırması](https://fal.ai/learn/tools/seedance-2-0-vs-kling-3-0)
 Kling 3.0 Pro için başlangıç ve bitiş görseli desteğini listeliyor. Seedance
 2.0'ın [fal'daki model sayfası](https://fal.ai/models/bytedance/seedance-2.0/text-to-video)

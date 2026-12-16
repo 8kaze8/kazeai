@@ -93,7 +93,7 @@ Generate the stills before any video. A still is cheap and quick to look at,
 and a person can approve frames in seconds. Video is the expensive part, so it
 should only start from frames someone has already said yes to.
 
-Both models I've used here can do it. fal's own
+I've used both in production, and both can do it. fal's own
 [Seedance 2.0 vs Kling 3.0 comparison](https://fal.ai/learn/tools/seedance-2-0-vs-kling-3-0)
 lists start and end image support for Kling 3.0 Pro. Seedance 2.0's
 [model page on fal](https://fal.ai/models/bytedance/seedance-2.0/text-to-video)

@@ -120,8 +120,8 @@ that covers it. Decide which before you promise anyone 12 languages.
 
 ## Where the human sits, and where native checks still matter
 
-In our line, approval is part of the flow, and both medians above include
-it. That sounds slow. It's also why the pipeline can be fast everywhere
+In our line, every language version goes past a human before it ships, and
+both medians above include that approval. That sounds slow. It's also why the pipeline can be fast everywhere
 else.
 
 I'd point a reviewer away from grammar, which current models rarely get

@@ -25,6 +25,12 @@ Numbers (company-verified, 16 Dec 2026; "~" = estimate, keep the qualifier):
 - n8n: 25+ production workflows, 450+ nodes, 12 reusable sub-workflows, 16+ services, across 12 products. Ad video matrix: product × language × concept × voice over 54 Creatomate templates, 33 ElevenLabs voices, 11 languages, Claude script adaptation; best template 1.93× ROAS; prompt-to-video branch (Claude scene planning, Kling first/last frame, FFmpeg merge).
 - HR on n8n: leave management (91-node flow: Slack request → manager → HR → Airtable, calendar, daily report): 373 requests, 96% approved, median ~1 h to a decision, 74% within 24 h, monthly requests grew ~4.5× (≈11 → 51 at peak). Applicant pre-screening (Tally → n8n → Airtable, rule-based pass/filter, automatic rejection email) for Product Manager and UA Manager roles: 2,219 applications, 1,165 (52%) filtered automatically, 1,150 rejection emails, 1,054 to a human; ~110–185 h of reading saved (estimate, 3–5 min each). No dates for these. The leave flow is PAST: the company later moved leave to its own in-house system — always write it in the past tense ("ran", "handled"), never "I run".
 
+## Confirmed by Kaze (2026-12-16)
+- Every output is human-checked before it ships; every localized version is human-approved.
+- Everything in the Marketing OS is durable: ALL pipelines, including the ad-launch flow, run on Vercel Workflow (SDK).
+- He has used Kling, Seedance and more of the fal.ai models in production himself.
+- Don't ask Kaze to confirm details at this level again: if it follows from the sheet, write it plainly.
+
 ## Before
 - AI Product Manager, OBK Automation (2025): 11 AI automation projects (8 low-code n8n/Zapier, 3 high-code LangChain/RAG). LeanBot: multi-agent e-commerce support (Next.js generative UI, n8n + Gemini 2.5 Flash, Supabase pgvector, hybrid search + Cohere reranking): response time 12 h → under 3 s; LLM-as-a-judge QA 4.3/5 accuracy. Auto-documentation agent syncing Notion with GitHub commits.
 - Co-Founder & Technical PM, TradeWizz (2021–2025): SaaS for Amazon sellers; 95+ beta tests, 16+ webinars.
