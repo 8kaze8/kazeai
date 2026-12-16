@@ -159,7 +159,7 @@ export function Pipeline({ c, vocab }: { c: PipelineCopy; vocab: AdVocab }) {
     const m = mach();
     if (m.tags?.sp === sp) return m.tags.list;
     const info = drawAd(document.createElement("canvas"), sp, "4:5", 1, vocab);
-    const list = adTags(sp, info, vocab);
+    const list = adTags(sp, info, vocab, locale);
     m.tags = { sp, list };
     return list;
   };

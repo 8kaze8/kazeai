@@ -116,7 +116,7 @@ function Dna({ content }: { content: Content }) {
       busy.current = false;
       return;
     }
-    const T = adTags(spec.current, info, vocab);
+    const T = adTags(spec.current, info, vocab, locale);
     let n = 0;
     anim(
       s,

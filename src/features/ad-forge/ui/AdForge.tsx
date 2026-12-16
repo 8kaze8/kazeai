@@ -14,6 +14,7 @@ import { createScope, type Scope } from "@/engine/lifecycle";
 import { onFrame } from "@/engine/scheduler";
 import { reducedMotion, viewport } from "@/engine/signals";
 import { useLocale } from "@/i18n/link";
+import { formatDecimal } from "@/lib/format";
 import { bus } from "@/features/os/model/bus";
 import { useShell } from "@/features/os/ui/shell-context";
 import { grantTrigger } from "@/features/loot/model/loot";
@@ -168,7 +169,7 @@ export function AdForge() {
   const tagUI = (s: AdSpec, info: AdInfo, f: AdFormat) => {
     setHl(null);
     setTagOn(-1);
-    setTags(adTags(s, info, copy));
+    setTags(adTags(s, info, copy, locale));
     setGen((g) => g + 1);
     setShown(f);
   };
@@ -265,7 +266,7 @@ export function AdForge() {
         const ok = done.contrast >= CONTRAST_MIN;
         setHl(hlStyle({ x: 6, y: 6, w: done.w - 12, h: done.h - 12 }, done));
         const msg = fill(copy.steps.check, {
-          ratio: done.contrast.toFixed(1),
+          ratio: formatDecimal(done.contrast, locale),
           contrast: ok ? copy.steps.pass : copy.steps.fail,
           safe: safeArea(done) ? copy.steps.pass : copy.steps.fail,
         });

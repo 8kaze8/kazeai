@@ -13,6 +13,7 @@ import { BAYER4, clamp, easeOutCubic, hexToRgb, lerp } from "@/engine/math";
 import { createRng } from "@/engine/rng";
 import type { Block } from "@/content/blocks";
 import { fill } from "@/content/fill";
+import { formatDecimal } from "@/lib/format";
 import { renderAlbaStill } from "@/features/alba/engine/still";
 
 /** The words an ad and its tags are made of (`adforge.copy`). */
@@ -117,8 +118,40 @@ export interface AdPlan {
   cta: Box;
 }
 
-/** Layout in art pixels for any format (`plan`). */
+/** A tall (9:16) frame: TikTok and Reels cover its edges with their UI. */
+const isTall = (w: number, h: number) => h / w > 1.7;
+
+/**
+ * Where the headline and the CTA may go (C-09): 6 px inside the edges, and
+ * on a tall frame out of the platform UI (the top 14 %, the bottom 20 %
+ * and the right 12 %, where captions and buttons sit).
+ */
+export function adZone(w: number, h: number): Box {
+  if (!isTall(w, h)) return { x: 6, y: 6, w: w - 12, h: h - 12 };
+  const y = Math.ceil(h * 0.14);
+  return { x: 6, y, w: Math.floor(w * 0.88) - 6, h: Math.floor(h * 0.8) - y };
+}
+
+/** Layout in art pixels for any format: ad.js `plan`, then the tall frame
+ *  pulls the headline and the CTA into its safe zone (C-09). */
 export function adPlan(s: AdSpec, fmt: AdFormat): AdPlan {
+  const p = basePlan(s, fmt);
+  if (!isTall(p.w, p.h)) return p;
+  const z = adZone(p.w, p.h);
+  const y = Math.max(p.head.y, z.y);
+  return {
+    ...p,
+    head: {
+      ...p.head,
+      y,
+      w: Math.min(p.head.w, z.x + z.w - p.head.x),
+      h: p.head.h - Math.max(0, y - p.head.y),
+    },
+    cta: { ...p.cta, y: z.y + z.h - p.cta.h - 2 },
+  };
+}
+
+function basePlan(s: AdSpec, fmt: AdFormat): AdPlan {
   const [w, h] = FORMATS[fmt];
   const m = 10;
   const wide = w > h;
@@ -214,15 +247,88 @@ export function wrapText(
   return out;
 }
 
-/** The safe area: headline and CTA at least 6 px inside the edges. */
-export function safeArea(info: Pick<AdInfo, "w" | "h" | "head" | "cta">) {
-  return [info.head, info.cta].every(
-    (b) =>
-      b.x >= 6 &&
-      b.y >= 6 &&
-      b.x + b.w <= info.w - 6 &&
-      b.y + b.h <= info.h - 6,
+/** Two boxes overlap (touching edges do not). */
+export function boxesHit(a: Box, b: Box): boolean {
+  return (
+    a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
   );
+}
+
+const inside = (b: Box, z: Box) =>
+  b.x >= z.x && b.y >= z.y && b.x + b.w <= z.x + z.w && b.y + b.h <= z.y + z.h;
+
+/**
+ * The safe area check (P-AD-10, C-08/C-09): the headline and the CTA sit in
+ * the zone (`adZone`), and nothing covers the headline: not the brand line,
+ * not the CTA, not the cat.
+ */
+export function safeArea(
+  info: Pick<AdInfo, "w" | "h" | "head" | "cta" | "brand" | "cat">,
+): boolean {
+  const z = adZone(info.w, info.h);
+  if (!inside(info.head, z) || !inside(info.cta, z)) return false;
+  const over = [info.brand, info.cta, info.cat];
+  return !over.some((b) => b && boxesHit(info.head, b));
+}
+
+/** The smallest headline size worth printing, in art px. */
+export const HEAD_MIN_FS = 10;
+/** Line height of the headline, in font sizes. */
+const LEADING = 0.76;
+
+export interface HeadFit {
+  fs: number;
+  lines: string[];
+  box: Box;
+  /** It fits its box and the zone and touches nothing in `avoid`. */
+  ok: boolean;
+}
+
+/**
+ * The headline's largest size that fits (`draw`'s fit loop, C-08): it wraps
+ * to the plan's box, or to the room left of whatever stands in its way, and
+ * shrinks until it is inside the zone and clear of every box in `avoid`.
+ */
+export function fitHeadline(o: {
+  txt: string;
+  head: Box;
+  zone: Box;
+  avoid: ReadonlyArray<Box | null>;
+  measure: (t: string, fs: number) => number;
+}): HeadFit {
+  const { head, zone } = o;
+  const avoid = o.avoid.filter((b): b is Box => !!b);
+  const full = Math.min(head.w, zone.x + zone.w - head.x);
+  // Narrower columns: up to the left edge of a box that stands in the way.
+  const widths = [
+    full,
+    ...avoid
+      .map((b) => b.x - 2 - head.x)
+      .filter((v) => v >= 32 && v < full)
+      .sort((a, b) => b - a),
+  ];
+  let last: HeadFit | null = null;
+  for (let fs = 60; fs >= HEAD_MIN_FS; fs--) {
+    const m = (t: string) => o.measure(t, fs);
+    for (const W of widths) {
+      const lines = wrapText(m, o.txt, W);
+      const box: Box = {
+        x: head.x,
+        y: head.y,
+        w: Math.max(...lines.map(m)),
+        h: lines.length * fs * LEADING,
+      };
+      const ok =
+        box.w <= W &&
+        box.h <= head.h &&
+        inside(box, zone) &&
+        !avoid.some((b) => boxesHit(box, b));
+      if (ok) return { fs, lines, box, ok };
+      if (W === full) last = { fs, lines, box, ok };
+    }
+  }
+  // Nothing fits: the smallest size, flagged (the caller re-picks).
+  return last ?? { fs: HEAD_MIN_FS, lines: [o.txt], box: head, ok: false };
 }
 
 /* ── products, drawn as shapes on a 64 grid and hardened to pixels ── */
@@ -430,12 +536,17 @@ export const EMPTY: Readonly<AdSteps> = {
 export interface AdInfo {
   w: number;
   h: number;
+  /** The layout that was drawn: the spec's, or another one when the
+   *  headline could not stay clear in it (C-08). */
+  layout: LayoutKey;
   /** The headline that was drawn. */
   txt: string;
   head: Box;
   prod: Box;
   cat: Box | null;
   cta: Box;
+  /** The product name above the CTA. */
+  brand: Box;
   /** Headline ink vs background. */
   contrast: number;
 }
@@ -455,16 +566,127 @@ export async function loadAdFont(texts: readonly string[] = []): Promise<void> {
   }
 }
 
+/** Where a cat of this size stands in a plan (`draw`'s placement). */
+export function catBoxIn(
+  s: AdSpec,
+  p: AdPlan,
+  c: { w: number; h: number },
+): Box {
+  let X = Math.round(p.cat.cx - c.w / 2);
+  X = Math.max(X, 3);
+  if (c.w > c.h * 1.1) X = p.w - c.w - 4;
+  X = Math.min(X, p.w - c.w - 3);
+  const y = Math.round(
+    p.cat.by - c.h - (s.pose === "air" && s.layout === "star" ? 10 : 0),
+  );
+  return { x: X, y, w: c.w, h: c.h };
+}
+
+function placeCat(s: AdSpec, p: AdPlan) {
+  const c = renderAlbaStill({ pose: s.pose, scale: p.cat.k });
+  return { still: c, box: catBoxIn(s, p, c) };
+}
+
+/** An ad's geometry, decided before anything is drawn. */
+export interface AdLayout {
+  /** The spec, with the layout that was chosen. */
+  s: AdSpec;
+  p: AdPlan;
+  cat: Box;
+  cta: Box;
+  brand: Box;
+  fit: HeadFit;
+}
+
+/**
+ * The layout an ad is drawn in (C-08): the spec's own when its headline
+ * fits clear of the brand line, the CTA and the cat; otherwise the next
+ * layout where it does. Pure: text widths and the cat's box are injected.
+ */
+export function layoutAd(
+  s: AdSpec,
+  fmt: AdFormat,
+  vocab: AdVocab,
+  measure: (t: string, fs: number) => number,
+  catBox: (s: AdSpec, p: AdPlan) => Box,
+): AdLayout {
+  const pr = vocab.products[s.product];
+  const txt = pr.copy[s.hook];
+  let pick: AdLayout | null = null;
+  for (const layout of [s.layout, ...LAYOUTS.filter((l) => l !== s.layout)]) {
+    const sl: AdSpec = { ...s, layout };
+    const p = adPlan(sl, fmt);
+    const cat = catBox(sl, p);
+    const cta = { ...p.cta, w: Math.ceil(measure(pr.cta, 13)) + 14 };
+    // 9 px text on a baseline 4 px above the CTA, with its 2.4 px stroke
+    const brand: Box = {
+      x: cta.x - 1,
+      y: cta.y - 13,
+      w: Math.ceil(measure(pr.name, 9)) + 2,
+      h: 11,
+    };
+    const fit = fitHeadline({
+      txt,
+      head: p.head,
+      zone: adZone(p.w, p.h),
+      avoid: [brand, cta, cat],
+      measure,
+    });
+    const r: AdLayout = { s: sl, p, cat, cta, brand, fit };
+    if (!pick || (fit.ok && !pick.fit.ok)) pick = r;
+    if (fit.ok) break;
+  }
+  if (!pick) throw new Error("no ad layout");
+  return pick;
+}
+
+type Resolved = AdLayout & { still: ReturnType<typeof placeCat>["still"] };
+const resolved = new Map<string, Resolved>();
+
+/** `layoutAd` with the real font and the real cat. Cached: the forge
+ *  redraws the same ad every frame. */
+function resolveLayout(
+  s: AdSpec,
+  fmt: AdFormat,
+  vocab: AdVocab,
+  x: CanvasRenderingContext2D,
+): Resolved {
+  const measure = (t: string, fs: number) => {
+    x.font = `${fs}px ${AD_FONT}`;
+    return x.measureText(t).width;
+  };
+  const pr = vocab.products[s.product];
+  // The metrics are part of the key: the fallback font measures otherwise.
+  const key = [
+    JSON.stringify(s),
+    fmt,
+    pr.copy[s.hook],
+    pr.cta,
+    pr.name,
+    measure("Ag 3?", 20),
+  ].join("|");
+  const hit = resolved.get(key);
+  if (hit) return hit;
+  const L = layoutAd(s, fmt, vocab, measure, (sl, p) => placeCat(sl, p).box);
+  const r: Resolved = { ...L, still: placeCat(L.s, L.p).still };
+  if (resolved.size > 64) resolved.clear();
+  resolved.set(key, r);
+  return r;
+}
+
 /** Draws an ad on `cv` at `S` screen px per art px (`draw`). */
 export function drawAd(
   cv: HTMLCanvasElement,
-  s: AdSpec,
+  spec: AdSpec,
   fmt: AdFormat,
   S: number,
   vocab: AdVocab,
   st: Readonly<AdSteps> = FULL,
 ): AdInfo {
-  const p = adPlan(s, fmt);
+  const x = cv.getContext("2d");
+  if (!x) throw new Error("2D canvas context unavailable");
+  const L = resolveLayout(spec, fmt, vocab, x);
+  const { s, p } = L;
   const { w, h } = p;
   const pal = PALETTES[s.pal] ?? PALETTES[0];
   const pr = vocab.products[s.product];
@@ -477,8 +699,7 @@ export function drawAd(
   a.width = w;
   a.height = h;
   const g = a.getContext("2d");
-  const x = cv.getContext("2d");
-  if (!g || !x) throw new Error("2D canvas context unavailable");
+  if (!g) throw new Error("2D canvas context unavailable");
   g.fillStyle = "#0a1717";
   g.fillRect(0, 0, w, h);
   g.fillStyle = "#173232";
@@ -539,16 +760,10 @@ export function drawAd(
   }
   let cb: Box | null = null;
   if (st.cat > 0) {
-    const c = renderAlbaStill({ pose: s.pose, scale: p.cat.k });
+    const c = L.still;
     const e = easeOutCubic(st.cat);
-    let X = Math.round(p.cat.cx - c.w / 2);
-    X = Math.max(X, 3);
-    if (c.w > c.h * 1.1) X = w - c.w - 4;
-    X = Math.min(X, w - c.w - 3);
-    const y = Math.round(
-      p.cat.by - c.h - (s.pose === "air" && s.layout === "star" ? 10 : 0),
-    );
-    cb = { x: X, y, w: c.w, h: c.h };
+    const { x: X, y } = L.cat;
+    cb = L.cat;
     g.save();
     g.translate(Math.round(lerp(w - X + 8, 0, e)), 0);
     // long poses face right, so only a tail ever hides behind the button
@@ -565,35 +780,19 @@ export function drawAd(
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.drawImage(a, 0, 0, w * S, h * S);
   x.setTransform(S, 0, 0, S, 0, 0);
-  // headline: the largest size that fits its box
+  // headline: the largest size that fits clear of everything (C-08)
   const txt = pr.copy[s.hook];
+  const { fs, lines, box: hb } = L.fit;
   x.textBaseline = "alphabetic";
-  let fs = 60;
-  let L: string[] = [txt];
-  const measure = (t: string) => x.measureText(t).width;
-  for (; fs > 9; fs -= 1) {
-    x.font = `${fs}px ${AD_FONT}`;
-    L = wrapText(measure, txt, p.head.w);
-    if (
-      L.length * fs * 0.76 <= p.head.h &&
-      L.every((l) => measure(l) <= p.head.w)
-    )
-      break;
-  }
-  const hb: Box = {
-    x: p.head.x,
-    y: p.head.y,
-    w: Math.max(...L.map(measure)),
-    h: L.length * fs * 0.76,
-  };
+  x.font = `${fs}px ${AD_FONT}`;
   if (st.copy > 0) {
     let n = Math.ceil(txt.length * clamp(st.copy, 0, 1));
-    L.forEach((l, i) => {
+    lines.forEach((l, i) => {
       const k = l.slice(0, Math.max(0, n));
       n -= l.length + 1;
       if (!k) return;
       const X = p.head.x;
-      const y = p.head.y + fs * 0.62 + i * fs * 0.76;
+      const y = p.head.y + fs * 0.62 + i * fs * LEADING;
       x.lineWidth = Math.max(2, fs * 0.14);
       x.lineJoin = "round";
       x.strokeStyle = pal.bg;
@@ -602,13 +801,12 @@ export function drawAd(
       x.fillText(k, X, y);
     });
   }
-  const c = { ...p.cta };
+  const c = { ...L.cta };
   if (st.cta > 0) {
     const e = easeOutCubic(st.cta);
     x.save();
     x.translate(lerp(-c.w - 20, 0, e), 0);
     x.font = `13px ${AD_FONT}`;
-    c.w = Math.ceil(x.measureText(pr.cta).width) + 14;
     x.fillStyle = pal.ink;
     x.fillRect(c.x, c.y, c.w, c.h);
     x.fillStyle = pal.pop;
@@ -630,6 +828,7 @@ export function drawAd(
   return {
     w,
     h,
+    layout: s.layout,
     txt,
     head: hb,
     prod: {
@@ -640,6 +839,7 @@ export function drawAd(
     },
     cat: cb,
     cta: c,
+    brand: L.brand,
     contrast: contrast(pal.ink, pal.bg),
   };
 }
@@ -654,13 +854,18 @@ export interface AdTag {
 }
 
 /** Creative DNA, read from the finished layout (`tags`). */
-export function adTags(s: AdSpec, info: AdInfo, vocab: AdVocab): AdTag[] {
+export function adTags(
+  s: AdSpec,
+  info: AdInfo,
+  vocab: AdVocab,
+  locale = "en",
+): AdTag[] {
   const T = vocab.tags;
   const all: Box = { x: 0, y: 0, w: info.w, h: info.h };
   const layoutBox =
-    s.layout === "still"
+    info.layout === "still"
       ? info.prod
-      : s.layout === "star"
+      : info.layout === "star"
         ? info.cat
         : info.head;
   return [
@@ -670,7 +875,7 @@ export function adTags(s: AdSpec, info: AdInfo, vocab: AdVocab): AdTag[] {
       v: fill(vocab.wordsValue, { n: info.txt.split(" ").length }),
       box: info.head,
     },
-    { k: T.layout, v: vocab.layouts[s.layout], box: layoutBox },
+    { k: T.layout, v: vocab.layouts[info.layout], box: layoutBox },
     { k: T.product, v: vocab.products[s.product].name, box: info.prod },
     { k: T.talent, v: vocab.talentValue, box: info.cat },
     { k: T.pose, v: vocab.poses[s.pose], box: info.cat },
@@ -678,7 +883,9 @@ export function adTags(s: AdSpec, info: AdInfo, vocab: AdVocab): AdTag[] {
     { k: T.backdrop, v: vocab.backdrops[s.bg], box: all },
     {
       k: T.contrast,
-      v: fill(vocab.contrastValue, { ratio: info.contrast.toFixed(1) }),
+      v: fill(vocab.contrastValue, {
+        ratio: formatDecimal(info.contrast, locale),
+      }),
       box: info.head,
     },
     { k: T.button, v: vocab.products[s.product].cta, box: info.cta },
