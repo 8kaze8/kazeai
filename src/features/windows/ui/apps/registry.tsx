@@ -4,9 +4,8 @@
  * on first open, so none of them weighs on the first page load.
  *
  * Hooks for later phases:
- *   - TODO(P6): replace `terminal` with the real terminal
- *     (`features/terminal/ui/Terminal`). On desktop it should focus its
- *     input when its tab is shown (wm.js `v.focus`).
+ *   - The terminal (P6) is `features/terminal/ui/Terminal`; it focuses its
+ *     input when its pane is focused on desktop (wm.js `v.focus`).
  *   - TODO(P5): replace `adforge` with the Ad Forge
  *     (`features/ad-forge/ui/AdForge`).
  * Both receive no props: copy comes from `useShell().copy` or their own
@@ -37,6 +36,10 @@ const Road = dynamic(() => import("./Road").then((m) => m.Road), {
 const AlbaFile = dynamic(() => import("./AlbaFile").then((m) => m.AlbaFile), {
   ssr: false,
 });
+const Terminal = dynamic(
+  () => import("@/features/terminal/ui/Terminal").then((m) => m.Terminal),
+  { ssr: false },
+);
 const FriendDoor = dynamic(
   () => import("./FriendDoor").then((m) => m.FriendDoor),
   { ssr: false },
@@ -50,7 +53,7 @@ function AlbaPane() {
 }
 
 export const APP_PANES: Record<AppId, ComponentType> = {
-  terminal: () => <Soon app="terminal" />,
+  terminal: Terminal,
   adforge: () => <Soon app="adforge" />,
   alba: AlbaPane,
   road: RoadPane,

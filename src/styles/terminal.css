@@ -1,0 +1,813 @@
+/* Terminal (terminal.css, verbatim): editor line, slash palette, shows and
+   the love drawing sheet. Loaded with the terminal chunk, not on first load.
+   .term is the engine host inside the pane (layout only). */
+.term {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+:root {
+  --bp: #0b2344;
+  --bp-deep: #081a34;
+  --bp-grid: #25f4f4;
+}
+.pane-terminal {
+  position: relative;
+  background: var(--night);
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+  font: 500 var(--t-md)/1.5 var(--mono);
+}
+.term-view {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.term-log {
+  height: 100%;
+  overflow: auto;
+  padding: 16px 20px;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--line) transparent;
+}
+.term-log p {
+  max-width: none !important;
+  margin: 0 !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.term-log p.in {
+  margin-top: 10px !important;
+}
+.term-log p.in:first-child {
+  margin-top: 0 !important;
+}
+.term-log p.art {
+  white-space: pre;
+  overflow-wrap: normal;
+  font-size: 15px;
+  line-height: 1.2;
+  margin: 8px 0 !important;
+  width: fit-content;
+}
+.term-log .hp {
+  display: grid;
+  grid-template-columns: 8ch minmax(0, 1fr);
+  gap: 0 12px;
+}
+.term-log .hp > span + span {
+  white-space: normal;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2ch;
+}
+.term-log .hp button {
+  color: var(--ink);
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .term-log .hp button:hover {
+    color: var(--cyan);
+    text-decoration: underline;
+  }
+}
+:is(.term-log, .hk) :is(.dim, .ok, .hot, .bad, .cy) {
+  color: var(--dim);
+}
+:is(.term-log, .hk) .ok {
+  color: var(--crt-green);
+}
+:is(.term-log, .hk) .hot {
+  color: var(--amber);
+}
+:is(.term-log, .hk) .bad {
+  color: var(--coral);
+}
+:is(.term-log, .hk) .cy {
+  color: var(--cyan);
+}
+.term-log button,
+.term-log a {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font: inherit;
+  min-height: 28px;
+}
+.y-user,
+.y-cmd {
+  color: var(--cyan);
+}
+.y-path {
+  color: var(--lilac);
+}
+.y-op,
+.y-com {
+  color: var(--dim);
+}
+.y-str {
+  color: var(--amber);
+}
+.y-num {
+  color: var(--lilac);
+}
+.y-flag {
+  color: var(--sky);
+}
+.y-arg {
+  color: var(--ink);
+}
+.y-bad {
+  color: var(--coral);
+}
+/* lolcat: the rainbow is one long gradient sliding behind the letters */
+.term-log p.bow {
+  width: fit-content;
+  color: transparent;
+  background: linear-gradient(
+      105deg,
+      var(--coral),
+      var(--amber),
+      var(--lime),
+      var(--mint),
+      var(--cyan),
+      var(--sky),
+      var(--lilac),
+      var(--rose),
+      var(--coral)
+    )
+    0 0/640px 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: bow 5s linear infinite;
+}
+@keyframes bow {
+  to {
+    background-position: 640px 0;
+  }
+}
+/* neofetch */
+.neo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  align-items: center;
+  margin: 10px 0 !important;
+}
+.neo pre {
+  margin: 0;
+  font: 500 14px/1.2 var(--mono);
+  flex: none;
+}
+.neo > div {
+  flex: 1 1 300px;
+  min-width: 0;
+  line-height: 1.5;
+}
+.neo b {
+  color: var(--cyan);
+  font-weight: 500;
+}
+.neo .sw {
+  display: flex;
+  margin-top: 10px;
+}
+.neo .sw i {
+  width: 26px;
+  height: 20px;
+}
+.n-coat {
+  color: #b98a54;
+}
+.n-coat2 {
+  color: #d08a48;
+}
+.n-stripe {
+  color: #7b5c34;
+}
+.n-ink {
+  color: var(--ink);
+}
+.n-cyan {
+  color: var(--cyan);
+}
+.n-far {
+  color: #14867a;
+}
+.n-rose {
+  color: var(--rose);
+}
+.n-lilac {
+  color: var(--lilac);
+}
+.n-amber {
+  color: var(--amber);
+}
+/* suggestions */
+.term-keys {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  padding: 8px 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-top: 2px solid var(--line);
+}
+.term-keys button {
+  flex: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--line);
+  color: var(--dim);
+  white-space: nowrap;
+}
+.term-keys [data-pal] {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+@media (hover: hover) {
+  .term-keys button:hover {
+    border-color: var(--cyan);
+    color: var(--ink);
+  }
+}
+/* the input is transparent; what you see is the highlighted copy under it */
+.term-in {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  padding: 0 20px;
+  border-top: 2px solid var(--line);
+}
+.term-in:focus-within {
+  border-top-color: var(--cyan);
+}
+.term-in label {
+  white-space: nowrap;
+}
+.ed {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  overflow: hidden;
+}
+.ed-in {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 52px;
+  line-height: 52px;
+  white-space: pre;
+  pointer-events: none;
+}
+.ed-ghost {
+  color: #6f9791;
+}
+.ed-cur {
+  position: absolute;
+  top: 14px;
+  width: 1ch;
+  height: 24px;
+  border: 2px solid var(--cyan);
+}
+.term-in:focus-within .ed-cur {
+  background: var(--cyan);
+  mix-blend-mode: difference;
+  border: 0;
+  animation: cur 1.06s steps(1) 500ms infinite;
+}
+@keyframes cur {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.term-in input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  color: transparent;
+  caret-color: transparent;
+  border-radius: 0;
+}
+.term-in input::selection {
+  background: color-mix(in srgb, var(--cyan) 35%, transparent);
+  color: transparent;
+}
+.busy .term-in {
+  opacity: 0.55;
+}
+/* slash palette */
+.pal {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: calc(100% + 2px);
+  max-height: min(340px, 46vh);
+  overflow: auto;
+  background: var(--deep);
+  border: 2px solid var(--cyan);
+  padding: 4px 0 6px;
+  z-index: 5;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--line) transparent;
+}
+.pal-h {
+  padding: 8px 14px 2px;
+  color: var(--amber);
+  font-size: 14px;
+}
+.pal-h span {
+  color: var(--dim);
+}
+.pal-o {
+  display: grid;
+  grid-template-columns: 22ch minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  min-height: 32px;
+  padding: 2px 14px;
+  cursor: pointer;
+}
+.pal-o b {
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.pal-o em {
+  font-style: normal;
+  color: #7ea39d;
+}
+.pal-o u {
+  text-decoration: none;
+  color: var(--cyan);
+}
+.pal-o > span {
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pal-o[aria-selected="true"] {
+  background: var(--cyan);
+}
+.pal-o[aria-selected="true"] :is(b, u, em, span) {
+  color: var(--on-cyan);
+}
+/* shows */
+.show {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: var(--night);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.show > canvas {
+  display: block;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.show-stop {
+  flex: none;
+  margin-top: auto;
+  display: flex;
+  gap: 2ch;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 20px;
+  background: var(--deep);
+  border-top: 2px solid var(--line);
+  color: var(--dim);
+  font: 500 14px/1.2 var(--mono);
+}
+.show-stop b {
+  color: var(--cyan);
+  font-weight: 500;
+}
+.show.wide {
+  position: fixed;
+  inset: var(--bar) 0 calc(var(--bot) + env(safe-area-inset-bottom)) 0;
+  z-index: 1002;
+}
+.show.wide.fx-sl {
+  background: none;
+  pointer-events: none;
+  z-index: 1060;
+}
+/* hackkaze */
+.hk {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px 20px;
+  font: 500 15px/1.45 var(--mono);
+  color: var(--crt-green);
+}
+.hk p {
+  max-width: none !important;
+  margin: 0 !important;
+  white-space: pre-wrap;
+}
+.hk .fig {
+  margin: 16px 0;
+  font: 500 14px/1.2 var(--mono);
+  color: var(--amber);
+  white-space: pre;
+}
+.slots {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 44px));
+  gap: 4px;
+  margin: 12px 0;
+}
+.slots i {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border: 2px solid var(--line);
+  font: 400 clamp(22px, 5vw, 32px)/1 var(--display);
+  color: var(--dim);
+}
+.slots .on {
+  border-color: var(--amber);
+  color: var(--amber);
+  background: var(--deep);
+}
+.show.cut .hk {
+  animation: cut 700ms steps(5);
+}
+@keyframes cut {
+  0% {
+    transform: translateX(14px) skewX(8deg);
+    opacity: 0.5;
+  }
+  40% {
+    transform: translateX(-18px);
+    opacity: 0.9;
+  }
+  60% {
+    transform: translateY(30px) scaleY(0.3);
+  }
+  100% {
+    transform: none;
+  }
+}
+.paw {
+  position: absolute;
+  right: 12%;
+  bottom: 30px;
+  color: var(--amber);
+  --od-icon-size: 150px;
+  animation: paw-hit 420ms var(--out) both;
+}
+@keyframes paw-hit {
+  from {
+    transform: translateY(240px) rotate(14deg);
+  }
+  70% {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+/* love: the sheet */
+.show.love {
+  z-index: 8;
+  transition: background-color 700ms;
+}
+.love.bp {
+  background-color: var(--bp);
+}
+.love.bp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--bp-grid) 13%, transparent) 0 1px,
+      transparent 1px 100px
+    ),
+    repeating-linear-gradient(
+      color-mix(in srgb, var(--bp-grid) 13%, transparent) 0 1px,
+      transparent 1px 100px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--bp-grid) 6%, transparent) 0 1px,
+      transparent 1px 20px
+    ),
+    repeating-linear-gradient(
+      color-mix(in srgb, var(--bp-grid) 6%, transparent) 0 1px,
+      transparent 1px 20px
+    );
+  animation: paper 900ms both;
+}
+@keyframes paper {
+  from {
+    opacity: 0;
+  }
+}
+.love-code {
+  margin: auto;
+  padding: 20px;
+  font: 500 clamp(14px, 2vw, 19px)/1.9 var(--mono);
+  color: var(--ink);
+  transition: opacity 600ms;
+  width: fit-content;
+  max-width: 100%;
+}
+.love-code.out {
+  opacity: 0;
+}
+.love-code code {
+  display: block;
+  font: inherit;
+  white-space: pre-wrap;
+}
+.love-code code:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 1ch;
+  height: 1.2em;
+  background: var(--cyan);
+  vertical-align: -0.2em;
+  margin-left: 2px;
+}
+.k-k {
+  color: var(--lilac);
+}
+.k-t {
+  color: var(--cyan);
+}
+.k-f {
+  color: var(--sky);
+}
+.k-s {
+  color: var(--amber);
+}
+.k-o {
+  color: var(--dim);
+}
+.k-c {
+  color: var(--crt-green);
+}
+.bp-sheet {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.bp-sheet svg {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.bp-sheet path,
+.bp-sheet line {
+  fill: none;
+  stroke: var(--cyan);
+}
+.dr {
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 1.05;
+  animation: dr var(--t) var(--d) cubic-bezier(0.45, 0.05, 0.4, 1) forwards;
+}
+@keyframes dr {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.dr.main {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  animation: none;
+  stroke-dashoffset: 1.05;
+}
+.done .dr.main {
+  stroke-dashoffset: 0 !important;
+}
+/* there is only one Alba: while she sits on the drawing she is not on the window */
+.alba-moved #alba-layer {
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.dr.mid {
+  stroke-width: 1.75;
+}
+.dr.thin {
+  stroke-width: 1;
+  opacity: 0.85;
+}
+.dr.ghost {
+  stroke-width: 1;
+  opacity: 0.3;
+}
+.bp-sheet .cl {
+  stroke-width: 1;
+  opacity: 0.5;
+  stroke-dashoffset: var(--o);
+  animation: dr 800ms var(--d) ease-out forwards;
+}
+.lt {
+  fill: var(--ink);
+  font: 500 16px var(--mono);
+  opacity: 0;
+  animation: lt 300ms var(--d) forwards;
+}
+.lt.lab {
+  font-size: 13px;
+  fill: #9cc7dd;
+}
+.lt.val {
+  font-size: 17px;
+}
+.lt.note {
+  font-size: 15px;
+  fill: var(--cyan);
+}
+.lt.inf {
+  font-size: 30px;
+}
+.lt.up {
+  font-size: 17px;
+}
+@keyframes lt {
+  to {
+    opacity: 1;
+  }
+}
+.dot {
+  fill: var(--cyan);
+  opacity: 0;
+  animation: lt 200ms var(--d) forwards;
+}
+.beat {
+  transform-origin: var(--cx) var(--cy);
+  animation: beat 2.6s 8s ease-in-out infinite;
+}
+@keyframes beat {
+  0%,
+  36%,
+  100% {
+    transform: none;
+  }
+  10% {
+    transform: scale(1.012);
+  }
+  20% {
+    transform: scale(1.002);
+  }
+  27% {
+    transform: scale(1.008);
+  }
+}
+.cross {
+  opacity: 0;
+}
+.bp-sheet .cross :is(path, rect) {
+  stroke: var(--amber);
+  stroke-width: 1;
+  fill: none;
+  opacity: 0.55;
+}
+.cross text {
+  font: 500 13px var(--mono);
+  fill: var(--amber);
+}
+.sitter {
+  position: absolute;
+  image-rendering: pixelated;
+  animation: lt 500ms both;
+}
+@keyframes sit-in {
+  from {
+    opacity: 0;
+  }
+}
+.sitter {
+  animation: sit-in 500ms both;
+}
+.done :is(.dr, .cl, .lt, .dot) {
+  animation-duration: 0s;
+  animation-delay: 0s;
+}
+.done .beat {
+  animation-delay: 1s;
+}
+.love .show-stop {
+  position: relative;
+  background: var(--bp-deep);
+  border-color: color-mix(in srgb, var(--cyan) 35%, transparent);
+}
+@media (max-width: 760px) {
+  .term-log,
+  .term-keys,
+  .term-in {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .pane-terminal {
+    font-size: 15px;
+  }
+  .term-in input {
+    font-size: 16px;
+  }
+  .term-in {
+    font-size: 16px;
+  }
+  .term-log p.art {
+    font-size: 13.5px;
+  }
+  .neo pre {
+    font-size: 13px;
+  }
+  .neo > div {
+    flex-basis: 100%;
+  }
+  .pal {
+    max-height: min(300px, 40vh);
+  }
+  .pal-o {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    min-height: 48px;
+    align-content: center;
+    line-height: 1.3;
+  }
+  .pal-o > span {
+    font-size: 14px;
+  }
+  .hk {
+    padding: 12px 14px;
+    font-size: 13.5px;
+  }
+  .hk .fig {
+    font-size: 13px;
+  }
+  .slots {
+    gap: 2px;
+  }
+  .slots i {
+    height: 36px;
+    font-size: 20px;
+    border-width: 1px;
+  }
+  .show-stop {
+    min-height: 44px;
+    padding: 0 14px;
+  }
+  .paw {
+    --od-icon-size: 84px;
+    right: 6%;
+    bottom: 40px;
+  }
+  .love-code {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .lt.up {
+    font-size: 15px;
+  }
+  /* the drawing takes the whole phone, minus the bars */
+  .show.love {
+    position: fixed;
+    inset: var(--bar) 0 calc(var(--nav) + env(safe-area-inset-bottom)) 0;
+    z-index: 1060;
+    background-color: var(--night);
+  }
+  .show.love.bp {
+    background-color: var(--bp);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .term-log p.bow,
+  .beat,
+  .ed-cur,
+  .love.bp::before,
+  .sitter,
+  .paw,
+  .show.cut .hk {
+    animation: none !important;
+  }
+}

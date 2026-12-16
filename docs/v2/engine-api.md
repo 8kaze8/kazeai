@@ -436,8 +436,8 @@ The persistent shell is `src/app/[locale]/(os)/layout.tsx` → `<Shell>`
 
 **Hooks for later phases.**
 
-- `features/windows/ui/apps/registry.tsx` `APP_PANES`: TODO(P6) terminal,
-  TODO(P5) Ad Forge. Panes take no props; copy comes from `useShell()` or
+- `features/windows/ui/apps/registry.tsx` `APP_PANES`: the terminal (P6,
+  see §12), TODO(P5) Ad Forge. Panes take no props; copy comes from `useShell()` or
   their own data.
 - `features/quests/demos/registry.ts` `DEMOS`: TODO(P5), one lazy loader per
   `demoKey`; `<QuestDemo demo>` renders it inside the quest window (between
@@ -506,3 +506,75 @@ alternates. P9 adds OG images, JSON-LD and the sitemap.
 7. Lab floor (until P7): index card and the pile as links; no filters,
    wall canvas or clickable tags yet; the "found" line says "N of N" while
    no finished post is published (the seed's article is unpublished).
+
+## 12. Terminal and ASCII shows (P6)
+
+**Where.** `features/terminal` (shell) and `features/ascii-fx` (the
+character screen and the shows). Both are lazy: the pane is a
+`next/dynamic` entry in `APP_PANES.terminal`, the shows, hackkaze and the
+love drawing are `import()`ed on first use, and `styles/terminal.css` comes
+with the pane's chunk. Nothing of it is in the `/` first load.
+
+**Copy.** One JSON per locale, `GET /api/terminal/<locale>` (prerendered,
+`server/data/terminal.ts`: the `terminal.*`, `love`, `mordor.quips` and
+`lab.copy` blocks, plus quests, posts and links). Fetched once per visit
+when the tab first opens. Command names stay English; their output is
+localized.
+
+**Engine.** `createTerminal(host, deps: TerminalDeps) → Engine`
+(`terminal/engine/terminal.ts`) builds the DOM with elements and text nodes
+only (`engine/dom.ts`: `h`, `tpl`, `svg`). `TerminalDeps` is everything it
+needs from the site (game store, dice, Alba, shell bridge, `small`,
+`still`), injected by `ui/Terminal.tsx`.
+
+- Pure parts in `model/`: `commands.ts` (`COMMANDS`, `ALIAS`, `SHOWS`,
+  hidden commands by loot trigger), `parse.ts` (`parseCommand`,
+  `highlight`, `ghostFor`, `paletteOptions`, `findTarget`, `planPipe`,
+  `runPipe`, …), `love.ts` (`daysTogether`, `uptimeText`), `session.ts`
+  (history and the saved log for the visit).
+- `ascii-fx/engine`: `Screen` (canvas, DPR ≤ 2), `createSession` (the
+  full-pane `.show` that any key or tap ends; it also ends on the bus
+  `open`/`close`/`panic`), `playFx(name, opts)` (frames from the single
+  scheduler, paused off screen; reduced motion draws one warmed frame),
+  `FX` (donut, fire, pipes, matrix, sl, aquarium, nyan: pure frame
+  generators with an injected `rnd`), `figlet`, `albasay`, `wrapText`,
+  `asciiAlba` (neofetch logo from `renderAlbaStill`).
+- Parity is enforced by `ascii-fx/engine/prototype.test.ts`: it runs the
+  prototype's `ascii.js` in a sandbox with a seeded `Math.random` and
+  compares figlet, albasay and every show's frames character for
+  character.
+
+**Bus.** The wide `sl` emits `train`; `rm -rf` emits `rmrf`; hackkaze's
+nat 1 emits `router`. The shell (letters, Alba's backflip, quake) and the
+moon (canvas shake) listen. The love drawing hides the page Alba with
+`body.alba-moved` while she sits on the sheet.
+
+**Run a command from elsewhere (P7).**
+
+```ts
+import { runInTerminal } from "@/features/terminal/model/run";
+runInTerminal("neofetch", "/research/<slug>"); // from = back-link href
+runInTerminal("/"); // opens the slash palette instead
+```
+
+It emits `lab-run` (the shell takes `sl` to the Desk), opens the terminal
+tab through `getShellBridge().openApp("terminal")` and queues the command
+until the terminal has mounted. With `from`, the log first prints "Sent
+from the Research Lab. Back to the post" (a link to `from`). The module is
+tiny; importing it does not load the terminal.
+
+**Deviations (deliberate).**
+
+1. The prototype stored the log as HTML (`innerHTML`); the port keeps the
+   log's DOM nodes for the visit (same effect, no markup strings).
+2. `cols()` falls back to 40 when the pane is hidden (the prototype
+   returned NaN/0 and drew garbage widths).
+3. Love counter (P-DEC-08): the per-second refresh starts once the
+   count-up is over, also when the count is 0, so the sheet turns over at
+   midnight (the prototype only refreshed when the count was non-zero).
+4. `speak <word>` accepts the sealed door's passwords for the locale
+   (`friendDoor.passwords`, so `dost` in Turkish), like the door itself.
+5. `cv`/`contact` label columns grow for longer labels (Turkish); English
+   keeps the prototype's 16/11 columns.
+6. `date` in Turkish is built with `Intl` in the prototype's
+   `Day Mon DD YYYY HH:MM:SS` shape; English is `toString()` as before.
