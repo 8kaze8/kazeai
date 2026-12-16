@@ -18,7 +18,7 @@ export interface PlayCopy {
   label: (name: string) => string;
   matrixWords: readonly string[];
   trainCars: readonly TrainCar[];
-  nyanCaption: (secs: string) => string;
+  nyanCaption: (secs: number) => string;
 }
 
 export interface PlayOptions {
@@ -30,6 +30,8 @@ export interface PlayOptions {
   /** The page lets `sl` and `matrix` run full screen (B: always). */
   wide: boolean;
   small: boolean;
+  /** Touch only: the footer says "tap", not "any key" (D-08). */
+  touch: boolean;
   still: boolean;
   bus: AppBus;
   copy: PlayCopy;
@@ -55,7 +57,7 @@ export async function playFx(
     foot:
       wide && name === "sl"
         ? ""
-        : o.small
+        : o.touch
           ? o.copy.stop.mobile
           : o.copy.stop.desktop,
     bus: o.bus,

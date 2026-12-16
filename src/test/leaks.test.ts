@@ -306,6 +306,8 @@ describe(
             locale: "en",
             bus,
             small: () => false,
+            touch: () => false,
+            toyName: (m) => m,
             still: () => true,
             coat: () => "tabby",
             found: () => false,

@@ -13,6 +13,8 @@ export interface TerminalDeps {
   bus: AppBus;
   /** Phone layout (`KOS.small()`). */
   small(): boolean;
+  /** Touch only, no keyboard to hand: "tap to…" hints (D-08). */
+  touch(): boolean;
   /** Reduced motion (`KOS.still`). */
   still(): boolean;
   coat(): CoatName;
@@ -38,6 +40,8 @@ export interface TerminalDeps {
   wake(): void;
   calm(): void;
   setToy(m: ToyMode): void;
+  /** The toy's name in the page's language, lower case (A-03). */
+  toyName(m: ToyMode): string;
   /** Where full-screen shows go (the desktop root). */
   wideHost(): HTMLElement;
 }

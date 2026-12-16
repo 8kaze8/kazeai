@@ -736,6 +736,29 @@ test.describe("secrets", () => {
     await expect(page.locator("#pane-friend h2")).toHaveText("Well met.");
   });
 
+  test("speak friend grants Alba's Trust; an open door always holds it (D-02)", async ({
+    page,
+  }) => {
+    await openTerminal(page);
+    await run(page, "speak friend");
+    await expect(page.locator("#pane-friend h2")).toHaveText("Well met.");
+    await expect.poll(() => lootKeys(page)).toContain("l10");
+    await expect(counter(page)).toHaveText("1/18");
+  });
+
+  test("a door opened before the grant existed still hands it out (D-02)", async ({
+    page,
+  }) => {
+    // Saved by the old `speak friend`: the door is open, the loot missing.
+    await seed(page, { door: true, loot: [] });
+    await page.goto("/en/quests");
+    await ready(page);
+    await page.locator('[data-room="friend"] .enter').click();
+    await expect(page.locator("#pane-friend h2")).toHaveText("Well met.");
+    await expect(counter(page)).toHaveText("1/18");
+    await expect.poll(() => lootKeys(page)).toContain("l10");
+  });
+
   test("hackkaze: the whole simulation, ACCESS GRANTED and the badge (P-HACK-01…07)", async ({
     page,
   }) => {

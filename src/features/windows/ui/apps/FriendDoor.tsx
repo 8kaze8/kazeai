@@ -35,7 +35,6 @@ export function FriendDoor() {
   const open = () => {
     focusInside.current = true;
     useGame.getState().openDoor();
-    grantTrigger(bus, "friend", catalog);
   };
   const speak = () => {
     if (acceptsPassword(input.current?.value ?? "", c.passwords)) open();
@@ -44,6 +43,11 @@ export function FriendDoor() {
       input.current?.focus();
     }
   };
+  // An open door always means Alba's Trust (prototype `friend.mount`): it
+  // may have been opened elsewhere (`speak friend`) or before a reset.
+  useEffect(() => {
+    if (door) grantTrigger(bus, "friend", catalog);
+  }, [door, catalog]);
   useEffect(() => {
     if (door && focusInside.current) {
       focusInside.current = false;

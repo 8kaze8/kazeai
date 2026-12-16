@@ -261,7 +261,7 @@ export async function runLove(ctx: TermCtx): Promise<void> {
   const ses = createSession(small ? document.body : ctx.root, {
     cls: "love",
     label: "love",
-    foot: small ? copy.footer.mobile : copy.footer.desktop,
+    foot: deps.touch() ? copy.footer.mobile : copy.footer.desktop,
     bus: deps.bus,
     still: deps.still,
   });

@@ -7,7 +7,7 @@
 import "@/styles/terminal.css";
 import { useEffect, useState } from "react";
 import type { Engine as EngineT } from "@/engine/lifecycle";
-import { reducedMotion, viewport } from "@/engine/signals";
+import { reducedMotion, touchOnly, viewport } from "@/engine/signals";
 import { getAlba, feedAlba } from "@/features/alba/model/registry";
 import { party } from "@/features/dice/engine/party";
 import { throwDie } from "@/features/dice/model/dice";
@@ -64,6 +64,7 @@ function deps(
     locale,
     bus,
     small: () => viewport.get().small,
+    touch: () => touchOnly.get(),
     still: () => reducedMotion.get(),
     coat: () => useGame.getState().coat,
     found: (t) => shell.catalog.some((l) => l.quest === t && has(l.id)),
@@ -78,7 +79,10 @@ function deps(
     }),
     diceNote: (n) => noteFor(n, shell.copy.dice.notes),
     doorWords: shell.copy.friend.passwords,
-    openDoor: () => useGame.getState().openDoor(),
+    openDoor: () => {
+      useGame.getState().openDoor();
+      grantTrigger(bus, "friend", shell.catalog);
+    },
     throwDie: (f) => throwDie(f),
     feed: () => feedAlba(),
     pet: () => {
@@ -109,6 +113,7 @@ function deps(
     wake: () => getShellBridge()?.world()?.wakeAll(),
     calm: () => getShellBridge()?.world()?.calmDown(),
     setToy: (m) => getShellBridge()?.setToy(m),
+    toyName: (m) => shell.copy.chrome.toys[m].toLocaleLowerCase(locale),
     wideHost: () => document.body,
   };
 }

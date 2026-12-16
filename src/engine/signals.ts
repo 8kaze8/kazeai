@@ -101,6 +101,18 @@ export const viewport: Signal<Viewport> = lazySignal<Viewport>(
   (a, b) => a.w === b.w && a.h === b.h,
 );
 
+/** No hover and a coarse pointer: a touch screen with no keyboard to hand.
+ * Picks "tap to…" over "any key…" copy (by input, not by width). */
+export const touchOnly: Signal<boolean> = lazySignal(
+  false,
+  () => matchMedia("(hover: none) and (pointer: coarse)").matches,
+  (update) =>
+    matchMedia("(hover: none) and (pointer: coarse)").addEventListener(
+      "change",
+      update,
+    ),
+);
+
 /** `!document.hidden`, live. */
 export const pageVisible: Signal<boolean> = lazySignal(
   true,
