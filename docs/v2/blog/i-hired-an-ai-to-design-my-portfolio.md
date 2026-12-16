@@ -1,6 +1,6 @@
 ---
 slug: i-hired-an-ai-to-design-my-portfolio
-title: "I Hired an AI to Design My Portfolio. Then I Argued With It."
+title: "I Hired an AI to Design My Portfolio. Then I Argued with It."
 subtitle: "Rebuilding KazeOS v2 with a design agent, a lint rule against slop, and a cat who refuses to be black."
 date: 2026-12-15
 category: Creative Technology
@@ -50,7 +50,7 @@ real numbers instead of vibes. Gzipped bundle sizes, measured:
 
 Then I looked at what was actually wrong with v1. The animations felt clunky,
 and it wasn't because they were 2D. It was because Alba was a sprite sheet
-running at 5 frames per second. Going 3D would have meant modelling and
+running at 5 frames per second. Going 3D would have meant modeling and
 rigging a cat in Blender to fix a frame-rate problem.
 
 The design agent reached the same conclusion on its own: it built Alba as a

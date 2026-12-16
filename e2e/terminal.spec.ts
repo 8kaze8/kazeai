@@ -350,7 +350,7 @@ test.describe("commands", () => {
     await expect(lastLine(page)).toHaveText("0 of 18 found. Open the bag");
     await run(page, "date");
     await expect(lastLine(page)).toHaveText(
-      /^\w{3} \w{3} \d{2} \d{4} \d{2}:\d{2}:\d{2}\. Roughly second breakfast\.$/,
+      /^\w{3} \w{3} \d{2} \d{4} \d{2}:\d{2}:\d{2}\. Somewhere between breakfasts\.$/,
     );
     await run(page, 'echo "Hello there"');
     await expect(lastLine(page)).toHaveText("Hello there");
@@ -400,7 +400,7 @@ test.describe("commands", () => {
     await expect(lastLine(page)).toHaveClass("art hot");
     await run(page, "emacs");
     await expect(lastLine(page)).toHaveText(
-      "We both know you would never get out. Type :q to practise.",
+      "We both know you would never get out. Type :q to practice.",
     );
     await run(page, "q");
     await expect(lastLine(page)).toHaveText(
@@ -472,7 +472,7 @@ test.describe("commands", () => {
       '62% — "One does not simply ship to prod."',
     );
     await run(page, "whoami | ls | neofetch | date | echo");
-    await expect(lastLine(page)).toContainText("Roughly second breakfast.");
+    await expect(lastLine(page)).toContainText("Somewhere between breakfasts.");
     await run(page, "help | lolcat");
     await expect(lastLine(page)).toHaveText(
       "That pipe does not fit: help is not a text command. Try “fortune | albasay | lolcat”.",
@@ -773,7 +773,7 @@ test.describe("secrets", () => {
       isMobile(page) ? "hackkazetap to abort" : "hackkazeany key to abort",
     );
     const hk = s.locator(".hk");
-    await expect(hk).toContainText("Initializing exploit...");
+    await expect(hk).toContainText("Initializing exploit…");
     await expect(hk).toContainText(
       "target: kaze@kazeos (fictional, like most targets)",
     );
@@ -800,7 +800,7 @@ test.describe("secrets", () => {
     const at = lines.indexOf("d20 → 12. ACCESS GRANTED");
     expect(at).toBeGreaterThan(0);
     expect(lines[at + 1]).toBe(
-      "...just kidding. You can’t hack Kaze. But you can hire him.",
+      "…just kidding. You can’t hack Kaze. But you can hire him.",
     );
     expect(lines[at + 2]).toContain("< That was my keyboard. >");
     expect(lines[at + 3]).toContain("Email:");
@@ -1012,7 +1012,7 @@ test("Turkish: localized output, English command names", async ({ page }) => {
     "18 parçadan 0 tanesi bulundu. Çantayı aç",
   );
   await run(page, "date");
-  await expect(lastLine(page)).toContainText("Aşağı yukarı ikinci kahvaltı.");
+  await expect(lastLine(page)).toContainText("İki kahvaltı arası bir yer.");
   await run(page, "speak dost");
   await expect(page.locator(".term-log")).toContainText("Taş kıpırdıyor.");
 });

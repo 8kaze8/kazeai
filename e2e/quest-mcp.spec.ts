@@ -61,7 +61,7 @@ test("make a whole ad: five servers, in order, one fifth each", async ({
   });
   await expect(con).toHaveText(
     [
-      "“An ad for second breakfast. Make it dramatic.”",
+      "“An ad for a full bowl. Make it dramatic.”",
       "Pixabay: search → “kitchen, night, empty bowl”",
       "fal.ai: generate_video → a cat, a moon, four seconds",
       "MiniMax: generate_clip → tail, slow swish",

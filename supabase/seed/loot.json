@@ -11,13 +11,13 @@
     "translations": {
       "en": {
         "name": "Hammer of Thirteen Pipelines",
-        "value": "13 pipelines, written solo",
+        "value": "13 pipelines authored, of 37 in production",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
         "name": "On Üç Pipeline'ın Çekici",
-        "value": "13 pipeline, tek başına yazıldı",
+        "value": "Production'daki 37 pipeline'ın 13'ü benden",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }
@@ -41,7 +41,7 @@
       },
       "tr": {
         "name": "565 Rünlü Kodeks",
-        "value": "50K+ kreatifte 1,42M etiket",
+        "value": "50 binden fazla kreatifte 1,42 milyon etiket",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }
@@ -65,7 +65,7 @@
       },
       "tr": {
         "name": "Çağırma Borusu",
-        "value": "Ayda ~90K agent çağrısı",
+        "value": "Ayda ~90 bin agent çağrısı",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }

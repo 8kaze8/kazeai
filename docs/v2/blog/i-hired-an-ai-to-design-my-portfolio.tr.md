@@ -77,7 +77,7 @@ ya da benim ağzımdan.
 ## Üçüncü tartışma: mobil konusunda yanılmışım
 
 İlk turdan sonra mobil hataları bildirdim: taşan metinler, ortadan kaybolan
-İletişim butonu. Agent bunları 390px'te tekrar üretemediğini söyledi. Ben
+İletişim butonu. Agent bunları 390px'te reproduce edemediğini söyledi. Ben
 emindim.
 
 Haklı değildim. "Mobil" ekran görüntülerini headless Chrome ve
@@ -114,7 +114,7 @@ yakalıyor.
   dokundukça uyanıyor).
 - **2. tur**: Her birinden sevdiğim şeyleri tuttum. Alba'yı beslemek geri
   geldi. D20'ye kritik zarlar geldi: doğal 20 ayı bir tutulmaya çeviriyor,
-  doğal 1 sahte bir kernel panic fırlatıyor. Quest pencereleri uzadı ve daha
+  doğal 1 sahte bir kernel panic fırlatıyor. Görev pencereleri uzadı ve daha
   etkileşimli oldu. İki varyasyon istedim: biri sakin ve derli toplu, diğeri
   agent'ın **istediği kadar çılgınlaşabileceği** bir versiyon.
 - **3. tur**: terminal kendi şovuna kavuştu.
@@ -139,7 +139,7 @@ oyuncak kutusundan bazı komutlar orada:
   çünkü öyle.
 
 Bir de paletin içinde olmayan bir komut var. Onu senin bulman gerekiyor. Eşim
-için, ve onun çizeceği gibi çizilmiş: kendisi mimar.
+için; onun çizeceği gibi çizildi, çünkü kendisi mimar.
 
 ## Bunu yapacak herkese söyleyeceklerim
 

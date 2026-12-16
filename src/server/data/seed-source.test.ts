@@ -95,7 +95,7 @@ describe("seed source: what the prototype shows", () => {
       "Dec 2025 – now",
       "2025",
       "2021 – 2025",
-      "Earlier quests",
+      "Earlier",
       "Oct 2026",
       "May 2026",
     ]);

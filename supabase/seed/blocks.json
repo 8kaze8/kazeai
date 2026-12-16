@@ -92,7 +92,7 @@
         "feed": { "full": "Alba'yı besle", "short": "Besle" },
         "roll": { "full": "D20 at", "short": "Zar" },
         "forge": { "full": "Ad Forge", "short": "Forge" },
-        "terminal": { "full": "Terminal", "short": "Kabuk" },
+        "terminal": { "full": "Terminal", "short": "Terminal" },
         "loot": { "full": "Loot", "short": "Loot" }
       },
       "toys": {
@@ -138,14 +138,14 @@
         "Wide awake"
       ],
       "tips": [
-        "Something stirs. It might be the letters.",
+        "Letters are clickable. So is the moon.",
         "There is a roof. And a basement.",
         "Somebody lives on those hills.",
         "The sealed door is in the basement.",
         "Wide awake. Every torch is lit."
       ],
-      "openAll": "Open the whole world",
-      "calm": "Keep it calm",
+      "openAll": "Wake the whole world",
+      "calm": "Keep the world asleep",
       "wake": "Let it wake up"
     },
     "tr": {
@@ -158,14 +158,14 @@
         "Uyanık"
       ],
       "tips": [
-        "Bir şeyler kıpırdıyor. Harfler olabilir.",
+        "Harflere tıklayabilirsin. Aya da.",
         "Bir çatı var. Bir de bodrum.",
         "O tepelerde biri yaşıyor.",
         "Mühürlü kapı bodrumda.",
         "Tamamen uyanık. Bütün meşaleler yanıyor."
       ],
-      "openAll": "Bütün dünyayı aç",
-      "calm": "Sakin kalsın",
+      "openAll": "Bütün dünyayı uyandır",
+      "calm": "Dünya uykuda kalsın",
       "wake": "Uyansın artık"
     }
   },
@@ -209,7 +209,7 @@
     "tr": {
       "title": "alba.personnel",
       "heading": "Alba",
-      "meta": "Sınıf: Rogue. Yönelim: kaotik, sonra uykulu.",
+      "meta": "Sınıf: Haydut. Hizalanma: kaotik, sonra uykuda.",
       "review": {
         "heading": "Değerlendirme dönemi: hepsi",
         "items": [
@@ -252,14 +252,14 @@
         "lines": [
           "Acceptable.",
           "Same time in five minutes.",
-          "This was breakfast. Second breakfast is next.",
+          "This was breakfast. More is expected.",
           "You may continue hiring him.",
           "Four stars. The portions are small."
         ]
       },
       "coat": { "black": "who is that?", "no": "No.", "correct": "Correct." },
       "scholar": "You can read!",
-      "classic": { "doubleClick": "Mrrow?", "angry": "HISSSS! 😾" }
+      "classic": { "doubleClick": "Mrrow?", "angry": "HISSSS!" }
     },
     "tr": {
       "events": {
@@ -285,15 +285,15 @@
         "quote": "Alba: “{line}”",
         "lines": [
           "Kabul edilebilir.",
-          "Beş dakika sonra aynı saatte.",
-          "Bu kahvaltıydı. Sırada ikinci kahvaltı var.",
+          "Beş dakika sonra yine buradayım.",
+          "Bu kahvaltıydı. Devamı bekleniyor.",
           "Onu işe almaya devam edebilirsin.",
           "Dört yıldız. Porsiyonlar küçük."
         ]
       },
       "coat": { "black": "bu da kim?", "no": "Hayır.", "correct": "Doğru." },
       "scholar": "Okuyabiliyorsun!",
-      "classic": { "doubleClick": "Mrrow?", "angry": "HISSSS! 😾" }
+      "classic": { "doubleClick": "Mrrow?", "angry": "HISSSS!" }
     }
   },
   "dice.notes": {
@@ -301,11 +301,11 @@
       "notes": [
         {
           "upTo": 1,
-          "text": "Critical miss. Alba sat on the keyboard. The workflow resumed from its last checkpoint anyway."
+          "text": "Critical failure. Alba sat on the keyboard. The workflow resumed from its last checkpoint anyway."
         },
         {
           "upTo": 4,
-          "text": "218 overnight incidents walked into a triage agent. 16 jobs walked out."
+          "text": "218 incidents walked into a nightly triage agent. 16 jobs walked out."
         },
         {
           "upTo": 7,
@@ -321,7 +321,7 @@
         },
         {
           "upTo": 16,
-          "text": "Designers and UA managers produce, upload, analyse and publish ads without leaving the chat."
+          "text": "Designers and UA managers produce, upload, analyze and publish ads without leaving the chat."
         },
         {
           "upTo": 19,
@@ -347,15 +347,15 @@
       "notes": [
         {
           "upTo": 1,
-          "text": "Kritik ıska. Alba klavyenin üstüne oturdu. Workflow yine de son checkpoint'inden devam etti."
+          "text": "Kritik başarısızlık. Alba klavyenin üstüne oturdu. Workflow yine de son checkpoint'inden devam etti."
         },
         {
           "upTo": 4,
-          "text": "Gece gelen 218 olay bir triage agent'ına girdi. 16 iş olarak çıktı."
+          "text": "218 alarm, gece çalışan bir triage agent'ına girdi. 16 iş olarak çıktı."
         },
         {
           "upTo": 7,
-          "text": "Production'da 25'ten fazla n8n workflow'u çalışıyor. Hepsi toplam 450'den fazla node ediyor."
+          "text": "Production'da 25'ten fazla n8n workflow'u çalışıyor; toplamda 450'yi aşkın node."
         },
         {
           "upTo": 10,
@@ -435,9 +435,9 @@
         ],
         "body": [
           "*** KazeOS KERNEL PANIC ***  critical_failure: 0x01",
-          "process   1 (alba)  state: smug",
-          "whiskers  0xCAFEBABE   tail 0x000PUFF   paws 4/4 on keyboard",
-          "stack     table → edge → floor → nobody saw anything"
+          "process   1 (alba)  state: kendini beğenmiş",
+          "whiskers  0xCAFEBABE   tail 0x000PUFF   paws 4/4 klavyede",
+          "stack     masa → kenar → yer → kimse bir şey görmedi"
         ],
         "collecting": "Tüy yumakları toplanıyor… %{n}",
         "collected": "Tüy yumakları toplanıyor… bitti. 37 tane bulundu.",
@@ -458,7 +458,7 @@
     "en": {
       "quips": [
         { "at": 0, "text": "Leaving the Shire. Forgot nothing, probably." },
-        { "at": 0.16, "text": "Second breakfast. Build cache is warm." },
+        { "at": 0.16, "text": "Short rest. Build cache is warm." },
         { "at": 0.36, "text": "Avoiding the mines. Entering the mines." },
         { "at": 0.56, "text": "One does not simply ship to prod." },
         { "at": 0.82, "text": "99%. It has been 99% for a while." },
@@ -471,7 +471,7 @@
         "barName": "Walking to Mordor",
         "captions": [
           { "below": 0.16, "text": "Leaving the Shire" },
-          { "below": 0.36, "text": "Stopping for second breakfast" },
+          { "below": 0.36, "text": "A short cut to mushrooms" },
           { "below": 0.58, "text": "Avoiding the mines. Entering the mines." },
           { "below": 0.82, "text": "Nobody brings up the eagles" },
           { "below": 1, "text": "99%. One does not simply finish loading." }
@@ -490,14 +490,14 @@
           "at": 0,
           "text": "Shire'dan çıkılıyor. Hiçbir şey unutulmadı, galiba."
         },
-        { "at": 0.16, "text": "İkinci kahvaltı. Build cache sıcak." },
+        { "at": 0.16, "text": "Kısa bir mola. Build cache sıcak." },
         {
           "at": 0.36,
           "text": "Madenlerden uzak duruluyor. Madenlere giriliyor."
         },
-        { "at": 0.56, "text": "Prod'a öylece ship edilmez." },
+        { "at": 0.56, "text": "Prod'a öylece çıkılmaz." },
         { "at": 0.82, "text": "%99. Bir süredir %99." },
-        { "at": 1, "text": "Teslim edildi. Yüzük içeride, build yeşil." }
+        { "at": 1, "text": "Teslim edildi. Yüzük ateşte, build yeşil." }
       ],
       "defaultName": "İlerleme",
       "road": {
@@ -506,7 +506,7 @@
         "barName": "Mordor'a yürüyüş",
         "captions": [
           { "below": 0.16, "text": "Shire'dan çıkılıyor" },
-          { "below": 0.36, "text": "İkinci kahvaltı molası" },
+          { "below": 0.36, "text": "Mantarlara kestirme yol" },
           {
             "below": 0.58,
             "text": "Madenlerden uzak duruluyor. Madenlere giriliyor."
@@ -560,7 +560,7 @@
       "toast": "{tier} loot. {value}",
       "tiers": {
         "common": "Sıradan",
-        "uncommon": "Sıra dışı",
+        "uncommon": "Az bulunur",
         "rare": "Nadir",
         "epic": "Destansı",
         "legendary": "Efsanevi",
@@ -577,22 +577,22 @@
     "en": {
       "title": "About",
       "heading": "Product Brain, Developer Hands.",
-      "lead": "Kadir Zeyrek, mostly called Kaze. AI Automation Developer at NativeMinds, where I build the creative factory behind kitUP.",
+      "lead": "Kadir Zeyrek, mostly called Kaze. By job title, AI Automation Developer at NativeMinds, where I build the creative factory behind kitUP.",
       "quote": "I’ve taught agents to write ads, read dashboards and launch campaigns. Writing this About section, I did myself. Mostly.",
       "classes": {
         "heading": "One character, three classes",
         "items": [
           {
             "term": "Creative Technologist",
-            "detail": "You are inside the evidence. The cat has a skeleton and no sprite sheet."
+            "detail": "You are inside the evidence. Alba is animated in code, bone by bone, not drawn frame by frame, and the Ad Forge builds a real ad in your browser."
           },
           {
             "term": "MarTech AI Engineer",
-            "detail": "From ad creative to campaign launch: Meta, TikTok and Google Ads APIs, Creative DNA, performance agents."
+            "detail": "From ad creative to campaign launch: Meta and TikTok launch automation, Creative DNA, performance agents."
           },
           {
             "term": "AI Engineer",
-            "detail": "Agents, MCP servers, durable workflows, RAG. If it involves AI, I am probably up for it."
+            "detail": "Agents, MCP servers, durable workflows, RAG. Shipped so far: a multi-agent support bot (LeanBot), a RAG assistant for building codes (Mimario), five MCP servers, and n8n automations for marketing, design and HR."
           }
         ]
       },
@@ -603,22 +603,22 @@
     "tr": {
       "title": "Hakkımda",
       "heading": "Product Brain, Developer Hands.",
-      "lead": "Kadir Zeyrek, çoğu zaman Kaze. NativeMinds'ta AI Automation Developer'ım; kitUP'ın arkasındaki kreatif fabrikayı kuruyorum.",
+      "lead": "Kadir Zeyrek, kısaca Kaze. Unvanım NativeMinds'ta AI Automation Developer; kitUP'ın arkasındaki kreatif fabrikayı kuruyorum.",
       "quote": "Agent'lara reklam yazmayı, dashboard okumayı ve kampanya başlatmayı öğrettim. Bu Hakkımda yazısını ise kendim yazdım. Çoğunu.",
       "classes": {
         "heading": "Tek karakter, üç sınıf",
         "items": [
           {
             "term": "Creative Technologist",
-            "detail": "Kanıtın tam içindesin. Kedinin bir iskeleti var, sprite sheet'i yok."
+            "detail": "Kanıtın tam içindesin. Alba kare kare çizilmedi, kodla, kemik kemik canlandırıldı; Ad Forge da tarayıcında gerçek bir reklam kuruyor."
           },
           {
             "term": "MarTech AI Engineer",
-            "detail": "Reklam kreatifinden kampanya lansmanına: Meta, TikTok ve Google Ads API'leri, Creative DNA, performans agent'ları."
+            "detail": "Reklam kreatifinden kampanya lansmanına: Meta ve TikTok lansman otomasyonu, Creative DNA, performans agent'ları."
           },
           {
             "term": "AI Engineer",
-            "detail": "Agent'lar, MCP server'ları, durable workflow'lar, RAG. İşin içinde AI varsa büyük ihtimalle varım."
+            "detail": "Agent'lar, MCP server'ları, durable workflow'lar, RAG. Şimdiye kadar yaptıklarım: çoklu agent'lı bir destek botu (LeanBot), yapı yönetmelikleri için bir RAG asistanı (Mimario), beş MCP server ve pazarlama, tasarım, İK için n8n otomasyonları."
           }
         ]
       },
@@ -643,7 +643,7 @@
         "items": [
           {
             "term": "13",
-            "detail": "AI creative pipelines, brief to finished ad"
+            "detail": "Durable AI pipelines I authored, of 37 in production"
           },
           {
             "term": "1.42M",
@@ -666,7 +666,10 @@
             "term": "Social Media Agent",
             "detail": "Multi-agent content system run from Telegram"
           },
-          { "term": "Medi AI", "detail": "48-hour Google ideathon" }
+          {
+            "term": "Medi AI",
+            "detail": "Gemini health assistant, 48-hour Google ideathon"
+          }
         ]
       }
     },
@@ -677,19 +680,19 @@
       "contact": "İletişim",
       "experience": "Deneyim",
       "results": {
-        "heading": "Seçme sonuçlar",
+        "heading": "Öne çıkan sonuçlar",
         "items": [
           {
             "term": "13",
-            "detail": "AI kreatif pipeline'ı, brief'ten bitmiş reklama"
+            "detail": "Production'daki 37 durable AI pipeline'ından benim yazdıklarım"
           },
           {
-            "term": "1,42M",
-            "detail": "50K+ kreatifte etiket, video başına yaklaşık 0,07 $"
+            "term": "1,42 milyon",
+            "detail": "50 binden fazla kreatifte etiket, video başına yaklaşık 0,07 $"
           },
-          { "term": "~90K", "detail": "MCP üzerinden ayda agent çağrısı" },
+          { "term": "~90 bin", "detail": "MCP üzerinden ayda agent çağrısı" },
           { "term": "%5,7 → %1,8", "detail": "Pipeline hata oranı" },
-          { "term": "9 sn → 0,7 sn", "detail": "Dashboard yüklenmesi" },
+          { "term": "9 sn → 0,7 sn", "detail": "Dashboard açılış süresi" },
           { "term": "25+", "detail": "Production'da n8n workflow'u, 450+ node" }
         ]
       },
@@ -704,7 +707,10 @@
             "term": "Social Media Agent",
             "detail": "Telegram'dan yönetilen çoklu agent'lı içerik sistemi"
           },
-          { "term": "Medi AI", "detail": "48 saatlik Google ideathon" }
+          {
+            "term": "Medi AI",
+            "detail": "Gemini ile sağlık asistanı, 48 saatlik Google ideathon"
+          }
         ]
       }
     }
@@ -713,13 +719,13 @@
     "en": {
       "title": "Contact",
       "heading": "Hire the human.",
-      "lead": "The cat is not available. She has commitments.",
+      "lead": "The cat is not available. She has commitments. I work remotely from Ankara (UTC+3).",
       "readCv": "Read the CV here instead"
     },
     "tr": {
       "title": "İletişim",
       "heading": "İnsanı işe al.",
-      "lead": "Kedi müsait değil. Taahhütleri var.",
+      "lead": "Kedi müsait değil. Programı dolu. Ankara'dan uzaktan çalışıyorum (UTC+3).",
       "readCv": "Bunun yerine CV'yi burada oku"
     }
   },
@@ -767,15 +773,15 @@
         "metric": "Anahtar gerekmez"
       },
       "title": "Mühürlü bir klasör",
-      "heading": "Konuş, dost, ve gir.",
+      "heading": "Dost de ve gir.",
       "lead": "Yazıt bir bilmece. Yavaşça okursan aynı zamanda cevabın kendisi.",
       "passwordLabel": "Parola",
       "error": "Taş kıpırdamıyor. “Dost” kelimesinin Elfçesini dene. m ile başlıyor.",
-      "speak": "Konuş",
+      "speak": "Söyle",
       "push": "Kapıyı itiver",
       "passwords": ["mellon", "friend", "dost"],
       "inside": {
-        "heading": "Hoş bulduk.",
+        "heading": "Hoş geldin, dost.",
         "lead": "Kapının ardında: hazine yok, üç dosya ve biraz kedi tüyü var.",
         "files": [
           {
@@ -904,7 +910,7 @@
         "talent": "talent: one cat, {pose}",
         "copy": "copy: typing…",
         "button": "button, brand line",
-        "check": "check: contrast {ratio}:1 {contrast}, safe area {safe}",
+        "check": "check: contrast {ratio}:1 {contrast}, margins {safe}",
         "pass": "pass",
         "fail": "fail"
       },
@@ -947,7 +953,7 @@
           "name": "İkinci Kahvaltı",
           "cta": "Doldur",
           "copy": {
-            "question": "Kahvaltını ettin mi bile?",
+            "question": "Kahvaltını çoktan ettin mi?",
             "secret": "Kap hiç dolu değildi.",
             "proof": "Alba onayladı. İki kez.",
             "offer": "İki kahvaltı. Tek kap."
@@ -1013,8 +1019,8 @@
       "wordsValue": "Başlıkta {n} kelime",
       "talentValue": "Kedi",
       "contrastValue": "{ratio} : 1",
-      "forge": "Dövüver",
-      "again": "Bir tane daha döv",
+      "forge": "Kalıba dök",
+      "again": "Bir tane daha dök",
       "benchEmpty": "Tezgâh boş.",
       "canvasEmpty": "Reklamın burada belirecek",
       "canvasDone": "{product} için üretilmiş reklam. Başlık: {headline}",
@@ -1024,7 +1030,7 @@
         "talent": "oyuncu: bir kedi, {pose}",
         "copy": "metin: yazılıyor…",
         "button": "buton, marka satırı",
-        "check": "kontrol: kontrast {ratio}:1 {contrast}, güvenli alan {safe}",
+        "check": "kontrol: kontrast {ratio}:1 {contrast}, kenar payı {safe}",
         "pass": "geçti",
         "fail": "kaldı"
       },
@@ -1094,7 +1100,7 @@
         "laser": { "description": "Toy: laser" },
         "yarn": { "description": "Toy: yarn" },
         "nap": { "description": "Quiet hours" },
-        "wake": { "description": "Open the whole world" },
+        "wake": { "description": "Wake the whole world" },
         "calm": { "description": "Put it back to sleep" },
         "sudo": { "description": "Ask for more power" },
         "rm -rf /": { "description": "Please do not" },
@@ -1133,7 +1139,7 @@
         "open": { "description": "Bir görevi aç", "arg": "<görev>" },
         "cv": { "description": "CV'yi buraya yazdır" },
         "contact": { "description": "E-posta, LinkedIn, GitHub" },
-        "loot": { "description": "Şimdiye kadar bulduklarım" },
+        "loot": { "description": "Şimdiye kadar bulduğun her şey" },
         "date": { "description": "Tarih, artı en yakın öğün" },
         "echo": {
           "description": "Geri söyle. Pipe'larla iyi anlaşır.",
@@ -1148,7 +1154,7 @@
         },
         "figlet": { "description": "Büyük harfler", "arg": "<metin>" },
         "lolcat": { "description": "Gökkuşağı. İçine bir şeyler pipe'la." },
-        "fortune": { "description": "Şüpheli bilgelikte tek bir cümle" },
+        "fortune": { "description": "Tek cümlelik şüpheli bilgelik" },
         "donut": { "description": "Bir donut, 3B, yazıyla" },
         "matrix": { "description": "Dijital yağmur. cmatrix de olur." },
         "fire": { "description": "İmlecini ısıt" },
@@ -1167,7 +1173,7 @@
         "laser": { "description": "Oyuncak: lazer" },
         "yarn": { "description": "Oyuncak: yün" },
         "nap": { "description": "Sessiz saatler" },
-        "wake": { "description": "Bütün dünyayı aç" },
+        "wake": { "description": "Bütün dünyayı uyandır" },
         "calm": { "description": "Yeniden uyut" },
         "sudo": { "description": "Daha fazla yetki iste" },
         "rm -rf /": { "description": "Lütfen yapma" },
@@ -1245,7 +1251,7 @@
       },
       "lab": { "draftSample": "draft, sample", "goDown": "Go down to the lab" },
       "loot": { "count": "{found} of {total} found.", "open": "Open the bag" },
-      "date": "{date}. Roughly second breakfast.",
+      "date": "{date}. Somewhere between breakfasts.",
       "opening": "Opening {target}…",
       "noPass": "{cmd}: {target}: you shall not pass. Try “quests”.",
       "nothing": "nothing",
@@ -1258,7 +1264,7 @@
       "nap": "Quiet hours.",
       "wake": "The whole world is open. Close this window to look at it.",
       "calm": "Shh.",
-      "vim": "We both know you would never get out. Type :q to practise.",
+      "vim": "We both know you would never get out. Type :q to practice.",
       "quit": "Nothing is running. You are safe.",
       "sudo": [
         "Alba is the root user.",
@@ -1319,12 +1325,12 @@
         "sealed": "sealed/",
         "alba": "alba (kullanımda)"
       },
-      "lab": { "draftSample": "taslak, örnek", "goDown": "Laba in" },
+      "lab": { "draftSample": "taslak, örnek", "goDown": "Lab'a in" },
       "loot": {
         "count": "{total} parçadan {found} tanesi bulundu.",
         "open": "Çantayı aç"
       },
-      "date": "{date}. Aşağı yukarı ikinci kahvaltı.",
+      "date": "{date}. İki kahvaltı arası bir yer.",
       "opening": "{target} açılıyor…",
       "noPass": "{cmd}: {target}: geçemezsin. “quests” dene.",
       "nothing": "hiçbir şey",
@@ -1378,7 +1384,7 @@
         "unsupported": "O harfler kutuda yok. Düz harfler dene."
       },
       "walk": { "scenic": "Bir de {link} var.", "link": "manzaralı yol" },
-      "labSent": "Research Lab'den gönderildi. {link}",
+      "labSent": "Research Lab'dan gönderildi. {link}",
       "backToPost": "Yazıya dön",
       "cat": "Kedi istedin.",
       "hackAlias": "hack → hackkaze"
@@ -1416,7 +1422,7 @@
         { "label": "2025", "text": "AI Product Manager, OBK Automation" },
         { "label": "2021 – 2025", "text": "Kurucu ortak ve TPM, TradeWizz" },
         {
-          "label": "Önce",
+          "label": "Daha önce",
           "text": "Kurucu ortak, Albatros Caravan. Proje Direktörü, ADABTE"
         },
         {
@@ -1502,16 +1508,16 @@
     "tr": {
       "lines": [
         "Her dolaşan kaybolmuş değildir. Bazıları bir webhook bekliyor.",
-        "Cuma günü öylece ship edilmez.",
-        "Geçemezsin. En azından testsiz.",
+        "Cuma günü öylece prod'a çıkılmaz.",
+        "Geçemezsin. Testsiz hiç geçemezsin.",
         "İkinci kahvaltı, backoff'lu bir retry'dan ibarettir.",
         "Yol uzar gider. Backlog da öyle.",
         "En küçük model bile pipeline'ın gidişatını değiştirebilir.",
-        "Bir büyücü asla geç kalmaz. Kuyruğu durable'dır.",
+        "Bir büyücü asla geç kalmaz. Kuyruğu kalıcıdır.",
         "Gizli tut, güvende tut, repodan uzak tut.",
         "Bir sandık buldun. Şeması olmayan bir JSON dosyası. İnisiyatif için zar at.",
         "Zindan efendisi evet diyor. Product ise gelecek çeyrek diyor.",
-        "Partiyi asla bölme. Workflow'u böl.",
+        "Grubu asla bölme. Workflow'u böl.",
         "Ejderha baştan beri eksik bir noktalı virgülmüş.",
         "Elbette deneyebilirsin. (20'de 1 ihtimal.)",
         "Karizma, stakeholder toplantısına kadar feda edilecek bir stat'tır.",
@@ -1632,7 +1638,7 @@
     "en": {
       "simulation": "SIMULATION. Every host, port and password below is made up.",
       "abortHint": { "desktop": "any key to abort", "mobile": "tap to abort" },
-      "init": "Initializing exploit...",
+      "init": "Initializing exploit…",
       "target": "target: kaze@kazeos",
       "targetNote": "(fictional, like most targets)",
       "scanning": "scanning ports",
@@ -1679,7 +1685,7 @@
       "paw": "asdfghjkl;;;;;;;;;;;;;;;;;;;;",
       "success": {
         "result": "d20 → {n}. ACCESS GRANTED",
-        "kidding": "...just kidding. You can’t hack Kaze. But you can hire him.",
+        "kidding": "…just kidding. You can’t hack Kaze. But you can hire him.",
         "albasay": "That was my keyboard.",
         "contact": "Open contact",
         "cv": "Open the CV"
@@ -1699,7 +1705,7 @@
         "desktop": "iptal için bir tuşa bas",
         "mobile": "iptal için dokun"
       },
-      "init": "Exploit başlatılıyor...",
+      "init": "Exploit başlatılıyor…",
       "target": "hedef: kaze@kazeos",
       "targetNote": "(hayali, çoğu hedef gibi)",
       "scanning": "portlar taranıyor",
@@ -1720,7 +1726,11 @@
           "state": "open",
           "note": "25+ workflow, hepsi uyanık"
         },
-        { "port": "9999/tcp", "state": "closed", "note": "kum kabı. tarama." }
+        {
+          "port": "9999/tcp",
+          "state": "closed",
+          "note": "kum kabı. sakın tarama."
+        }
       ],
       "firewall": "firewall aşılıyor",
       "purrwall": "mırr-wall aşılıyor",
@@ -1733,7 +1743,7 @@
         "=^.^=..."
       ],
       "mainframe": "mainframe'e yürünüyor",
-      "stealth": "gizlilik kontrolü: d20 → ",
+      "stealth": "gizlenme zarı: d20 → ",
       "signalLost": "sinyal kayboldu",
       "noCarrier": "NO CARRIER",
       "cracking": "parola kırılıyor (sahte)",
@@ -1750,7 +1760,7 @@
       "paw": "asdfghjkl;;;;;;;;;;;;;;;;;;;;",
       "success": {
         "result": "d20 → {n}. ERİŞİM VERİLDİ",
-        "kidding": "...şaka şaka. Kaze'yi hack'leyemezsin. Ama işe alabilirsin.",
+        "kidding": "…şaka şaka. Kaze'yi hack'leyemezsin. Ama işe alabilirsin.",
         "albasay": "O benim klavyemdi.",
         "contact": "İletişimi aç",
         "cv": "CV'yi aç"
@@ -1909,7 +1919,7 @@
         "draftSuffix": ", draft"
       },
       "sample": {
-        "lead": "Coming soon. The pages under this string are blank.",
+        "lead": "Coming soon. This one is still tied up with string, and the pages are blank.",
         "body": "This is a sample entry. It shows how a draft sits on the pile until somebody writes it. No date and no reading time, because there is nothing to read yet.",
         "readFinished": "Read a finished one",
         "back": "Back to the pile"
@@ -1966,7 +1976,7 @@
         "draftSuffix": ", taslak"
       },
       "sample": {
-        "lead": "Yakında. Bu ipin altındaki sayfalar boş.",
+        "lead": "Yakında. Bu hâlâ iple bağlı, sayfaları boş.",
         "body": "Bu bir örnek kayıt. Bir taslağın, biri onu yazana kadar yığında nasıl durduğunu gösteriyor. Tarihi ve okuma süresi yok, çünkü henüz okunacak bir şey yok.",
         "readFinished": "Bitmiş birini oku",
         "back": "Yığına dön"

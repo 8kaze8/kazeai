@@ -58,7 +58,7 @@ async function recordStatus(page: Page) {
 const after = (said: string[], from: number) => said.slice(from);
 
 /**
- * Freezes the world meter (Keep it calm) and puts the laser back: a new
+ * Freezes the world meter (Keep the world asleep) and puts the laser back: a new
  * kind of interaction would otherwise level the world up in the same task
  * and its tip would replace the cat's line at once (as in the prototype).
  */

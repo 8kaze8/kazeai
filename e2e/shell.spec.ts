@@ -5,17 +5,17 @@
  */
 import { expect, isMobile, ready, test } from "./helpers";
 
-test("Open the whole world / Keep it calm (P-WORLD-05/06)", async ({
+test("Wake the whole world / Keep the world asleep (P-WORLD-05/06)", async ({
   page,
 }) => {
   await page.goto("/en");
   await ready(page);
   const world = page.locator(isMobile(page) ? ".hero .world" : ".strip .world");
-  await world.locator("button", { hasText: "Open the whole world" }).click();
+  await world.locator("button", { hasText: "Wake the whole world" }).click();
   await expect(world.locator(".st")).toHaveText("Wide awake");
   await expect(world.locator(".pips i.on")).toHaveCount(5);
   await expect(
-    world.locator("button", { hasText: "Open the whole world" }),
+    world.locator("button", { hasText: "Wake the whole world" }),
   ).toBeHidden();
   const calm = world.locator("button[aria-pressed]");
   await expect(calm).toBeFocused();
@@ -32,7 +32,7 @@ test("Open the whole world / Keep it calm (P-WORLD-05/06)", async ({
   );
   await expect(page.locator(".f2 .room.lit")).toHaveCount(0);
   await calm.click();
-  await expect(calm).toHaveText("Keep it calm");
+  await expect(calm).toHaveText("Keep the world asleep");
   await expect(page.locator(".toys button[aria-pressed=true]")).toHaveText(
     "Laser",
   );
@@ -150,7 +150,9 @@ test("the tab title changes while the tab is hidden (P-BOOT-12)", async ({
   await page.goto("/en");
   await ready(page);
   const title = await page.title();
-  expect(title).toBe("KazeOS · Kadir Zeyrek (Kaze)");
+  expect(title).toBe(
+    "Kadir Zeyrek · Creative Technologist & MarTech AI Engineer",
+  );
   // Headless tabs never become hidden: emulate the visibility change.
   const setHidden = (hidden: boolean) =>
     page.evaluate((h) => {

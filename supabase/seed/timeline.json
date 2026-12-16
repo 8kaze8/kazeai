@@ -66,13 +66,13 @@
     "sortOrder": 3,
     "translations": {
       "en": {
-        "whenLabel": "Earlier quests",
+        "whenLabel": "Earlier",
         "title": "Co-founder, Albatros Caravan. Project Director, ADABTE",
         "detail": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
-        "whenLabel": "Önceki görevler",
+        "whenLabel": "Daha önce",
         "title": "Kurucu ortak, Albatros Caravan. Proje Direktörü, ADABTE",
         "detail": null,
         "publishedAt": "2026-12-15T00:00:00Z"
