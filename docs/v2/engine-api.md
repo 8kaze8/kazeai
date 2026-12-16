@@ -478,7 +478,7 @@ and lead in the HTML, no client error on hydration.
 **SEO.** Every route's `generateMetadata` uses `pageMeta()`
 (`src/lib/seo/pageMeta.ts`): canonical self, `hreflang` only for published
 translations (`getAlternates`), `x-default` → site root, `og:locale` and
-alternates. P9 adds OG images, JSON-LD and the sitemap.
+alternates. OG images, JSON-LD, sitemap, RSS, CSP: see `docs/v2/seo.md` (P9).
 
 **Deviations from the prototype (P4, deliberate).**
 

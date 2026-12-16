@@ -32,3 +32,33 @@ Postgres). Test accounts: `admin@local.test` / `local-admin-password` (admin) an
    then `next start -p 3100` with the same variables.
 4. `npx playwright test -c scripts/verify/admin/playwright.config.ts` (uses the installed
    Chrome). Run `stack.sh reset` before each run: the suite edits data.
+
+## SEO check (`scripts/seo-check.mjs`)
+
+`node scripts/seo-check.mjs <base-url>` crawls `<base>/sitemap.xml` and fetches every
+listed path from `<base>` (the sitemap's own URLs are production URLs). Per page it checks
+status 200, title ≤ 60 characters, description ≤ 160, canonical = self, exactly one
+`<h1>`, reciprocal hreflang with x-default, an og:image that is a 1200×630 PNG, and JSON-LD
+that parses and names the page like its `<title>`. It also checks robots.txt, that junk URLs
+404 and that both RSS feeds are RSS 2.0. Duplicate titles or descriptions within one
+language are printed as warnings. Exit code 1 on any failure.
+
+- Local: `npm run build && npx next start -p 3231`, then
+  `node scripts/seo-check.mjs http://localhost:3231`.
+- Protected Vercel preview: `node scripts/seo-check.mjs https://<preview-url> --vercel`
+  goes through `vercel curl` (needs `vercel link` once). Alternatively set
+  `VERCEL_PROTECTION_BYPASS=<secret>` and leave out `--vercel`.
+
+## IndexNow (`scripts/indexnow.mjs`, after a production deploy)
+
+Bing (which feeds ChatGPT search and Copilot), Yandex, Seznam, Naver and Yep pick up
+changed pages within minutes. Google does not use IndexNow (Search Console), and Claude's
+search uses Brave (search.brave.com/submit-url).
+
+- The key file is `public/<key>.txt` (its content is the key; public by design).
+- `INDEXNOW_KEY=<key> node scripts/indexnow.mjs` submits every sitemap URL;
+  pass paths (`/en/research/x`) to submit only those, `--dry-run` to print without sending.
+- The script refuses to run unless the key file is live on `NEXT_PUBLIC_SITE_URL`
+  (default `https://kazeai.dev`), so deploy first.
+- To rotate: create a new `public/<new>.txt`, delete the old one, deploy, use the new
+  value for `INDEXNOW_KEY`.
