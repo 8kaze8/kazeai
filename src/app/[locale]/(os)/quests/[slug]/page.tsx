@@ -8,6 +8,10 @@ import { NotFoundWindow } from "@/features/windows/ui/NotFoundWindow";
 import { Pane } from "@/features/windows/ui/Pane";
 import { BonusDie } from "@/features/quests/ui/BonusDie";
 import { QuestDemo } from "@/features/quests/ui/QuestDemo";
+import { RelatedRow, type RelatedItem } from "@/features/quests/ui/RelatedRow";
+import { isAppId } from "@/features/windows/model/views";
+import type { ViewLink } from "@/content/common";
+import type { Locale } from "@/i18n/locales";
 import { pageLocale } from "../../locale";
 import { routeMeta } from "../../meta";
 
@@ -56,15 +60,34 @@ export async function generateMetadata({
   });
 }
 
+/** Where a demo's "related" buttons go: an app window, a quest by key, or
+ *  a window route (`about`, `cv`, …). */
+async function relatedItems(
+  locale: Locale,
+  links: readonly ViewLink[],
+): Promise<RelatedItem[]> {
+  if (!links.length) return [];
+  const quests = await getQuests(locale);
+  return links.map((l): RelatedItem => {
+    if (isAppId(l.target)) return { label: l.label, app: l.target };
+    const q = quests.find((x) => x.key === l.target);
+    return { label: l.label, href: q ? `/quests/${q.slug}` : `/${l.target}` };
+  });
+}
+
 /** A quest window (quests2.js `head` … `roll`, P-Q-06/07). */
 export default async function QuestPage({
   params,
 }: PageProps<"/[locale]/quests/[slug]">) {
   const { locale, quest } = await load(params);
   if (!quest) return <NotFoundWindow locale={locale} />;
-  const [shell, dice] = await Promise.all([
+  const [shell, dice, related] = await Promise.all([
     getBlock(locale, "quests.shell"),
     getBlock(locale, "dice.notes"),
+    relatedItems(
+      locale,
+      quest.demo.demoKey === "forge" ? quest.demo.content.related : [],
+    ),
   ]);
   return (
     <Pane id={quest.key}>
@@ -88,6 +111,7 @@ export default async function QuestPage({
           <Facts items={quest.facts.items} />
         </>
       ) : null}
+      <RelatedRow items={related} />
       {quest.builtWith ? (
         <>
           <h2 className="h3">{quest.builtWith.heading}</h2>

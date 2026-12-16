@@ -38,6 +38,8 @@ export interface ShellCopy {
   friend: Block<"friendDoor">;
   albaFile: Block<"albaFile">;
   road: Block<"mordor.quips">["road"];
+  /** The Ad Forge window and the ad vocabulary the quest toys share. */
+  adforge: Block<"adforge.copy">;
   profile: {
     name: string;
     intro: string;
