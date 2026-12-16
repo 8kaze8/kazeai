@@ -540,6 +540,11 @@ export function Shell({
       const d = Math.sign(e.deltaY);
       if (Math.abs(e.deltaY) < 12 || t - wheelAt.current < 1000) return;
       if (canScroll(scroller(), d)) return;
+      // an inner scroller (the Lab's bench) scrolls before the floor moves
+      const inner = (e.target as Element | null)?.closest?.<HTMLElement>(
+        "[data-scroll]",
+      );
+      if (inner && canScroll(inner, d)) return;
       const n = floorRef.current + d;
       if (n < 0 || n > 3) return;
       wheelAt.current = t;

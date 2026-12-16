@@ -122,7 +122,7 @@ export function LabFloor({
           </div>
           <LabLive all={found} some={copy.found.some} />
         </div>
-        <div className="rl-bench">
+        <div className="rl-bench" data-scroll>
           <ol className="pile">
             {pile.map((e, i) => (
               <li
