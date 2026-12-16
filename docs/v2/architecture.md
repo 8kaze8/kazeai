@@ -151,7 +151,9 @@ palettes, engine numbers) stay in code.
 - **`server/data/`**: one function per need, e.g. `getProfile(locale)`,
   `getQuests(locale)`, `getQuest(locale, slug)`, `getPosts(locale)`,
   `getPost(locale, slug)`, `getBlock(locale, key)`, `getAlternates(entity)`.
-  - Each is wrapped in `"use cache"` + `cacheLife("max")` + `cacheTag(...)`.
+  - Each is wrapped in `"use cache"` + `cacheLife(...)` + `cacheTag(...)`. The life is
+    "max", except that reads filtered on `publishedAt` expire when the next scheduled
+    translation goes live (`server/data/schedule.ts`, SQL `next_publish_at()`).
   - It reads from the source selected by `CONTENT_SOURCE`:
     - `seed`: the validated JSON in `supabase/seed/*.json`; the default for local and
       preview.

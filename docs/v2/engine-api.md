@@ -588,16 +588,21 @@ cached `renderPostBody(locale, slug, source, labels, origin)` (`"use cache"`,
 `cacheLife("max")`, tagged like `getPost`: `posts:<locale>:<slug>` and up,
 so the admin's `updateTag` after a save refreshes it). Both return
 `{ body: ReactNode, toc: { id, title }[], words, minutes }`.
+`renderQuestBody(locale, slug, source, labels, origin)` is the quest
+window's twin (tagged like `getQuest`; paragraphs render as `.lead`; it
+returns the body only).
 
 Pipeline (`pipeline.ts`): remark-parse → remark-gfm → remark-directive →
 `remarkKazeDirectives` → remark-rehype → rehype-slug → contents (`##`) →
 **rehype-sanitize** (`sanitize.ts`, strict allowlist, ids prefixed `s-`) →
 trusted steps (`enhance.ts`: one `<section data-sec>` per chapter, table
 `scope`s and row headers, external links in a new tab, directive labels,
-the chart's bars) → shiki (`highlight.ts`, KazeOS theme, inline colours, no
+the chart's bars, in-page `#x` links rewritten to `#s-x`, images limited
+to the site's own `/paths` and this project's public Storage URL, any
+other image becoming its alt text) → shiki (`highlight.ts`, KazeOS theme, inline colours, no
 client JS) → `hast-util-to-jsx-runtime` with a component map. No HTML
 strings, no innerHTML. Raw HTML in markdown is dropped; `javascript:`,
-`data:` URLs, `on*`, `style`, `class` never survive.
+`data:` URLs, `http:` images, `on*`, `style`, `class` never survive.
 
 Directives (the prototype's post-specific DOM hacks, now in the text):
 
