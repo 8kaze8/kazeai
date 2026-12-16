@@ -128,212 +128,220 @@ async function cycle(
   expect(base.subs, `${name}: no rAF subscriber left`).toBe(0);
 }
 
-describe("engines do not leak (100× mount/destroy)", () => {
-  it("Alba stage (+ feeding)", async () => {
-    const { createAlbaStage } = await import("@/features/alba/engine/stage");
-    const { createFeeding } = await import("@/features/alba/model/feeding");
-    const { bus } = await import("@/features/os/model/bus");
-    await cycle(
-      "alba",
-      () => {
-        const host = document.createElement("div");
-        const bowl = document.createElement("button");
-        host.append(bowl);
-        document.body.append(host);
-        const stage = createAlbaStage(host, {
-          bus,
-          bowl,
-          unit: () => 2,
-          bowlX: () => 500,
-        });
-        const letters = Array.from({ length: 5 }, () => {
-          const s = document.createElement("span");
-          host.append(s);
-          return s;
-        });
-        stage.setProps(letters);
-        stage.surfaces.addLedge("line1", () => ({ x1: 10, x2: 300, y: 400 }), [
-          letters[0] as Element,
-        ]);
-        stage.surfaces.setWindow({
-          key: "w",
-          left: 100,
-          right: 800,
-          top: 200,
-          bottom: 700,
-        });
-        const feeding = createFeeding({ bus, stage });
+// 100 mounts per engine is slow on a busy machine; the assertion is about
+// leaks, not speed, so allow a generous timeout.
+describe(
+  "engines do not leak (100× mount/destroy)",
+  { timeout: 60_000 },
+  () => {
+    it("Alba stage (+ feeding)", async () => {
+      const { createAlbaStage } = await import("@/features/alba/engine/stage");
+      const { createFeeding } = await import("@/features/alba/model/feeding");
+      const { bus } = await import("@/features/os/model/bus");
+      await cycle(
+        "alba",
+        () => {
+          const host = document.createElement("div");
+          const bowl = document.createElement("button");
+          host.append(bowl);
+          document.body.append(host);
+          const stage = createAlbaStage(host, {
+            bus,
+            bowl,
+            unit: () => 2,
+            bowlX: () => 500,
+          });
+          const letters = Array.from({ length: 5 }, () => {
+            const s = document.createElement("span");
+            host.append(s);
+            return s;
+          });
+          stage.setProps(letters);
+          stage.surfaces.addLedge(
+            "line1",
+            () => ({ x1: 10, x2: 300, y: 400 }),
+            [letters[0] as Element],
+          );
+          stage.surfaces.setWindow({
+            key: "w",
+            left: 100,
+            right: 800,
+            top: 200,
+            bottom: 700,
+          });
+          const feeding = createFeeding({ bus, stage });
+          return {
+            destroy() {
+              feeding.destroy();
+              stage.destroy();
+              host.remove();
+            },
+          };
+        },
+        () => {
+          window.dispatchEvent(
+            new PointerEvent("pointermove", { clientX: 300, clientY: 500 }),
+          );
+          bus.emit("alba:puff", { text: "hi" });
+          bus.emit("open", { id: "about" });
+        },
+        8,
+      );
+    });
+
+    it("sky", async () => {
+      const { createSky } = await import("@/features/sky/engine/sky");
+      await cycle("sky", () => {
+        const c = document.createElement("canvas");
+        document.body.append(c);
+        const sky = createSky(c, { level: 1, moon: false });
+        sky.setLevel(3);
         return {
           destroy() {
-            feeding.destroy();
-            stage.destroy();
-            host.remove();
+            sky.destroy();
+            c.remove();
           },
         };
-      },
-      () => {
-        window.dispatchEvent(
-          new PointerEvent("pointermove", { clientX: 300, clientY: 500 }),
-        );
-        bus.emit("alba:puff", { text: "hi" });
-        bus.emit("open", { id: "about" });
-      },
-      8,
-    );
-  });
-
-  it("sky", async () => {
-    const { createSky } = await import("@/features/sky/engine/sky");
-    await cycle("sky", () => {
-      const c = document.createElement("canvas");
-      document.body.append(c);
-      const sky = createSky(c, { level: 1, moon: false });
-      sky.setLevel(3);
-      return {
-        destroy() {
-          sky.destroy();
-          c.remove();
-        },
-      };
-    });
-  });
-
-  it("die (destroyed mid-roll)", async () => {
-    const { createDie } = await import("@/features/dice/engine/die");
-    await cycle("die", () => {
-      const c = document.createElement("canvas");
-      c.width = c.height = 172;
-      document.body.append(c);
-      const die = createDie(c);
-      void die.roll(7);
-      return {
-        destroy() {
-          die.destroy();
-          c.remove();
-        },
-      };
-    });
-  });
-
-  it("confetti", async () => {
-    const { party } = await import("@/features/dice/engine/party");
-    await cycle("party", () => party(50));
-  });
-
-  it("Mordor walker", async () => {
-    const { createElement } = await import("react");
-    const { renderToStaticMarkup } = await import("react-dom/server");
-    const { MordorBar } = await import("@/features/mordor/ui/MordorBar");
-    const { createMordor } = await import("@/features/mordor/engine/walker");
-    const html = renderToStaticMarkup(
-      createElement(MordorBar, { camps: 5, onArrive: () => {} }),
-    );
-    await cycle("mordor", () => {
-      const host = document.createElement("div");
-      host.innerHTML = html;
-      document.body.append(host);
-      const m = createMordor(host.firstElementChild as HTMLElement, {
-        onArrive: () => {},
       });
-      m.set(0.6);
-      return {
-        destroy() {
-          m.destroy();
-          host.remove();
-        },
-      };
     });
-  });
 
-  it("world meter + dice outcomes", async () => {
-    const { createWorldMeter } =
-      await import("@/features/loot/model/worldMeter");
-    const { createDiceOutcomes } = await import("@/features/dice/model/dice");
-    const { bus } = await import("@/features/os/model/bus");
-    await cycle(
-      "world+dice",
-      () => {
-        const w = createWorldMeter({ bus, isQuest: () => false });
-        const d = createDiceOutcomes({ bus });
+    it("die (destroyed mid-roll)", async () => {
+      const { createDie } = await import("@/features/dice/engine/die");
+      await cycle("die", () => {
+        const c = document.createElement("canvas");
+        c.width = c.height = 172;
+        document.body.append(c);
+        const die = createDie(c);
+        void die.roll(7);
         return {
           destroy() {
-            w.destroy();
-            d.destroy();
+            die.destroy();
+            c.remove();
           },
         };
-      },
-      () => {
-        bus.emit("rolled", { n: 4, source: "moon", forced: false });
-        bus.emit("cat", { name: "pet" });
-      },
-    );
-  });
-  it("terminal (typing, palette, a command)", async () => {
-    const { createTerminal } =
-      await import("@/features/terminal/engine/terminal");
-    const { bus } = await import("@/features/os/model/bus");
-    const seed = (await import("../../supabase/seed/blocks.json")).default;
-    const data = {
-      help: seed["terminal.help"].en,
-      chips: seed["terminal.chips"].en.chips,
-      outputs: seed["terminal.outputs"].en,
-      cv: seed["terminal.cv"].en,
-      neofetch: seed["terminal.neofetch"].en,
-      fortunes: seed["terminal.fortunes"].en.lines,
-      catLines: seed["terminal.catLines"].en.lines,
-      shows: seed["terminal.shows"].en,
-      hackkaze: seed["terminal.hackkaze"].en,
-      love: seed.love.en,
-      quips: [] as Array<[number, string]>,
-      links: [],
-      quests: [{ id: "forge", name: "Forge", num: "13", href: "/q" }],
-      posts: [],
-    } as unknown as TerminalData;
-    await cycle(
-      "terminal",
-      () => {
+      });
+    });
+
+    it("confetti", async () => {
+      const { party } = await import("@/features/dice/engine/party");
+      await cycle("party", () => party(50));
+    });
+
+    it("Mordor walker", async () => {
+      const { createElement } = await import("react");
+      const { renderToStaticMarkup } = await import("react-dom/server");
+      const { MordorBar } = await import("@/features/mordor/ui/MordorBar");
+      const { createMordor } = await import("@/features/mordor/engine/walker");
+      const html = renderToStaticMarkup(
+        createElement(MordorBar, { camps: 5, onArrive: () => {} }),
+      );
+      await cycle("mordor", () => {
         const host = document.createElement("div");
+        host.innerHTML = html;
         document.body.append(host);
-        const t = createTerminal(host, {
-          data,
-          locale: "en",
-          bus,
-          small: () => false,
-          still: () => true,
-          coat: () => "tabby",
-          found: () => false,
-          grant: () => {},
-          loot: () => ({ total: 18, found: [] }),
-          diceNote: () => "",
-          doorWords: ["mellon"],
-          openDoor: () => {},
-          throwDie: () => Promise.resolve(0),
-          feed: () => false,
-          pet: () => {},
-          party: () => {},
-          open: () => {},
-          close: () => {},
-          wake: () => {},
-          calm: () => {},
-          setToy: () => {},
-          wideHost: () => document.body,
+        const m = createMordor(host.firstElementChild as HTMLElement, {
+          onArrive: () => {},
         });
+        m.set(0.6);
         return {
           destroy() {
-            t.destroy();
+            m.destroy();
             host.remove();
           },
         };
-      },
-      () => {
-        const i = document.querySelector<HTMLInputElement>("#term-cmd");
-        if (!i) throw new Error("no input");
-        i.value = "/wh";
-        i.dispatchEvent(new Event("input"));
-        i.value = "whoami";
-        i.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
-      },
-      5,
-    );
-  });
-});
+      });
+    });
+
+    it("world meter + dice outcomes", async () => {
+      const { createWorldMeter } =
+        await import("@/features/loot/model/worldMeter");
+      const { createDiceOutcomes } = await import("@/features/dice/model/dice");
+      const { bus } = await import("@/features/os/model/bus");
+      await cycle(
+        "world+dice",
+        () => {
+          const w = createWorldMeter({ bus, isQuest: () => false });
+          const d = createDiceOutcomes({ bus });
+          return {
+            destroy() {
+              w.destroy();
+              d.destroy();
+            },
+          };
+        },
+        () => {
+          bus.emit("rolled", { n: 4, source: "moon", forced: false });
+          bus.emit("cat", { name: "pet" });
+        },
+      );
+    });
+    it("terminal (typing, palette, a command)", async () => {
+      const { createTerminal } =
+        await import("@/features/terminal/engine/terminal");
+      const { bus } = await import("@/features/os/model/bus");
+      const seed = (await import("../../supabase/seed/blocks.json")).default;
+      const data = {
+        help: seed["terminal.help"].en,
+        chips: seed["terminal.chips"].en.chips,
+        outputs: seed["terminal.outputs"].en,
+        cv: seed["terminal.cv"].en,
+        neofetch: seed["terminal.neofetch"].en,
+        fortunes: seed["terminal.fortunes"].en.lines,
+        catLines: seed["terminal.catLines"].en.lines,
+        shows: seed["terminal.shows"].en,
+        hackkaze: seed["terminal.hackkaze"].en,
+        love: seed.love.en,
+        quips: [] as Array<[number, string]>,
+        links: [],
+        quests: [{ id: "forge", name: "Forge", num: "13", href: "/q" }],
+        posts: [],
+      } as unknown as TerminalData;
+      await cycle(
+        "terminal",
+        () => {
+          const host = document.createElement("div");
+          document.body.append(host);
+          const t = createTerminal(host, {
+            data,
+            locale: "en",
+            bus,
+            small: () => false,
+            still: () => true,
+            coat: () => "tabby",
+            found: () => false,
+            grant: () => {},
+            loot: () => ({ total: 18, found: [] }),
+            diceNote: () => "",
+            doorWords: ["mellon"],
+            openDoor: () => {},
+            throwDie: () => Promise.resolve(0),
+            feed: () => false,
+            pet: () => {},
+            party: () => {},
+            open: () => {},
+            close: () => {},
+            wake: () => {},
+            calm: () => {},
+            setToy: () => {},
+            wideHost: () => document.body,
+          });
+          return {
+            destroy() {
+              t.destroy();
+              host.remove();
+            },
+          };
+        },
+        () => {
+          const i = document.querySelector<HTMLInputElement>("#term-cmd");
+          if (!i) throw new Error("no input");
+          i.value = "/wh";
+          i.dispatchEvent(new Event("input"));
+          i.value = "whoami";
+          i.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+        },
+        5,
+      );
+    });
+  },
+);
