@@ -12,10 +12,10 @@
       "en": {
         "slug": "creative-factory",
         "name": "The Creative Factory",
-        "location": "NativeMinds, kitUP. Active since December 2025",
+        "location": "NativeMinds. Active since December 2025",
         "summary": "A brief goes in. Finished ads come out.",
         "headlineMetric": "13 pipelines",
-        "bodyMd": "kitUP has more than 37 million users, and it needs a lot of ads. I’m co-lead engineer on the in-house platform that takes a brief and returns finished video and static creative, around the clock.",
+        "bodyMd": "NativeMinds is an app studio with 10+ apps. The best known, kitUP, has more than 37 million users, and every app needs a lot of ads, in 11 languages. I’m co-lead engineer on the in-house platform that takes a brief and returns finished video and static creative, around the clock.",
         "facts": {
           "heading": "What is real",
           "items": [
@@ -43,7 +43,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "A brief goes in, finished ads come out. I co-lead engineering on kitUP’s in-house platform (37M+ users): video and static creative, around the clock.",
+        "seoDescription": "A brief goes in, finished ads come out. I co-lead engineering on NativeMinds’ in-house creative platform: video and static ads for 10+ apps, around the clock.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "pipeline": {
@@ -205,10 +205,10 @@
       "tr": {
         "slug": "creative-factory",
         "name": "The Creative Factory",
-        "location": "NativeMinds, kitUP. Aralık 2025'ten beri aktif",
+        "location": "NativeMinds. Aralık 2025'ten beri aktif",
         "summary": "İçeri bir brief girer. Dışarı bitmiş reklamlar çıkar.",
         "headlineMetric": "13 pipeline",
-        "bodyMd": "kitUP'ın 37 milyondan fazla kullanıcısı var ve bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi platformun co-lead engineer'ıyım.",
+        "bodyMd": "NativeMinds, 10'dan fazla uygulaması olan bir uygulama stüdyosu. En bilineni kitUP; 37 milyondan fazla kullanıcısı var. Her uygulamanın da 11 dilde bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi platformun co-lead engineer'ıyım.",
         "facts": {
           "heading": "Gerçek olan",
           "items": [
@@ -236,7 +236,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "Brief girer, bitmiş reklam çıkar. kitUP'ın (37 milyon+ kullanıcı) şirket içi platformunda co-lead engineer'ım: günün her saati video ve statik kreatif.",
+        "seoDescription": "Brief girer, bitmiş reklam çıkar. NativeMinds'ın şirket içi kreatif platformunda co-lead engineer'ım: 10+ uygulamaya gece gündüz video ve statik reklam.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "pipeline": {

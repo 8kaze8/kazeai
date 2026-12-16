@@ -27,19 +27,24 @@ export const EN_EDITS: Edit[] = [
   {
     at: "profile/en/seoDescription",
     from: "Kadir Zeyrek (Kaze), Creative Technologist and MarTech AI Engineer. Product Brain, Developer Hands.",
-    to: "Kadir Zeyrek (Kaze), Creative Technologist and MarTech AI Engineer. I build AI pipelines from ad creative to campaign launch, for kitUP’s 37M+ users.",
+    to: "Kadir Zeyrek (Kaze), Creative Technologist and MarTech AI Engineer at NativeMinds, an app studio. AI pipelines from ad creative to campaign launch.",
   },
   {
     at: "profile/en/intro",
     from: "Creative Technologist & MarTech AI Engineer. I build AI pipelines that run from ad creative to campaign launch. The cat is Alba. She was here first.",
-    to: "Creative Technologist & MarTech AI Engineer. I build AI pipelines that run from ad creative to campaign launch, currently for kitUP’s 37M+ users. The cat is Alba. She was here first.",
+    to: "Creative Technologist & MarTech AI Engineer at NativeMinds, an app studio. I build AI pipelines from ad creative to campaign launch for 10+ apps. The cat is Alba. She was here first.",
   },
 
   /* The Creative Factory: co-lead, 13 of 37, launches on Meta and TikTok */
   {
     at: `${FORGE}/bodyMd`,
     from: "kitUP has more than 37 million users, and it needs a lot of ads. I build the in-house platform that takes a brief and returns finished video and static creative, around the clock.",
-    to: "kitUP has more than 37 million users, and it needs a lot of ads. I’m co-lead engineer on the in-house platform that takes a brief and returns finished video and static creative, around the clock.",
+    to: "NativeMinds is an app studio with 10+ apps. The best known, kitUP, has more than 37 million users, and every app needs a lot of ads, in 11 languages. I’m co-lead engineer on the in-house platform that takes a brief and returns finished video and static creative, around the clock.",
+  },
+  {
+    at: `${FORGE}/location`,
+    from: "NativeMinds, kitUP. Active since December 2025",
+    to: "NativeMinds. Active since December 2025",
   },
   {
     at: `${FORGE}/facts/items/0/detail`,
@@ -238,6 +243,16 @@ export const EN_EDITS: Edit[] = [
     to: "13 pipelines authored, of 37 in production",
   },
   {
+    at: "timeline/nativeminds/en/title",
+    from: "AI Automation Developer, NativeMinds (kitUP)",
+    to: "AI Automation Developer, NativeMinds",
+  },
+  {
+    at: "timeline/nativeminds/en/detail",
+    from: "In-house creative factory and growth platform for an app with more than 37M users. Creative pipelines, Creative DNA, MCP servers, performance agents.",
+    to: "In-house creative factory and growth platform at an app studio: 10+ apps, the best known kitUP (37M+ users), ads in 11 languages. Creative pipelines, Creative DNA, MCP servers, performance agents.",
+  },
+  {
     at: "timeline/earlier/en/whenLabel",
     from: "Earlier quests",
     to: "Earlier",
@@ -257,7 +272,17 @@ export const EN_EDITS: Edit[] = [
   {
     at: "blocks/view.about/en/lead",
     from: "Kadir Zeyrek, mostly called Kaze. AI Automation Developer at NativeMinds, where I build the creative factory behind kitUP.",
-    to: "Kadir Zeyrek, mostly called Kaze. By job title, AI Automation Developer at NativeMinds, where I build the creative factory behind kitUP.",
+    to: "Kadir Zeyrek, mostly called Kaze. By job title, AI Automation Developer at NativeMinds, an app studio best known for kitUP. I build the creative factory behind its 10+ apps.",
+  },
+  {
+    at: "blocks/terminal.cv/en/rows/0/text",
+    from: "AI Automation Developer, NativeMinds (kitUP)",
+    to: "AI Automation Developer, NativeMinds",
+  },
+  {
+    at: "blocks/terminal.shows/en/trainCars/2",
+    from: { top: "kitUP", bottom: "13 pipelines" },
+    to: { top: "FORGE", bottom: "13 pipelines" },
   },
   {
     at: "blocks/view.about/en/classes/items/0/detail",

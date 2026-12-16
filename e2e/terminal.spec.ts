@@ -330,7 +330,7 @@ test.describe("commands", () => {
     await run(page, "cv");
     await expect(lastLine(page)).toContainText("KADIR ZEYREK (KAZE)");
     await expect(lastLine(page)).toContainText(
-      "Dec 2025 – now  AI Automation Developer, NativeMinds (kitUP)",
+      "Dec 2025 – now  AI Automation Developer, NativeMinds",
     );
     await expect(lastLine(page)).toContainText(
       "Stage           n8n × fal Meetup İzmir, Oct 2026",

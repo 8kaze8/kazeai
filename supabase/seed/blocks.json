@@ -577,7 +577,7 @@
     "en": {
       "title": "About",
       "heading": "Product Brain, Developer Hands.",
-      "lead": "Kadir Zeyrek, mostly called Kaze. By job title, AI Automation Developer at NativeMinds, where I build the creative factory behind kitUP.",
+      "lead": "Kadir Zeyrek, mostly called Kaze. By job title, AI Automation Developer at NativeMinds, an app studio best known for kitUP. I build the creative factory behind its 10+ apps.",
       "quote": "I’ve taught agents to write ads, read dashboards and launch campaigns. Writing this About section, I did myself. Mostly.",
       "classes": {
         "heading": "One character, three classes",
@@ -603,7 +603,7 @@
     "tr": {
       "title": "Hakkımda",
       "heading": "Product Brain, Developer Hands.",
-      "lead": "Kadir Zeyrek, kısaca Kaze. Unvanım NativeMinds'ta AI Automation Developer; kitUP'ın arkasındaki kreatif fabrikayı kuruyorum.",
+      "lead": "Kadir Zeyrek, kısaca Kaze. Unvanım AI Automation Developer; en bilinen uygulaması kitUP olan uygulama stüdyosu NativeMinds'ta, 10'dan fazla uygulamanın arkasındaki kreatif fabrikayı kuruyorum.",
       "quote": "Agent'lara reklam yazmayı, dashboard okumayı ve kampanya başlatmayı öğrettim. Bu Hakkımda yazısını ise kendim yazdım. Çoğunu.",
       "classes": {
         "heading": "Tek karakter, üç sınıf",
@@ -1396,7 +1396,7 @@
       "rows": [
         {
           "label": "Dec 2025 – now",
-          "text": "AI Automation Developer, NativeMinds (kitUP)"
+          "text": "AI Automation Developer, NativeMinds"
         },
         { "label": "2025", "text": "AI Product Manager, OBK Automation" },
         { "label": "2021 – 2025", "text": "Co-founder and TPM, TradeWizz" },
@@ -1417,7 +1417,7 @@
       "rows": [
         {
           "label": "Ara 2025 – bugün",
-          "text": "AI Automation Developer, NativeMinds (kitUP)"
+          "text": "AI Automation Developer, NativeMinds"
         },
         { "label": "2025", "text": "AI Product Manager, OBK Automation" },
         { "label": "2021 – 2025", "text": "Kurucu ortak ve TPM, TradeWizz" },
@@ -1589,7 +1589,7 @@
       "trainCars": [
         { "top": "n8n", "bottom": "25+ workflows" },
         { "top": "MCP", "bottom": "5 servers" },
-        { "top": "kitUP", "bottom": "13 pipelines" },
+        { "top": "FORGE", "bottom": "13 pipelines" },
         { "top": "KIBBLE", "bottom": "fragile" }
       ],
       "stop": {
@@ -1624,7 +1624,7 @@
       "trainCars": [
         { "top": "n8n", "bottom": "25+ workflow" },
         { "top": "MCP", "bottom": "5 server" },
-        { "top": "kitUP", "bottom": "13 pipeline" },
+        { "top": "FORGE", "bottom": "13 pipeline" },
         { "top": "MAMA", "bottom": "kırılacak eşya" }
       ],
       "stop": {

@@ -45,10 +45,10 @@ export const tr: {
     tagline:
       "Agentic AI, LLM agent'ları, MCP. Reklam kreatifinden kampanya lansmanına AI pipeline'ları.",
     intro:
-      "Creative Technologist & MarTech AI Engineer. Şu sıralar kitUP'ın 37 milyonu aşkın kullanıcısı için reklam kreatifinden kampanya lansmanına uzanan AI pipeline'ları kuruyorum. Kedinin adı Alba. Buraya ilk o geldi.",
+      "Creative Technologist & MarTech AI Engineer. Uygulama stüdyosu NativeMinds'ta 10'dan fazla uygulama için kreatiften lansmana AI pipeline'ları kuruyorum. Kedinin adı Alba. Buraya ilk o geldi.",
     seoTitle: "Kadir Zeyrek · Creative Technologist & MarTech AI Engineer",
     seoDescription:
-      "Kadir Zeyrek (Kaze), Creative Technologist ve MarTech AI Engineer. kitUP'ın 37 milyon+ kullanıcısı için kreatiften lansmana AI pipeline'ları kuruyorum.",
+      "Kadir Zeyrek (Kaze), Creative Technologist ve MarTech AI Engineer. Uygulama stüdyosu NativeMinds'ta kreatiften lansmana AI pipeline'ları kuruyorum.",
     ...pub,
   },
 
@@ -67,11 +67,11 @@ export const tr: {
     forge: {
       slug: "creative-factory",
       name: "The Creative Factory",
-      location: "NativeMinds, kitUP. Aralık 2025'ten beri aktif",
+      location: "NativeMinds. Aralık 2025'ten beri aktif",
       summary: "İçeri bir brief girer. Dışarı bitmiş reklamlar çıkar.",
       headlineMetric: "13 pipeline",
       bodyMd:
-        "kitUP'ın 37 milyondan fazla kullanıcısı var ve bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi platformun co-lead engineer'ıyım.",
+        "NativeMinds, 10'dan fazla uygulaması olan bir uygulama stüdyosu. En bilineni kitUP; 37 milyondan fazla kullanıcısı var. Her uygulamanın da 11 dilde bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi platformun co-lead engineer'ıyım.",
       facts: {
         heading: "Gerçek olan",
         items: [
@@ -746,9 +746,9 @@ export const tr: {
   timeline: {
     nativeminds: {
       whenLabel: "Ara 2025 – bugün",
-      title: "AI Automation Developer, NativeMinds (kitUP)",
+      title: "AI Automation Developer, NativeMinds",
       detail:
-        "37 milyondan fazla kullanıcısı olan bir uygulama için şirket içi kreatif fabrika ve büyüme platformu. Kreatif pipeline'lar, Creative DNA, MCP server'ları, performans agent'ları.",
+        "Bir uygulama stüdyosunda şirket içi kreatif fabrika ve büyüme platformu: 10'dan fazla uygulama, en bilineni kitUP (37 milyon+ kullanıcı), 11 dilde reklam. Kreatif pipeline'lar, Creative DNA, MCP server'ları, performans agent'ları.",
       ...pub,
     },
     "obk-automation": {
@@ -1120,7 +1120,7 @@ export const tr: {
     "view.about": {
       title: "Hakkımda",
       heading: "Product Brain, Developer Hands.",
-      lead: "Kadir Zeyrek, kısaca Kaze. Unvanım NativeMinds'ta AI Automation Developer; kitUP'ın arkasındaki kreatif fabrikayı kuruyorum.",
+      lead: "Kadir Zeyrek, kısaca Kaze. Unvanım AI Automation Developer; en bilinen uygulaması kitUP olan uygulama stüdyosu NativeMinds'ta, 10'dan fazla uygulamanın arkasındaki kreatif fabrikayı kuruyorum.",
       quote:
         "Agent'lara reklam yazmayı, dashboard okumayı ve kampanya başlatmayı öğrettim. Bu Hakkımda yazısını ise kendim yazdım. Çoğunu.",
       classes: {
@@ -1522,7 +1522,7 @@ export const tr: {
       rows: [
         {
           label: "Ara 2025 – bugün",
-          text: "AI Automation Developer, NativeMinds (kitUP)",
+          text: "AI Automation Developer, NativeMinds",
         },
         { label: "2025", text: "AI Product Manager, OBK Automation" },
         { label: "2021 – 2025", text: "Kurucu ortak ve TPM, TradeWizz" },
@@ -1625,7 +1625,7 @@ export const tr: {
       trainCars: [
         { top: "n8n", bottom: "25+ workflow" },
         { top: "MCP", bottom: "5 server" },
-        { top: "kitUP", bottom: "13 pipeline" },
+        { top: "FORGE", bottom: "13 pipeline" },
         { top: "MAMA", bottom: "kırılacak eşya" },
       ],
       stop: {

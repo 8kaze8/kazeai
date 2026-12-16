@@ -15,11 +15,11 @@ export const QUEST_SEO: SeoOverrides = {
   forge: {
     en: {
       seoDescription:
-        "A brief goes in, finished ads come out. I co-lead engineering on kitUP’s in-house platform (37M+ users): video and static creative, around the clock.",
+        "A brief goes in, finished ads come out. I co-lead engineering on NativeMinds’ in-house creative platform: video and static ads for 10+ apps, around the clock.",
     },
     tr: {
       seoDescription:
-        "Brief girer, bitmiş reklam çıkar. kitUP'ın (37 milyon+ kullanıcı) şirket içi platformunda co-lead engineer'ım: günün her saati video ve statik kreatif.",
+        "Brief girer, bitmiş reklam çıkar. NativeMinds'ın şirket içi kreatif platformunda co-lead engineer'ım: 10+ uygulamaya gece gündüz video ve statik reklam.",
     },
   },
   dna: {
