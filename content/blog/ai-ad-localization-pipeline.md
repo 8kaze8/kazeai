@@ -7,7 +7,7 @@ date: 2026-12-16
 category: Creative Technology
 tags: ["#LOCALIZATION", "#ADS", "#VIDEO", "#AI"]
 read_time: 7 min
-seo_title: "AI Ad Localization: 5,421 Creatives, Up to 12 Languages"
+seo_title: "AI ad localization: 5,421 ads, up to 12 languages"
 seo_description: "AI ad localization in production: 5,421 creatives became 16,792 language versions. Images in ~2 min, video in ~49 min, and where humans still check."
 ---
 

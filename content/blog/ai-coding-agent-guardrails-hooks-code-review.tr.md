@@ -7,7 +7,7 @@ date: 2026-12-16
 category: Mühendislik
 tags: ["#CODE", "#AGENTS", "#AI"]
 read_time: 4 min
-seo_title: "Claude Code Nedir? Hook ve Yapay Zekâ ile Kod İnceleme"
+seo_title: "Claude Code nedir? Hook ve AI ile kod incelemesi"
 seo_description: "Claude Code nedir ve ekipte nasıl güvenli kullanılır? 9 hook, yerel bir AI reviewer ve ~21.5K test ile 2.218 PR'lık gerçek kurulum."
 ---
 

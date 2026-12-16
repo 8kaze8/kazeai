@@ -21,7 +21,7 @@ date: 2026-12-16
 category: <AI Agents | MarTech | Creative Technology | Automation | Engineering>  (Turkish file: AI Agent'ları | MarTech | Kreatif Teknoloji | Otomasyon | Mühendislik)
 tags: ["#MCP", "#AGENTS"]
 read_time: <n> min
-seo_title: "<≤ 60 chars, primary keyword near the front>"
+seo_title: "<≤ 51 chars (the site appends \" · KazeOS\"), primary keyword near the front>"
 seo_description: "<≤ 155 chars, primary keyword, a reason to click>"
 ---
 ```

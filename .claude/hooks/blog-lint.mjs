@@ -62,7 +62,7 @@ function lint(file) {
   if (!Array.isArray(m.tags) || m.tags.length < 2 || m.tags.length > 4) errs.push("tags: 2–4 as a JSON array");
   else for (const t of m.tags) if (!TAGS.has(t)) errs.push(`tag ${t} not allowed`);
   if (m.read_time && !/^\d+ min$/.test(m.read_time)) errs.push('read_time must be "<n> min"');
-  if ((m.seo_title ?? "").length > 60) errs.push(`seo_title ${m.seo_title.length} > 60`);
+  if ((m.seo_title ?? "").length > 51) errs.push(`seo_title ${m.seo_title.length} > 51 (the page title adds " · KazeOS", 9 chars; Google shows ~60)`);
   if ((m.seo_description ?? "").length > 155) errs.push(`seo_description ${m.seo_description.length} > 155`);
   if ((m.subtitle ?? "").length > 300) errs.push("subtitle > 300");
   if ((m.title ?? "").length > 160) errs.push("title > 160");

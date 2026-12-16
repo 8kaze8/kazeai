@@ -7,7 +7,7 @@ date: 2026-12-16
 category: Kreatif Teknoloji
 tags: ["#VIDEO", "#N8N", "#ADS", "#CREATIVE"]
 read_time: 6 min
-seo_title: "Yapay zeka ile reklam videosu: storyboard'dan videoya"
+seo_title: "Yapay zeka ile reklam videosu üretimi, adım adım"
 seo_description: "Yapay zeka ile reklam videosu üretimi uçtan uca: LLM storyboard, ilk/son kare, fal.ai'da Kling ve Seedance, polling döngüsü ve FFmpeg ile birleştirme."
 ---
 

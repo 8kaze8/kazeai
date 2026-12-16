@@ -7,7 +7,7 @@ date: 2026-12-16
 category: Automation
 tags: ["#N8N", "#AUTOMATION", "#WORKFLOWS"]
 read_time: 6 min
-seo_title: "n8n HR automation: leave requests and applicant screening"
+seo_title: "n8n HR automation: leave requests and screening"
 seo_description: "n8n HR automation from production: a Slack leave flow with a ~1 h median decision, and rule-based screening of 2,219 applications. Architecture inside."
 ---
 

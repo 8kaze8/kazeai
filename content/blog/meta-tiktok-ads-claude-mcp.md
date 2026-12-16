@@ -7,7 +7,7 @@ date: 2026-12-16
 category: MarTech
 tags: ["#MCP", "#ADS", "#AGENTS"]
 read_time: 6 min
-seo_title: "Meta Ads MCP: Managing Meta & TikTok Ads With Claude"
+seo_title: "Meta Ads MCP: Meta and TikTok ads with Claude"
 seo_description: "Meta Ads MCP and TikTok's MCP server let Claude run campaigns. What 891 chat-started launches taught us about approvals, undo and budget."
 ---
 
