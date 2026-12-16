@@ -17,7 +17,11 @@ import {
   utc,
 } from "./source";
 
-type Options = { now?: () => number };
+type Options = {
+  now?: () => number;
+  /** Serve unpublished translations too (`CONTENT_PREVIEW_DRAFTS`). */
+  drafts?: boolean;
+};
 
 const bySort = <T extends { sortOrder: number }>(a: T, b: T) =>
   a.sortOrder - b.sortOrder;
@@ -29,7 +33,7 @@ const bySort = <T extends { sortOrder: number }>(a: T, b: T) =>
  */
 export function createSeedSource(
   bundle: SeedBundle,
-  { now = Date.now }: Options = {},
+  { now = Date.now, drafts = false }: Options = {},
 ): ContentSource {
   /** The live translation of a published base row, or null. */
   const live = <T extends { publishedAt: string | null }>(
@@ -39,8 +43,9 @@ export function createSeedSource(
     },
     locale: ContentLocale,
   ): T | null => {
-    if (row.status !== "published") return null;
     const t = row.translations[locale];
+    if (t && drafts) return utc(t);
+    if (row.status !== "published") return null;
     return t && isLive(t.publishedAt, now()) ? utc(t) : null;
   };
 

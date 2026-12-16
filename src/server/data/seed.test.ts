@@ -8,8 +8,8 @@ import { LOCALE_CODES } from "@/i18n/locales";
 import { buildSeed } from "../../../scripts/prototype/build";
 import { loadSeedBundle } from "./seed-bundle";
 
-/** The only record allowed to exist in English alone (one-language-first). */
-const ENGLISH_ONLY = new Set(["posts:i-hired-an-ai-to-design-my-portfolio"]);
+/** Records allowed to exist in English alone (none at the moment). */
+const ENGLISH_ONLY = new Set<string>();
 
 const placeholders = (s: string) =>
   [...s.matchAll(/\{([a-zA-Z0-9]+)\}/g)].map((m) => m[1]).sort();
@@ -34,7 +34,7 @@ describe("seed bundle", () => {
     expect([...CONTENT_LOCALES]).toEqual(LOCALE_CODES);
   });
 
-  it("has a Turkish counterpart for every English record (except the documented one)", async () => {
+  it("has a Turkish counterpart for every English record", async () => {
     const b = await loadSeedBundle();
     const missing: string[] = [];
     if (!b.profile.translations.tr) missing.push("profile");
@@ -63,13 +63,16 @@ describe("seed bundle", () => {
     expect(missing).toEqual([]);
   });
 
-  it("proves one-language-first: the finished post is an unpublished English draft", async () => {
+  it("keeps the finished post a draft in both languages until Kaze approves it", async () => {
     const post = (await loadSeedBundle()).posts.find(
       (p) => p.key === "i-hired-an-ai-to-design-my-portfolio",
     );
     expect(post?.kind).toBe("article");
     expect(post?.translations.en?.publishedAt).toBeNull();
-    expect(post?.translations.tr).toBeUndefined();
+    expect(post?.translations.tr?.publishedAt).toBeNull();
+    expect(post?.translations.tr?.slug).toBe(
+      "portfolyomu-bir-yapay-zekaya-tasarlattim",
+    );
   });
 
   it("has no empty or whitespace-only strings", async () => {

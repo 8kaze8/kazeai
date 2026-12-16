@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { fill } from "@/content/common";
+import type { Post } from "@/content/post";
 import { Link } from "@/i18n/link";
 import { pathsFromAlternates } from "@/lib/seo/pageMeta";
-import { getAlternates, getBlock, getPost, getPosts } from "@/server/data";
+import { getAlternates, getBlock, getPost } from "@/server/data";
+import { proseLabels, renderPostBody } from "@/server/markdown";
 import { PostJsonLd } from "@/server/seo/PageJsonLd";
 import { NotFoundWindow } from "@/features/windows/ui/NotFoundWindow";
 import { Pane } from "@/features/windows/ui/Pane";
+import { around } from "@/features/research/model/pile";
+import { LabTagLink } from "@/features/research/ui/LabTagLink";
 import { postDate } from "@/features/research/ui/LabFloor";
+import { Reader } from "@/features/research/ui/Reader";
+import { loadPile } from "../../lab-data";
 import { pageLocale } from "../../locale";
 import { routeMeta } from "../../meta";
-import { postViewId } from "../../shell-data";
+import { postHref, postViewId } from "../../shell-data";
 
 /**
  * An unknown slug must render completely before the response starts (that
@@ -24,8 +31,8 @@ export async function generateStaticParams({
 }: {
   params: { locale: string };
 }) {
-  const posts = await getPosts(params.locale === "tr" ? "tr" : "en");
-  return posts.map((p) => ({ slug: p.slug }));
+  const pile = await loadPile(params.locale === "tr" ? "tr" : "en");
+  return pile.flatMap((e) => (e.only ? [] : [{ slug: e.post.slug }]));
 }
 
 async function load(params: PageProps<"/[locale]/research/[slug]">["params"]) {
@@ -73,32 +80,33 @@ function LoosePages() {
   );
 }
 
+function Tags({ post }: { post: Post }) {
+  return (
+    <div className="rl-tags">
+      {post.tags.map((t) => (
+        <LabTagLink key={t} tag={t} />
+      ))}
+    </div>
+  );
+}
+
 /**
- * A post window. P4 renders the sample-draft view in full (P-POST-19) and
- * a minimal header for articles.
- *
- * TODO(P7): the reading view for articles (markdown body, TOC, Mordor
- * reading road, Scholar block, share, prev/next, runnable commands) and
- * clickable tags that filter the Lab.
+ * A post window: the reading view for articles (P-POST-01…20), the
+ * sample-draft view for samples (P-POST-19).
  */
 export default async function PostPage({
   params,
 }: PageProps<"/[locale]/research/[slug]">) {
   const { locale, post } = await load(params);
   if (!post) return <NotFoundWindow locale={locale} />;
-  const [lab, posts] = await Promise.all([
+  const [lab, pile, t] = await Promise.all([
     getBlock(locale, "lab.copy"),
-    getPosts(locale),
+    loadPile(locale),
+    getTranslations({ locale, namespace: "research" }),
   ]);
-  const tags = (
-    <div className="rl-tags">
-      {post.tags.map((t) => (
-        <span key={t}>{t}</span>
-      ))}
-    </div>
-  );
+
   if (post.kind === "sample") {
-    const finished = posts.find((p) => p.kind === "article");
+    const finished = pile.find((e) => e.post.kind === "article" && !e.only);
     return (
       <Pane id={postViewId(post)}>
         <PostJsonLd locale={locale} post={post} />
@@ -111,10 +119,10 @@ export default async function PostPage({
           <h1 tabIndex={-1}>{post.title}</h1>
           <p className="lead">{lab.sample.lead}</p>
           <p>{lab.sample.body}</p>
-          {tags}
+          <Tags post={post} />
           <div className="row">
             {finished ? (
-              <Link className="btn main" href={`/research/${finished.slug}`}>
+              <Link className="btn main" href={postHref(finished.post)}>
                 {lab.sample.readFinished}
               </Link>
             ) : null}
@@ -126,27 +134,83 @@ export default async function PostPage({
       </Pane>
     );
   }
+
+  const minutes = post.readingMinutes ?? 1;
+  const { body, toc } = await renderPostBody(
+    locale,
+    post.slug,
+    post.bodyMd ?? "",
+    proseLabels(lab),
+    { href: postHref(post), title: post.title },
+  );
+  const near = around(pile, (e) => e.post.key === post.key && !e.only);
+  const card = (e: (typeof pile)[number] | null, next: boolean) => {
+    if (!e) return <span />;
+    const label = `${next ? lab.around.next : lab.around.previous}${
+      e.post.kind === "sample" ? lab.around.draftSuffix : ""
+    }`;
+    const inner = (
+      <>
+        <small>{label}</small>
+        <b>{e.post.title}</b>
+      </>
+    );
+    const cls = next ? "nx" : undefined;
+    return e.only ? (
+      <a
+        className={cls}
+        href={`/${e.only}/research/${e.post.slug}`}
+        hrefLang={e.only}
+      >
+        {inner}
+      </a>
+    ) : (
+      <Link className={cls} href={postHref(e.post)}>
+        {inner}
+      </Link>
+    );
+  };
+
   return (
     <Pane id={postViewId(post)}>
       <PostJsonLd locale={locale} post={post} />
-      <article className="read">
-        <header>
-          <h1 tabIndex={-1} className="r-title">
-            {post.title}
-          </h1>
-          {post.subtitle ? <p className="r-sub">{post.subtitle}</p> : null}
-          <p className="r-meta">
-            {post.dated ? (
-              <time dateTime={post.dated}>{postDate(post.dated, locale)}</time>
-            ) : null}
-            {post.readingMinutes ? (
-              <span>{fill(lab.readTime, { n: post.readingMinutes })}</span>
-            ) : null}
-            <span>{post.category}</span>
-          </p>
-          {tags}
-        </header>
-      </article>
+      <Reader
+        chapters={toc}
+        minutes={minutes}
+        copy={{
+          contents: lab.contents,
+          road: lab.road,
+          scholar: lab.scholar,
+          share: lab.share,
+          toc: { left: String(t.raw("toc.left")), end: t("toc.end") },
+        }}
+        header={
+          <header>
+            <h1 tabIndex={-1} className="r-title">
+              {post.title}
+            </h1>
+            {post.subtitle ? <p className="r-sub">{post.subtitle}</p> : null}
+            <p className="r-meta">
+              {post.dated ? (
+                <time dateTime={post.dated}>
+                  {postDate(post.dated, locale)}
+                </time>
+              ) : null}
+              <span>{fill(lab.readTime, { n: minutes })}</span>
+              <span>{post.category}</span>
+            </p>
+            <Tags post={post} />
+          </header>
+        }
+        around={
+          <nav className="around" aria-label={lab.around.label}>
+            {card(near.previous, false)}
+            {card(near.next, true)}
+          </nav>
+        }
+      >
+        {body}
+      </Reader>
     </Pane>
   );
 }

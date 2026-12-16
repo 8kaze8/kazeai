@@ -218,3 +218,21 @@ describe("helpers", () => {
     ).toEqual(["2026-12-15", "2026-01-01", 1, 2]);
   });
 });
+
+describe("seed source: drafts preview (CONTENT_PREVIEW_DRAFTS)", () => {
+  it("serves the unpublished post in both languages only when asked", async () => {
+    expect((await source().posts("en")).map((p) => p.key)).not.toContain(
+      ARTICLE,
+    );
+    const drafts = createSeedSource(bundle, { now: () => NOW, drafts: true });
+    for (const locale of ["en", "tr"] as const) {
+      const posts = await drafts.posts(locale);
+      expect(posts[0]?.key, locale).toBe(ARTICLE);
+      expect(posts[0]?.publishedAt, locale).toBeNull();
+    }
+    expect(await drafts.alternates("post", ARTICLE)).toEqual([
+      { locale: "en", slug: ARTICLE },
+      { locale: "tr", slug: "portfolyomu-bir-yapay-zekaya-tasarlattim" },
+    ]);
+  });
+});

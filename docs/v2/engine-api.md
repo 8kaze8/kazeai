@@ -454,9 +454,7 @@ The persistent shell is `src/app/[locale]/(os)/layout.tsx` → `<Shell>`
   (tips, torches, backflip at 5), `calm`, `quake`/`router`/`rmrf`, `train`
   (letter knocks + backflip), `moon` (→ Roof, "Your ad is on the moon."),
   `lab-run` (`sl` → Desk, quietly), `open` (lit rooms, quest loot).
-- P7: `features/research/ui/LabFloor.tsx` (the pile, links only) and
-  `research/[slug]/page.tsx` (sample view complete; articles show a header
-  and carry a TODO(P7) for the reading view) are the places to extend.
+- P7: the Research Lab and the reading view, see §13.
 - Links: `@/i18n/link` (`Link`, `usePathname`, `useRouter`, `useLocale`) —
   locale-less hrefs, no next-intl on the client. A language switch is a full
   document load (the old language's shell would otherwise stay mounted,
@@ -578,3 +576,108 @@ tiny; importing it does not load the terminal.
    keeps the prototype's 16/11 columns.
 6. `date` in Turkish is built with `Intl` in the prototype's
    `Day Mon DD YYYY HH:MM:SS` shape; English is `toString()` as before.
+
+7. Lab floor: built in P7 (§13).
+
+## 13. Research Lab and the markdown pipeline (P7)
+
+### Markdown → React (`src/server/markdown`, server only)
+
+`renderMarkdown(source, { locale, labels, components, origin? })` and the
+cached `renderPostBody(locale, slug, source, labels, origin)` (`"use cache"`,
+`cacheLife("max")`, tagged like `getPost`: `posts:<locale>:<slug>` and up,
+so the admin's `updateTag` after a save refreshes it). Both return
+`{ body: ReactNode, toc: { id, title }[], words, minutes }`.
+
+Pipeline (`pipeline.ts`): remark-parse → remark-gfm → remark-directive →
+`remarkKazeDirectives` → remark-rehype → rehype-slug → contents (`##`) →
+**rehype-sanitize** (`sanitize.ts`, strict allowlist, ids prefixed `s-`) →
+trusted steps (`enhance.ts`: one `<section data-sec>` per chapter, table
+`scope`s and row headers, external links in a new tab, directive labels,
+the chart's bars) → shiki (`highlight.ts`, KazeOS theme, inline colours, no
+client JS) → `hast-util-to-jsx-runtime` with a component map. No HTML
+strings, no innerHTML. Raw HTML in markdown is dropped; `javascript:`,
+`data:` URLs, `on*`, `style`, `class` never survive.
+
+Directives (the prototype's post-specific DOM hacks, now in the text):
+
+| Markdown                                    | Element     | Site component (`features/research/ui/prose`) |
+| ------------------------------------------- | ----------- | --------------------------------------------- |
+| `:cmd[neofetch]`                            | `kos-cmd`   | `RunInTerminal` (P-POST-12)                   |
+| `:::chart{caption="…"}` + one table + `:::` | `kos-chart` | `TableChartToggle` (P-POST-13)                |
+| `:alba[a black cat]{coat=black say="No."}`  | `kos-alba`  | `AlbaTrigger` (P-ALBA-34/35, P-POST-14)       |
+
+Unknown, malformed or wrong-kind directives (`::cmd[x]`, `{coat=purple}`),
+and GFM footnotes, render as the plain text they were written as. A `#`
+heading becomes `##` (the page title is the only h1). The admin preview
+uses the same pipeline with `previewComponents` (inert markers).
+
+### "Run it in the terminal": the contract with the terminal (P6)
+
+Posts use the terminal's own hook, `runInTerminal(cmd, from?)` from
+`features/terminal/model/run.ts` (§12). `RunInTerminal` passes the post's
+locale-less href as `from`, so the terminal prints "Sent from the Research
+Lab. Back to the post". `/` opens the palette; anything else runs as typed.
+(P7 first wrote a second registry-based bridge here; it was folded into
+P6's at merge so there is one contract.)
+
+### The Lab floor
+
+- `app/[locale]/(os)/lab-data.ts` `loadPile(locale)` / `loadLab(locale)`:
+  the posts of the language plus those published only in another one
+  (`getPostsMissingIn`, English preferred), in the Lab's order. Those carry
+  a badge (`EN`, "Only in English") and link to their own language with a
+  full page load.
+- `LabFloor` (server) renders the wall canvas, the index card, the filters,
+  the pile and the empty state. The "found" line is counted from the data
+  (`messages` `research.found`, ICU plurals in both languages).
+- `LabLive` (client, tiny) imports `features/research/engine/lab.ts` the
+  first time the camera reaches the Lab (or at once on a Lab URL): the
+  filters (`model/labFilter.ts`, shared with a post's tag links), the found
+  line, and the shelf wall (`paintWall`, lab.js numbers and seed). After a
+  filter it emits `layout` (now and after the pile settles) so Alba's
+  ledge moves to the top visible post.
+
+### The reading view
+
+`research/[slug]/page.tsx` renders the header, the body
+(`renderPostBody`) and prev/next on the server, inside `<Reader>` (client):
+the Mordor reading road, the contents (sticky column, dropdown ≤ 1000 px)
+with the minutes left (P-DEC-07, `research.toc`), the Scholar block and
+sharing. `engine/reader.ts` watches the pane (current chapter, chapters
+seen on two 450 ms checks, progress); the rules are pure functions in
+`model/reading.ts` (`roadStep`, `minutesLeft`, `readingMinutes`). Arriving
+for real grants `scholar` (Scholar's Bookmark) and Alba says "You can
+read!".
+
+### Drafts locally
+
+`CONTENT_PREVIEW_DRAFTS=1` makes the seed source serve unpublished
+translations too (ignored by the Supabase source, refused when
+`VERCEL_ENV=production`). Use it to read a draft in the real reading view
+(`CONTENT_PREVIEW_DRAFTS=1 npm run dev`) and for `e2e/research.spec.ts`
+(`CONTENT_PREVIEW_DRAFTS=1 npm run build`; without it the reading-view
+tests are skipped).
+
+### Deviations (P7, deliberate)
+
+1. Chapter headings are `h2` (lab.js drew `h3` under an `h2` window title;
+   the window title is now the page's h1). Same look.
+2. Pile items, a post's tags and prev/next are links (lab.js: buttons), so
+   every post is reachable without JS. Same look.
+3. "Copy the link" copies the post's own URL (P-DEC-09 replaced `#lab/…`);
+   P-POST-21/22/23 (hash routes) are superseded by real routes.
+4. The Table / Bars toggle switches with `data-show` (lab.js toggled
+   `hidden`); the bars are built on the server.
+5. The contents show the minutes left (P-DEC-07): "7 min left" under the
+   list, and in the dropdown button on narrow screens; "The end" once the
+   bottom of the text is in view.
+6. The "found" line counts finished posts from the data (lab.js: always
+   "one of them finished").
+7. The CSS class `.read` is the frame's (P4); the reading article's rules
+   are scoped to `article.read`.
+8. First-load JS on `/`: +0.7 KB gzip (`LabLive` ≈ 0.3 KB; Turbopack's
+   async-chunk runtime ≈ 0.4 KB, pulled in by the first `import()` in the
+   shell's graph, which the lazy terminal and Ad Forge share once they
+   land). Everything else of the Lab loads when the Lab is reached; the
+   reading view adds ≈ 3.7 KB to post pages only.

@@ -4,3 +4,6 @@ backups
 node_modules
 package-lock.json
 .claude
+# blog drafts: prose as Kaze wrote it; prettier would also turn a
+# directive's closing ::: into a table row
+docs/v2/blog

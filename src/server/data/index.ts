@@ -37,17 +37,20 @@ export { contentTags, tagsFor } from "./tags";
 const DEFAULT_LOCALE: ContentLocale = "en";
 
 /** Which source answers, as a cache-key component. */
-type Origin = "seed" | `supabase:${string}`;
+type Origin = "seed" | "seed+drafts" | `supabase:${string}`;
 
 function origin(): Origin {
-  return env.CONTENT_SOURCE === "supabase"
-    ? `supabase:${env.NEXT_PUBLIC_SUPABASE_URL}`
-    : "seed";
+  if (env.CONTENT_SOURCE === "supabase") {
+    return `supabase:${env.NEXT_PUBLIC_SUPABASE_URL}`;
+  }
+  return env.CONTENT_PREVIEW_DRAFTS === "1" ? "seed+drafts" : "seed";
 }
 
 async function open(from: Origin): Promise<ContentSource> {
-  return from === "seed"
-    ? createSeedSource(await loadSeedBundle())
+  return from === "seed" || from === "seed+drafts"
+    ? createSeedSource(await loadSeedBundle(), {
+        drafts: from === "seed+drafts",
+      })
     : createSupabaseSource(createPublicClient());
 }
 

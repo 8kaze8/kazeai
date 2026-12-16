@@ -197,8 +197,28 @@ test("reduced motion: no paw, the window just appears and goes", async ({
 });
 
 test("with motion, Alba's paw pushes a new window in", async ({ page }) => {
+  // The arm lives ~920 ms. Record it with an observer set up before the
+  // click, so a slow test runner can't miss it (the assertion stays strict:
+  // the arm and the paw-in class must appear, then the arm must go).
+  await page.evaluate(() => {
+    const seen = { arm: false, pawIn: false };
+    Object.assign(window, { __paw: seen });
+    new MutationObserver(() => {
+      if (document.querySelector(".frame .arm")) seen.arm = true;
+      if (document.querySelector(".frame.paw-in")) seen.pawIn = true;
+    }).observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+  });
   await page.locator(".strip .tools button").nth(4).click();
-  await expect(page.locator(".frame .arm")).toHaveCount(1);
-  await expect(frame(page)).toHaveClass(/paw-in/);
-  await expect(page.locator(".frame .arm")).toHaveCount(0, { timeout: 2000 });
+  await expect(frame(page)).toBeVisible();
+  await expect
+    .poll(() =>
+      page.evaluate(() => (window as unknown as { __paw: object }).__paw),
+    )
+    .toEqual({ arm: true, pawIn: true });
+  await expect(page.locator(".frame .arm")).toHaveCount(0, { timeout: 3000 });
 });

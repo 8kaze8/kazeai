@@ -8,19 +8,35 @@ const hostname = z
   .string()
   .regex(/^[a-z0-9.-]+$/, "ADMIN_HOST must be a bare hostname");
 
-const schema = z.object({
-  NEXT_PUBLIC_SITE_URL: optional(z.url().default("https://kazeai.dev")),
-  NEXT_PUBLIC_SUPABASE_URL: z.url(),
-  // New `sb_publishable_…` key; falls back to the legacy anon key until the
-  // project's keys are rotated (P2).
-  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(20),
-  ADMIN_HOST: optional(hostname.optional()),
-  /**
-   * Where public content is read from: the validated JSON in
-   * `supabase/seed` (local + preview default) or the database.
-   */
-  CONTENT_SOURCE: optional(z.enum(["seed", "supabase"]).default("seed")),
-});
+const schema = z
+  .object({
+    NEXT_PUBLIC_SITE_URL: optional(z.url().default("https://kazeai.dev")),
+    NEXT_PUBLIC_SUPABASE_URL: z.url(),
+    // New `sb_publishable_…` key; falls back to the legacy anon key until the
+    // project's keys are rotated (P2).
+    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(20),
+    ADMIN_HOST: optional(hostname.optional()),
+    /**
+     * Where public content is read from: the validated JSON in
+     * `supabase/seed` (local + preview default) or the database.
+     */
+    CONTENT_SOURCE: optional(z.enum(["seed", "supabase"]).default("seed")),
+    /**
+     * `1` = the seed source also serves unpublished translations (drafts),
+     * for reading a draft in the real site locally and for the end-to-end
+     * checks of the reading view. Ignored by the Supabase source; refused on
+     * a Vercel production deployment.
+     */
+    CONTENT_PREVIEW_DRAFTS: optional(z.enum(["0", "1"]).default("0")),
+    VERCEL_ENV: optional(z.string().optional()),
+  })
+  .refine(
+    (e) => !(e.CONTENT_PREVIEW_DRAFTS === "1" && e.VERCEL_ENV === "production"),
+    {
+      path: ["CONTENT_PREVIEW_DRAFTS"],
+      message: "drafts are never served in production",
+    },
+  );
 
 /** Validated environment. Public values are referenced explicitly so Next can inline them. */
 export const env = schema.parse({
@@ -31,4 +47,6 @@ export const env = schema.parse({
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
   ADMIN_HOST: process.env.ADMIN_HOST?.toLowerCase(),
   CONTENT_SOURCE: process.env.CONTENT_SOURCE,
+  CONTENT_PREVIEW_DRAFTS: process.env.CONTENT_PREVIEW_DRAFTS,
+  VERCEL_ENV: process.env.VERCEL_ENV,
 });

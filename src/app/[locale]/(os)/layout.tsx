@@ -1,9 +1,9 @@
 import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { getBlock } from "@/server/data";
 import { Shell } from "@/features/os/ui/Shell";
 import { LabFloor } from "@/features/research/ui/LabFloor";
+import { loadLab } from "./lab-data";
 import { loadShell } from "./shell-data";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
@@ -32,10 +32,7 @@ export default async function OsLayout({
 }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  const [shell, labCopy] = await Promise.all([
-    loadShell(locale),
-    getBlock(locale, "lab.copy"),
-  ]);
+  const [shell, lab] = await Promise.all([loadShell(locale), loadLab(locale)]);
   return (
     <Shell
       locale={locale}
@@ -44,7 +41,7 @@ export default async function OsLayout({
       rooms={shell.rooms}
       loot={shell.lootCards}
       localeLinks={shell.localeLinks}
-      lab={<LabFloor posts={shell.posts} copy={labCopy} locale={locale} />}
+      lab={<LabFloor {...lab} locale={locale} />}
     >
       {children}
     </Shell>

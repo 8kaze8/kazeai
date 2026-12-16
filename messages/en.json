@@ -24,5 +24,16 @@
       "done": "Progress reset. The world is asleep again."
     },
     "soon": "This tool is still on the workbench. It arrives with the next update."
+  },
+  "research": {
+    "found": "{total, plural, one {One on the bench} other {# on the bench}}, {state, select, none {{total, plural, one {not finished yet} other {none of them finished}}} all {{total, plural, one {and it is finished} other {all of them finished}}} other {{finished, plural, one {one of them finished} other {# of them finished}}}}.",
+    "onlyIn": {
+      "en": "Only in English",
+      "tr": "Only in Turkish"
+    },
+    "toc": {
+      "left": "{n} min left",
+      "end": "The end"
+    }
   }
 }

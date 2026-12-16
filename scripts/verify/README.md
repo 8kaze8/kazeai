@@ -15,6 +15,12 @@ Run against a production build: `npm run build && npx next start -p 3555`.
 Never take "mobile" screenshots with `--window-size`. Chrome does not shrink below about
 500px, so the result is not a real mobile render. See `tasks/lessons.md`.
 
+## Reading-view end-to-end
+
+The finished post is an unpublished draft, so `e2e/research.spec.ts` reads it from a build
+that serves drafts: `CONTENT_PREVIEW_DRAFTS=1 npm run build`, then `npm run e2e`. Against
+a normal build its reading-view tests are skipped and the rest of the suite still runs.
+
 ## Admin end-to-end (`admin/`)
 
 The admin cannot be signed into on the live project from a script, so writes are proven

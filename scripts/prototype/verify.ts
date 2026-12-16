@@ -73,6 +73,22 @@ function allowed(path: string) {
 
 export type Mismatch = { path: string; text: string; fragment: string };
 
+/**
+ * A post body with its markdown directives (src/server/markdown) turned
+ * back into the prototype's spelling: `:cmd[ls]` was the inline code `ls`,
+ * `:alba[text]{…}` was plain text, and `:::chart{…}` … `:::` was a bare
+ * table. What is left must match `kazeos/posts.js` like any other string.
+ */
+export function undirect(md: string): string {
+  return md
+    .replace(/:cmd\[([^\]\n]+)\]/g, "`$1`")
+    .replace(/:alba\[([^\]\n]+)\]\{[^}\n]*\}/g, "$1")
+    .replace(/^:::chart(?:\{[^}\n]*\})?\n/gm, "")
+    .replace(/^:::\n/gm, "");
+}
+
+const POST_BODY = /^posts\.\d+\.translations\.en\.bodyMd$/;
+
 /** Returns every English string that is not in the prototype. */
 export function verifyEnglish(
   bundle: unknown,
@@ -88,7 +104,8 @@ export function verifyEnglish(
       if (locale !== "en") return;
       const p = path.join(".");
       if (allowed(p)) return;
-      for (const fragment of v.split(/\{[a-zA-Z0-9]+\}/)) {
+      const text = POST_BODY.test(p) ? undirect(v) : v;
+      for (const fragment of text.split(/\{[a-zA-Z0-9]+\}/)) {
         if (fragment.trim() && !haystack.includes(fragment)) {
           out.push({ path: p, text: v, fragment });
           return;

@@ -104,7 +104,13 @@ function ReadingTime() {
   );
 }
 
-function PostTranslationFields({ kind }: { kind: PostKind }) {
+function PostTranslationFields({
+  kind,
+  locale,
+}: {
+  kind: PostKind;
+  locale: ContentLocale;
+}) {
   const article = kind === "article";
   return (
     <>
@@ -137,6 +143,7 @@ function PostTranslationFields({ kind }: { kind: PostKind }) {
             label="Body (markdown)"
             max={200000}
             empty="null"
+            locale={locale}
           />
           <div className="flex items-end gap-2">
             <NumberField
@@ -205,7 +212,9 @@ export function PostEditor({
             ? `${siteUrl}/${locale}/research/${t.slug}`
             : null
         }
-        fields={() => <PostTranslationFields kind={base.kind} />}
+        fields={(locale) => (
+          <PostTranslationFields kind={base.kind} locale={locale} />
+        )}
       />
       <DeleteEntity
         entity="posts"

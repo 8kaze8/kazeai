@@ -1,0 +1,82 @@
+/**
+ * The sanitizer allowlist (rehype-sanitize). Strict on purpose: only what
+ * markdown + GFM + the three directives produce survives. No `class`, no
+ * `style`, no event handlers, no raw HTML (remark-rehype already drops it;
+ * this is the second line), and links/images only to safe protocols.
+ *
+ * Ids are prefixed with `s-` (DOM clobbering protection): a `## Heading`
+ * becomes `id="s-heading"`, the anchor the contents list scrolls to.
+ */
+import type { Options } from "rehype-sanitize";
+import { COATS, KOS_ALBA, KOS_CHART, KOS_CMD } from "./directives";
+
+export const ID_PREFIX = "s-";
+
+export const sanitizeSchema: Options = {
+  strip: ["script", "style"],
+  clobberPrefix: ID_PREFIX,
+  clobber: ["id", "name", "ariaDescribedBy", "ariaLabelledBy"],
+  tagNames: [
+    "p",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "em",
+    "strong",
+    "del",
+    "code",
+    "pre",
+    "a",
+    "img",
+    "ul",
+    "ol",
+    "li",
+    "input",
+    "blockquote",
+    "hr",
+    "br",
+    "table",
+    "thead",
+    "tbody",
+    "tr",
+    "th",
+    "td",
+    KOS_CMD,
+    KOS_ALBA,
+    KOS_CHART,
+  ],
+  attributes: {
+    a: ["href", "title"],
+    img: ["src", "alt", "title"],
+    code: [["className", /^language-[\w+#-]{1,30}$/]],
+    h2: ["id"],
+    h3: ["id"],
+    h4: ["id"],
+    h5: ["id"],
+    h6: ["id"],
+    ol: ["start"],
+    ul: [["className", "contains-task-list"]],
+    li: [["className", "task-list-item"]],
+    input: [["type", "checkbox"], ["disabled", true], "checked"],
+    th: [["align", "left", "right", "center"]],
+    td: [["align", "left", "right", "center"]],
+    [KOS_CMD]: ["cmd"],
+    [KOS_ALBA]: [["coat", ...COATS], "say"],
+    [KOS_CHART]: ["caption"],
+  },
+  required: { input: { type: "checkbox", disabled: true } },
+  protocols: {
+    href: ["http", "https", "mailto"],
+    src: ["http", "https"],
+  },
+  ancestors: {
+    li: ["ol", "ul"],
+    tbody: ["table"],
+    thead: ["table"],
+    tr: ["table"],
+    th: ["table"],
+    td: ["table"],
+  },
+};

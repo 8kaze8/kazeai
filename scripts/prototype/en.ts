@@ -106,6 +106,41 @@ function frontMatter(file: string) {
   return { meta, body: m[2].trim() };
 }
 
+const blogMetaSchema = z.object({
+  slug: str,
+  title: str,
+  subtitle: str,
+  date: z.iso.date(),
+  category: str,
+  tags: z.array(str),
+  read_time: str.regex(/^\d+ min$/),
+});
+
+/**
+ * One language of a blog post from its markdown file. Unpublished
+ * (`publishedAt: null`): a post goes live only after Kaze approves it
+ * (front matter "DRAFT — Kaze to review").
+ */
+export function readBlogPost(file: string) {
+  const { meta: raw, body } = frontMatter(file);
+  const meta = blogMetaSchema.parse(raw);
+  return {
+    date: meta.date,
+    translation: {
+      slug: meta.slug,
+      title: meta.title,
+      subtitle: meta.subtitle,
+      category: meta.category,
+      tags: meta.tags,
+      bodyMd: body,
+      readingMinutes: Number.parseInt(meta.read_time, 10),
+      seoTitle: null,
+      seoDescription: null,
+      publishedAt: null,
+    },
+  };
+}
+
 /* ── the bundle ────────────────────────────────────────────────────────── */
 
 const kebab = (s: string) =>
@@ -531,18 +566,7 @@ export function buildEnglish(kos: Kos): SeedBundle {
       }),
     )
     .parse(kos.posts);
-  const blog = frontMatter(BLOG_FILE);
-  const blogMeta = z
-    .object({
-      slug: str,
-      title: str,
-      subtitle: str,
-      date: z.iso.date(),
-      category: str,
-      tags: z.array(str),
-      read_time: str.regex(/^\d+ min$/),
-    })
-    .parse(blog.meta);
+  const blog = readBlogPost(BLOG_FILE);
 
   const about = html("about");
   const cv = html("cv");
@@ -699,30 +723,16 @@ export function buildEnglish(kos: Kos): SeedBundle {
 
     posts: posts.map((p, i) => {
       if (!p.sample) {
-        if (p.slug !== blogMeta.slug)
+        if (p.slug !== blog.translation.slug)
           throw new Error("posts.js is out of sync with docs/v2/blog");
         return {
-          key: blogMeta.slug,
+          key: blog.translation.slug,
           kind: "article" as const,
           status: "published" as const,
           sortOrder: i,
-          dated: blogMeta.date,
+          dated: blog.date,
           coverPath: null,
-          translations: {
-            // Draft until Kaze approves it (front matter: "DRAFT — Kaze to review").
-            en: {
-              slug: blogMeta.slug,
-              title: blogMeta.title,
-              subtitle: blogMeta.subtitle,
-              category: blogMeta.category,
-              tags: blogMeta.tags,
-              bodyMd: blog.body,
-              readingMinutes: Number.parseInt(blogMeta.read_time, 10),
-              seoTitle: null,
-              seoDescription: null,
-              publishedAt: null,
-            },
-          },
+          translations: { en: blog.translation },
         };
       }
       return {

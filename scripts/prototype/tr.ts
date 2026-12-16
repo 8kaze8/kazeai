@@ -16,7 +16,7 @@ import type { ProfileTranslation } from "@/content/profile";
 import type { QuestTranslationFields } from "@/content/quest";
 import type { SkillTranslation } from "@/content/skill";
 import type { TimelineEntryTranslation } from "@/content/timeline";
-import { PUBLISHED_AT } from "./en";
+import { BLOG_FILE, PUBLISHED_AT, readBlogPost } from "./en";
 
 const pub = { publishedAt: PUBLISHED_AT };
 
@@ -765,8 +765,12 @@ export const tr: {
     "google-ads-api": { name: "Google Ads API", ...pub },
   },
 
-  // The finished post has no Turkish yet (one-language-first, on purpose).
   posts: {
+    // A draft like its English original (docs/v2/blog/*.tr.md): unpublished
+    // until Kaze approves it.
+    "i-hired-an-ai-to-design-my-portfolio": readBlogPost(
+      BLOG_FILE.replace(/\.md$/, ".tr.md"),
+    ).translation,
     "talking-to-basil": {
       slug: "basil-ile-konusmak",
       title: "Basil ile Konuşmak: Özelleştirilmiş Bir GPT Agent'ı",

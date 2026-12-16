@@ -40,4 +40,15 @@ describe("env", () => {
     ).toBe("supabase");
     await expect(load({ ...vars, CONTENT_SOURCE: "sqlite" })).rejects.toThrow();
   });
+  it("serves drafts only when asked, never in production", async () => {
+    const vars = { ...base, ADMIN_HOST: "", CONTENT_SOURCE: "" };
+    expect((await load(vars)).CONTENT_PREVIEW_DRAFTS).toBe("0");
+    expect(
+      (await load({ ...vars, CONTENT_PREVIEW_DRAFTS: "1" }))
+        .CONTENT_PREVIEW_DRAFTS,
+    ).toBe("1");
+    await expect(
+      load({ ...vars, CONTENT_PREVIEW_DRAFTS: "1", VERCEL_ENV: "production" }),
+    ).rejects.toThrow(/never served in production/);
+  });
 });

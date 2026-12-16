@@ -449,7 +449,7 @@ export function Shell({
           r.floor === 2
             ? ".f2 .room .enter"
             : r.floor === 3
-              ? ".f3 .pile a, .f3 .none .btn"
+              ? ".f3 .pile li:not(.off) a, .f3 .none:not([hidden]) .btn"
               : null;
         if (sel) focusEl(q(sel));
       }, 60);
@@ -806,7 +806,7 @@ export function Shell({
     });
     s.surfaces.addLedge("pile", () => {
       if (floorRef.current !== 3) return null;
-      const t = q(".f3 .pile li");
+      const t = q(".f3 .pile li:not(.off)");
       if (!t) return null;
       const r = t.getBoundingClientRect();
       const small = viewport.get().small;

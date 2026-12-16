@@ -155,10 +155,12 @@ test("admin signs in and sees the dashboard", async () => {
   await login(page);
   await expect(page).toHaveURL(/\/admin$/);
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
-  // The seeded draft post exists only in English, unpublished.
-  await expect(page.getByText("no Turkish version").first()).toBeVisible();
+  // The seeded draft post exists in both languages, both unpublished.
   await expect(
     page.getByText("English is not published").first(),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Turkish is not published").first(),
   ).toBeVisible();
 });
 

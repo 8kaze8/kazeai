@@ -37,6 +37,7 @@ My first instinct was three.js. Smooth 3D, physics, the Bruno Simon look.
 Before committing, I made myself compare it against the alternatives with
 real numbers instead of vibes. Gzipped bundle sizes, measured:
 
+:::chart{caption="gzip size in KB, linear scale"}
 | Library | gzip | What it's for |
 |---|---|---|
 | three.js | 181 KB | 3D rendering |
@@ -45,6 +46,7 @@ real numbers instead of vibes. Gzipped bundle sizes, measured:
 | GSAP core | 27 KB | tweening |
 | matter-js | 25 KB | 2D physics |
 | Rapier (2D, wasm) | 1,253 KB | physics, but very heavy for a portfolio |
+:::
 
 Then I looked at what was actually wrong with v1. The animations felt clunky,
 and it wasn't because they were 2D. It was because Alba was a sprite sheet
@@ -61,9 +63,9 @@ decision.
 
 ## Second argument: the agent caught me making things up
 
-I wrote in the brief that Alba is "a black cat." The agent looked at the
+I wrote in the brief that Alba is :alba["a black cat."]{coat=black} The agent looked at the
 reference sprites I'd uploaded and pushed back politely: the images show a
-**brown tabby with a white chest and a turquoise collar**. Which is correct.
+**:alba[brown tabby with a white chest and a turquoise collar]{coat=tabby}**. Which is correct.
 That's my cat. I had typed a detail from nowhere.
 
 It's a small thing, and it's exactly the kind of thing that ends up in
@@ -119,16 +121,16 @@ when you click them. There's a roof and a basement.
 
 ## The terminal is where I had the most fun
 
-Type `/` and a command palette opens, the way it does in Claude Code. Some
+Type :cmd[/] and a command palette opens, the way it does in Claude Code. Some
 commands from the classic terminal toy box are in there:
 
-- `neofetch`, with an ASCII logo of Alba made from her own pixels.
+- :cmd[neofetch], with an ASCII logo of Alba made from her own pixels.
   `Kernel: cat`. `CPU: Product Brain`. `GPU: Developer Hands`.
-- `sl`, the train you get when you mistype `ls`. On this site it drives
+- :cmd[sl], the train you get when you mistype :cmd[ls]. On this site it drives
   across the desktop and knocks letters off the headline.
-- `donut`, `matrix`, `fire`, `pipes`, `aquarium` (the fish avoid Alba),
-  `figlet hi | lolcat`.
-- `hackkaze`, a movie-style "hack" with hex dumps that say `purr.exe` and a
+- :cmd[donut], :cmd[matrix], :cmd[fire], :cmd[pipes], :cmd[aquarium] (the fish avoid Alba),
+  :cmd[figlet hi | lolcat].
+- :cmd[hackkaze], a movie-style "hack" with hex dumps that say `purr.exe` and a
   progress bar for "bypassing the purr-wall". It opens with
   `SIMULATION. Every host, port and password below is made up.` because
   it is.
@@ -148,5 +150,5 @@ wife, and it's drawn the way she'd draw it: she's an architect.
   a disagreement: three.js versus a 5fps sprite, a black cat versus a tabby,
   "it overflows" versus "check your viewport."
 
-The site you're on is the result. Try `/` in the terminal, and if you find the
+The site you're on is the result. Try :cmd[/] in the terminal, and if you find the
 hidden command, say hi to the architect.

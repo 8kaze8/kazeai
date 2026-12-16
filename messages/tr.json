@@ -24,5 +24,16 @@
       "done": "İlerleme sıfırlandı. Dünya yine uykuda."
     },
     "soon": "Bu araç hâlâ tezgâhta. Bir sonraki güncellemeyle geliyor."
+  },
+  "research": {
+    "found": "{total, plural, one {Tezgâhta tek bir tane var} other {Tezgâhta # tane var}}, {state, select, none {{total, plural, one {o da bitmemiş} other {hiçbiri bitmemiş}}} all {{total, plural, one {o da bitmiş} other {hepsi bitmiş}}} other {{finished, plural, one {biri bitmiş} other {# tanesi bitmiş}}}}.",
+    "onlyIn": {
+      "en": "Yalnızca İngilizce",
+      "tr": "Yalnızca Türkçe"
+    },
+    "toc": {
+      "left": "{n} dk kaldı",
+      "end": "Bitti"
+    }
   }
 }
