@@ -6,6 +6,8 @@
  */
 import { useImperativeHandle, useState, type Ref } from "react";
 import { useEngine } from "@/features/os/ui/hooks";
+import { useLocale } from "@/i18n/link";
+import { formatPercent } from "@/lib/format";
 import {
   BIG_DOOM,
   CAMP,
@@ -55,6 +57,7 @@ export function MordorBar({
   className,
   ref,
 }: MordorBarProps) {
+  const locale = useLocale();
   // Initial values only: the engine owns the live text and attributes.
   const [init] = useState(() => {
     const p = Math.max(0, Math.min(1, progress));
@@ -63,7 +66,8 @@ export function MordorBar({
       label,
       progress: p,
       now: v,
-      text: `${v}%${label ? ". " + label : ""}`,
+      pct: formatPercent(v, locale),
+      text: `${formatPercent(v, locale)}${label ? ". " + label : ""}`,
     };
   });
   const { hostRef, engineRef } = useEngine<HTMLDivElement, null, MordorApi>(
@@ -72,6 +76,7 @@ export function MordorBar({
         progress: init.progress,
         label: init.label,
         eaglesCount,
+        locale,
         onArrive: () => onArrive?.(),
       }),
     null,
@@ -174,7 +179,7 @@ export function MordorBar({
       </div>
       <p className="md-t">
         <span>{init.label}</span>
-        {pct ? <b>{init.now}%</b> : null}
+        {pct ? <b>{init.pct}</b> : null}
       </p>
     </div>
   );

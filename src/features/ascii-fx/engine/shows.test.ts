@@ -39,7 +39,7 @@ const env = (seed: number, over: Partial<FxEnv> = {}): FxEnv => ({
   rnd: createRng(seed),
   matrixWords: ["ALBA", "KAZE", "FOLLOWTHEWHITEPAW"],
   trainCars: CARS,
-  nyanCaption: (s) => `Alba has nyaned for ${s} seconds`,
+  nyanCaption: (s) => `Alba has nyaned for ${s.toFixed(1)} seconds`,
   ...over,
 });
 

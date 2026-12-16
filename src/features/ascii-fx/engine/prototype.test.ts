@@ -193,7 +193,7 @@ describe("prototype parity: show frames", () => {
         rnd: createRng(seed),
         matrixWords: WORDS,
         trainCars: CARS,
-        nyanCaption: (s) => `Alba has nyaned for ${s} seconds`,
+        nyanCaption: (s) => `Alba has nyaned for ${s.toFixed(1)} seconds`,
         onTrain: (x, y) => b.ops.push(`train ${x.toFixed(3)},${y.toFixed(3)}`),
       },
     );

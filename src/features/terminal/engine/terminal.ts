@@ -47,6 +47,7 @@ import {
 import { history, receive, remember, saveLog, takeLog } from "../model/session";
 import { append, h, span, tpl, type Child } from "./dom";
 import type { TermCtx, TerminalDeps } from "./types";
+import { formatDecimal } from "@/lib/format";
 
 const CMD_ID = "term-cmd";
 const PAL_ID = "term-pal";
@@ -433,7 +434,7 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
     walk: (a) => {
       const p = walkTarget(a, 0.62);
       const n = Math.max(6, Math.min(28, Math.floor(cols() * 0.93) - 14));
-      return `${mordorPlain(p, n)} — "${mordorQuip(p, data.quips)}"`;
+      return `${mordorPlain(p, n, deps.locale)} — "${mordorQuip(p, data.quips)}"`;
     },
     fortune: () => pick(data.fortunes) ?? "",
     echo: (a, i) => a || i || "",
@@ -484,6 +485,7 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
       rainbow,
       wide: true,
       small: deps.small(),
+      touch: deps.touch(),
       still: deps.still(),
       bus,
       copy: {
@@ -491,13 +493,14 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
         label: (n) => fill(s.label, { name: n }),
         matrixWords: s.matrixWords,
         trainCars: s.trainCars,
-        nyanCaption: (secs) => fill(s.nyan.caption, { s: secs }),
+        nyanCaption: (secs) =>
+          fill(s.nyan.caption, { s: formatDecimal(secs, deps.locale) }),
       },
     });
     if (r.by !== "end") out("^C", "dim");
     out(
       name === "nyan"
-        ? fill(s.nyan.bye, { s: r.secs.toFixed(1) })
+        ? fill(s.nyan.bye, { s: formatDecimal(r.secs, deps.locale) })
         : s.byes[name],
       "dim",
     );
@@ -608,7 +611,7 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
     const t0 = performance.now();
     let last = "";
     const put = (f: number) => {
-      const m = mordorParts(f, N);
+      const m = mordorParts(f, N, deps.locale);
       const quip = mordorQuip(f, data.quips);
       const key = `${m.on}|${m.pctPadded}|${m.hot}|${quip}`;
       if (key === last) return;
@@ -824,7 +827,10 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
       out(T.calm, "ok");
     } else if (a === "laser" || a === "yarn" || a === "nap") {
       deps.setToy(a as ToyMode);
-      out(a === "nap" ? T.nap : fill(T.toy, { toy: a }), "ok");
+      out(
+        a === "nap" ? T.nap : fill(T.toy, { toy: deps.toyName(a as ToyMode) }),
+        "ok",
+      );
     } else if (a === "forge") deps.open("adforge");
     else if (a === "lab" && data.posts.length) {
       out(

@@ -33,6 +33,11 @@ describe("Mordor text variant", () => {
     expect(mordorParts(1)).toMatchObject({ hot: true, pctPadded: "100%" });
     expect(mordorParts(0.05).pctPadded).toBe("  5%");
   });
+  it("puts the percent sign where the page's language does (A-10)", () => {
+    expect(mordorText(0.5, 18, "tr").pct).toBe("%50");
+    expect(mordorPlain(0.62, 18, "tr")).toMatch(/🌋\] %62$/);
+    expect(mordorParts(0.05, 18, "tr").pctPadded).toBe("  %5");
+  });
 });
 
 describe("Mordor pixel art", () => {

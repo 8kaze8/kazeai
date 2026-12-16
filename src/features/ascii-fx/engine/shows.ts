@@ -51,7 +51,7 @@ export interface FxEnv {
   /** The `sl` train's cars. */
   trainCars: readonly TrainCar[];
   /** Nyan caption with `{s}` seconds. */
-  nyanCaption: (secs: string) => string;
+  nyanCaption: (secs: number) => string;
   /** The wide train reports where it is (screen px), for the shell. */
   onTrain?: (x: number, y: number) => void;
   /** Reduced motion: the train stands still at the left edge. */
@@ -842,7 +842,7 @@ const nyan: FxDef = {
                   ? "amber"
                   : null,
         );
-        const m = env.nyanCaption(t.toFixed(1));
+        const m = env.nyanCaption(t);
         s.txt(((s.cols - m.length) / 2) | 0, s.rows - 2, m, "dim");
       },
     };

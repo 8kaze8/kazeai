@@ -7,6 +7,7 @@
 import { useRef, useState } from "react";
 import type { DemoContent } from "@/content/demo";
 import type { Scope } from "@/engine/lifecycle";
+import { useLocale } from "@/i18n/link";
 import type { DemoProps } from "../registry";
 import { useDemoScope } from "../shared";
 import { initialTimers, timersAt, type TimerView } from "./model";
@@ -17,10 +18,12 @@ type Content = DemoContent<"leanbot">;
 function runTimers(
   s: Scope,
   t: Content["timer"],
+  locale: string,
   onTick: (v: TimerView) => void,
 ): () => void {
   const t0 = performance.now();
-  const tick = () => onTick(timersAt(t, (performance.now() - t0) / 1000));
+  const tick = () =>
+    onTick(timersAt(t, (performance.now() - t0) / 1000, locale));
   tick();
   return s.interval(tick, 100);
 }
@@ -31,11 +34,12 @@ export function LeanbotDemo({ demo }: DemoProps) {
 }
 
 function Leanbot({ content }: { content: Content }) {
+  const locale = useLocale();
   const [asked, setAsked] = useState<number | null>(null);
   /** Each question is a new conversation (its bubbles animate in again). */
   const [run, setRun] = useState(0);
   const [timers, setTimers] = useState<TimerView>(() =>
-    initialTimers(content.timer),
+    initialTimers(content.timer, locale),
   );
   const [status, setStatus] = useState(content.idle);
   const stopRef = useRef<(() => void) | null>(null);
@@ -50,7 +54,7 @@ function Leanbot({ content }: { content: Content }) {
     setAsked(i);
     setRun((r) => r + 1);
     let said = false;
-    stopRef.current = runTimers(s, content.timer, (v) => {
+    stopRef.current = runTimers(s, content.timer, locale, (v) => {
       setTimers(v);
       if (v.answered && !said) {
         said = true;

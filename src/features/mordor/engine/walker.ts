@@ -9,6 +9,7 @@
 import { createScope, type Engine } from "@/engine/lifecycle";
 import { onFrame } from "@/engine/scheduler";
 import { reducedMotion } from "@/engine/signals";
+import { formatPercent } from "@/lib/format";
 
 export interface MordorOptions {
   /** 0…1 initial value. */
@@ -17,6 +18,8 @@ export interface MordorOptions {
   /** Arriving by eagle also counts as arrival (the road view). */
   eaglesCount?: boolean;
   onArrive?: () => void;
+  /** The page's language, for the percentage ("62%", "%62"). */
+  locale?: string;
 }
 
 export interface MordorControls<Self> {
@@ -55,6 +58,7 @@ export function createMordor(
   const fires = [...el.querySelectorAll<HTMLElement>(".md-camp")];
   const camps = fires.length + 1;
 
+  const locale = o.locale ?? "en";
   let still = reducedMotion.get();
   let v = 0;
   let to = 0;
@@ -80,12 +84,15 @@ export function createMordor(
     fires.forEach((f, i) =>
       f.classList.toggle("on", v >= (i + 1) / camps - 0.004),
     );
-    if (num) num.textContent = `${Math.round(v * 100)}%`;
+    if (num) num.textContent = formatPercent(v * 100, locale);
   };
   const aria = () => {
     const pct = Math.round(to * 100);
     el.setAttribute("aria-valuenow", String(pct));
-    el.setAttribute("aria-valuetext", `${pct}%${words ? ". " + words : ""}`);
+    el.setAttribute(
+      "aria-valuetext",
+      `${formatPercent(pct, locale)}${words ? ". " + words : ""}`,
+    );
   };
   const pose = (f: string) => {
     if (me.dataset.f !== f) me.dataset.f = f;

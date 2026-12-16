@@ -23,6 +23,14 @@ describe("LeanBot timers (P-QL-02)", () => {
       answered: false,
     });
   });
+  it("uses the page's decimal separator (A-10)", () => {
+    expect(initialTimers({ ...T, seconds: "{s} sn" }, "tr").right).toBe(
+      "3,0 sn",
+    );
+    expect(timersAt({ ...T, seconds: "{s} sn" }, 1.25, "tr").right).toBe(
+      "1,8 sn",
+    );
+  });
   it("counts down both sides at true speed", () => {
     expect(timersAt(T, 0)).toEqual({
       left: "12:00:00 left",

@@ -9,6 +9,7 @@ import { fill } from "@/content/fill";
 import { createSession, isStop } from "@/features/ascii-fx/engine/session";
 import { albasay, figlet } from "@/features/ascii-fx/engine/text";
 import { mordorParts } from "@/features/mordor/model/text";
+import { formatPercent } from "@/lib/format";
 import { PIX_PATHS } from "@/features/os/ui/pixels";
 import { append, h, span, svg, tpl, type Child } from "./dom";
 import type { TermCtx } from "./types";
@@ -34,8 +35,8 @@ function paw(): SVGSVGElement {
 }
 
 /** Mordor text bar as nodes (`KOS.mordor.html`). */
-function mordorNodes(p: number, n: number): Child[] {
-  const m = mordorParts(p, n);
+function mordorNodes(p: number, n: number, locale: string): Child[] {
+  const m = mordorParts(p, n, locale);
   return [
     "[",
     h("i", { class: "md-e" }, "🧙"),
@@ -54,7 +55,7 @@ export async function runHack(ctx: TermCtx, force: number): Promise<void> {
   const s = createSession(ctx.view, {
     cls: "hackers",
     label: "hackkaze",
-    foot: small ? H.abortHint.mobile : H.abortHint.desktop,
+    foot: deps.touch() ? H.abortHint.mobile : H.abortHint.desktop,
     bus: deps.bus,
     still: deps.still,
   });
@@ -91,7 +92,7 @@ export async function runHack(ctx: TermCtx, force: number): Promise<void> {
       p.replaceChildren(
         `${t}\n[`,
         span("cy", "#".repeat(k)),
-        `${".".repeat(N - k)}] ${String(Math.round(f * 100)).padStart(3)}%`,
+        `${".".repeat(N - k)}] ${formatPercent(f * 100, deps.locale).padStart(4)}`,
       );
       box.scrollTop = box.scrollHeight;
       await s.wait(ms / st + (stall ? 160 : 0));
@@ -131,7 +132,7 @@ export async function runHack(ctx: TermCtx, force: number): Promise<void> {
     const wn = wide() ? 28 : 14;
     for (let i = 0; i <= wn; i++) {
       wp.replaceChildren(`${H.mainframe}\n`);
-      append(wp, mordorNodes(i / wn, wn));
+      append(wp, mordorNodes(i / wn, wn, deps.locale));
       box.scrollTop = box.scrollHeight;
       await s.wait(1100 / wn);
     }
