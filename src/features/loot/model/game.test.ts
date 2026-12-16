@@ -135,3 +135,32 @@ describe("hydration guard", () => {
     expect(fresh.useGame.getState()).toMatchObject({ world: 4, loot: ["c3"] });
   });
 });
+
+describe("blocked storage", () => {
+  it("plays on in memory when every storage access throws", async () => {
+    vi.resetModules();
+    const own = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+    // Site data blocked: even reading `localStorage` throws (SecurityError).
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      get() {
+        throw new DOMException("The operation is insecure.", "SecurityError");
+      },
+    });
+    try {
+      const fresh = await import("./game");
+      await expect(fresh.rehydrateGame()).resolves.toBeUndefined();
+      const g = fresh.useGame.getState();
+      expect(g.grant(["c1"])).toEqual(["c1"]);
+      expect(fresh.useGame.getState().eat()).toBe(0);
+      fresh.useGame.getState().setCoat("black");
+      fresh.useGame.getState().rollD20(20);
+      fresh.useGame.getState().reset();
+      expect(fresh.useGame.getState()).toMatchObject(GAME_DEFAULTS);
+      fresh.useGame.getState().grant(["c3"]);
+      expect(fresh.useGame.getState().loot).toEqual(["c3"]);
+    } finally {
+      if (own) Object.defineProperty(globalThis, "localStorage", own);
+    }
+  });
+});

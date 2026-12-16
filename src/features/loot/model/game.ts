@@ -100,12 +100,36 @@ export type GameState = GameData & GameActions;
  * therefore ignored until hydration has started.
  */
 let canWrite = false;
+/*
+ * Storage can also be unavailable: blocked site data makes every
+ * `localStorage` access throw (SecurityError), and a full quota makes
+ * writes throw. zustand calls setItem from every `set` without a catch, so
+ * the game would break on its first action. Instead it plays on in memory
+ * and simply is not saved.
+ */
 const guardedStorage = createJSONStorage<GameData>(() => ({
-  getItem: (k) => localStorage.getItem(k),
-  setItem: (k, v) => {
-    if (canWrite) localStorage.setItem(k, v);
+  getItem: (k) => {
+    try {
+      return localStorage.getItem(k);
+    } catch {
+      return null;
+    }
   },
-  removeItem: (k) => localStorage.removeItem(k),
+  setItem: (k, v) => {
+    if (!canWrite) return;
+    try {
+      localStorage.setItem(k, v);
+    } catch {
+      // not saved (see above)
+    }
+  },
+  removeItem: (k) => {
+    try {
+      localStorage.removeItem(k);
+    } catch {
+      // not saved (see above)
+    }
+  },
 }));
 
 export const useGame = create<GameState>()(
