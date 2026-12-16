@@ -145,4 +145,30 @@ describe("scheduler", () => {
     off1();
     off2();
   });
+  it("never forks the loop when a callback subscribes mid-frame (D-01)", async () => {
+    const { onFrame, schedulerStats } = await load();
+    let frame = 0;
+    const outer = vi.fn();
+    const inner = vi.fn();
+    const offs: (() => void)[] = [];
+    // Like a demo step that starts an animation from inside a frame.
+    const off = onFrame(() => {
+      frame++;
+      outer();
+      if (frame <= 3) offs.push(onFrame(() => inner(frame)));
+    });
+    for (let i = 0; i < 10; i++) {
+      flush();
+      // Exactly one pending frame, however many callbacks subscribed.
+      expect(queue).toHaveLength(1);
+    }
+    // One run per frame: 10 frames, 10 outer calls.
+    expect(outer).toHaveBeenCalledTimes(10);
+    // Subscribed in frames 1..3, each runs once per later frame.
+    expect(inner).toHaveBeenCalledTimes(9 + 8 + 7);
+    off();
+    offs.forEach((f) => f());
+    expect(schedulerStats()).toMatchObject({ subscribers: 0, running: false });
+    expect(queue).toHaveLength(0);
+  });
 });

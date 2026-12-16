@@ -28,6 +28,8 @@ const MAX_DT = 0.05;
 
 let subs: Sub[] = [];
 let raf = 0;
+/** True while `tick` runs its subscribers; `start()` defers to its tail. */
+let ticking = false;
 let last = -1;
 let frames = 0;
 let wired = false;
@@ -81,6 +83,7 @@ function tick(now: number) {
     last < 0 ? 1 / 60 : Math.min(MAX_DT, Math.max(0, (now - last) / 1000));
   last = now;
   frames++;
+  ticking = true;
   for (const s of subs) {
     if (!s.live || (s.element && offscreen.has(s.element))) continue;
     try {
@@ -94,11 +97,14 @@ function tick(now: number) {
         });
     }
   }
-  if (subs.length && !isHidden()) raf = requestAnimationFrame(tick);
+  ticking = false;
+  // One pending frame at most: a subscriber may have restarted the loop.
+  if (!raf && subs.length && !isHidden()) raf = requestAnimationFrame(tick);
 }
 
 function start() {
-  if (raf || !subs.length || isHidden()) return;
+  // Inside a tick the tail reschedules; starting here would fork the loop.
+  if (ticking || raf || !subs.length || isHidden()) return;
   if (typeof requestAnimationFrame === "undefined") return;
   last = -1;
   raf = requestAnimationFrame(tick);
