@@ -208,11 +208,14 @@ test.describe("focus and tap targets (D-07, D-09)", () => {
     if (!b) throw new Error("no close button");
     // 10 px left of the visible ×, and 1 px above the tab
     const hits = await page.evaluate(
-      ([px, py, qx, qy]) =>
-        [document.elementFromPoint(px, py), document.elementFromPoint(qx, qy)]
+      (p) =>
+        [
+          document.elementFromPoint(p.x - 10, p.y + p.h / 2),
+          document.elementFromPoint(p.x + p.w / 2, p.y - 1),
+        ]
           .map((e) => e?.closest(".tx") !== null)
           .join(","),
-      [b.x - 10, b.y + b.height / 2, b.x + b.width / 2, b.y - 1],
+      { x: b.x, y: b.y, w: b.width, h: b.height },
     );
     expect(hits).toBe("true,true");
   });

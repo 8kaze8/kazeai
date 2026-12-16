@@ -238,7 +238,7 @@ test("Turkish Ad Forge forges with Turkish words", async ({ page }) => {
   );
   await pane.locator(".forge .btn.main").click();
   await expect(pane.locator(".steplog")).toHaveText(
-    /^kontrol: kontrast \d+\.\d:1 (geçti|kaldı), kenar payı (geçti|kaldı)$/,
+    /^kontrol: kontrast \d+,\d:1 (geçti|kaldı), kenar payı (geçti|kaldı)$/,
     { timeout: 8000 },
   );
   await expect(pane.locator(".tags button small").first()).toHaveText("Hook");

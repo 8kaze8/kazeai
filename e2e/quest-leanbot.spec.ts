@@ -57,7 +57,7 @@ test("Turkish LeanBot loads", async ({ page }) => {
   await page.goto("/tr/quests/leanbot");
   await ready(page);
   const pane = page.locator("#pane-leanbot");
-  await expect(pane.locator(".chat.fast .timer")).toHaveText("3.0 sn");
+  await expect(pane.locator(".chat.fast .timer")).toHaveText("3,0 sn");
   await pane.getByRole("button", { name: "Kedi bedeni var mı?" }).click();
   await expect(pane.locator(".chat.fast .bub:not(.me)")).toHaveText(
     "Kutuda geliyor. Tecrübemize göre bu, kedi bedeni demek.",

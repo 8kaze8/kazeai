@@ -613,6 +613,7 @@ export function createAlbaStage(
     cat.hover = null;
   });
 
+  let settled = ball.y;
   const ballStep = (dt: number) => {
     const ss = surfaces();
     const R = YARN_R;
@@ -634,22 +635,33 @@ export function createAlbaStage(
         ball.t = now;
         if (Math.abs(ball.calm - ball.x) < 1) ball.calm = null;
       } else ball.calm = null;
-      ball.vy += 1900 * dt;
-      ball.x += ball.vx * dt;
-      ball.y += ball.vy * dt;
-      for (const s of ss)
-        if (
-          (ball.vy > 0 &&
-            py + R <= s.y + 2 &&
-            ball.y + R >= s.y &&
-            ball.x > s.x1 &&
-            ball.x < s.x2) ||
-          (s.key === "floor" && ball.y + R > s.y)
-        ) {
-          ball.y = s.y - R;
-          ball.vy = ball.vy > 90 && !still() ? -ball.vy * 0.5 : 0;
-          ball.vx *= 1 - dt * 1.1;
-        }
+      const fall = (step: number, from: number) => {
+        let landed = false;
+        ball.vy += 1900 * step;
+        ball.x += ball.vx * step;
+        ball.y += ball.vy * step;
+        for (const s of ss)
+          if (
+            (ball.vy > 0 &&
+              from + R <= s.y + 2 &&
+              ball.y + R >= s.y &&
+              ball.x > s.x1 &&
+              ball.x < s.x2) ||
+            (s.key === "floor" && ball.y + R > s.y)
+          ) {
+            ball.y = s.y - R;
+            ball.vy = ball.vy > 90 && !still() ? -ball.vy * 0.5 : 0;
+            ball.vx *= 1 - step * 1.1;
+            landed = true;
+          }
+        return landed;
+      };
+      if (still()) {
+        // Reduced motion: no fall to watch; the ball is simply where it
+        // lands (and its thread settles with it, below).
+        for (let i = 0, from = py; i < 240; i++, from = ball.y)
+          if (fall(1 / 60, from)) break;
+      } else fall(dt, py);
       if (ball.x < R || ball.x > VW - R) {
         ball.x = clamp(ball.x, R, VW - R);
         ball.vx *= -0.6;
@@ -674,6 +686,12 @@ export function createAlbaStage(
       if (q.h && q.free <= 0)
         drapes.push({ cx: q.h.left + q.h.width / 2, cy: q.h.top + 26 });
     stepRope(rope, ball.x, ball.y, R, dt, floorY(), drapes);
+    // Reduced motion: a ball that jumped (it was placed) brings its thread
+    // to rest at once instead of letting it swing.
+    if (still() && Math.abs(ball.y - settled) > 2)
+      for (let i = 0; i < 90; i++)
+        stepRope(rope, ball.x, ball.y, R, 1 / 60, floorY(), drapes);
+    settled = ball.y;
   };
   const propStep = (dt: number) =>
     props.forEach((q) => {
