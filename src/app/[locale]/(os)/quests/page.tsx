@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { samePathEverywhere } from "@/lib/seo/pageMeta";
 import { getBlock } from "@/server/data";
+import { SectionJsonLd } from "@/server/seo/PageJsonLd";
 import { pageLocale } from "../locale";
 import { routeMeta } from "../meta";
 
@@ -22,6 +23,5 @@ export async function generateMetadata({
 export default async function QuestsPage({
   params,
 }: PageProps<"/[locale]/quests">) {
-  await pageLocale(params);
-  return null;
+  return <SectionJsonLd locale={await pageLocale(params)} path="/quests" />;
 }

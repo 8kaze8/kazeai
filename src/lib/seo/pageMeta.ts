@@ -2,11 +2,17 @@
  * Page metadata for every public route (architecture §4): canonical self,
  * hreflang for the languages the page is actually published in, x-default →
  * the site root (which negotiates the language), and Open Graph locales.
- * P9 adds OG images, JSON-LD and the sitemap on top of this.
+ * Every page also gets its own OG image (`ogImagePath`, a 1200×630 PNG in
+ * the page's language), a large Twitter card and a link to the feed of its
+ * language. Next replaces (does not merge) `openGraph` and `twitter`
+ * between layout and page, so this is the only place they are set.
  */
 import type { Metadata } from "next";
 import type { Alternate } from "@/server/data";
 import { LOCALE_CODES, LOCALES, type Locale } from "@/i18n/locales";
+import { feedPath, localizedPath, OG_SIZE, ogImagePath } from "./urls";
+
+export { localizedPath };
 
 /** Locale-less path of this page in each published language. */
 export type LocalePaths = Partial<Record<Locale, string>>;
@@ -22,11 +28,6 @@ export interface PageMetaInput {
   description: string;
   siteName: string;
   type?: "website" | "article" | "profile";
-}
-
-/** "/en" + "/about" → "/en/about"; the root path has no trailing slash. */
-export function localizedPath(locale: Locale, path: string): string {
-  return path === "/" ? `/${locale}` : `/${locale}${path}`;
 }
 
 /** The same path in every locale (static routes such as /about). */
@@ -56,22 +57,41 @@ export function pageMeta(i: PageMetaInput): Metadata {
   }
   languages["x-default"] = "/";
   const title = i.absoluteTitle ? { absolute: i.absoluteTitle } : i.title;
+  const fullTitle =
+    i.absoluteTitle ?? (i.title ? `${i.title} · ${i.siteName}` : i.siteName);
+  const image = {
+    url: ogImagePath(i.locale, self),
+    ...OG_SIZE,
+    type: "image/png",
+    alt: fullTitle,
+  };
   return {
     title,
     description: i.description,
-    alternates: { canonical, languages },
+    alternates: {
+      canonical,
+      languages,
+      types: {
+        "application/rss+xml": [{ url: feedPath(i.locale), title: i.siteName }],
+      },
+    },
     openGraph: {
       type: i.type ?? "website",
       siteName: i.siteName,
-      title:
-        i.absoluteTitle ??
-        (i.title ? `${i.title} · ${i.siteName}` : i.siteName),
+      title: fullTitle,
       description: i.description,
       url: canonical,
       locale: LOCALES[i.locale].ogLocale,
       alternateLocale: published
         .filter((l) => l !== i.locale)
         .map((l) => LOCALES[l].ogLocale),
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description: i.description,
+      images: [image],
     },
   };
 }

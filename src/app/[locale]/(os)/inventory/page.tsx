@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { samePathEverywhere } from "@/lib/seo/pageMeta";
 import { getBlock } from "@/server/data";
+import { SectionJsonLd } from "@/server/seo/PageJsonLd";
 import { Inventory } from "@/features/loot/ui/Inventory";
 import { Pane } from "@/features/windows/ui/Pane";
 import { pageLocale } from "../locale";
@@ -21,9 +22,10 @@ export async function generateMetadata({
 export default async function InventoryPage({
   params,
 }: PageProps<"/[locale]/inventory">) {
-  await pageLocale(params);
+  const locale = await pageLocale(params);
   return (
     <Pane id="inventory">
+      <SectionJsonLd locale={locale} path="/inventory" />
       <Inventory />
     </Pane>
   );

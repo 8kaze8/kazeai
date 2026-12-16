@@ -6,6 +6,7 @@ import { BLOCK_KEYS } from "@/content/blocks";
 import { seedBundleSchema, type SeedBundle } from "@/content/seed";
 import { buildEnglish } from "./en";
 import { loadPrototype, type Kos } from "./sandbox";
+import { POST_SEO, QUEST_SEO, withSeo } from "./seo";
 import { tr } from "./tr";
 import { verifyEnglish, type Mismatch } from "./verify";
 
@@ -55,11 +56,15 @@ export function buildSeed(): {
       },
     },
     links: mergeRows("links", en.links, tr.links),
-    quests: mergeRows("quests", en.quests, tr.quests),
+    quests: withSeo(
+      "quests",
+      mergeRows("quests", en.quests, tr.quests),
+      QUEST_SEO,
+    ),
     loot: mergeRows("loot", en.loot, tr.loot),
     timeline: mergeRows("timeline", en.timeline, tr.timeline),
     skills: mergeRows("skills", en.skills, tr.skills),
-    posts: mergeRows("posts", en.posts, tr.posts),
+    posts: withSeo("posts", mergeRows("posts", en.posts, tr.posts), POST_SEO),
     blocks: Object.fromEntries(
       Object.entries(en.blocks).map(([k, v]) => [
         k,

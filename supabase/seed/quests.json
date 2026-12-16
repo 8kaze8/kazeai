@@ -39,7 +39,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": null,
+        "seoDescription": "A brief goes in, finished ads come out. The in-house platform I build for kitUP (37M+ users) turns a brief into video and static creative, around the clock.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "pipeline": {
@@ -228,7 +228,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": null,
+        "seoDescription": "İçeri bir brief girer, dışarı bitmiş reklamlar çıkar. kitUP (37 milyon+ kullanıcı) için geliştirdiğim platform günün her saati video ve statik kreatif üretir.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "pipeline": {
@@ -419,7 +419,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": null,
+        "seoDescription": "Creative DNA teaches a machine why an ad works: a taxonomy of 14 layers and 565 tags that Gemini applies to every creative.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "scan": {
@@ -469,7 +469,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": null,
+        "seoDescription": "Creative DNA bir makineye reklamın neden işe yaradığını öğretiyor: 14 katman ve 565 etiketlik bir taksonomi; Gemini bunu her kreatife uyguluyor.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "scan": {
@@ -531,7 +531,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": null,
+        "seoDescription": "Five MCP servers, one conversation: designers and the UA team produce, upload, analyse and publish ads without leaving the chat.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Summon one. Or all five.",
@@ -598,7 +598,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": null,
+        "seoDescription": "Beş MCP server, tek sohbet: tasarımcılar ve UA ekibi sohbetten çıkmadan reklam üretiyor, yüklüyor, analiz ediyor ve yayınlıyor.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Birini çağır. Ya da beşini birden.",
@@ -722,7 +722,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": null,
+        "seoDescription": "Geceleri sayıları okuyan agent'lar: kampanya verisini okuyor, kazananları fark ediyor ve kreatif yorgunluğunu yakalıyor.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "triage": {
@@ -778,7 +778,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": null,
+        "seoDescription": "LeanBot: a multi-agent e-commerce support system I built as AI Product Manager at OBK Automation, one of 11 AI automation projects there.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Ask the same question twice",
@@ -828,7 +828,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": null,
+        "seoDescription": "LeanBot: OBK Automation'da AI Product Manager'ken geliştirdiğim, e-ticaret için çoklu agent'lı destek sistemi; oradaki 11 AI otomasyon projesinden biri.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Aynı soruyu iki kez sor",
@@ -884,7 +884,7 @@
           "items": ["Retrieval-augmented generation", "LLM assistant"]
         },
         "seoTitle": null,
-        "seoDescription": null,
+        "seoDescription": "Mimario is a RAG assistant for building regulations: ask in plain language, get the part of the code that applies.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Ask the shelf",
@@ -930,7 +930,7 @@
           "items": ["Retrieval-augmented generation", "LLM asistanı"]
         },
         "seoTitle": null,
-        "seoDescription": null,
+        "seoDescription": "Mimario, yapı yönetmelikleri için bir RAG asistanı: sade bir dille sor, yönetmeliğin geçerli kısmını al.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Rafa sor",
@@ -1035,7 +1035,7 @@
           "items": ["Çoklu agent orkestrasyonu", "Telegram"]
         },
         "seoTitle": null,
-        "seoDescription": null,
+        "seoDescription": "Telegram'dan yönettiğin bir içerik ekibi: birkaç agent'tan oluşan bu sisteme bir iş arkadaşına yazar gibi yazıyorsun, gerisini o hallediyor.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Yaz ona",

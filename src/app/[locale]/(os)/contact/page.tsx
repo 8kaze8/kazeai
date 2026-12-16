@@ -3,6 +3,7 @@ import { Link } from "@/i18n/link";
 import { isExternalUrl } from "@/content/link";
 import { samePathEverywhere } from "@/lib/seo/pageMeta";
 import { getBlock, getLinks } from "@/server/data";
+import { SectionJsonLd } from "@/server/seo/PageJsonLd";
 import { PixelIcon } from "@/features/os/ui/PixelIcon";
 import { Pane } from "@/features/windows/ui/Pane";
 import { pageLocale } from "../locale";
@@ -31,6 +32,7 @@ export default async function ContactPage({
   ]);
   return (
     <Pane id="contact">
+      <SectionJsonLd locale={locale} path="/contact" />
       <h1 tabIndex={-1}>{v.heading}</h1>
       <p className="lead">{v.lead}</p>
       <div className="reach">

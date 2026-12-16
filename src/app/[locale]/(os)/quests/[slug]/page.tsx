@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Link } from "@/i18n/link";
 import { pathsFromAlternates } from "@/lib/seo/pageMeta";
 import { getAlternates, getBlock, getQuest, getQuests } from "@/server/data";
+import { QuestJsonLd } from "@/server/seo/PageJsonLd";
 import { Facts } from "@/features/windows/ui/Facts";
 import { NotFoundWindow } from "@/features/windows/ui/NotFoundWindow";
 import { Pane } from "@/features/windows/ui/Pane";
@@ -67,6 +68,7 @@ export default async function QuestPage({
   ]);
   return (
     <Pane id={quest.key}>
+      <QuestJsonLd locale={locale} quest={quest} />
       <Link className="back noprint" href="/quests">
         {shell.back}
       </Link>

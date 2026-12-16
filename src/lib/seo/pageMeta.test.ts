@@ -63,6 +63,38 @@ describe("pageMeta", () => {
     expect(home.title).toEqual({ absolute: "KazeOS · Kadir Zeyrek (Kaze)" });
   });
 
+  it("references the page's own OG image, a large card and its feed", () => {
+    const m = pageMeta({
+      ...base,
+      locale: "tr",
+      paths: pathsFromAlternates("/quests", [
+        { locale: "en", slug: "leanbot" },
+        { locale: "tr", slug: "leanbot" },
+      ]),
+      title: "LeanBot",
+    });
+    const image = {
+      url: "/tr/og/quests/leanbot",
+      width: 1200,
+      height: 630,
+      type: "image/png",
+      alt: "LeanBot · KazeOS",
+    };
+    expect(m.openGraph?.images).toEqual([image]);
+    expect(m.twitter).toMatchObject({
+      card: "summary_large_image",
+      title: "LeanBot · KazeOS",
+      images: [image],
+    });
+    expect(m.alternates?.types).toEqual({
+      "application/rss+xml": [
+        { url: "/tr/research/feed.xml", title: "KazeOS" },
+      ],
+    });
+    const home = pageMeta({ ...base, locale: "en", paths: { en: "/" } });
+    expect(home.openGraph?.images).toMatchObject([{ url: "/en/og" }]);
+  });
+
   it("refuses a page that does not exist in its own language", () => {
     expect(() =>
       pageMeta({ ...base, locale: "tr", paths: { en: "/x" } }),

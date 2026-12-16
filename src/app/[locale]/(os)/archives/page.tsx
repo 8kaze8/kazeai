@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { samePathEverywhere } from "@/lib/seo/pageMeta";
 import { getBlock, getTimeline } from "@/server/data";
+import { SectionJsonLd } from "@/server/seo/PageJsonLd";
 import { Pane } from "@/features/windows/ui/Pane";
 import { Timeline } from "@/features/windows/ui/Timeline";
 import { pageLocale } from "../locale";
@@ -28,6 +29,7 @@ export default async function ArchivesPage({
   ]);
   return (
     <Pane id="archives">
+      <SectionJsonLd locale={locale} path="/archives" />
       <h1 tabIndex={-1}>{v.heading}</h1>
       <Timeline entries={entries} />
     </Pane>

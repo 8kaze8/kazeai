@@ -1,0 +1,123 @@
+import "server-only";
+import { getTranslations } from "next-intl/server";
+import type { Post } from "@/content/post";
+import type { Quest } from "@/content/quest";
+import { LOCALE_CODES, type Locale } from "@/i18n/locales";
+import { env } from "@/lib/env";
+import {
+  breadcrumbNode,
+  jsonLdGraph,
+  personNode,
+  postNode,
+  questNode,
+  siteIds,
+  webPageNode,
+  websiteNode,
+  type JsonLdNode,
+  type Translation,
+} from "@/lib/seo/jsonld";
+import { JsonLd } from "@/lib/seo/JsonLdScript";
+import { getAlternates, getLinks, getProfile } from "@/server/data";
+import {
+  postSeo,
+  questSeo,
+  sectionSeo,
+  type PageSeo,
+  type SectionPath,
+} from "./pages";
+
+/*
+ * The structured data of one page: Kaze, the site, the page, its
+ * breadcrumb and (for quests and finished posts) the work itself, as one
+ * `@graph`. Pages render one of these next to their h1.
+ */
+
+async function graph(seo: PageSeo, extra: JsonLdNode[], mainEntity?: string) {
+  const site = env.NEXT_PUBLIC_SITE_URL;
+  const [t, profile, links] = await Promise.all([
+    getTranslations({ locale: seo.locale, namespace: "meta" }),
+    getProfile(seo.locale),
+    getLinks(seo.locale),
+  ]);
+  const nodes: JsonLdNode[] = [];
+  if (profile) nodes.push(personNode(site, profile, links));
+  nodes.push(
+    websiteNode(site, t("siteName"), LOCALE_CODES),
+    webPageNode({
+      site,
+      locale: seo.locale,
+      path: seo.path,
+      type: seo.type,
+      name: seo.title,
+      description: seo.description,
+      dateModified: seo.lastModified,
+      aboutKaze: seo.aboutKaze,
+      mainEntity:
+        mainEntity ??
+        (seo.type === "ProfilePage" ? siteIds(site).person : undefined),
+    }),
+    breadcrumbNode(site, seo.locale, seo.path, seo.home, seo.crumbs),
+    ...extra,
+  );
+  return jsonLdGraph(nodes);
+}
+
+const translationsOf = (
+  section: "/quests" | "/research",
+  alternates: ReadonlyArray<{ locale: Locale; slug: string }>,
+): Translation[] =>
+  alternates.map((a) => ({ locale: a.locale, path: `${section}/${a.slug}` }));
+
+/** A section page: the Desk, a floor, About, CV, Contact, Archives, Loot. */
+export async function SectionJsonLd({
+  locale,
+  path,
+}: {
+  locale: Locale;
+  path: SectionPath;
+}) {
+  return <JsonLd data={await graph(await sectionSeo(locale, path), [])} />;
+}
+
+/** A quest window: the page plus the quest as a CreativeWork. */
+export async function QuestJsonLd({
+  locale,
+  quest,
+}: {
+  locale: Locale;
+  quest: Quest;
+}) {
+  const [seo, alternates] = await Promise.all([
+    questSeo(locale, quest),
+    getAlternates("quest", quest.key),
+  ]);
+  const node = questNode({
+    site: env.NEXT_PUBLIC_SITE_URL,
+    quest,
+    translations: translationsOf("/quests", alternates),
+    datePublished: quest.publishedAt,
+    dateModified: seo.lastModified,
+  });
+  return <JsonLd data={await graph(seo, [node], String(node["@id"]))} />;
+}
+
+/** A post window: finished articles are BlogPostings, samples just pages. */
+export async function PostJsonLd({
+  locale,
+  post,
+}: {
+  locale: Locale;
+  post: Post;
+}) {
+  const seo = await postSeo(locale, post);
+  if (post.kind !== "article") return <JsonLd data={await graph(seo, [])} />;
+  const alternates = await getAlternates("post", post.key);
+  const node = postNode({
+    site: env.NEXT_PUBLIC_SITE_URL,
+    post,
+    description: seo.description,
+    translations: translationsOf("/research", alternates),
+    dateModified: seo.lastModified,
+  });
+  return <JsonLd data={await graph(seo, [node], String(node["@id"]))} />;
+}

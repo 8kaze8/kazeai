@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { samePathEverywhere } from "@/lib/seo/pageMeta";
+import { SectionJsonLd } from "@/server/seo/PageJsonLd";
 import { pageLocale } from "./locale";
 import { routeMeta } from "./meta";
 import { requireProfile } from "./shell-data";
@@ -16,6 +17,6 @@ export async function generateMetadata({
 }
 
 /** The Desk with no window open. Its h1 is the motto, in the shell. */
-export default function DeskPage() {
-  return null;
+export default async function DeskPage({ params }: PageProps<"/[locale]">) {
+  return <SectionJsonLd locale={await pageLocale(params)} path="/" />;
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Link } from "@/i18n/link";
 import { samePathEverywhere } from "@/lib/seo/pageMeta";
 import { getBlock, getLinks, getTimeline } from "@/server/data";
+import { SectionJsonLd } from "@/server/seo/PageJsonLd";
 import { PrintButton } from "@/features/windows/ui/buttons";
 import { Facts } from "@/features/windows/ui/Facts";
 import { Pane } from "@/features/windows/ui/Pane";
@@ -41,6 +42,7 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
     .join(" · ");
   return (
     <Pane id="cv">
+      <SectionJsonLd locale={locale} path="/cv" />
       <h1 tabIndex={-1}>{profile.name}</h1>
       <p className="lead">{profile.role}</p>
       <p className="meta">{profile.tagline}</p>

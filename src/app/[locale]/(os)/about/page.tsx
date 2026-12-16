@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Link } from "@/i18n/link";
 import { samePathEverywhere } from "@/lib/seo/pageMeta";
 import { getBlock, getSkills } from "@/server/data";
+import { SectionJsonLd } from "@/server/seo/PageJsonLd";
 import { Facts } from "@/features/windows/ui/Facts";
 import { Pane } from "@/features/windows/ui/Pane";
 import { pageLocale } from "../locale";
@@ -31,6 +32,7 @@ export default async function AboutPage({
   ]);
   return (
     <Pane id="about">
+      <SectionJsonLd locale={locale} path="/about" />
       <h1 tabIndex={-1}>{v.heading}</h1>
       <p className="lead">{v.lead}</p>
       <p className="quote">{v.quote}</p>

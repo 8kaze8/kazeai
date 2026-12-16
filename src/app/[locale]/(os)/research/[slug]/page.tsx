@@ -3,6 +3,7 @@ import { fill } from "@/content/common";
 import { Link } from "@/i18n/link";
 import { pathsFromAlternates } from "@/lib/seo/pageMeta";
 import { getAlternates, getBlock, getPost, getPosts } from "@/server/data";
+import { PostJsonLd } from "@/server/seo/PageJsonLd";
 import { NotFoundWindow } from "@/features/windows/ui/NotFoundWindow";
 import { Pane } from "@/features/windows/ui/Pane";
 import { postDate } from "@/features/research/ui/LabFloor";
@@ -100,6 +101,7 @@ export default async function PostPage({
     const finished = posts.find((p) => p.kind === "article");
     return (
       <Pane id={postViewId(post)}>
+        <PostJsonLd locale={locale} post={post} />
         <div className="unbound">
           <LoosePages />
           <p className="r-meta">
@@ -126,6 +128,7 @@ export default async function PostPage({
   }
   return (
     <Pane id={postViewId(post)}>
+      <PostJsonLd locale={locale} post={post} />
       <article className="read">
         <header>
           <h1 tabIndex={-1} className="r-title">
