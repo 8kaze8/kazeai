@@ -249,6 +249,11 @@
 .term-in:focus-within {
   border-top-color: var(--cyan);
 }
+/* D-07: the input row shows keyboard focus like every other control */
+.term-in:has(input:focus-visible) {
+  outline: 3px solid var(--amber);
+  outline-offset: -3px;
+}
 .term-in label {
   white-space: nowrap;
 }

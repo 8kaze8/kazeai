@@ -110,6 +110,11 @@
 .win-body:focus {
   outline: none;
 }
+/* D-07: a keyboard user sees where focus landed when a window opens */
+.win-body:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: -3px;
+}
 .back {
   display: inline-flex;
   align-items: center;
@@ -674,6 +679,13 @@ body {
   background: var(--amber);
   border-color: var(--amber);
 }
+/* E-04: say what the meter measures */
+.world .w-label {
+  color: var(--dim);
+  font-weight: 400;
+  white-space: nowrap;
+  margin-right: -4px;
+}
 .world .st {
   color: var(--dim);
   white-space: nowrap;
@@ -789,7 +801,10 @@ body {
     4px 4px,
     8px 4px,
     8px 0,
-    calc(100% - 8px) 0,
+    /* D-09: room above the × for its 44 px hit area (nothing paints here) */
+    calc(100% - 44px) 0,
+    calc(100% - 44px) -2px,
+    calc(100% - 8px) -2px,
     calc(100% - 8px) 4px,
     calc(100% - 4px) 4px,
     calc(100% - 4px) 8px,
@@ -817,6 +832,15 @@ body {
   width: 32px;
   height: 100%;
   --od-icon-size: 12px;
+}
+/* D-09: a 44 × 44 tap target; the visible × stays 32 px wide */
+.tab > .tx {
+  position: relative;
+}
+.tab > .tx::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0 0 -12px;
 }
 .tab > .tx .od-icon {
   color: inherit;

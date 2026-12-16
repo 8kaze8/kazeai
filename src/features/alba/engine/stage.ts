@@ -152,6 +152,8 @@ interface Prop {
 
 const QUIET = ".win,.topbar,.botnav,[data-quiet]";
 const YARN_R = 20;
+/** Reduced motion: how fast a clicked-for ball rolls, px/s. */
+const CALM_ROLL = 160;
 
 export function createAlbaStage(
   host: HTMLElement,
@@ -272,6 +274,8 @@ export function createAlbaStage(
     held: false,
     tx: 0,
     ty: 0,
+    /** Reduced motion: where a click asked the ball to roll, calmly. */
+    calm: null as number | null,
   };
   const rope = makeRope(ball.x, 0);
   const toy = (): Toy => {
@@ -329,25 +333,38 @@ export function createAlbaStage(
     });
 
   const fx = (txt: string, x: number, y: number) => {
+    // Reduced motion: no drifting "z" while she sleeps (it would repeat for
+    // as long as she naps); every other puff stands still and fades.
+    if (still() && txt === "z") return;
     const e = document.createElement("span");
     e.className = "puff";
     e.textContent = o.puffs?.[txt] ?? txt;
     layerEl.append(e);
     x = clamp(x, 16, VW - 70);
+    const ms = still() ? 1400 : txt === "z" ? 1900 : 1100;
     if (typeof e.animate !== "function") {
-      scope.timeout(() => e.remove(), txt === "z" ? 1900 : 1100);
+      if (still()) e.style.transform = `translate(${x}px,${y - 14}px)`;
+      scope.timeout(() => e.remove(), ms);
       return;
     }
+    const at = `translate(${x}px,${y - 14}px)`;
     const a = e.animate(
-      [
-        { transform: `translate(${x}px,${y}px)`, opacity: 0 },
-        { transform: `translate(${x}px,${y - 14}px)`, opacity: 1, offset: 0.2 },
-        {
-          transform: `translate(${x + (txt === "z" ? 22 : 0)}px,${y - 54}px)`,
-          opacity: 0,
-        },
-      ],
-      { duration: txt === "z" ? 1900 : 1100, easing: "ease-out" },
+      still()
+        ? [
+            { transform: at, opacity: 0 },
+            { transform: at, opacity: 1, offset: 0.1 },
+            { transform: at, opacity: 1, offset: 0.8 },
+            { transform: at, opacity: 0 },
+          ]
+        : [
+            { transform: `translate(${x}px,${y}px)`, opacity: 0 },
+            { transform: at, opacity: 1, offset: 0.2 },
+            {
+              transform: `translate(${x + (txt === "z" ? 22 : 0)}px,${y - 54}px)`,
+              opacity: 0,
+            },
+          ],
+      { duration: ms, easing: still() ? "linear" : "ease-out" },
     );
     a.onfinish = () => e.remove();
   };
@@ -358,6 +375,7 @@ export function createAlbaStage(
   const swat = (x: number, y: number, dir: number) => {
     if (
       mode === "yarn" &&
+      !still() &&
       !ball.held &&
       Math.hypot(ball.x - x, ball.y - y) < 52 * cat.U
     ) {
@@ -536,12 +554,18 @@ export function createAlbaStage(
       Math.hypot(e.clientX - ball.x, e.clientY - ball.y) < 48
     ) {
       ball.held = true;
+      ball.calm = null;
       ball.tx = e.clientX;
       ball.ty = e.clientY;
       e.preventDefault();
       return;
     }
-    if (mode === "yarn" && !hit) {
+    if (mode === "yarn" && !hit && still()) {
+      // Reduced motion: no flick; the ball rolls slowly to under the click.
+      ball.calm = clamp(e.clientX, YARN_R, VW - YARN_R);
+      ball.vx = 0;
+      ball.t = now;
+    } else if (mode === "yarn" && !hit) {
       const dx = e.clientX - ball.x;
       ball.vx += clamp(dx * 2, -700, 700);
       ball.vy -= 360;
@@ -549,6 +573,8 @@ export function createAlbaStage(
     }
   });
   const release = (e: PointerEvent) => {
+    // Reduced motion: a let-go ball drops straight down, it is not thrown.
+    if (ball.held && still()) ball.vx = ball.vy = 0;
     ball.held = false;
     if (press && e.pointerId !== press.id) return;
     press = null;
@@ -600,6 +626,14 @@ export function createAlbaStage(
       ball.t = now;
     } else {
       const py = ball.y;
+      if (ball.calm !== null && still()) {
+        const d = clamp(ball.calm - ball.x, -CALM_ROLL * dt, CALM_ROLL * dt);
+        ball.x += d;
+        ball.a += d / R;
+        ball.vx = 0;
+        ball.t = now;
+        if (Math.abs(ball.calm - ball.x) < 1) ball.calm = null;
+      } else ball.calm = null;
       ball.vy += 1900 * dt;
       ball.x += ball.vx * dt;
       ball.y += ball.vy * dt;
@@ -613,7 +647,7 @@ export function createAlbaStage(
           (s.key === "floor" && ball.y + R > s.y)
         ) {
           ball.y = s.y - R;
-          ball.vy = ball.vy > 90 ? -ball.vy * 0.5 : 0;
+          ball.vy = ball.vy > 90 && !still() ? -ball.vy * 0.5 : 0;
           ball.vx *= 1 - dt * 1.1;
         }
       if (ball.x < R || ball.x > VW - R) {
