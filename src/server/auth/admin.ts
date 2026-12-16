@@ -2,6 +2,7 @@ import "server-only";
 import type { Route } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { env } from "@/lib/env";
 import { createAdminClient } from "@/lib/supabase/server";
 import { isAdminClaims } from "./claims";
@@ -23,6 +24,10 @@ export async function adminHref(path: `/admin${string}`): Promise<Route> {
  * (actions are reachable by direct POST; layouts don't guard pages).
  */
 export async function requireAdmin() {
+  // Admin output is per request. Without this, a runtime prerender of an
+  // admin page reaches supabase-js session code that reads the clock
+  // (Date.now), which Cache Components reports as an error.
+  await connection();
   const supabase = await createAdminClient();
   const { data, error } = await supabase.auth.getClaims();
   const claims = error ? null : (data?.claims ?? null);
