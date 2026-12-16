@@ -8,8 +8,6 @@ import { template, text } from "@/content/common";
  * invented; the three totals are the quest's real numbers.
  */
 
-const count = z.number().int().nonnegative();
-
 /** Four DNA layers per ad, in the order of `dna.layers`. */
 const LAYERS = 4;
 
@@ -59,11 +57,8 @@ export const scryingDemoSchema = z.strictObject({
     label: template("brand"),
   }),
   ads: z.array(toyAd).min(1).max(6),
-  /** The real totals, formatted per locale. */
-  counter: template("rivals", "ads", "scans"),
+  /** The real scale, in words (order of magnitude only). */
+  counter: text(),
   seen: template("n"),
   note: text(),
-  rivals: count.min(1),
-  adsCollected: count.min(1),
-  scans: count.min(1),
 });

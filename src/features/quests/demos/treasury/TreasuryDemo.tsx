@@ -1,7 +1,7 @@
 "use client";
 /**
  * The Treasury: reconcile a toy ledger against a vendor invoice by striking
- * out phantom lines (same job, counted twice) until $0 is unexplained, then
+ * out phantom lines (same job, counted twice) until nothing is unexplained, then
  * run a spike into a key's spend cap and watch the alarm and kill-switch.
  */
 import { useRef, useState } from "react";

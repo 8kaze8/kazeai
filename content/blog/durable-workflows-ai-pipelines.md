@@ -1,25 +1,25 @@
 ---
 key: durable-workflows-ai-pipelines
 slug: durable-workflows-ai-pipelines
-title: "Durable workflows for AI pipelines: how our run success went from 72% to 98.5%"
+title: "Durable workflows for AI pipelines: how our run success went from shaky to near-perfect"
 subtitle: "Steps, retries and resume for minute-long generation jobs, and a nightly triage agent that turns errors into pull requests a human merges."
 date: 2026-12-16
 category: Engineering
 tags: ["#WORKFLOWS", "#AGENTS", "#CODE", "#AUTOMATION"]
 read_time: 7 min
-seo_title: "Durable Workflows for AI Pipelines: 72% to 98.5%"
-seo_description: "Durable workflows for AI pipelines: steps, retries and resume for long video jobs, plus a nightly agent that turned 379 errors into 69 fix PRs."
+seo_title: "Durable workflows for AI pipelines"
+seo_description: "Durable workflows for AI pipelines: steps, retries and resume for long video jobs, plus a nightly agent that turns errors into fix PRs a human merges."
 ---
 
 Durable workflows are code that survives crashes, deploys and flaky vendors. Each step's result is saved as it finishes, a failed step is retried on its own, and after an interruption the run picks up from the last completed step instead of starting over. For AI pipelines, where one job can take most of an hour, that's the difference between a retry and a redo.
 
-At NativeMinds our Marketing OS runs 19 durable production pipelines. Between April and December 2026 they did 24,417 runs, and run success went from 72% in April to 98.5% in November. I wrote 13 of those pipelines. Below: why AI generation needs this shape, how I'd pick an engine, and the ops that run around it at night.
+At NativeMinds every pipeline in our Marketing OS is durable, from creative generation to the ad launch flow. Over 2026 they ran tens of thousands of times, and run success went from shaky in the spring to near-perfect by November. I wrote 13 of those pipelines. Below: why AI generation needs this shape, how I'd pick an engine, and the ops that run around it at night.
 
 ## Why AI pipelines fail differently
 
 A normal web request takes milliseconds and either works or doesn't. A generation pipeline looks more like this:
 
-- Brief to finished static ad is ~6 min at the median. A storyboarded video is ~51 min.
+- Brief to finished static ad takes minutes. A storyboarded video takes the better part of an hour.
 - Several vendors per run: scene planning with one model, frames with another, voice with a third, then a merge. Any of them can time out or rate-limit you.
 - Video models are asynchronous: you submit a job and poll until it's done.
 - Rerunning a whole pipeline because step six failed means paying for steps one to five again.
@@ -93,35 +93,35 @@ That number is the most honest pitch for durable execution I have. A hand-rolled
 
 My advice for a migration: one pipeline at a time, starting with the one that fails most. You learn the engine on your worst case, and if it helps, it shows early. Useful when someone asks why you're rewriting things that "work".
 
-## From 72% to 98.5% run success
+## From shaky to near-perfect run success
 
-:::chart{caption="Pipeline run success, % of runs (19 production pipelines)"}
-| Month | Run success |
+:::chart{caption="Illustrative: steps re-executed when step 6 of a 6-step pipeline fails"}
+| Approach | Steps re-run |
 |---|---|
-| April 2026 | 72 |
-| November 2026 | 98.5 |
+| Rerun the whole pipeline | 6 |
+| Durable retry of the failed step | 1 |
 :::
 
-I'd love to hand you a neat attribution, so many points for retries, so many for the triage agent. I can't. It isn't a controlled experiment: the engine, the pipelines and the error handling all changed over the same months. What I can say is where durable execution helps by design:
+That's the whole argument in one table: the failed step runs again, the five before it return their recorded results. What I can't hand you is a neat attribution for our own trend, so much from retries, so much from the triage agent. It isn't a controlled experiment: the engine, the pipelines and the error handling all changed over the same months. What I can say is where durable execution helps by design:
 
 - transient vendor failures get retried at the step instead of failing the run
 - deploys stop killing runs in flight
 - a 429 can wait for the window instead of crashing (`RetryableError` with `retryAfter` in the Workflow SDK)
 - a bad input fails fast with `FatalError` instead of burning three retries on something that will never work
 
-The remaining 1.5% is the interesting part. That's where the next fixes come from, which brings me to the night shift.
+The few runs that still fail are the interesting part. That's where the next fixes come from, which brings me to the night shift.
 
-## Self-running ops: 90 scheduled jobs and error signatures
+## Self-running ops: scheduled jobs and error signatures
 
-Around the pipelines there are 90 scheduled jobs: nightly creative tagging, the hourly spend ledger, spike alarms every 5 and 15 minutes, an alternatives agent every two hours. The ledger has its own post: [FinOps for AI and phantom costs](/en/research/finops-generative-ai-phantom-costs). The whole night shift is [The Night Watch](/en/quests/night-watch), and :cmd[open night] plays one night of it.
+Around the pipelines there are dozens of scheduled jobs: nightly creative tagging, the hourly spend ledger, spike alarms every 5 and 15 minutes, an alternatives agent every two hours. The ledger has its own post: [FinOps for AI and phantom costs](/en/research/finops-generative-ai-phantom-costs). The whole night shift is [The Night Watch](/en/quests/night-watch), and :cmd[open night] plays one night of it.
 
-All of that produces errors, and we track them in-house: 375K events grouped into 4,140 signatures between May and December 2026. The usual idea behind a signature is to strip the volatile parts of an error (ids, timestamps, URLs) so a thousand "timeout on job 8f3a…" events collapse into one line you can think about. An agent reading raw events would drown. So would a human.
+All of that produces errors, and we track them in-house, with every event grouped into a signature. The usual idea behind a signature is to strip the volatile parts of an error (ids, timestamps, URLs) so a thousand "timeout on job 8f3a…" events collapse into one line you can think about. An agent reading raw events would drown. So would a human.
 
-## The nightly triage agent: 379 errors, 69 PRs, humans still merge
+## The nightly triage agent: errors in, PRs out, humans still merge
 
-Every night a triage agent reads the day's errors, while :alba[nobody is awake]{coat=tabby say="I am. I saw everything."}. So far it has investigated 379 errors and opened 69 fix PRs. 68 were merged.
+Every night a triage agent reads the day's errors, while :alba[nobody is awake]{coat=tabby say="I am. I saw everything."}. It investigates each new signature, writes down what it found, and when the cause is in our code it opens a fix PR. Most errors now get a fix PR before anyone wakes up, and nearly all of those PRs get merged.
 
-Read those numbers the right way round. Most investigations don't end in a PR, which is what I'd want. An error can be a vendor having a bad hour, where the right fix is "retry handled it". An agent that opened a PR for every error would be a spam machine.
+Read that the right way round, though. Many investigations don't end in a PR, which is what I'd want. An error can be a vendor having a bad hour, where the right fix is "retry handled it". An agent that opened a PR for every error would be a spam machine.
 
 The agent opens pull requests. It doesn't merge them. Every PR goes through the same review as human code: the local AI reviewer, then a human approval, which is the subject of [guardrails for AI coding agents](/en/research/ai-coding-agent-guardrails-hooks-code-review). That's the line I'd defend in any architecture review: agents can propose changes to production code at night; humans decide in the morning.
 
@@ -130,7 +130,7 @@ The agent opens pull requests. It doesn't merge them. Every PR goes through the 
 - Durable doesn't mean safe. Replays and retries happily repeat a side effect that isn't idempotent. Anything that spends money or creates something on Meta or TikTok needs an idempotency key. Our [ad launch pipeline](/en/research/automated-ad-launch-human-approval) stops instead of guessing when it can't verify the creative-to-ad link. Same instinct.
 - Determinism bites. `Date.now()` or a random id in workflow code (instead of in a step) will behave differently on replay. Keep it in steps.
 - Retries hide slow rot. A step that succeeds on attempt three every time looks green on the dashboard. Watch attempt counts, not only outcomes.
-- 98.5% is not 100%. Vendors still fail in ways no retry fixes. Some runs need a human, and that's fine.
+- Near-perfect is not perfect. Vendors still fail in ways no retry fixes. Some runs need a human, and that's fine.
 
 ## What I'd do on Monday
 

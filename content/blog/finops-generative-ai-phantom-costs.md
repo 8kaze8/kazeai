@@ -1,19 +1,19 @@
 ---
 key: finops-generative-ai-phantom-costs
 slug: finops-generative-ai-phantom-costs
-title: "FinOps for AI: the video model whose cost records were mostly ghosts"
-subtitle: "Per-call cost metadata, an estimate before every generation, and a ledger reconciled to the invoice until nothing was left unexplained."
+title: "FinOps for AI: hunting the ghost rows in a video model's ledger"
+subtitle: "Per-call cost metadata, an estimate before every generation, and a ledger reconciled against every invoice, line by line."
 date: 2026-12-16
 category: Engineering
 tags: ["#COST", "#AI", "#VIDEO"]
 read_time: 7 min
 seo_title: "FinOps for Generative AI: Finding Phantom Costs"
-seo_description: "FinOps for AI in practice: per-call cost metadata, a ledger reconciled to the invoice, and how 55% of one video model's cost records turned out phantom."
+seo_description: "FinOps for AI in practice: per-call cost metadata, a ledger reconciled to the invoice, and how one video model's phantom cost records were found and fixed."
 ---
 
 FinOps for AI means knowing what every generative AI call cost, who made it, and whether the vendor's invoice agrees with you. In practice: cost metadata on every call, an estimate before anything expensive runs, and a ledger you reconcile against the bill until the unexplained amount is zero.
 
-I run FinOps for a six-figure annual generative-AI budget at NativeMinds, where our Marketing OS makes image and video ads all day. Below is the setup, and two things it turned up: a 12% gap between our ledger and the invoice, and one video model where 55% of the cost records were phantom.
+I own FinOps for generative-AI spend at NativeMinds, where our Marketing OS makes image and video ads all day. Below is the setup, and two things it turned up: a gap between our ledger and the invoice, and one video model whose ledger held cost records for work that was never billed.
 
 ## Why gen-AI bills surprise you
 
@@ -56,7 +56,7 @@ type CostRecord = {
 
 The last few fields look like bookkeeping. On reconciliation day they're the ones you need. Without the vendor's request id you can't match your rows to their invoice lines. Without the attempt number, a retry looks exactly like a second ad.
 
-The FinOps Foundation recommends mapping each API key to one team, application and cost centre. I'd go further and attribute to a person where you can. The five MCP servers I built earlier for 13 designers had per-person endpoints and daily budget caps. "The design team spent a lot" is not a sentence anyone can act on.
+The FinOps Foundation recommends mapping each API key to one team, application and cost centre. I'd go further and attribute to a person where you can. The five MCP servers I built earlier for the design team had per-person endpoints and daily budget caps. "The design team spent a lot" is not a sentence anyone can act on.
 
 ## Estimate before you generate
 
@@ -64,9 +64,9 @@ We have a tool that prices a generation before it runs. A tool like that doesn't
 
 An estimate does two jobs. The person pressing the button sees the number first. And you get a baseline. If the actual cost for one model keeps drifting away from its estimate, either the vendor changed the price or your records are wrong. Both are worth knowing that week, not at invoice time.
 
-## The ledger: 692K hourly rows, reconciled to the invoice
+## The ledger: written hourly, reconciled to the invoice
 
-The spend ledger is written every hour. It holds 692K rows today. It's one of the scheduled jobs in [The Night Watch](/en/quests/night-watch), the part of the system that runs while nobody is looking; :cmd[open night] shows a toy version of one night.
+The spend ledger is written every hour, so it grows fast and nobody reads it by hand. It's one of the scheduled jobs in [The Night Watch](/en/quests/night-watch), the part of the system that runs while nobody is looking; :cmd[open night] shows a toy version of one night.
 
 A ledger on its own proves nothing. It becomes useful when you reconcile it against the vendor invoice, per vendor, per period:
 
@@ -76,11 +76,11 @@ A ledger on its own proves nothing. It becomes useful when you reconcile it agai
 4. Every difference goes into a named bucket: credits, a price change mid-month, rounding, a failed job the vendor didn't charge.
 5. Whatever is left is "unexplained". That bucket has to reach zero.
 
-Ours is at $0 unexplained. Two findings on the way there are worth telling.
+We reconcile ours against the invoices every period, and that bucket is the one I watch. Two findings on the way are worth telling.
 
-## The 12% gap and the 55% phantom records
+## The ledger gap and the phantom records
 
-At one point our ledger and the invoice were 12% apart. That gap was found and closed. The more interesting one was a single video model where 55% of the cost records were phantom: rows in our ledger with no billed generation behind them. Found, fixed.
+At one point our ledger and the invoice disagreed by more than rounding could explain. We found the gap and closed it. The more interesting one was a single video model with phantom cost records: rows in our ledger with no billed generation behind them. Costs that were recorded but never billed. Found, fixed.
 
 I won't turn this into a post-mortem of our case. In general, these are the common ways a video pipeline grows phantom rows:
 
@@ -107,7 +107,7 @@ You don't have to build all of this yourself anymore. [Cloudflare's AI Gateway a
 
 - The estimate is an estimate. Video length varies and prices change. Treat it as a baseline, not a quote.
 - Invoices arrive monthly, so a phantom can live for weeks before reconciliation catches it. The hourly ledger and the alarms are there to shorten that window, not to replace the monthly check.
-- The headline savings numbers are estimates too. Our monthly production spend is ≈ 6% of the manual equivalent, computed at an assumed hourly rate. FinOps made me suspicious of any number I can't reconcile, including my own.
+- Savings figures against manual work are estimates too: they rest on an assumed hourly rate, and nobody sends you an invoice for work you didn't do. FinOps made me suspicious of any number I can't reconcile, including my own.
 
 The whole thing is on [The Treasury](/en/quests/treasury) page; :cmd[open treasury] opens a small game where you strike phantom lines out of a ledger until it matches the invoice. It's the least glamorous quest on the site.
 

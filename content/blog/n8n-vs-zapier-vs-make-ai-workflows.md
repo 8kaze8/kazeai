@@ -19,7 +19,7 @@ steps, or it has to run on your own server. Make sits between the two.
 That's my verdict. The rest is why, with numbers from my own setup.
 
 I run 25+ production workflows on n8n at NativeMinds: 450+ nodes, 12 reusable
-sub-workflows, 16+ services, across 12 products. Before that, at OBK
+sub-workflows, 16+ services, serving several of the studio's products. Before that, at OBK
 Automation, I shipped 11 AI automation projects, 8 of them low-code on n8n or
 Zapier. Some of what I build now doesn't live in any no-code tool at all, and that
 gets its own section, because comparison listicles tend to skip it.
@@ -116,7 +116,8 @@ At NativeMinds, n8n runs HR and marketing flows. A few of them:
   [n8n HR automation](/en/research/n8n-hr-automation-leave-requests-applicant-screening).
 - An ad video matrix: product × language × concept × voice, over 54
   Creatomate templates, 33 ElevenLabs voices and 11 languages, with Claude
-  adapting the scripts. The best template reached 1.93× ROAS. The build is in
+  adapting the scripts. We measured which templates won, and the best one
+clearly beat the rest. The build is in
   [the AI video ad pipeline post](/en/research/ai-video-ad-pipeline-storyboard-to-video).
 - The first competitor-intelligence orchestrator: 32 nodes on LangChain and
   Gemini, extracting visual DNA, OCR and brand-swapped copy, then generating
@@ -170,8 +171,8 @@ tasks do on Zapier.
 Some workflows outgrow every tool on this list. The signs I watch for:
 
 1. Runs take minutes or hours and must survive a deploy or a crash. A
-   storyboarded video at NativeMinds takes a median of ~51 minutes from brief
-   to finished.
+   storyboarded video at NativeMinds takes under an hour from brief to
+   finished.
 2. Money moves. Launching ads or spending a generation budget needs gates,
    caps and an audit trail you can test.
 3. Several engineers edit the same flow and you want code review and tests on
@@ -179,15 +180,15 @@ Some workflows outgrow every tool on this list. The signs I watch for:
 4. You need to resume a failed run at the step that failed, without paying
    for everything before it again.
 
-For those jobs we write code. The NativeMinds Marketing OS runs 19 production
-pipelines as durable workflows: 24,417 runs between April and December 2026,
-with run success going from 72% in April to 98.5% in November. The competitor
-scanner started as that 32-node n8n orchestrator; competitor intelligence now
-runs as 172 weekly automated scans inside the Marketing OS. How the durable
+For those jobs we write code. The NativeMinds Marketing OS runs a fleet of
+production pipelines as durable workflows, and over 2026 run success went
+from shaky to near-perfect. The competitor scanner started as that 32-node n8n
+orchestrator; competitor intelligence now runs as weekly automated scans
+inside the Marketing OS. How the durable
 side works is in
 [durable workflows for AI pipelines](/en/research/durable-workflows-ai-pipelines).
 
-n8n didn't lose its job; the HR flows run there. The rule I'd defend: prototype in n8n, and move a flow
+n8n didn't lose its job; the HR flows ran there. The rule I'd defend: prototype in n8n, and move a flow
 to code the day a failed run starts costing real money.
 
 ## Questions before a new AI workflow

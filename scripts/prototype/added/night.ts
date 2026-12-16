@@ -11,51 +11,50 @@ export const night: AddedQuest<"night"> = {
     slug: "night-watch",
     name: "The Night Watch",
     location: "NativeMinds. Agents that run themselves",
-    summary: "Ninety jobs that work while everyone sleeps.",
-    headlineMetric: "90 scheduled jobs",
+    summary: "Dozens of jobs that work while everyone sleeps.",
+    headlineMetric: "Dozens of jobs on the night shift",
     bodyMd:
-      "Most of the system runs with nobody watching. Ninety scheduled jobs tag new creatives, keep the spend ledger, raise the alarm when a bill jumps and make alternatives for the winners. At night, a triage agent reads the day’s errors and opens the fixes as pull requests.",
+      "Most of the system runs with nobody watching. Dozens of scheduled jobs tag new creatives, keep the spend ledger, raise the alarm when a bill jumps and make alternatives for the winners. At night, a triage agent reads the day’s errors and opens the fixes as pull requests.",
     facts: {
       heading: "On the record",
       items: [
         {
-          term: "379 → 69",
+          term: "Nightly triage",
           detail:
-            "Errors the nightly triage agent investigated, and the fix PRs it opened. 68 were merged.",
+            "An agent reads the day’s errors, groups them, and opens the fixes as pull requests. Most errors now get a fix PR before anyone wakes up.",
         },
         {
-          term: "375K events",
+          term: "Own error tracking",
           detail:
-            "Caught by our own error tracking and grouped into 4,140 error signatures (May–December 2026).",
+            "Every error is caught by our own tracking and grouped by signature, so one bug is one issue, not a thousand.",
         },
         {
-          term: "00:10",
-          detail: "The nightly DNA auto-tag starts. 94K analyses so far.",
+          term: "Nightly",
+          detail: "The DNA auto-tag runs over the day’s new creatives.",
         },
         {
-          term: "692K rows",
-          detail: "In the spend ledger, written every hour.",
+          term: "Every hour",
+          detail: "The spend ledger is written, call by call.",
         },
         {
           term: "5 and 15 min",
           detail: "How often the spike alarm checks the providers’ balances.",
         },
         {
-          term: "156 alternatives",
-          detail:
-            "Made for winning creatives by an agent that runs every two hours (922 runs).",
+          term: "Every 2 hours",
+          detail: "An agent makes alternatives for the winning creatives.",
         },
       ],
     },
     builtWith: null,
     seoTitle: null,
     seoDescription:
-      "The Night Watch: 90 scheduled jobs that run a marketing system overnight. A triage agent read 379 errors and opened 69 fix PRs.",
+      "The Night Watch: dozens of scheduled jobs that run a marketing system overnight, and a triage agent that turns errors into fix PRs.",
     demoContent: {
       heading: "One night on the watch",
-      text: "Five of the 90 jobs, on a single night. Let it run, or drag the clock.",
+      text: "Five of the scheduled jobs, on a single night. Let it run, or drag the clock.",
       lanes: {
-        autotag: { name: "DNA auto-tag", cadence: "nightly at 00:10" },
+        autotag: { name: "DNA auto-tag", cadence: "nightly" },
         ledger: { name: "Spend ledger", cadence: "every hour" },
         alarm: { name: "Spike alarm", cadence: "every 5 and 15 min" },
         alts: { name: "Alternatives agent", cadence: "every 2 hours" },
@@ -93,65 +92,65 @@ export const night: AddedQuest<"night"> = {
           "Tonight, for the picture: {errors} errors, {sigs} signatures, {prs} fix PRs.",
         recordHeading: "On the record",
         record: [
-          "379 errors investigated, 69 fix PRs opened, 68 merged.",
-          "375K events caught, grouped into 4,140 error signatures.",
-          "94K DNA analyses. 692K rows in the spend ledger.",
-          "922 alternatives runs, 156 alternatives for the winners.",
-          "90 scheduled jobs. Five of them are on this page.",
+          "Most errors now get a fix PR before anyone wakes up.",
+          "Every error is caught and grouped by signature.",
+          "Every new creative is tagged. Every call lands in the ledger.",
+          "Winners get alternatives every two hours.",
+          "Dozens of scheduled jobs. Five of them are on this page.",
         ],
       },
-      note: "Cadences and totals are real; the hourly jobs sit on the hour for the picture. Tonight’s errors and PRs are made up.",
+      note: "Cadences are real; the hourly jobs sit on the hour for the picture. Tonight’s errors and PRs are made up.",
     },
   },
   tr: {
     slug: "night-watch",
     name: "The Night Watch",
     location: "NativeMinds. Kendi kendine çalışan agent'lar",
-    summary: "Herkes uyurken çalışan doksan iş.",
-    headlineMetric: "90 zamanlanmış iş",
+    summary: "Herkes uyurken çalışan onlarca iş.",
+    headlineMetric: "Gece vardiyasında onlarca iş",
     bodyMd:
-      "Sistemin çoğu kimse bakmazken çalışıyor. Doksan zamanlanmış iş yeni kreatifleri etiketliyor, harcama defterini tutuyor, bir fatura sıçrayınca alarm veriyor ve kazanan reklamlara alternatif üretiyor. Gece de bir triyaj agent'ı günün hatalarını okuyup düzeltmeleri pull request olarak açıyor.",
+      "Sistemin çoğu kimse bakmazken çalışıyor. Onlarca zamanlanmış iş yeni kreatifleri etiketliyor, harcama defterini tutuyor, bir fatura sıçrayınca alarm veriyor ve kazanan reklamlara alternatif üretiyor. Gece de bir triyaj agent'ı günün hatalarını okuyup düzeltmeleri pull request olarak açıyor.",
     facts: {
       heading: "Kayıtlarda",
       items: [
         {
-          term: "379 → 69",
+          term: "Gece triyajı",
           detail:
-            "Gece triyaj agent'ının incelediği hata ve açtığı düzeltme PR'ı. 68'i merge edildi.",
+            "Bir agent günün hatalarını okuyor, grupluyor ve düzeltmeleri pull request olarak açıyor. Hataların çoğu artık kimse uyanmadan bir düzeltme PR'ı alıyor.",
         },
         {
-          term: "375 bin olay",
+          term: "Kendi hata izlememiz",
           detail:
-            "Kendi hata izleme altyapımızın yakaladığı; 4.140 hata imzasında toplandı (Mayıs–Aralık 2026).",
+            "Her hata kendi izleme altyapımıza düşüyor ve imzasına göre gruplanıyor; tek bug tek kayıt oluyor, bin değil.",
         },
         {
-          term: "00:10",
-          detail: "Gece DNA etiketlemesi başlar. Şimdiye kadar 94 bin analiz.",
+          term: "Her gece",
+          detail:
+            "DNA etiketlemesi günün yeni kreatiflerinin üstünden geçiyor.",
         },
         {
-          term: "692 bin satır",
-          detail: "Saatte bir yazılan harcama defterinde.",
+          term: "Saatte bir",
+          detail: "Harcama defteri çağrı çağrı yazılıyor.",
         },
         {
           term: "5 ve 15 dk",
           detail: "Sıçrama alarmının sağlayıcı bakiyelerine bakma aralıkları.",
         },
         {
-          term: "156 alternatif",
-          detail:
-            "İki saatte bir çalışan bir agent'ın kazanan kreatifler için ürettiği (922 koşu).",
+          term: "İki saatte bir",
+          detail: "Bir agent kazanan kreatifler için alternatif üretiyor.",
         },
       ],
     },
     builtWith: null,
     seoTitle: null,
     seoDescription:
-      "The Night Watch: bir pazarlama sistemini gece boyunca yürüten 90 zamanlanmış iş. Triyaj agent'ı 379 hatayı okudu, 69 düzeltme PR'ı açtı.",
+      "The Night Watch: bir pazarlama sistemini gece boyunca yürüten onlarca zamanlanmış iş ve hataları düzeltme PR'ına çeviren bir triyaj agent'ı.",
     demoContent: {
       heading: "Bir gecelik nöbet",
-      text: "90 işten beşi, tek bir gecede. İstersen akıp gitsin, istersen saati kendin sürükle.",
+      text: "Zamanlanmış işlerden beşi, tek bir gecede. İstersen akıp gitsin, istersen saati kendin sürükle.",
       lanes: {
-        autotag: { name: "DNA etiketleme", cadence: "her gece 00:10" },
+        autotag: { name: "DNA etiketleme", cadence: "her gece" },
         ledger: { name: "Harcama defteri", cadence: "saatte bir" },
         alarm: { name: "Sıçrama alarmı", cadence: "5 ve 15 dakikada bir" },
         alts: { name: "Alternatif agent'ı", cadence: "iki saatte bir" },
@@ -189,14 +188,14 @@ export const night: AddedQuest<"night"> = {
           "Bu gece, temsilen: {errors} hata, {sigs} imza, {prs} düzeltme PR'ı.",
         recordHeading: "Kayıtlarda",
         record: [
-          "379 hata incelendi, 69 düzeltme PR'ı açıldı, 68'i merge edildi.",
-          "375 bin olay yakalandı, 4.140 hata imzasında toplandı.",
-          "94 bin DNA analizi. Harcama defterinde 692 bin satır.",
-          "922 alternatif koşusu, kazananlar için 156 alternatif.",
-          "90 zamanlanmış iş. Beşi bu sayfada.",
+          "Hataların çoğu artık kimse uyanmadan bir düzeltme PR'ı alıyor.",
+          "Her hata yakalanıyor ve imzasına göre gruplanıyor.",
+          "Her yeni kreatif etiketleniyor. Her çağrı deftere düşüyor.",
+          "Kazananlara iki saatte bir alternatif üretiliyor.",
+          "Onlarca zamanlanmış iş. Beşi bu sayfada.",
         ],
       },
-      note: "Aralıklar ve toplamlar gerçek; saatlik işler resim için saat başına yerleştirildi. Bu gecenin hataları ve PR'ları uydurma.",
+      note: "Aralıklar gerçek; saatlik işler resim için saat başına yerleştirildi. Bu gecenin hataları ve PR'ları uydurma.",
     },
   },
   loot: [
@@ -206,11 +205,11 @@ export const night: AddedQuest<"night"> = {
       icon: "night",
       en: {
         name: "Lantern of the Night Shift",
-        value: "379 errors read overnight, 69 fix PRs",
+        value: "Errors read overnight, fixes waiting by morning",
       },
       tr: {
         name: "Gece Vardiyasının Feneri",
-        value: "Gece okunan 379 hata, 69 düzeltme PR'ı",
+        value: "Gece okunan hatalar, sabaha hazır düzeltmeler",
       },
     },
   ],

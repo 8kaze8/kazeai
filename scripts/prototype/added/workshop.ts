@@ -33,7 +33,7 @@ export const workshop: AddedQuest<"workshop"> = {
         {
           term: "129 PRs",
           detail:
-            "Reviewed so far by the local AI code reviewer: money paths, security, database and API standards. Findings come back as blocker, fix or note.",
+            "Reviewed so far by the local AI code reviewer, against the repo’s own standard. Findings come back as blocker, fix or note.",
         },
         {
           term: "35 skills · 9 agents",
@@ -187,7 +187,7 @@ export const workshop: AddedQuest<"workshop"> = {
         {
           term: "129 PR",
           detail:
-            "Yerel AI kod inceleyicinin şimdiye kadar incelediği: para yolları, güvenlik, veritabanı ve API standartları. Bulgular blocker, düzelt ya da not olarak dönüyor.",
+            "Yerel AI kod inceleyicinin şimdiye kadar reponun kendi standardına göre incelediği. Bulgular blocker, düzelt ya da not olarak dönüyor.",
         },
         {
           term: "35 skill · 9 agent",

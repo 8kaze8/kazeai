@@ -1,21 +1,21 @@
 ---
 key: ai-ad-localization-pipeline
 slug: ai-ad-localization-pipeline
-title: "Translating the ad is the easy part: notes from 16,792 language versions"
+title: "Translating the ad is the easy part: notes from a production localization line"
 subtitle: "What changes when an ad moves to another market, how we remake images and video for it, and where a human still has to say yes."
 date: 2026-12-16
 category: Creative Technology
 tags: ["#LOCALIZATION", "#ADS", "#VIDEO", "#AI"]
 read_time: 7 min
-seo_title: "AI ad localization: 5,421 ads, up to 12 languages"
-seo_description: "AI ad localization in production: 5,421 creatives became 16,792 language versions. Images in ~2 min, video in ~49 min, and where humans still check."
+seo_title: "AI ad localization: images, video, human approval"
+seo_description: "AI ad localization in production: images remade in minutes, video in under an hour, every language version approved by a human. What changes and why."
 ---
 
 AI ad localization means remaking an ad for another market. Translating the
 copy is a small part of it: the headline baked into the image changes, and so
 do the voiceover, the subtitles, the timing of the cuts and the call to
-action. At NativeMinds we turned 5,421 creatives into 16,792 language
-versions, some of them in 12 languages.
+action. At NativeMinds a localization line remakes winning creatives into
+many language versions, and a person approves every one before it ships.
 
 NativeMinds is an app studio, and its best known app, kitUP, has more than 37
 million users. We advertise in 20+ languages. A creative that wins in English
@@ -66,10 +66,10 @@ The order matters more than the stages. Copy goes first, because every later
 stage depends on the final text length. Approval goes last; it's the one stage
 a machine can't do for you.
 
-## Images in about two minutes: text-in-image without broken layouts
+## Images in minutes: text-in-image without broken layouts
 
-Our median time to localize an image, approval included, is ~2 minutes. The
-rule I'd give anyone chasing that kind of number: don't ask an image model to
+An image localizes in minutes on our line, approval included. The rule I'd
+give anyone chasing that kind of speed: don't ask an image model to
 redraw the whole ad just to change the words.
 
 You can get new text into an image two ways. Re-rendering from a template
@@ -85,10 +85,10 @@ missing Turkish "ğ" renders as an empty box, and nobody notices until the ad
 is live). Flip the layout for right-to-left languages. These checks are cheap
 code, and every bad version they catch is one less a reviewer has to reject.
 
-## Video in about 49 minutes: dubbing, timing, subtitles
+## Video in under an hour: dubbing, timing, subtitles
 
-Video takes ~49 minutes at the median, also including approval. So that
-number isn't pure compute; part of it is a version waiting for a person.
+A video takes under an hour, also including approval. So that time isn't
+pure compute; part of it is a version waiting for a person.
 
 Two kinds of video come in, and they behave very differently.
 
@@ -116,12 +116,12 @@ ffmpeg -i original.mp4 -i dub_pt-BR.wav \
 The video stream is copied untouched, and only the audio changes. What dubbing
 won't fix is the text in the frames. If the hook is burned into the first
 second, you need the source project, an inpainting pass, or a subtitle bar
-that covers it. Decide which before you promise anyone 12 languages.
+that covers it. Decide which before you promise anyone a dozen languages.
 
 ## Where the human sits, and where native checks still matter
 
 In our line, every language version goes past a human before it ships, and
-both medians above include that approval. That sounds slow. It's also why the pipeline can be fast everywhere
+both times above include that approval. That sounds slow. It's also why the pipeline can be fast everywhere
 else.
 
 I'd point a reviewer away from grammar, which current models rarely get
@@ -134,26 +134,31 @@ A native speaker catches the first and the last far better than anyone else.
 If your volume is high, spend native review on the markets with the most
 budget, and let the automated checks plus one approver handle the long tail.
 
-## Results, and an honest read of the ~21%
+## Budget the characters before you translate
 
-:::chart{caption="Ad localization at NativeMinds, count of creatives"}
-| Stage | Count |
+:::chart{caption="One call to action, characters per language (illustrative)"}
+| Language | Characters |
 |---|---|
-| Source creatives localized | 5421 |
-| Language versions produced | 16792 |
+| English: Try it free | 11 |
+| Turkish: Ücretsiz dene | 13 |
+| French: Essai gratuit | 13 |
+| German: Kostenlos testen | 16 |
+| Portuguese: Experimente grátis | 18 |
 :::
 
-That is a little over three versions per source creative on average, with some
-creatives going out in 12 languages.
+Same button, same meaning, and the longest version is a good deal longer than
+the English one. Multiply that by a headline, a caption and a voiceover
+script, and you see why the character budget goes into the prompt, not into a
+check afterwards.
 
-The other number gets quoted more, so it travels with its caveat. After the
-localization line opened, we saw ~21% more super-winner creatives. That's one
-before/after observation, not a controlled test. Other things can change in
-the same period, and if winners are the creatives picked for localization,
-selection alone pushes the number up. I believe more languages give a good
-creative more chances to win. I still wouldn't put that 21% on a slide as
-cause and effect. How a creative earns the label "super-winner" is its own story,
-covered in the
+The win I care about isn't the number of versions. It's whether a creative
+that already works gets a fair chance in a market it wasn't made for. More
+languages give a good creative more chances, and we measure how localized
+versions perform like any other creative. When you report that kind of
+result, keep the caveat in the same sentence: a before/after comparison isn't
+a controlled test, and if the winners are the ones picked for localization,
+selection alone makes the numbers look better. How a creative earns the label
+"super-winner" is its own story, covered in the
 [creative analytics post](/en/research/creative-analytics-ad-creative-taxonomy).
 
 Cost per version is the next question, and the honest answer depends on the
@@ -191,9 +196,9 @@ before any human looks.
 
 Put the human at the end. That's what makes the speed safe.
 
-And report wins with their caveats. The ~21% is real and uncontrolled, and
-both halves belong in the same sentence.
+And report wins with their caveats. "It went up" and "it wasn't a controlled
+test" belong in the same sentence.
 
 The localization line is one room of a bigger factory; :cmd[open forge] shows
-the rest, and if you'd rather make one ad than read about sixteen thousand,
+the rest, and if you'd rather make one ad than read about thousands,
 :cmd[forge].

@@ -43,12 +43,12 @@ test("scan, evidence, another ad and the cost slider", async ({ page }) => {
   await expect(pane.locator(".slide label")).toHaveText(
     "Videos to tag: 10,000",
   );
-  await expect(pane.locator(".slide output")).toHaveText("≈ $700");
+  await expect(pane.locator(".slide output")).toHaveText("≈ $1,000");
   await slider.fill("20000");
   await expect(pane.locator(".slide label")).toHaveText(
     "Videos to tag: 20,000",
   );
-  await expect(pane.locator(".slide output")).toHaveText("≈ $1,400");
+  await expect(pane.locator(".slide output")).toHaveText("≈ $2,000");
   await expect(pane.locator(".dots")).toHaveAttribute(
     "aria-label",
     "565 small squares, one for each tag in the taxonomy",
@@ -108,5 +108,5 @@ test("Turkish: the demo runs from Turkish copy", async ({ page }) => {
   await expect(pane.locator(".slide label")).toHaveText(
     "Etiketlenecek video: 10.000",
   );
-  await expect(pane.locator(".slide output")).toHaveText("≈ 700 $");
+  await expect(pane.locator(".slide output")).toHaveText("≈ 1.000 $");
 });

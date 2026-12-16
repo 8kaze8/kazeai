@@ -1,14 +1,14 @@
 ---
 key: meta-tiktok-ads-claude-mcp
 slug: meta-tiktok-ads-claude-mcp
-title: "Running Meta and TikTok ads through Claude and MCP: what 891 launches taught us"
+title: "Running Meta and TikTok ads through Claude and MCP: what chat-started launches taught us"
 subtitle: "Official ad-platform MCP servers or your own layer, which actions an agent may take, and why budget stays a human decision."
 date: 2026-12-16
 category: MarTech
 tags: ["#MCP", "#ADS", "#AGENTS"]
 read_time: 6 min
 seo_title: "Meta Ads MCP: Meta and TikTok ads with Claude"
-seo_description: "Meta Ads MCP and TikTok's MCP server let Claude run campaigns. What 891 chat-started launches taught us about approvals, undo and budget."
+seo_description: "Meta Ads MCP and TikTok's MCP server let Claude run campaigns. What launching from chat taught us about approvals, undo and budget."
 ---
 
 A Meta Ads MCP server lets an AI agent such as Claude read reporting and
@@ -20,9 +20,9 @@ in May. Connecting one is the easy part. Deciding which actions the agent
 may take is the actual work.
 
 Our user acquisition (UA) team at NativeMinds does that work in production.
-891 ad launches were started by talking to Claude, and the team made 3,327
-budget and status changes the same way. Those numbers come from our own MCP
-layer over our own launch pipeline, not from the official servers. Below is
+Hundreds of ad launches were started by talking to Claude, and the team makes
+budget and status changes the same way every day. All of that runs through
+our own MCP layer over our own launch pipeline, not the official servers. Below is
 how the two compare, and what stays out of the agent's hands.
 
 ## Meta and TikTok both shipped ad MCP servers in 2026
@@ -60,9 +60,10 @@ account. A layer over your own pipeline is more work. How I'd weigh it:
 | Undo | Do it by hand | Built into every write |
 
 We needed the right-hand column because our launches don't start from
-nothing. A launch at NativeMinds takes ~5 minutes with human approval, and
-it runs through seven sequential gates before anything goes live. That
-pipeline, with its approval codes and 70,968 launched ads, is its own post:
+nothing. A launch at NativeMinds takes minutes with a human approving, and
+it runs through a chain of gates (permission, signature, one-time code…)
+before anything goes live. That pipeline, with its approval codes and tens of
+thousands of launched ads, is its own post:
 [automated ad launch with human approval](/en/research/automated-ad-launch-human-approval).
 Claude doesn't replace those gates. It's a new front door to them.
 
@@ -79,15 +80,8 @@ the kind, not quotes:
 - move this campaign's budget to the number I give you
 - write a rule that alerts me when spend spikes without installs
 
-:::chart{caption="Actions started by talking to Claude, count"}
-| Action | Count |
-|---|---|
-| Budget and status changes by the UA team | 3327 |
-| Ad launches | 891 |
-:::
-
-Launches make the headline. The count says most of the daily work is small
-edits, and that's where chat earns its keep: instead of clicking through Ads
+Launches make the headline. Most of the daily work, though, is small
+edits like the middle two, and that's where chat earns its keep: instead of clicking through Ads
 Manager to change one budget, a manager types one sentence and approves one
 plan.
 
@@ -153,8 +147,15 @@ Cache reads.
 
 Attribution is the platform's opinion. When Claude says "this ad set has the
 best ROAS", it's repeating what the platform attributed. Useful, not truth.
-We also run our own verdict engine, which re-scores every creative every 6
-hours.
+We also run our own checks on a fixed clock, so nobody depends on the
+platform's view alone:
+
+:::chart{caption="How often our own automated checks run, minutes between runs"}
+| Check | Minutes |
+|---|---|
+| Sentinel reads ad set and campaign metrics | 15 |
+| Verdict engine re-scores every creative | 360 |
+:::
 
 Chat hides the blast radius. "Pause the losers" sounds small, so a plan has
 to show how many objects it touches. Every time.

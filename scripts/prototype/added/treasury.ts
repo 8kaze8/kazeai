@@ -12,26 +12,26 @@ export const treasury: AddedQuest<"treasury"> = {
     name: "The Treasury",
     location: "NativeMinds. AI cost tracking (FinOps)",
     summary: "Every generated frame has a price. Somebody counts.",
-    headlineMetric: "~6% of the manual cost",
+    headlineMetric: "Every call carries its cost",
     bodyMd:
-      "Generative AI is billed by the call, and the calls add up fast. Here every call carries its own cost, the ledger is checked against the vendors’ invoices, and spending has caps per person, per key and per account. I own FinOps for a six-figure annual generative-AI budget.",
+      "Generative AI is billed by the call, and the calls add up fast. Here every call carries its own cost, the ledger is checked against the vendors’ invoices, and spending has caps per person, per key and per account. I own FinOps for the studio’s generative-AI spend.",
     facts: {
       heading: "On the record",
       items: [
         {
-          term: "~6%",
+          term: "Per call",
           detail:
-            "Monthly production spend, against doing the same work by hand. An estimate, at an assumed hourly rate.",
+            "Every generation is written to the ledger with its own cost, model and owner.",
         },
         {
-          term: "55%",
+          term: "Phantom costs",
           detail:
-            "Of one video model’s cost records were phantom. Found and fixed.",
+            "One video model was recording costs that were never billed. Found and fixed.",
         },
         {
-          term: "12%",
+          term: "Reconciled",
           detail:
-            "The gap between our ledger and the invoice. Found and closed: $0 unexplained.",
+            "The ledger is checked against the vendors’ invoices until every line is explained.",
         },
         {
           term: "Estimate first",
@@ -47,7 +47,7 @@ export const treasury: AddedQuest<"treasury"> = {
     builtWith: null,
     seoTitle: null,
     seoDescription:
-      "The Treasury: FinOps for a six-figure generative-AI budget. Per-call costs, a ledger checked against invoices, phantom costs found and fixed.",
+      "The Treasury: FinOps for generative-AI spend. Per-call costs, a ledger reconciled against invoices, spend caps, phantom costs found and fixed.",
     demoContent: {
       money: "${n}",
       ledger: {
@@ -68,7 +68,7 @@ export const treasury: AddedQuest<"treasury"> = {
           { job: "#02", kind: "video", model: "model V", cents: 200 },
           { job: "#03", kind: "image", model: "model A", cents: 340 },
           { job: "#02", kind: "video", model: "model V", cents: 200 },
-          { job: "#04", kind: "video", model: "model W", cents: 2600 },
+          { job: "#04", kind: "video", model: "model W", cents: 3600 },
           { job: "#05", kind: "video", model: "model V", cents: 200 },
           { job: "#06", kind: "image", model: "model B", cents: 1200 },
           { job: "#05", kind: "video", model: "model V", cents: 200 },
@@ -82,7 +82,7 @@ export const treasury: AddedQuest<"treasury"> = {
             "This {job} is the real one. Its twin further down is the phantom.",
           real: "Job {job} is on the invoice. It stays.",
           hint: "Hint: look for a job number that shows up twice.",
-          done: "$0 unexplained. The ledger matches the invoice.",
+          done: "Nothing unexplained. The ledger matches the invoice.",
         },
       },
       cap: {
@@ -112,7 +112,7 @@ export const treasury: AddedQuest<"treasury"> = {
             "Kill-switch: the key stops at the cap. Every call after that is refused.",
         },
       },
-      note: "Amounts, jobs and models are toys. Real: a 12% ledger-vs-invoice gap closed to $0 unexplained, and 55% of one video model’s cost records found phantom.",
+      note: "Amounts, jobs, models and the size of the gap are toys. Real: the ledger is reconciled against the invoices, and one model’s phantom costs were found and fixed.",
     },
   },
   tr: {
@@ -120,26 +120,26 @@ export const treasury: AddedQuest<"treasury"> = {
     name: "The Treasury",
     location: "NativeMinds. AI maliyet takibi (FinOps)",
     summary: "Üretilen her karenin bir bedeli var. Biri sayıyor.",
-    headlineMetric: "Elle yapmanın ~%6'sı",
+    headlineMetric: "Her çağrı kendi maliyetini taşır",
     bodyMd:
-      "Üretken AI çağrı başına faturalanıyor ve çağrılar hızla birikiyor. Burada her çağrı kendi maliyetini taşıyor, defter sağlayıcıların faturalarıyla karşılaştırılıyor ve harcamanın kişi, anahtar ve hesap bazında tavanı var. Yıllık altı haneli bir üretken AI bütçesinin FinOps'u bende.",
+      "Üretken AI çağrı başına faturalanıyor ve çağrılar hızla birikiyor. Burada her çağrı kendi maliyetini taşıyor, defter sağlayıcıların faturalarıyla karşılaştırılıyor ve harcamanın kişi, anahtar ve hesap bazında tavanı var. Stüdyonun üretken AI harcamasının FinOps'u bende.",
     facts: {
       heading: "Kayıtlarda",
       items: [
         {
-          term: "~%6",
+          term: "Çağrı başına",
           detail:
-            "Aylık üretim harcamasının, aynı işi elle yapmanın maliyetine oranı. Tahmini, varsayılan bir saat ücretiyle.",
+            "Her üretim deftere kendi maliyeti, modeli ve sahibiyle yazılıyor.",
         },
         {
-          term: "%55",
+          term: "Hayali maliyetler",
           detail:
-            "Bir video modelinin maliyet kayıtlarının hayali olan kısmı. Bulundu, düzeltildi.",
+            "Bir video modeli hiç faturalanmamış maliyetler kaydediyordu. Bulundu, düzeltildi.",
         },
         {
-          term: "%12",
+          term: "Denk",
           detail:
-            "Defterimizle fatura arasındaki fark. Bulundu, kapatıldı: açıklanamayan $0.",
+            "Defter, her satır açıklanana kadar sağlayıcı faturalarıyla karşılaştırılıyor.",
         },
         {
           term: "Önce tahmin",
@@ -155,7 +155,7 @@ export const treasury: AddedQuest<"treasury"> = {
     builtWith: null,
     seoTitle: null,
     seoDescription:
-      "The Treasury: altı haneli bir üretken AI bütçesinin FinOps'u. Çağrı başına maliyet, faturayla karşılaştırılan defter, bulunan hayali maliyetler.",
+      "The Treasury: üretken AI harcamasının FinOps'u. Çağrı başına maliyet, faturayla denkleştirilen defter, harcama tavanları, bulunan hayali maliyetler.",
     demoContent: {
       money: "${n}",
       ledger: {
@@ -176,7 +176,7 @@ export const treasury: AddedQuest<"treasury"> = {
           { job: "#02", kind: "video", model: "model V", cents: 200 },
           { job: "#03", kind: "görsel", model: "model A", cents: 340 },
           { job: "#02", kind: "video", model: "model V", cents: 200 },
-          { job: "#04", kind: "video", model: "model W", cents: 2600 },
+          { job: "#04", kind: "video", model: "model W", cents: 3600 },
           { job: "#05", kind: "video", model: "model V", cents: 200 },
           { job: "#06", kind: "görsel", model: "model B", cents: 1200 },
           { job: "#05", kind: "video", model: "model V", cents: 200 },
@@ -189,7 +189,7 @@ export const treasury: AddedQuest<"treasury"> = {
           original: "Bu {job} gerçek olan. Aşağıdaki ikizi hayali.",
           real: "{job} numaralı iş faturada var. Kalıyor.",
           hint: "İpucu: iki kez geçen bir iş numarası ara.",
-          done: "Açıklanamayan $0. Defter faturayla birebir tutuyor.",
+          done: "Açıklanamayan bir şey kalmadı. Defter faturayla birebir tutuyor.",
         },
       },
       cap: {
@@ -220,7 +220,7 @@ export const treasury: AddedQuest<"treasury"> = {
             "Kill-switch: anahtar tavanda duruyor. Ondan sonraki her çağrı reddediliyor.",
         },
       },
-      note: "Tutarlar, işler ve modeller oyuncak. Gerçek olanlar: defterle fatura arasındaki %12'lik fark kapatıldı, açıklanamayan $0 kaldı; bir video modelinin maliyet kayıtlarının %55'i hayali çıktı.",
+      note: "Tutarlar, işler, modeller ve farkın büyüklüğü oyuncak. Gerçek olanlar: defter faturalarla denkleştiriliyor; bir modelin hayali maliyetleri bulunup düzeltildi.",
     },
   },
   loot: [
@@ -230,11 +230,12 @@ export const treasury: AddedQuest<"treasury"> = {
       icon: "treasury",
       en: {
         name: "Ledger of the Phantom Coin",
-        value: "55% phantom costs found in one model’s records",
+        value: "Phantom costs found in one model’s records, and struck out",
       },
       tr: {
         name: "Hayalet Sikkenin Defteri",
-        value: "Bir modelin kayıtlarında %55 hayali maliyet bulundu",
+        value:
+          "Bir modelin kayıtlarındaki hayali maliyetler bulundu ve silindi",
       },
     },
   ],

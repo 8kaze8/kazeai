@@ -317,7 +317,7 @@
         },
         {
           "upTo": 13,
-          "text": "Creative DNA reads a whole video for about $0.07."
+          "text": "Creative DNA reads a whole video, hook to end card, and tags it on 14 layers."
         },
         {
           "upTo": 16,
@@ -363,7 +363,7 @@
         },
         {
           "upTo": 13,
-          "text": "Creative DNA koca bir videoyu yaklaşık 0,07 $'a okuyor."
+          "text": "Creative DNA koca bir videoyu hook'tan kapanış kartına kadar okuyup 14 katmanda etiketliyor."
         },
         {
           "upTo": 16,
@@ -643,14 +643,14 @@
         "items": [
           {
             "term": "13",
-            "detail": "Durable AI pipelines I authored, of 37 in production"
+            "detail": "Durable AI pipelines I authored for the Marketing OS"
           },
           {
-            "term": "1.42M",
-            "detail": "Tags on 50K+ creatives, about $0.07 a video"
+            "term": "14 / 565",
+            "detail": "Creative DNA layers and tags, on every creative"
           },
-          { "term": "~90K", "detail": "Agent calls a month through MCP" },
-          { "term": "5.7% → 1.8%", "detail": "Pipeline error rate" },
+          { "term": "5", "detail": "MCP servers I built for the designers" },
+          { "term": "~68%", "detail": "Of commits co-authored with AI agents" },
           { "term": "9 s → 0.7 s", "detail": "Dashboard load" },
           { "term": "25+", "detail": "Production n8n workflows, 450+ nodes" }
         ]
@@ -684,14 +684,20 @@
         "items": [
           {
             "term": "13",
-            "detail": "Production'daki 37 durable AI pipeline'ından benim yazdıklarım"
+            "detail": "Marketing OS için yazdığım durable AI pipeline'ları"
           },
           {
-            "term": "1,42 milyon",
-            "detail": "50 binden fazla kreatifte etiket, video başına yaklaşık 0,07 $"
+            "term": "14 / 565",
+            "detail": "Creative DNA katmanı ve etiketi, her kreatifte"
           },
-          { "term": "~90 bin", "detail": "MCP üzerinden ayda agent çağrısı" },
-          { "term": "%5,7 → %1,8", "detail": "Pipeline hata oranı" },
+          {
+            "term": "5",
+            "detail": "Tasarımcılar için kurduğum MCP server'ları"
+          },
+          {
+            "term": "~%68",
+            "detail": "AI agent'larıyla birlikte yazılan commit"
+          },
           { "term": "9 sn → 0,7 sn", "detail": "Dashboard açılış süresi" },
           { "term": "25+", "detail": "Production'da n8n workflow'u, 450+ node" }
         ]

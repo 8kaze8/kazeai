@@ -12,20 +12,20 @@ export const scrying: AddedQuest<"scrying"> = {
     name: "The Scrying Pool",
     location: "NativeMinds. Competitor intelligence",
     summary: "Look into the water. See what everyone else is running.",
-    headlineMetric: "325 rivals watched",
+    headlineMetric: "Hundreds of rivals, watched weekly",
     bodyMd:
       "Knowing your own ads is not enough. You also want to know what everyone else is testing this week. The Scrying Pool scans competitors’ ads on Meta, Google and TikTok every week, and a Gemini orchestrator takes each one apart to see why it might work.",
     facts: {
       heading: "On the record",
       items: [
         {
-          term: "325 rivals",
+          term: "Hundreds of rivals",
           detail:
-            "Active competitors watched, with 108,838 of their ads collected.",
+            "Active competitors watched, with tens of thousands of their ads collected.",
         },
         {
-          term: "172 scans",
-          detail: "Automatic weekly scans across Meta, Google and TikTok.",
+          term: "Every week",
+          detail: "Automatic scans across Meta, Google and TikTok.",
         },
         {
           term: "3 strategies",
@@ -52,7 +52,7 @@ export const scrying: AddedQuest<"scrying"> = {
     },
     seoTitle: null,
     seoDescription:
-      "The Scrying Pool: competitor intelligence that scans 325 rivals’ ads on Meta, Google and TikTok every week. 108K+ ads collected so far.",
+      "The Scrying Pool: competitor intelligence that scans hundreds of rivals’ ads on Meta, Google and TikTok every week, then takes each one apart.",
     demoContent: {
       heading: "Look into the pool",
       text: "Touch the water. A rival’s ad comes up, Gemini reads what it is made of, and fal.ai drafts three ways to answer it, then stretches the picture from feed to story.",
@@ -157,12 +157,9 @@ export const scrying: AddedQuest<"scrying"> = {
         },
       ],
       counter:
-        "{rivals} rivals watched · {ads} of their ads collected · {scans} automatic scans",
+        "Hundreds of rivals watched · tens of thousands of their ads collected · a scan every week",
       seen: "Scried here: {n}",
-      note: "The brands, ads and tags are made up. The totals are real.",
-      rivals: 325,
-      adsCollected: 108838,
-      scans: 172,
+      note: "The brands, ads and tags are made up. The scale is real.",
     },
   },
   tr: {
@@ -170,19 +167,19 @@ export const scrying: AddedQuest<"scrying"> = {
     name: "The Scrying Pool",
     location: "NativeMinds. Rakip istihbaratı",
     summary: "Suya bak. Herkesin ne yayınladığını gör.",
-    headlineMetric: "325 rakip izleniyor",
+    headlineMetric: "Yüzlerce rakip, her hafta",
     bodyMd:
       "Kendi reklamlarını bilmek yetmez. Bu hafta herkesin neyi test ettiğini de bilmek istersin. The Scrying Pool rakiplerin Meta, Google ve TikTok'taki reklamlarını her hafta tarıyor; bir Gemini orkestratörü de her reklamı parçalarına ayırıp neden işleyebileceğine bakıyor.",
     facts: {
       heading: "Kayıtlarda",
       items: [
         {
-          term: "325 rakip",
-          detail: "İzlenen aktif rakip; 108.838 reklamları toplandı.",
+          term: "Yüzlerce rakip",
+          detail: "İzlenen aktif rakipler; on binlerce reklamları toplandı.",
         },
         {
-          term: "172 tarama",
-          detail: "Meta, Google ve TikTok'ta haftalık otomatik taramalar.",
+          term: "Her hafta",
+          detail: "Meta, Google ve TikTok'ta otomatik taramalar.",
         },
         {
           term: "3 strateji",
@@ -209,7 +206,7 @@ export const scrying: AddedQuest<"scrying"> = {
     },
     seoTitle: null,
     seoDescription:
-      "The Scrying Pool: 325 rakibin Meta, Google ve TikTok reklamlarını her hafta tarayan rakip istihbaratı. Şimdiye kadar 108 bin+ reklam.",
+      "The Scrying Pool: yüzlerce rakibin Meta, Google ve TikTok reklamlarını her hafta tarayıp her birini parçalarına ayıran rakip istihbaratı.",
     demoContent: {
       heading: "Havuza bak",
       text: "Suya dokun. Bir rakibin reklamı yüzeye çıkıyor; Gemini neyden yapıldığını okuyor, fal.ai ona cevap vermenin üç yolunu çiziyor ve görseli feed'den story'ye uzatıyor.",
@@ -314,12 +311,9 @@ export const scrying: AddedQuest<"scrying"> = {
         },
       ],
       counter:
-        "{rivals} rakip izleniyor · {ads} reklamları toplandı · {scans} otomatik tarama",
+        "Yüzlerce rakip izleniyor · on binlerce reklamları toplandı · her hafta bir tarama",
       seen: "Burada bakılan: {n}",
-      note: "Markalar, reklamlar ve etiketler uydurma. Toplamlar gerçek.",
-      rivals: 325,
-      adsCollected: 108838,
-      scans: 172,
+      note: "Markalar, reklamlar ve etiketler uydurma. Ölçek gerçek.",
     },
   },
   loot: [
@@ -327,8 +321,8 @@ export const scrying: AddedQuest<"scrying"> = {
       key: "l12",
       tier: "rare",
       icon: "scrying",
-      en: { name: "Seeing Stone", value: "325 rivals, 108K+ of their ads" },
-      tr: { name: "Gören Taş", value: "325 rakip, 108 bin+ reklamları" },
+      en: { name: "Seeing Stone", value: "Hundreds of rivals, read ad by ad" },
+      tr: { name: "Gören Taş", value: "Yüzlerce rakip, reklam reklam okundu" },
     },
   ],
 };

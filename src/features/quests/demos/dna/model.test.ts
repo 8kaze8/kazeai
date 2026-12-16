@@ -12,14 +12,14 @@ import {
 } from "./model";
 
 describe("Creative DNA toy (P-QD-03…05)", () => {
-  it("tags 10,000 videos for about $700, grouped per language", () => {
+  it("tags 10,000 videos for a toy $1,000, grouped per language", () => {
     expect(formatCount(10000, "en")).toBe("10,000");
-    expect(formatCount(tagCost(10000, 0.07), "en")).toBe("700");
-    expect(formatCount(tagCost(20000, 0.07), "en")).toBe("1,400");
-    expect(formatCount(tagCost(50000, 0.07), "en")).toBe("3,500");
+    expect(formatCount(tagCost(10000, 0.1), "en")).toBe("1,000");
+    expect(formatCount(tagCost(20000, 0.1), "en")).toBe("2,000");
+    expect(formatCount(tagCost(50000, 0.1), "en")).toBe("5,000");
     expect(formatCount(10000, "tr")).toBe("10.000");
-    expect(formatCount(tagCost(50000, 0.07), "tr")).toBe("3.500");
-    expect(tagCost(500, 0.07)).toBe(35);
+    expect(formatCount(tagCost(50000, 0.1), "tr")).toBe("5.000");
+    expect(tagCost(500, 0.1)).toBe(50);
   });
 
   it("565 squares make 13 rows of 47", () => {

@@ -2,7 +2,7 @@
 key: ai-video-ad-pipeline-storyboard-to-video
 slug: ai-video-ad-pipeline-storyboard-to-video
 title: "Storyboard to video: how I build AI video ad pipelines"
-subtitle: "Templates or generative video, frames before clips, and the polling loop nobody puts in the demo. With the numbers from production."
+subtitle: "Templates or generative video, frames before clips, and the polling loop nobody puts in the demo. What production taught me."
 date: 2026-12-16
 category: Creative Technology
 tags: ["#VIDEO", "#N8N", "#ADS", "#CREATIVE"]
@@ -17,9 +17,10 @@ scene into a clip, and FFmpeg merges and finishes the result. Most of the
 engineering is in the waiting. Generation jobs are asynchronous, so the real
 work is polling, state and retries.
 
-At NativeMinds, a storyboarded video takes ~51 minutes from brief to finished
-ad (median). A static ad takes ~6. Of the 15,199 AI creatives we have made, 870
-are videos. Here is how the video side is built, and the parts I'd build
+At NativeMinds, a storyboarded video goes from brief to finished ad in under
+an hour, and a static ad in minutes. Images are still most of what we make;
+video is the smaller, slower, more expensive share, and the share where the
+engineering choices show most. Here is how the video side is built, and the parts I'd build
 differently if I started again.
 
 ## Two ways to make video ads at scale: templates or generative
@@ -47,9 +48,9 @@ turns a template plus a set of changes into a rendered video in one request,
 which makes it a good fit for a matrix: the workflow builds the combinations,
 sends a render request per cell, and collects the files.
 
-The best template reached 1.93× ROAS. That number is the reason to keep a
-template line even after you have generative video: once you know a format
-works, you want a hundred cheap, predictable versions of it, not a hundred
+We measured which templates won, and the best one clearly beat the rest.
+That is the reason to keep a template line even after you have generative
+video: once you know a format works, you want a hundred cheap, predictable versions of it, not a hundred
 surprises.
 
 In that matrix, language was just one more axis. The
@@ -173,20 +174,28 @@ re-encode pass with a fixed size and frame rate. After the merge come the
 voiceover, the music, the captions and the end card. Those are the same for
 every scene count, so they belong in a finishing step of their own.
 
-## ~51 minutes median: where the time goes
+## Under an hour: where the time goes
 
-:::chart{caption="Brief to finished ad at NativeMinds, median minutes"}
-| Format | Minutes |
+I don't have a per-step breakdown to show you. What I can say is that a video
+run has many more steps than a static one, and a lot of them are waits: the
+generation queue, a retry after a bad clip, a person looking at frames. A
+faster model shortens one wait. Resuming from state and never re-generating a
+scene that already passed shortens the rest.
+
+The template side scales differently. Its size is the product of its axes, so
+each new axis multiplies the work the workflow can produce without adding a
+single new render setup:
+
+:::chart{caption="The n8n ad video matrix, building blocks per axis (count)"}
+| Axis | Count |
 |---|---|
-| Static ad | 6 |
-| Storyboarded video | 51 |
+| Creatomate templates | 54 |
+| ElevenLabs voices | 33 |
+| Languages | 11 |
 :::
 
-I don't have a per-step breakdown to show you, only the two medians. What I
-can say is that a video run has many more steps than a static one, and a lot
-of them are waits: the generation queue, a retry after a bad clip, a person
-looking at frames. A faster model shortens one wait. Resuming from state and
-never re-generating a scene that already passed shortens the rest.
+That's also why the matrix needs a ceiling. Nobody wants every cell rendered;
+the workflow should render the combinations someone asked to test.
 
 ## The workshop kit, and where to slow down
 

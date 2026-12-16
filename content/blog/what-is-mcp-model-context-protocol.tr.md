@@ -1,14 +1,14 @@
 ---
 key: what-is-mcp-model-context-protocol
 slug: mcp-nedir-model-context-protocol-rehberi
-title: "MCP nedir? Model Context Protocol'ü ~115 canlı tool üzerinden anlatıyorum"
+title: "MCP nedir? Model Context Protocol'ü admin koltuğundan anlatıyorum"
 subtitle: "Protokolü işletenin gözünden: roller, tool ile skill farkı, güvenlik listesi ve düz bir API'nin daha iyi olduğu durumlar."
 date: 2026-12-16
 category: AI Agent'ları
 tags: ["#MCP", "#AGENTS", "#AI"]
 read_time: 6 min
-seo_title: "MCP Nedir? Model Context Protocol Pratik Rehberi"
-seo_description: "MCP nedir, MCP sunucusu nasıl çalışır? ~115 MCP tool'unu canlıda işleten biri anlatıyor: roller, skill'ler, güvenlik ve MCP'ye gerek olmayan durumlar."
+seo_title: "MCP nedir? Model Context Protocol pratik rehberi"
+seo_description: "MCP nedir, MCP sunucusu nasıl çalışır? Canlıdaki bir MCP sunucusunun admini anlatıyor: roller, skill'ler, güvenlik ve MCP'ye gerek olmayan durumlar."
 ---
 
 MCP (Model Context Protocol), Claude gibi bir yapay zekâ uygulamasının dış
@@ -22,10 +22,10 @@ Bu yazıyı yazdığım Aralık 2026 itibarıyla Claude, ChatGPT, VS Code ve Cur
 Sözlük cevabı bu. Benimki biraz daha uzun.
 
 NativeMinds'ta her çalışan kendi Claude'unu şirketin Knowledge Base'ine MCP
-üzerinden bağlıyor. KB'nin admini benim. Bu kanaldan Marketing OS'tan ~115
-tool açtım: reklam yayınlamak, kural değiştirmek, kreatif yüklemek, rakipleri
-taramak. 18 şirket skill'inin sahibiyim, KB reposundaki PR'ların 67'si
-(~%47'si) benden. Aşağıdakiler admin koltuğundan yazıldı; spec de yan sekmede
+üzerinden bağlıyor. KB'nin admini benim. Bu kanaldan Marketing OS'tan uzun bir
+tool listesi açtım: reklam yayınlamak, kural değiştirmek, kreatif yüklemek,
+rakipleri taramak. Bir grup şirket skill'inin sahibiyim, KB reposuna en çok
+katkı verenlerden biriyim. Aşağıdakiler admin koltuğundan yazıldı; spec de yan sekmede
 açık.
 
 ## Tek paragrafta MCP ve USB-C benzetmesinin kırıldığı yer
@@ -65,8 +65,8 @@ Spec'e göre bir sunucu üç şey sunabiliyor:
 [MCP sunucuları artık tool'larının yanında skill de taşıyabiliyor](https://claude.com/changelog/mcp-servers-now-deliver-skills).
 Bu yazı yazılırken hâlâ beta.
 
-Bizim KB'de ~115 tool'a karşı 18 skill var. Oran, işin nasıl bölündüğünü
-anlatıyor. Tool,
+Bizim KB'de tool sayısı skill sayısının çok üstünde. Bu fark, işin nasıl
+bölündüğünü anlatıyor. Tool,
 "bu ad set'i durdur". Skill ise etrafındaki bilgi: önce hangi kontroller
 yapılır, hangi tool'lar hangi sırayla çağrılır, iyi bir cevap neye benzer.
 Skill'i olmayan bir yayın tool'u, ehliyeti olmayan birine verilmiş araba
@@ -95,12 +95,15 @@ tool'u, bizim gerçek şemamız değil.
 `description` alanını model her seferinde okuyor. Dikkatli, yeni bir ekip
 arkadaşına doküman yazar gibi yaz. Okuyan tam olarak o.
 
-:::chart{caption="Şirket Knowledge Base'inde benim payım, adet (tool sayısı yaklaşık)"}
+Aynı bölünme KB dışındaki kendi agent araçlarımda da görünüyor. Az sunucu,
+çok skill, bir avuç uzman agent:
+
+:::chart{caption="Kendi MCP ve agent araçlarım, adet"}
 | Ne | Adet |
 |---|---|
-| Marketing OS'tan açılan tool (~) | 115 |
-| KB reposuna PR | 67 |
-| Sahibi olduğum şirket skill'i | 18 |
+| Kod tabanımızdaki proje skill'leri | 35 |
+| Hafızalı uzman agent'lar | 9 |
+| Tasarımcılar için yazdığım MCP sunucuları | 5 |
 :::
 
 ## Claude'a bir MCP sunucusu bağlamak
@@ -138,9 +141,9 @@ her entegrasyona dokunmak demekti.
 Kendi kuralım: tek uygulama, tek model, ondan az tool varsa function calling.
 Çok kişi, çok istemci, büyüyen bir tool listesi varsa MCP sunucusu.
 
-## 13 tasarımcı için uzak MCP sunucuları
+## Tasarım ekibi için uzak MCP sunucuları
 
-KB'den önce 13 tasarımcı için Cloudflare Workers üzerinde TypeScript ile beş
+KB'den önce tasarımcılarımız için Cloudflare Workers üzerinde TypeScript ile beş
 MCP sunucusu yazdım: fal.ai, Gemini, ElevenLabs, MiniMax ve Pixabay. Görsel,
 video, ses ve stok medya, hepsi sohbetten erişilebilir hâle geldi.
 
@@ -174,8 +177,8 @@ tool'lar görüyor. Audit log da kişi bazlı. Her değişikliğin yanında bir 
 duruyor.
 
 Reklam hesabında agent'ın değişiklik önermesi sorun değil. İnsan onayı
-olmadan uygulaması ise "you shall not pass" anı. Gerçek hesaplarda, 891
-yayın ve 3.327 bütçe ve durum değişikliğinden sonra bunun nasıl işlediğini
+olmadan uygulaması ise "you shall not pass" anı. Yayınların ve bütçe değişikliklerinin artık sohbetten başladığı gerçek
+hesaplarda bunun nasıl işlediğini
 [Claude ve MCP ile Meta, TikTok reklam yönetimi](/tr/research/claude-mcp-ile-meta-tiktok-reklam-yonetimi)
 yazısında anlattım. Agent'ların pazarlamada başka neler yaptığı için:
 [pazarlamada yapay zekâ ajanları](/tr/research/pazarlamada-yapay-zeka-ajanlari).

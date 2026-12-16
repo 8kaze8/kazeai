@@ -11,10 +11,10 @@ describe("treasury demo content", () => {
       expect(() => treasuryDemoSchema.parse(c)).not.toThrow();
     });
 
-    it(`starts with a 12% gap that closes to $0 (${lang})`, () => {
+    it(`starts with a toy 10% gap that closes to nothing (${lang})`, () => {
       const lines = c.ledger.lines;
       const v = ledgerView(lines, new Set());
-      expect(v.gapCents / v.invoiceCents).toBeCloseTo(0.12, 10);
+      expect(v.gapCents / v.invoiceCents).toBeCloseTo(0.1, 10);
       expect(ledgerView(lines, phantoms(lines)).gapCents).toBe(0);
     });
 

@@ -1,14 +1,14 @@
 ---
 key: ai-coding-agent-guardrails-hooks-code-review
 slug: claude-code-hook-yapay-zeka-kod-inceleme
-title: "Claude Code nedir, nasıl güvenli kullanılır? Dokuz hook, bir AI reviewer, 2.218 PR"
+title: "Claude Code nedir, nasıl güvenli kullanılır? Dokuz hook, bir AI reviewer, 2.200+ PR"
 subtitle: "Commit'lerimizin çoğunu agent'larla birlikte yazıp onlara main'e push, tablo silme ya da secret yazdırma izni vermemenin yolu."
 date: 2026-12-16
 category: Mühendislik
 tags: ["#CODE", "#AGENTS", "#AI"]
 read_time: 4 min
 seo_title: "Claude Code nedir? Hook ve AI ile kod incelemesi"
-seo_description: "Claude Code nedir ve ekipte nasıl güvenli kullanılır? 9 hook, yerel bir AI reviewer ve ~21.5K test ile 2.218 PR'lık gerçek kurulum."
+seo_description: "Claude Code nedir ve ekipte nasıl güvenli kullanılır? 9 hook, yerel bir AI reviewer ve ~21.5K test ile 2.200+ PR'lık gerçek kurulum."
 ---
 
 Claude Code, Anthropic'in agentic kodlama aracı:
@@ -19,7 +19,7 @@ tarayıcıda çalışıyor. Ekipte güvenle kullanmak için etrafına hook'lar,
 yapay zekâ ile kod inceleme ve test kurman gerekiyor.
 
 Bu yazı o çerçevenin bizdeki hâli. NativeMinds'ta eş-lideri olduğum
-Marketing OS reposunda sekiz ayda 2.218 PR merge ettik, commit'lerin ~%68'i
+Marketing OS reposunda sekiz ayda 2.200+ PR merge ettik, commit'lerin yaklaşık %68'i
 AI agent'larla birlikte yazıldı. Şirkette Claude Code ve Agent SDK'ya geçişi
 ben yürüttüm, şirket çapındaki AI araç standartlarını da ben yazdım.
 Aşağıdakiler o hikâyenin korkuluk tarafı.
@@ -30,7 +30,7 @@ Bu yılın iki anketi soruna rakam koyuyor.
 
 [Sonar'ın geliştirici anketine](https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding/)
 (Ocak 2026) göre geliştiriciler commit ettikleri kodun %42'sinin AI ile
-üretildiğini ya da desteklendiğini söylüyor; %96'sı bu koda tam güvenmiyor
+üretildiğini ya da desteklendiğini söylüyor; %4'ü dışında hepsi bu koda tam güvenmiyor
 ve sadece %48'i commit'ten önce her seferinde kontrol ediyor.
 
 [LeadDev'in AI Code Review Report 2026](https://leaddev.com/the-ai-code-review-report-2026/)
@@ -131,14 +131,15 @@ yazısının yönetişim bölümünde.
 
 ## Yerel bir AI reviewer: blocker, fix, note
 
-Reviewer yerelde çalışıyor ve her PR'ı yazılı repo standardımıza göre
-okuyor. Standart dört alanı ayrıca işaretliyor: para yolları (harcayan,
-ücretlendiren ya da bütçe oynatan her şey), güvenlik, veritabanı ve API'nin
-dışa açılması, yani değişikliğin dışarıdan neyi erişilebilir yaptığı.
+Reviewer yerelde çalışıyor ve her PR'ı reponun yazılı standardına göre
+okuyor. En dikkatli baktığı yerler, dikkatli her reviewer'ın bakacağı
+yerler: para harcayan ya da bütçe oynatan kod, güvenlik, veritabanı ve
+API'nin dışa açılması, yani değişikliğin dışarıdan neyi erişilebilir yaptığı.
 
 Bulgular üç seviyede geliyor. Blocker merge'i durduruyor. Fix bu PR'da
 düzeltilmeli. Note ise insanın tartacağı bir şey. Reviewer ne derse desin,
-insan onayı olmadan hiçbir PR merge olmuyor. Şimdiye kadar 129 PR inceledi.
+insan onayı olmadan hiçbir PR merge olmuyor. Reviewer öneriyor, imzayı
+insan atıyor.
 
 Üç seviyeyi her tasarım toplantısında savunurum. Her şeyi aynı ses tonuyla
 raporlayan bir reviewer'ı ekip çarşambaya kadar duymaz olur.
@@ -179,9 +180,10 @@ AI reviewer da skill'lerin dayandığı repo standardına göre kontrol ediyor.
 Yani kodu yazan agent ile inceleyen agent aynı yazılı kural kitabına bakıyor.
 İki kişinin hafızası zamanla birbirinden kayardı.
 
-Agent'ların kod yazdığı diğer yer gece. Bir triage agent'ı 379 production
-hatasını inceledi ve 69 fix PR'ı açtı, 68'i merge edildi. Her biri yine bir
-insanın onayıyla. O hikâye
+Agent'ların kod yazdığı diğer yer gece. Bir triage agent'ı production
+hatalarını alıp inceliyor ve fix PR'ı açıyor; hataların çoğunun düzeltmesi
+artık kimse uyanmadan hazır bekliyor. Merge için yine bir insanın onayı
+şart. O hikâye
 [durable workflow yazısında](/tr/research/yapay-zeka-pipeline-durable-workflow).
 
 ## İlk kopyalayacağım şeyler

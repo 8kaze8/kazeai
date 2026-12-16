@@ -784,7 +784,7 @@ article.read header,
     overflow: visible;
   }
   .rl-bench {
-    padding: 156px 0 0;
+    padding: 112px 0 0;
     overflow: visible;
   }
   .pile {
@@ -864,21 +864,23 @@ article.read header,
     font-size: 50px;
     margin-bottom: 10px;
   }
-  .by,
+  /* adaptation (P-DEC-12): every category is visible (chips wrap); the
+     longer tag row scrolls sideways and fades at the edge to say so. */
+  .by {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+    border: 0;
+  }
   .index .rl-tags {
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
-    margin: 12px -14px 0;
-    padding: 0 14px;
-  }
-  .by {
-    border: 0;
-    gap: 8px;
-  }
-  .index .rl-tags {
-    margin-top: 8px;
+    margin: 8px -14px 0;
+    padding: 0 32px 0 14px;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
   }
   .rl-tags > * {
     flex: none;
@@ -889,8 +891,14 @@ article.read header,
   .by button {
     flex: none;
     width: auto;
+    min-height: 44px;
+    padding: 0 10px;
     border: 2px solid var(--line);
-    gap: 10px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .by b {
+    font-size: 20px;
   }
   .pile li {
     --out: 0% !important;

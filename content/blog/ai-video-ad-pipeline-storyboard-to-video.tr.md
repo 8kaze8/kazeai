@@ -2,7 +2,7 @@
 key: ai-video-ad-pipeline-storyboard-to-video
 slug: yapay-zeka-ile-reklam-videosu-uretimi
 title: "Storyboard'dan videoya: yapay zeka ile reklam videosu pipeline'ı nasıl kurulur"
-subtitle: "Şablon mu üretken video mu, klipten önce kareler ve demoda kimsenin göstermediği polling döngüsü. Production'dan sayılarla."
+subtitle: "Şablon mu üretken video mu, klipten önce kareler ve demoda kimsenin göstermediği polling döngüsü. Production'ın öğrettikleriyle."
 date: 2026-12-16
 category: Kreatif Teknoloji
 tags: ["#VIDEO", "#N8N", "#ADS", "#CREATIVE"]
@@ -17,9 +17,10 @@ modeli her sahneyi klibe çeviriyor, FFmpeg de hepsini birleştirip bitiriyor.
 Mühendisliğin çoğu beklemekle geçiyor. Üretim işleri asenkron; asıl iş
 polling, state ve retry.
 
-NativeMinds'ta storyboard'lu bir video brief'ten bitmiş reklama ~51 dakikada
-çıkıyor (medyan). Statik bir reklam ~6 dakika. Yapay zekayla ürettiğimiz 15.199
-kreatifin 870'i video. Aşağıda video tarafının nasıl kurulduğunu ve bugün baştan
+NativeMinds'ta storyboard'lu bir video brief'ten bitmiş reklama bir saatin
+altında çıkıyor, statik bir reklam ise dakikalar içinde. Ürettiklerimizin
+çoğu hâlâ görsel; video daha küçük, daha yavaş ve daha pahalı kısım, mühendislik
+tercihlerinin en çok göründüğü yer de orası. Aşağıda video tarafının nasıl kurulduğunu ve bugün baştan
 başlasam neleri farklı yapacağımı anlatıyorum.
 
 ## Ölçekte reklam videosu yapmanın iki yolu: şablon ya da üretken
@@ -46,8 +47,8 @@ bir şablonu ve değişiklik setini tek istekte render edilmiş videoya çeviriy
 Matris için biçilmiş kaftan: workflow kombinasyonları
 çıkarıyor, her hücre için bir render isteği atıyor, dosyaları topluyor.
 
-En iyi şablon 1,93× ROAS'a ulaştı. Üretken video elindeyken bile şablon hattını
-tutmanın sebebi bu sayı. Bir formatın çalıştığını bildiğinde ondan yüz tane
+Hangi şablonların kazandığını ölçtük, en iyisi diğerlerini açık ara geçti.
+Üretken video elindeyken bile şablon hattını tutmanın sebebi bu. Bir formatın çalıştığını bildiğinde ondan yüz tane
 sürpriz değil, yüz tane ucuz ve öngörülebilir versiyon istiyorsun.
 
 O matriste dil, eksenlerden sadece biriydi. Kaynak bitmiş bir MP4 olunca nelerin değiştiğini
@@ -174,20 +175,28 @@ boyut ve frame rate ile bir kez yeniden encode etmen gerekiyor. Birleştirmeden
 sonra seslendirme, müzik, altyazı ve kapanış kartı geliyor. Bunlar sahne sayısı
 ne olursa olsun aynı, o yüzden kendi bitirme adımlarında dursunlar.
 
-## Medyan ~51 dakika: süre nereye gidiyor
+## Bir saatin altı: süre nereye gidiyor
 
-:::chart{caption="NativeMinds'ta brief'ten bitmiş reklama, medyan dakika"}
-| Format | Dakika |
+Elimde adım adım bir döküm yok. Söyleyebileceğim şu: video koşusunda statik
+reklamdan çok daha fazla adım var ve bunların epeyi beklemek: üretim kuyruğu,
+kötü bir klipten sonraki retry, kareye bakacak insan. Daha hızlı bir model tek
+bir beklemeyi kısaltır. State'ten devam etmek ve onaylanmış bir sahneyi asla
+yeniden üretmemek geri kalanını kısaltır.
+
+Şablon tarafı başka türlü büyüyor. Boyutu eksenlerinin çarpımı; her yeni eksen,
+tek bir yeni render ayarı eklemeden workflow'un üretebileceği işi katlıyor:
+
+:::chart{caption="n8n reklam videosu matrisi, eksen başına yapı taşı (adet)"}
+| Eksen | Adet |
 |---|---|
-| Statik reklam | 6 |
-| Storyboard'lu video | 51 |
+| Creatomate şablonu | 54 |
+| ElevenLabs sesi | 33 |
+| Dil | 11 |
 :::
 
-Elimde adım adım bir döküm yok, sadece bu iki medyan var. Söyleyebileceğim
-şu: video koşusunda statik reklamdan çok daha fazla adım var ve bunların
-epeyi beklemek: üretim kuyruğu, kötü bir klipten sonraki retry, kareye bakacak
-insan. Daha hızlı bir model tek bir beklemeyi kısaltır. State'ten devam etmek
-ve onaylanmış bir sahneyi asla yeniden üretmemek geri kalanını kısaltır.
+Matrisin bir tavana ihtiyacı olmasının sebebi de bu. Kimse her hücrenin render
+edilmesini istemiyor; workflow sadece birinin test etmek istediği
+kombinasyonları üretmeli.
 
 ## Workshop kiti ve yavaşlaman gereken yerler
 

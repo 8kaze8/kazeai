@@ -319,7 +319,7 @@ test.describe("commands", () => {
     await expect(lastLine(page).locator("button")).toHaveCount(7);
     await run(page, "quests");
     await expect(lastLine(page)).toContainText(
-      "forge    The Creative Factory. 15K+ AI creatives",
+      "forge    The Creative Factory. Thousands of AI creatives a month",
     );
     await expect(lastLine(page).locator("button")).toHaveCount(15);
     await run(page, "ls quests");
@@ -328,7 +328,7 @@ test.describe("commands", () => {
     const posts = logP(page).nth(-2);
     await expect(posts.locator("a, button")).toHaveCount(13);
     await expect(posts).toContainText(
-      "Translating the ad is the easy part: notes from 16,792 language versions  7 min",
+      "Translating the ad is the easy part: notes from a production localization line  7 min",
     );
     await expect(posts.locator(".dim").first()).toHaveText("7 min");
     await expect(posts).not.toContainText("draft");

@@ -9,7 +9,7 @@ const ADDED = [
   {
     key: "catapult",
     slug: "cadapult",
-    loot: "Siege Engine of Seventy Thousand",
+    loot: "Siege Engine of Endless Volleys",
   },
   { key: "scrying", slug: "scrying-pool", loot: "Seeing Stone" },
   { key: "babel", slug: "babel-gate", loot: "Tongue of Many Lands" },

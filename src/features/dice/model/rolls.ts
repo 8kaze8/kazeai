@@ -61,7 +61,10 @@ export const PROTOTYPE_NOTES: DiceNotes = [
     10,
     "“Storyboard to Video” was taught at İzmir’s first official n8n workshop, in May 2026.",
   ],
-  [13, "Creative DNA reads a whole video for about $0.07."],
+  [
+    13,
+    "Creative DNA reads a whole video, hook to end card, and tags it on 14 layers.",
+  ],
   [
     16,
     "Designers and UA managers produce, upload, analyse and publish ads without leaving the chat.",

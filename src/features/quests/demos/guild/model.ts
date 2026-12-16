@@ -1,7 +1,7 @@
 /**
  * The Guild Hall's logic: the leave request's state machine and the wires
  * its token rides, and the stream of toy applications split by rule at the
- * real filtered share. Pure; the component only draws it.
+ * toy filtered share. Pure; the component only draws it.
  */
 
 /* ── leave request ───────────────────────────────────────────────────── */
@@ -212,9 +212,9 @@ function rand(seed: number): [number, number] {
 }
 
 /**
- * The next toy application. Whether it is filtered is a coin with the real
- * odds (`share`), held within 1.5 of the real count at every point so a
- * short run still shows the real split.
+ * The next toy application. Whether it is filtered is a coin with the toy
+ * odds (`share`), held within 1.5 of the expected count at every point so a
+ * short run still shows the intended split.
  */
 export function draw(
   s: Stream,

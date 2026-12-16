@@ -21,7 +21,7 @@ duruyor.
 Benim kararım bu. Geri kalanı nedenleri, kendi kurulumumdan sayılarla.
 
 NativeMinds'ta n8n üzerinde 25+ production workflow çalıştırıyorum: 450+ node,
-12 yeniden kullanılabilir sub-workflow, 16+ servis, 12 ürün. Daha önce OBK
+12 yeniden kullanılabilir sub-workflow, 16+ servis; stüdyonun birçok ürününe hizmet ediyor. Daha önce OBK
 Automation'da 11 yapay zeka otomasyon projesi teslim ettim, 8'i n8n ya da Zapier ile
 low-code'du. Bugün yaptığım işlerin bir kısmı ise hiçbir no-code araçta
 durmuyor. Karşılaştırma listeleri bu kısmı genelde atladığı için ona ayrı bir
@@ -114,14 +114,15 @@ Diğer farklar kısaca:
 
 ## n8n bizde nerede kazandı
 
-NativeMinds'ta n8n üzerinde İK ve pazarlama akışları çalışıyor. Birkaç örnek:
+NativeMinds'ta n8n üzerinde İK ve pazarlama akışları kurdum. Birkaç örnek:
 
 - İzin talepleri ve iki pozisyon için aday ön elemesi. Onları
   [n8n ile İK otomasyonu](/tr/research/n8n-ile-ik-otomasyonu-izin-talebi-aday-on-eleme)
   yazısında ayrıca anlattım.
 - Bir reklam videosu matrisi: ürün × dil × konsept × ses; 54 Creatomate
   şablonu, 33 ElevenLabs sesi ve 11 dil üzerinde, senaryoları Claude
-  uyarlıyor. En iyi şablon 1,93× ROAS'a ulaştı. Kurulumu
+  uyarlıyor. Hangi şablonun kazandığını ölçtük; en iyisi diğerlerini açık
+  ara geçti. Kurulumu
   [yapay zeka ile reklam videosu](/tr/research/yapay-zeka-ile-reklam-videosu-uretimi)
   yazısında.
 - İlk rakip istihbaratı orkestratörü: LangChain ve Gemini üzerinde 32 node;
@@ -178,7 +179,7 @@ Bazı workflow'lar bu listedeki her aracı aşıyor. Benim baktığım işaretle
 
 1. Çalıştırmalar dakikalar, saatler sürüyor ve bir deploy'dan ya da çökmeden
    sağ çıkmaları gerekiyor. NativeMinds'ta storyboard'lu bir video, brief'ten
-   bitmiş hâline medyanda ~51 dakika sürüyor.
+   bitmiş hâline bir saatin altında çıkıyor.
 2. Para hareket ediyor. Reklam açmak ya da üretim bütçesi harcamak, test
    edebileceğin kapılar, limitler ve bir denetim izi istiyor.
 3. Aynı akışı birden fazla mühendis düzenliyor ve her değişiklikte code review
@@ -186,15 +187,15 @@ Bazı workflow'lar bu listedeki her aracı aşıyor. Benim baktığım işaretle
 4. Başarısız bir çalıştırmayı, öncesindeki her şeyi tekrar ödemeden, patladığı
    adımdan devam ettirmen gerekiyor.
 
-Bu işler için kod yazıyoruz. NativeMinds Marketing OS'te 19 production
-pipeline durable workflow olarak çalışıyor: Nisan-Aralık 2026 arasında 24.417
-çalıştırma; çalıştırma başarısı Nisan'da %72'den Kasım'da %98,5'e çıktı. Rakip
+Bu işler için kod yazıyoruz. NativeMinds Marketing OS'te bütün bir production
+pipeline filosu durable workflow olarak çalışıyor; 2026 boyunca çalıştırma
+başarısı sallantılı bir başlangıçtan neredeyse kusursuza çıktı. Rakip
 tarayıcısı o 32 node'luk n8n orkestratörü olarak başladı; rakip istihbaratı
-bugün Marketing OS içinde haftada 172 otomatik tarama olarak çalışıyor. Durable
+bugün Marketing OS içinde haftalık otomatik taramalar olarak çalışıyor. Durable
 tarafın nasıl işlediği
 [durable workflow yazısında](/tr/research/yapay-zeka-pipeline-durable-workflow).
 
-n8n işini kaybetmedi; İK akışları orada çalışıyor. Savunacağım kural şu: prototipi n8n'de kur, başarısız bir çalıştırma
+n8n işini kaybetmedi; İK akışları orada çalıştı. Savunacağım kural şu: prototipi n8n'de kur, başarısız bir çalıştırma
 gerçek para kaybettirmeye başladığı gün akışı koda taşı.
 
 ## Yeni bir yapay zeka workflow'undan önce sorduklarım

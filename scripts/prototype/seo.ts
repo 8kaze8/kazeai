@@ -15,41 +15,41 @@ export const QUEST_SEO: SeoOverrides = {
   forge: {
     en: {
       seoDescription:
-        "A brief goes in, finished ads come out. I co-lead engineering on NativeMinds’ Marketing OS: 15K+ AI creatives, a static ad in about six minutes.",
+        "A brief goes in, finished ads come out. I co-lead engineering on NativeMinds’ Marketing OS: thousands of AI creatives a month, a static ad in minutes.",
     },
     tr: {
       seoDescription:
-        "Brief girer, bitmiş reklam çıkar. NativeMinds'ın Marketing OS'inde co-lead engineer'ım: 15 bin+ AI kreatif, statik reklam yaklaşık altı dakikada.",
+        "Brief girer, bitmiş reklam çıkar. NativeMinds'ın Marketing OS'inde co-lead engineer'ım: ayda binlerce AI kreatif, statik reklam dakikalar içinde.",
     },
   },
   dna: {
     en: {
       seoDescription:
-        "Creative DNA tags every ad on 14 layers (~74K creatives) to find what wins. The best combinations return ~1.6–1.9× the average LTV4 ROAS.",
+        "Creative DNA tags every ad on 14 layers from 565 tags, then measures which layers and combinations win. A nightly agent tags the new ones.",
     },
     tr: {
       seoDescription:
-        "Creative DNA neyin kazandığını bulmak için her reklamı 14 katmanda etiketliyor (~74 bin kreatif). En iyi kombinasyonlar ortalamanın ~1,6–1,9 katı LTV4 ROAS.",
+        "Creative DNA her reklamı 565 etiketten 14 katmanda etiketliyor, sonra hangi katman ve kombinasyonların kazandığını ölçüyor.",
     },
   },
   mcp: {
     en: {
       seoDescription:
-        "The Summoning Circle: the company Knowledge Base over MCP. ~115 tools let every employee’s Claude launch ads, change rules and scan rivals.",
+        "The Summoning Circle: the company Knowledge Base over MCP. Every employee’s Claude can launch ads, change rules and scan rivals, a human approving.",
     },
     tr: {
       seoDescription:
-        "The Summoning Circle: MCP üzerinden şirket Knowledge Base'i. ~115 araçla her çalışanın Claude'u reklam açıyor, kural değiştiriyor, rakip tarıyor.",
+        "The Summoning Circle: MCP üzerinden şirket Knowledge Base'i. Her çalışanın Claude'u insan onayıyla reklam açıyor, kural değiştiriyor, rakip tarıyor.",
     },
   },
   watch: {
     en: {
       seoDescription:
-        "The Watchtower: a rule engine that reads ad metrics every 15 minutes across 22 ad accounts and pauses or scales by rule, with a human on budget.",
+        "The Watchtower: a rule engine that reads ad metrics every 15 minutes across many ad accounts and pauses or scales by rule, with a human on budget.",
     },
     tr: {
       seoDescription:
-        "The Watchtower: 22 reklam hesabında metrikleri 15 dakikada bir okuyup kurala göre durduran ya da ölçekleyen kural motoru; bütçe kararı insanda.",
+        "The Watchtower: birçok reklam hesabında metrikleri 15 dakikada bir okuyup kurala göre durduran ya da ölçekleyen kural motoru; bütçe kararı insanda.",
     },
   },
   leanbot: {

@@ -1,25 +1,25 @@
 ---
 key: durable-workflows-ai-pipelines
 slug: yapay-zeka-pipeline-durable-workflow
-title: "Yapay zeka pipeline'ları için durable workflow: başarı oranımız %72'den %98,5'e nasıl çıktı"
+title: "Yapay zeka pipeline'ları için durable workflow: run başarımız nasıl neredeyse kusursuz hale geldi"
 subtitle: "Dakikalarca süren üretim işleri için step, retry ve kaldığı yerden devam; hataları sabaha insanın merge ettiği PR'lara çeviren bir gece triage agent'ı."
 date: 2026-12-16
 category: Mühendislik
 tags: ["#WORKFLOWS", "#AGENTS", "#CODE", "#AUTOMATION"]
 read_time: 6 min
 seo_title: "Yapay zeka pipeline'ları için durable workflow"
-seo_description: "Durable workflow ile yapay zeka pipeline'ı: uzun video işleri için step, retry ve devam; 379 hatadan 69 düzeltme PR'ı açan bir gece agent'ı."
+seo_description: "Durable workflow ile yapay zeka pipeline'ı: uzun video işleri için step, retry ve devam; hatalardan insanın merge ettiği PR'lar açan bir gece agent'ı."
 ---
 
 Durable workflow, çökmeye, deploy'a ve kaprisli tedarikçilere rağmen işini bitiren kod demek. Her step'in sonucu bittiği anda kaydediliyor, hata veren step tek başına tekrar deneniyor, bir kesinti olursa run baştan değil son tamamlanan step'ten devam ediyor. Tek bir işin bir saate yakın sürebildiği yapay zeka pipeline'larında bu, "tekrar dene" ile "baştan yap" arasındaki fark.
 
-NativeMinds'ta Marketing OS 19 durable production pipeline'ı çalıştırıyor. Nisan ile Aralık 2026 arasında 24.417 run yaptılar ve run başarısı Nisan'daki %72'den Kasım'da %98,5'e çıktı. Bu pipeline'ların 13'ünü ben yazdım. Aşağıda yapay zeka üretiminin neden bu yapıyı istediğini, motoru nasıl seçeceğimi ve geceleri etrafında dönen operasyonu anlatıyorum.
+NativeMinds'ta Marketing OS'taki bütün pipeline'lar durable: kreatif üretiminden reklam lansman akışına kadar. 2026 boyunca on binlerce kez çalıştılar ve run başarısı baharda topallayan bir yerden Kasım'a kadar neredeyse kusursuza çıktı. Bu pipeline'ların 13'ünü ben yazdım. Aşağıda yapay zeka üretiminin neden bu yapıyı istediğini, motoru nasıl seçeceğimi ve geceleri etrafında dönen operasyonu anlatıyorum.
 
 ## Yapay zeka pipeline'ları neden başka türlü bozuluyor
 
 Normal bir web isteği milisaniyeler sürer, ya çalışır ya çalışmaz. Üretim pipeline'ında tablo şöyle:
 
-- Brief'ten bitmiş statik reklama medyan ~6 dakika. Storyboard'lu bir video ~51 dakika.
+- Brief'ten bitmiş statik reklama birkaç dakika. Storyboard'lu bir video ise bir saate yakın.
 - Bir run'da birden çok tedarikçi var: sahne planı bir modelde, kareler başka birinde, ses bir üçüncüsünde, sonra birleştirme. Herhangi biri timeout verebilir ya da seni rate limit'e takabilir.
 - Video modelleri asenkron: işi gönderiyor, bitene kadar yokluyorsun (polling).
 - Altıncı step patladı diye bütün pipeline'ı baştan çalıştırmak, bir ile beş arasındaki step'lere yeniden para ödemek demek.
@@ -93,35 +93,35 @@ Durable execution için elimdeki en dürüst argüman bu rakam. Elle yazılmış
 
 Geçiş yapacaksan tavsiyem: pipeline'ları birer birer taşı, en çok patlayandan başla. Motoru en kötü vakanda öğrenirsin, işe yarıyorsa da erkenden görünür. "Çalışan şeyi neden yeniden yazıyorsun" sorusu geldiğinde elinde bir cevap olur.
 
-## Run başarısı %72'den %98,5'e
+## Topallayan run'lardan neredeyse kusursuza
 
-:::chart{caption="Pipeline run başarısı, run'ların %'si (19 production pipeline)"}
-| Ay | Run başarısı |
+:::chart{caption="Temsili: 6 step'lik pipeline'da 6. step düşerse yeniden çalışan step"}
+| Yaklaşım | Yeniden çalışan step |
 |---|---|
-| Nisan 2026 | 72 |
-| Kasım 2026 | 98.5 |
+| Bütün pipeline'ı baştan çalıştırmak | 6 |
+| Düşen step'i durable retry ile denemek | 1 |
 :::
 
-Sana düzgün bir dağılım vermek isterdim: şu kadar puan retry'dan, şu kadar triage agent'ından. Veremem. Kontrollü bir deney değil; motor, pipeline'lar ve hata yönetimi aynı aylarda birlikte değişti. Söyleyebileceğim şey, durable execution'ın tasarım gereği nerede yardım ettiği:
+Bütün argüman bu tabloda: düşen step yeniden çalışıyor, öncesindeki beş step kayıtlı sonuçlarını dönüyor. Kendi trendimiz için ise sana düzgün bir dağılım veremem: şu kadarı retry'dan, şu kadarı triage agent'ından. Kontrollü bir deney değil; motor, pipeline'lar ve hata yönetimi aynı aylarda birlikte değişti. Söyleyebileceğim şey, durable execution'ın tasarım gereği nerede yardım ettiği:
 
 - tedarikçinin geçici hataları run'ı düşürmek yerine step'te tekrar deneniyor
 - deploy'lar yarıdaki run'ları öldürmüyor
 - bir 429, çökmek yerine pencerenin açılmasını bekleyebiliyor (Workflow SDK'da `retryAfter` ile `RetryableError`)
 - hatalı girdi, asla çalışmayacak bir şeye üç retry yakmak yerine `FatalError` ile hızlıca düşüyor
 
-Asıl ilginç kısım kalan %1,5. Sıradaki düzeltmeler oradan çıkıyor, bu da beni gece vardiyasına getiriyor.
+Asıl ilginç kısım hâlâ düşen az sayıdaki run. Sıradaki düzeltmeler oradan çıkıyor, bu da beni gece vardiyasına getiriyor.
 
-## Kendi kendine işleyen operasyon: 90 zamanlanmış iş ve hata imzaları
+## Kendi kendine işleyen operasyon: zamanlanmış işler ve hata imzaları
 
-Pipeline'ların etrafında 90 zamanlanmış iş var: gece kreatif etiketleme, saatlik harcama defteri, 5 ve 15 dakikada bir ani artış alarmı, iki saatte bir çalışan alternatif arama agent'ı. Defterin kendi yazısı var: [yapay zeka maliyet kontrolü ve hayalet maliyetler](/tr/research/yapay-zeka-maliyet-kontrolu). Gece vardiyasının tamamı [The Night Watch](/tr/quests/night-watch) sayfasında, :cmd[open night] de bir geceyi oynatıyor.
+Pipeline'ların etrafında düzinelerce zamanlanmış iş var: gece kreatif etiketleme, saatlik harcama defteri, 5 ve 15 dakikada bir ani artış alarmı, iki saatte bir çalışan alternatif arama agent'ı. Defterin kendi yazısı var: [yapay zeka maliyet kontrolü ve hayalet maliyetler](/tr/research/yapay-zeka-maliyet-kontrolu). Gece vardiyasının tamamı [The Night Watch](/tr/quests/night-watch) sayfasında, :cmd[open night] de bir geceyi oynatıyor.
 
-Bütün bunlar hata üretiyor ve hataları kendi sistemimizde takip ediyoruz: Mayıs ile Aralık 2026 arasında 4.140 imzaya gruplanmış 375 bin olay. İmzanın arkasındaki fikir genelde şu: hatanın değişken kısımlarını (id'ler, zaman damgaları, URL'ler) atıyorsun, bin tane "8f3a… işinde timeout" olayı üzerine düşünebileceğin tek bir satıra iniyor. Bu gruplama olmadan hataları okuyan bir agent boğulurdu. Bir insan da.
+Bütün bunlar hata üretiyor ve hataları kendi sistemimizde takip ediyoruz; her olay bir imzaya gruplanıyor. İmzanın arkasındaki fikir genelde şu: hatanın değişken kısımlarını (id'ler, zaman damgaları, URL'ler) atıyorsun, bin tane "8f3a… işinde timeout" olayı üzerine düşünebileceğin tek bir satıra iniyor. Bu gruplama olmadan hataları okuyan bir agent boğulurdu. Bir insan da.
 
-## Gece triage agent'ı: 379 hata, 69 PR, merge'ü hâlâ insan yapıyor
+## Gece triage agent'ı: hata giriyor, PR çıkıyor, merge'ü hâlâ insan yapıyor
 
-Her gece, :alba[kimse uyanık değilken]{coat=tabby say="Ben uyanığım. Her şeyi gördüm."}, bir triage agent'ı günün hatalarını okuyor. Şimdiye kadar 379 hatayı inceledi ve 69 düzeltme PR'ı açtı. 68'i merge edildi.
+Her gece, :alba[kimse uyanık değilken]{coat=tabby say="Ben uyanığım. Her şeyi gördüm."}, bir triage agent'ı günün hatalarını okuyor. Her yeni imzayı inceliyor, bulduğunu not ediyor, sebep bizim kodumuzdaysa bir düzeltme PR'ı açıyor. Artık çoğu hata için kimse uyanmadan bir düzeltme PR'ı hazır oluyor ve bu PR'ların neredeyse hepsi merge ediliyor.
 
-Bu rakamları doğru yönden oku. İncelemelerin çoğu PR ile bitmiyor, ben de böyle olmasını isterim. Bir hata, tedarikçinin kötü bir saati olabilir; doğru düzeltme de "retry halletti". Her hataya PR açan bir agent spam makinesi olurdu.
+Yine de bunu doğru yönden oku. İncelemelerin önemli bir kısmı PR ile bitmiyor, ben de böyle olmasını isterim. Bir hata, tedarikçinin kötü bir saati olabilir; doğru düzeltme de "retry halletti". Her hataya PR açan bir agent spam makinesi olurdu.
 
 Agent PR açıyor, merge etmiyor. Her PR, insan kodunun geçtiği incelemeden geçiyor: önce yerel yapay zeka kod reviewer'ı, sonra insan onayı. Bunu [yapay zeka kodlama agent'ları için guardrail yazısında](/tr/research/claude-code-hook-yapay-zeka-kod-inceleme) anlattım. Herhangi bir mimari toplantıda savunacağım çizgi bu: agent'lar gece production koduna değişiklik önerebilir, karar sabah insanın.
 
@@ -130,7 +130,7 @@ Agent PR açıyor, merge etmiyor. Her PR, insan kodunun geçtiği incelemeden ge
 - Durable, güvenli demek değil. Replay ve retry, idempotent olmayan bir yan etkiyi gönül rahatlığıyla tekrarlar. Para harcayan ya da Meta veya TikTok'ta bir şey oluşturan her şeyin bir idempotency anahtarı olmalı. [İnsan onaylı reklam lansmanı](/tr/research/insan-onayli-reklam-otomasyonu) kreatif ile reklam arasındaki bağı doğrulayamadığında tahmin yürütmüyor, duruyor. Aynı içgüdü.
 - Determinizm can yakar. Workflow kodunda (step yerine) `Date.now()` ya da rastgele bir id, replay'de farklı davranır. Onları step'te tut.
 - Retry sinsi bozulmayı saklar. Her seferinde üçüncü denemede başarılı olan bir step dashboard'da yeşil görünür. Sadece sonuçları değil, deneme sayılarını da izle.
-- %98,5, %100 değil. Tedarikçiler hiçbir retry'ın düzeltemeyeceği şekillerde hâlâ bozuluyor. Bazı run'lar insan istiyor, bunda sorun yok.
+- Neredeyse kusursuz, kusursuz değil. Tedarikçiler hiçbir retry'ın düzeltemeyeceği şekillerde hâlâ bozuluyor. Bazı run'lar insan istiyor, bunda sorun yok.
 
 ## Pazartesi sabahı ilk iş
 

@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { ROOT } from "./lib.mjs";
+import { ndaHits } from "./nda.mjs";
 
 const DIR = path.join(ROOT, "content/blog");
 const TAGS = new Set("#AI #AGENTS #MCP #ADS #N8N #AUTOMATION #CREATIVE #VIDEO #COST #CODE #RAG #LOCALIZATION #WORKFLOWS #DESIGN".split(" "));
@@ -113,6 +114,7 @@ function lint(file) {
   for (const b of lang === "en" ? BANNED_EN : BANNED_TR)
     if (new RegExp(`(?<!\\p{L})${b}(?!\\p{L})`, "iu").test(low)) errs.push(`banned phrase: "${b}"`);
   if (/\bentegrai\b/i.test(body)) errs.push("never mention entegrai");
+  for (const h of ndaHits(JSON.stringify(m) + "\n" + body)) errs.push(`confidential figure (public-safe.md): ${h}`);
   if (lang === "tr") {
     const hits = [...prose.matchAll(SIZ)].map((x) => x[0]).filter((w) => !/^(yalnız|henüz|kendiniz)$/i.test(w));
     if (hits.length) errs.push(`"siz" address (use "sen"): ${[...new Set(hits)].slice(0, 6).join(", ")}`);

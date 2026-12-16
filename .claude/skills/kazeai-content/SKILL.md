@@ -22,6 +22,7 @@ All content lives in Supabase (`*_translations` per locale, `content_blocks`), e
 `npm run db:extract` writes the seed; `npm run db:extract -- --check` must say "seed files are up to date" (a unit test enforces sync).
 
 ## Facts
+Publish only what `.claude/skills/kazeai-blog/public-safe.md` allows (confidentiality: no costs, no strategy/performance findings, no HR numbers, scale only as order of magnitude).
 Numbers about Kaze come only from `.claude/skills/kazeai-blog/facts.md`. NativeMinds = an app studio with a portfolio of 30 brands/products; kitUP (37M+ users) is its best-known app — never say Kaze works "at kitUP". Never mention entegrai. No phone number on pages. Invent nothing; ask Kaze.
 
 ## Turkish rules (site-wide)

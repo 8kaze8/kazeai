@@ -14,40 +14,36 @@
         "name": "The Creative Factory",
         "location": "NativeMinds. Active since December 2025",
         "summary": "A brief goes in. Finished ads come out.",
-        "headlineMetric": "15K+ AI creatives",
-        "bodyMd": "NativeMinds is an app studio with a portfolio of 30 brands and products. The best known, kitUP, has more than 37 million users, and all of them need a lot of ads, in 20+ languages. I’m co-lead engineer on the in-house Marketing OS that takes a brief and returns finished video and static creative, around the clock.",
+        "headlineMetric": "Thousands of AI creatives a month",
+        "bodyMd": "NativeMinds is an app studio with a portfolio of brands and products. The best known, kitUP, has more than 37 million users, and all of them need a lot of ads, in 20+ languages. I’m co-lead engineer on the in-house Marketing OS that takes a brief and returns finished video and static creative, around the clock.",
         "facts": {
           "heading": "What is real",
           "items": [
             {
-              "term": "~1,000 → 8,200",
-              "detail": "Creatives a month, before and after (November 2026 against the 12-month median). Counted the strict way, creatives actually tested: 2.8×."
+              "term": "Several-fold",
+              "detail": "How much monthly creative output grew once the factory was running, counted the strict way too: creatives actually tested."
             },
             {
-              "term": "~6 min",
-              "detail": "From brief to a finished static ad (median run). A storyboarded video takes about 51 minutes."
+              "term": "Minutes",
+              "detail": "From brief to a finished static ad. A storyboarded video takes under an hour."
             },
             {
-              "term": "19 lines",
-              "detail": "Durable, resumable production pipelines: 24,417 runs between April and December 2026."
+              "term": "Durable pipelines",
+              "detail": "A fleet of resumable production pipelines: a run that fails picks up where it stopped, not from the start."
             },
             {
-              "term": "72% → 98.5%",
-              "detail": "Run success, April to November 2026."
+              "term": "Near-perfect",
+              "detail": "Run success, which went from shaky in spring 2026 to near-perfect by November."
             },
             {
-              "term": "90%+ cheaper",
-              "detail": "Per creative, against making it by hand. An estimate: 30 minutes of manual work per creative at an assumed hourly rate, failed runs included."
-            },
-            {
-              "term": "~2,500 h",
-              "detail": "Of manual work a month, automated across the marketing system. An estimate; the range is 1,100–4,700 hours."
+              "term": "Per call",
+              "detail": "Every generation carries its own cost, and the ledger is reconciled against the invoices."
             }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "A brief goes in, finished ads come out. I co-lead engineering on NativeMinds’ Marketing OS: 15K+ AI creatives, a static ad in about six minutes.",
+        "seoDescription": "A brief goes in, finished ads come out. I co-lead engineering on NativeMinds’ Marketing OS: thousands of AI creatives a month, a static ad in minutes.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "pipeline": {
@@ -70,7 +66,7 @@
               },
               {
                 "name": "Tag",
-                "description": "Creative DNA labels the result across 14 layers, choosing from 565 tags, for about $0.07 a video.",
+                "description": "Creative DNA labels the result across 14 layers, choosing from 565 tags, with Gemini doing the reading.",
                 "result": "DNA attached"
               },
               {
@@ -113,7 +109,7 @@
           },
           "library": {
             "heading": "A library you can question",
-            "text": "Once every ad has tags, “show me what we have” becomes a filter. These twelve are toys. The real library has more than 70K creatives.",
+            "text": "Once every ad has tags, “show me what we have” becomes a filter. These twelve are toys. The real library holds tens of thousands.",
             "count": "{n} of {total}",
             "empty": "0 of {total}. Nobody has made that ad yet. That is also an answer.",
             "adLabel": "Toy ad {n}: {product}, {hook} hook"
@@ -129,18 +125,18 @@
                 "key": "runs",
                 "label": "Failed pipeline runs",
                 "before": {
-                  "value": "28%",
-                  "caption": "280 of every 1,000 runs, April 2026"
+                  "value": "Shaky",
+                  "caption": "Spring 2026. Toy dots, not the count"
                 },
                 "after": {
-                  "value": "1.5%",
-                  "caption": "15 of every 1,000 runs, November 2026"
+                  "value": "Near-perfect",
+                  "caption": "November 2026. Toy dots, not the count"
                 },
                 "scale": {
                   "kind": "dots",
                   "total": 1000,
-                  "before": 280,
-                  "after": 15
+                  "before": 200,
+                  "after": 10
                 }
               },
               {
@@ -161,18 +157,18 @@
                 "key": "made",
                 "label": "Creatives a month",
                 "before": {
-                  "value": "~1,000",
-                  "caption": "12-month median. Each dot is 100 creatives"
+                  "value": "Baseline",
+                  "caption": "Before the factory. Toy dots, not the count"
                 },
                 "after": {
-                  "value": "8,200",
-                  "caption": "November 2026. Counting only tested ones: 2.8×"
+                  "value": "Several-fold",
+                  "caption": "November 2026. Toy dots, not the count"
                 },
                 "scale": {
                   "kind": "dots",
-                  "total": 82,
+                  "total": 50,
                   "before": 10,
-                  "after": 82
+                  "after": 50
                 }
               }
             ]
@@ -211,40 +207,36 @@
         "name": "The Creative Factory",
         "location": "NativeMinds. Aralık 2025'ten beri aktif",
         "summary": "İçeri bir brief girer. Dışarı bitmiş reklamlar çıkar.",
-        "headlineMetric": "15 bin+ AI kreatif",
-        "bodyMd": "NativeMinds, 30 marka ve üründen oluşan bir portföyü olan bir uygulama stüdyosu. En bilineni kitUP'ın 37 milyondan fazla kullanıcısı var ve hepsinin 20'den fazla dilde bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi Marketing OS'in co-lead engineer'ıyım.",
+        "headlineMetric": "Ayda binlerce AI kreatif",
+        "bodyMd": "NativeMinds, marka ve ürünlerden oluşan bir portföyü olan bir uygulama stüdyosu. En bilineni kitUP'ın 37 milyondan fazla kullanıcısı var ve hepsinin 20'den fazla dilde bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi Marketing OS'in co-lead engineer'ıyım.",
         "facts": {
           "heading": "Gerçek olan",
           "items": [
             {
-              "term": "~1.000 → 8.200",
-              "detail": "Ayda üretilen kreatif, önce ve sonra (Kasım 2026, 12 ayın medyanına karşı). Sıkı tanımla, yalnızca gerçekten test edilen kreatifler sayılınca: 2,8×."
+              "term": "Kat kat",
+              "detail": "Fabrika çalışmaya başlayınca aylık kreatif üretiminin büyümesi; sıkı tanımla, yalnızca gerçekten test edilenler sayılınca da."
             },
             {
-              "term": "~6 dk",
-              "detail": "Brief'ten bitmiş statik reklama (medyan koşu). Hikâyeli bir video yaklaşık 51 dakika sürüyor."
+              "term": "Dakikalar",
+              "detail": "Brief'ten bitmiş statik reklama. Hikâyeli bir video bir saatin altında."
             },
             {
-              "term": "19 hat",
-              "detail": "Durable, kaldığı yerden devam edebilen production pipeline'ları: Nisan–Aralık 2026'da 24.417 koşu."
+              "term": "Durable pipeline'lar",
+              "detail": "Kaldığı yerden devam edebilen production pipeline filosu: düşen bir koşu baştan değil, durduğu yerden başlıyor."
             },
             {
-              "term": "%72 → %98,5",
-              "detail": "Koşu başarısı, Nisan'dan Kasım 2026'ya."
+              "term": "Neredeyse kusursuz",
+              "detail": "Koşu başarısı: 2026 baharında aksak, Kasım'a gelindiğinde neredeyse kusursuz."
             },
             {
-              "term": "%90+ ucuz",
-              "detail": "Kreatif başına, elle yapmaya göre. Tahmini: kreatif başına 30 dakikalık manuel iş, varsayılan bir saat ücreti, başarısız koşular dahil."
-            },
-            {
-              "term": "~2.500 saat",
-              "detail": "Pazarlama sistemi genelinde ayda otomatikleşen manuel iş. Tahmini; aralık 1.100–4.700 saat."
+              "term": "Çağrı başına",
+              "detail": "Her üretim kendi maliyetini taşıyor; defter faturalarla denkleştiriliyor."
             }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "Brief girer, bitmiş reklam çıkar. NativeMinds'ın Marketing OS'inde co-lead engineer'ım: 15 bin+ AI kreatif, statik reklam yaklaşık altı dakikada.",
+        "seoDescription": "Brief girer, bitmiş reklam çıkar. NativeMinds'ın Marketing OS'inde co-lead engineer'ım: ayda binlerce AI kreatif, statik reklam dakikalar içinde.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "pipeline": {
@@ -267,7 +259,7 @@
               },
               {
                 "name": "Etiketle",
-                "description": "Creative DNA sonucu 14 katmanda, 565 etiket arasından seçerek etiketler; video başına yaklaşık 0,07 $.",
+                "description": "Creative DNA sonucu 14 katmanda, 565 etiket arasından seçerek etiketler; okumayı Gemini yapar.",
                 "result": "DNA eklendi"
               },
               {
@@ -310,7 +302,7 @@
           },
           "library": {
             "heading": "Soru sorabileceğin bir kütüphane",
-            "text": "Her reklamın etiketi olunca “elimizde ne var?” sorusu bir filtreye dönüşür. Bu on iki tanesi oyuncak. Gerçek kütüphanede 70 binden fazla kreatif var.",
+            "text": "Her reklamın etiketi olunca “elimizde ne var?” sorusu bir filtreye dönüşür. Bu on iki tanesi oyuncak. Gerçek kütüphanede on binlercesi var.",
             "count": "{n}/{total}",
             "empty": "0/{total}. O reklamı henüz kimse yapmamış. Bu da bir cevap.",
             "adLabel": "Oyuncak reklam {n}: {product}, hook: {hook}"
@@ -326,18 +318,18 @@
                 "key": "runs",
                 "label": "Başarısız pipeline koşuları",
                 "before": {
-                  "value": "%28",
-                  "caption": "Her 1.000 koşunun 280'i, Nisan 2026"
+                  "value": "Aksak",
+                  "caption": "2026 baharı. Noktalar oyuncak, gerçek sayı değil"
                 },
                 "after": {
-                  "value": "%1,5",
-                  "caption": "Her 1.000 koşunun 15'i, Kasım 2026"
+                  "value": "Neredeyse kusursuz",
+                  "caption": "Kasım 2026. Noktalar oyuncak, gerçek sayı değil"
                 },
                 "scale": {
                   "kind": "dots",
                   "total": 1000,
-                  "before": 280,
-                  "after": 15
+                  "before": 200,
+                  "after": 10
                 }
               },
               {
@@ -358,18 +350,18 @@
                 "key": "made",
                 "label": "Ayda üretilen kreatif",
                 "before": {
-                  "value": "~1.000",
-                  "caption": "12 ayın medyanı. Her nokta 100 kreatif"
+                  "value": "Başlangıç",
+                  "caption": "Fabrikadan önce. Noktalar oyuncak, gerçek sayı değil"
                 },
                 "after": {
-                  "value": "8.200",
-                  "caption": "Kasım 2026. Yalnızca test edilenler: 2,8×"
+                  "value": "Kat kat",
+                  "caption": "Kasım 2026. Noktalar oyuncak, gerçek sayı değil"
                 },
                 "scale": {
                   "kind": "dots",
-                  "total": 82,
+                  "total": 50,
                   "before": 10,
-                  "after": 82
+                  "after": 50
                 }
               }
             ]
@@ -420,22 +412,22 @@
         "name": "The C‘ad’apult",
         "location": "NativeMinds. Launch automation for Meta and TikTok",
         "summary": "Plan first, launch second. Then the ads fly.",
-        "headlineMetric": "70K+ ads launched",
-        "bodyMd": "Making an ad is half the job. Somebody still has to launch it, in the right account, with the right budget. The Cadapult does that on Meta and TikTok (yes, cadapult: it throws ads). Plan first, launch second: every launch carries a plan, a human approval code and seven gates in a row, and anything it can’t verify stops.",
+        "headlineMetric": "Tens of thousands of ads, launched",
+        "bodyMd": "Making an ad is half the job. Somebody still has to launch it, in the right account, with the right budget. The Cadapult does that on Meta and TikTok (yes, cadapult: it throws ads). Plan first, launch second: every launch carries a plan, a human approval code and a chain of gates, and anything it can’t verify stops.",
         "facts": {
           "heading": "On the record",
           "items": [
             {
-              "term": "70K+ ads",
-              "detail": "70,968 ads in 1,842 campaigns on Meta and TikTok, launched by the system between May and December 2026."
+              "term": "Tens of thousands",
+              "detail": "Of ads launched by the system on Meta and TikTok since May 2026, across thousands of ad sets in many ad accounts."
             },
             {
               "term": "~5 min",
               "detail": "A campaign, its ad sets and its ads, launched in about five minutes, with a human approving."
             },
             {
-              "term": "891 launches",
-              "detail": "Started by talking to Claude instead of clicking. The same launch also runs from a screen or on a schedule."
+              "term": "By chat",
+              "detail": "A launch can start by talking to Claude instead of clicking. The same launch also runs from a screen or on a schedule."
             },
             {
               "term": "Meta + TikTok",
@@ -443,7 +435,7 @@
             },
             {
               "term": "8 rules",
-              "detail": "A Google Ads account audit: 4,721 findings so far."
+              "detail": "A Google Ads account audit that flags what a human should look at."
             }
           ]
         },
@@ -459,7 +451,7 @@
           ]
         },
         "seoTitle": null,
-        "seoDescription": "The Cadapult: launch automation on Meta and TikTok. 70K+ ads in 1,842 campaigns, each through a plan, human approval and seven gates.",
+        "seoDescription": "The Cadapult: launch automation on Meta and TikTok. Tens of thousands of ads, each through a plan, human approval and a chain of gates.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Pull the lever",
@@ -477,7 +469,10 @@
           },
           "stages": [
             { "name": "Plan", "hint": "Opens nothing. A person approves it." },
-            { "name": "Gates", "hint": "Seven checks, one after another." },
+            {
+              "name": "Gates",
+              "hint": "A chain of checks, one after another."
+            },
             {
               "name": "Verify",
               "hint": "Checks every ad, makes missing sizes."
@@ -522,7 +517,7 @@
             "launched": "{n} ads are live on {platform}. For real, this takes about five minutes."
           },
           "canvasLabel": "A pixel catapult throws the ad tiles onto the platform’s pad once every gate has passed.",
-          "note": "The steps are the real process. The ads, the timing and the order of the gates are not."
+          "note": "The steps are the real process. The ads, the timing, and the number and order of the gates are not."
         }
       },
       "tr": {
@@ -530,22 +525,22 @@
         "name": "The C‘ad’apult",
         "location": "NativeMinds. Meta ve TikTok için yayın otomasyonu",
         "summary": "Önce plan, sonra yayın. Sonra reklamlar uçar.",
-        "headlineMetric": "70 bin+ reklam yayında",
-        "bodyMd": "Reklamı üretmek işin yarısı. Birinin onu doğru hesapta, doğru bütçeyle yayına alması da gerekiyor. Cadapult bunu Meta ve TikTok'ta yapıyor (evet, cadapult: reklam fırlatıyor). Önce plan, sonra yayın: her açılış bir plan, bir insan onay kodu ve art arda yedi kapıdan geçiyor; doğrulanamayan her şey duruyor.",
+        "headlineMetric": "On binlerce reklam yayında",
+        "bodyMd": "Reklamı üretmek işin yarısı. Birinin onu doğru hesapta, doğru bütçeyle yayına alması da gerekiyor. Cadapult bunu Meta ve TikTok'ta yapıyor (evet, cadapult: reklam fırlatıyor). Önce plan, sonra yayın: her açılış bir plan, bir insan onay kodu ve art arda dizilmiş kapılardan geçiyor; doğrulanamayan her şey duruyor.",
         "facts": {
           "heading": "Kayıtlarda",
           "items": [
             {
-              "term": "70 bin+ reklam",
-              "detail": "Sistemin Mayıs–Aralık 2026 arasında Meta ve TikTok'ta açtığı 1.842 kampanyada 70.968 reklam."
+              "term": "On binlerce reklam",
+              "detail": "Sistemin Mayıs 2026'dan beri Meta ve TikTok'ta açtığı reklamlar; birçok reklam hesabında binlerce ad set."
             },
             {
               "term": "~5 dk",
               "detail": "Bir kampanya, set'leri ve reklamları yaklaşık beş dakikada, insan onayıyla açılıyor."
             },
             {
-              "term": "891 açılış",
-              "detail": "Tıklayarak değil, Claude'la konuşarak başlatıldı. Aynı açılış ekrandan ya da zamanlayıcıyla da çalışıyor."
+              "term": "Sohbetle",
+              "detail": "Bir açılış tıklayarak değil, Claude'la konuşarak da başlayabiliyor. Aynı açılış ekrandan ya da zamanlayıcıyla da çalışıyor."
             },
             {
               "term": "Meta + TikTok",
@@ -553,7 +548,7 @@
             },
             {
               "term": "8 kural",
-              "detail": "Google Ads hesap denetimi: şimdiye kadar 4.721 bulgu."
+              "detail": "Bir insanın bakması gerekenleri işaretleyen Google Ads hesap denetimi."
             }
           ]
         },
@@ -569,7 +564,7 @@
           ]
         },
         "seoTitle": null,
-        "seoDescription": "The Cadapult: Meta ve TikTok'ta yayın otomasyonu. 1.842 kampanyada 70 bin+ reklam; her biri plan, insan onayı ve yedi kapıdan geçiyor.",
+        "seoDescription": "The Cadapult: Meta ve TikTok'ta yayın otomasyonu. On binlerce reklam; her biri plan, insan onayı ve art arda kapılardan geçiyor.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Kolu çek",
@@ -587,7 +582,7 @@
           },
           "stages": [
             { "name": "Plan", "hint": "Hiçbir şey açmaz. Bir insan onaylar." },
-            { "name": "Kapılar", "hint": "Art arda yedi kontrol." },
+            { "name": "Kapılar", "hint": "Art arda dizilmiş kontroller." },
             {
               "name": "Doğrula",
               "hint": "Her reklamı kontrol eder, eksik boyutu üretir."
@@ -635,7 +630,7 @@
             "launched": "{n} reklam yayında: {platform}. Gerçekte bu yaklaşık beş dakika sürüyor."
           },
           "canvasLabel": "Bütün kapılar geçilince piksel bir mancınık reklam karolarını platformun alanına fırlatıyor.",
-          "note": "Adımlar gerçek süreç. Reklamlar, süreler ve kapıların sırası değil."
+          "note": "Adımlar gerçek süreç. Reklamlar, süreler, kapıların sayısı ve sırası değil."
         }
       }
     }
@@ -655,33 +650,32 @@
         "name": "Creative DNA",
         "location": "NativeMinds",
         "summary": "Teaching a machine why an ad works.",
-        "headlineMetric": "~74K creatives",
+        "headlineMetric": "14 layers, 565 tags",
         "bodyMd": "“This ad works” is not useful until you can say why. Creative DNA tags every creative on 14 layers, grouped into 6 super-layers, from a taxonomy of 565 tags, and every night an agent tags the new ones. Then the question gets interesting: which layers win, and which combinations win together?",
         "facts": {
           "heading": "So far",
           "items": [
             {
-              "term": "~74K",
-              "detail": "Creatives tagged, with 94K+ analyses."
+              "term": "Every creative",
+              "detail": "Tens of thousands tagged so far, and an agent tags the new ones every night."
             },
             {
               "term": "14 / 6",
               "detail": "Layers / super-layers, from a taxonomy of 565 tags."
             },
             {
-              "term": "~1.6–1.9×",
-              "detail": "LTV4 ROAS of the best DNA combinations, against the average."
+              "term": "Combinations",
+              "detail": "We measure which layers win, and which combinations win together. A correlation, not a cause: products are mixed and only creatives with a verdict count."
             },
             {
-              "term": "~15 points",
-              "detail": "How far a question hook trails on win rate. A correlation, not a cause: products are mixed and only creatives with a verdict count."
-            },
-            { "term": "~$0.07", "detail": "Per video, to tag it with Gemini." }
+              "term": "Gemini",
+              "detail": "Reads every image and video and fills in the tags."
+            }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "Creative DNA tags every ad on 14 layers (~74K creatives) to find what wins. The best combinations return ~1.6–1.9× the average LTV4 ROAS.",
+        "seoDescription": "Creative DNA tags every ad on 14 layers from 565 tags, then measures which layers and combinations win. A nightly agent tags the new ones.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "scan": {
@@ -702,8 +696,8 @@
             "heading": "What does it cost to read an ad library?",
             "label": "Videos to tag: {n}",
             "output": "≈ ${cost}",
-            "note": "At about $0.07 a video.",
-            "perVideoUsd": 0.07,
+            "note": "At a toy price of $0.10 a video. The real one stays in the ledger.",
+            "perVideoUsd": 0.1,
             "min": 500,
             "max": 50000,
             "step": 500,
@@ -716,36 +710,32 @@
         "name": "Creative DNA",
         "location": "NativeMinds",
         "summary": "Bir makineye reklamın neden işe yaradığını öğretmek.",
-        "headlineMetric": "~74 bin kreatif",
+        "headlineMetric": "14 katman, 565 etiket",
         "bodyMd": "“Bu reklam işliyor” demek, nedenini söyleyemedikçe bir işe yaramaz. Creative DNA her kreatifi, 565 etiketlik bir taksonomiden 6 süper katmanda toplanan 14 katmanda etiketliyor; her gece bir agent yenilerini etiketliyor. Sonra soru ilginçleşiyor: hangi katmanlar kazandırıyor, hangi kombinasyonlar birlikte kazanıyor?",
         "facts": {
           "heading": "Şimdiye kadar",
           "items": [
             {
-              "term": "~74 bin",
-              "detail": "Etiketlenen kreatif; 94 bin+ analiz."
+              "term": "Her kreatif",
+              "detail": "Şimdiye kadar on binlercesi etiketlendi; her gece bir agent yenilerini etiketliyor."
             },
             {
               "term": "14 / 6",
               "detail": "Katman / süper katman; 565 etiketlik bir taksonomiden."
             },
             {
-              "term": "~1,6–1,9×",
-              "detail": "En iyi DNA kombinasyonlarının LTV4 ROAS'ı, ortalamaya göre."
+              "term": "Kombinasyonlar",
+              "detail": "Hangi katmanların, hangi kombinasyonların birlikte kazandığını ölçüyoruz. İlişki, nedensellik değil: ürünler karışık ve yalnızca hüküm almış kreatifler sayılıyor."
             },
             {
-              "term": "~15 puan",
-              "detail": "Soru hook'unun kazanma oranında geride kaldığı fark. İlişki, nedensellik değil: ürünler karışık ve yalnızca hüküm almış kreatifler sayıldı."
-            },
-            {
-              "term": "~$0,07",
-              "detail": "Bir videoyu Gemini ile etiketlemenin maliyeti."
+              "term": "Gemini",
+              "detail": "Her görseli ve videoyu okuyup etiketleri dolduruyor."
             }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "Creative DNA neyin kazandığını bulmak için her reklamı 14 katmanda etiketliyor (~74 bin kreatif). En iyi kombinasyonlar ortalamanın ~1,6–1,9 katı LTV4 ROAS.",
+        "seoDescription": "Creative DNA her reklamı 565 etiketten 14 katmanda etiketliyor, sonra hangi katman ve kombinasyonların kazandığını ölçüyor.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "scan": {
@@ -766,8 +756,8 @@
             "heading": "Bir reklam kütüphanesini okumanın maliyeti ne?",
             "label": "Etiketlenecek video: {n}",
             "output": "≈ {cost} $",
-            "note": "Video başına yaklaşık 0,07 $.",
-            "perVideoUsd": 0.07,
+            "note": "Video başına 0,10 $'lık oyuncak bir fiyatla. Gerçeği defterde kalıyor.",
+            "perVideoUsd": 0.1,
             "min": 500,
             "max": 50000,
             "step": 500,
@@ -792,18 +782,18 @@
         "name": "The Scrying Pool",
         "location": "NativeMinds. Competitor intelligence",
         "summary": "Look into the water. See what everyone else is running.",
-        "headlineMetric": "325 rivals watched",
+        "headlineMetric": "Hundreds of rivals, watched weekly",
         "bodyMd": "Knowing your own ads is not enough. You also want to know what everyone else is testing this week. The Scrying Pool scans competitors’ ads on Meta, Google and TikTok every week, and a Gemini orchestrator takes each one apart to see why it might work.",
         "facts": {
           "heading": "On the record",
           "items": [
             {
-              "term": "325 rivals",
-              "detail": "Active competitors watched, with 108,838 of their ads collected."
+              "term": "Hundreds of rivals",
+              "detail": "Active competitors watched, with tens of thousands of their ads collected."
             },
             {
-              "term": "172 scans",
-              "detail": "Automatic weekly scans across Meta, Google and TikTok."
+              "term": "Every week",
+              "detail": "Automatic scans across Meta, Google and TikTok."
             },
             {
               "term": "3 strategies",
@@ -827,7 +817,7 @@
           ]
         },
         "seoTitle": null,
-        "seoDescription": "The Scrying Pool: competitor intelligence that scans 325 rivals’ ads on Meta, Google and TikTok every week. 108K+ ads collected so far.",
+        "seoDescription": "The Scrying Pool: competitor intelligence that scans hundreds of rivals’ ads on Meta, Google and TikTok every week, then takes each one apart.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Look into the pool",
@@ -935,12 +925,9 @@
               ]
             }
           ],
-          "counter": "{rivals} rivals watched · {ads} of their ads collected · {scans} automatic scans",
+          "counter": "Hundreds of rivals watched · tens of thousands of their ads collected · a scan every week",
           "seen": "Scried here: {n}",
-          "note": "The brands, ads and tags are made up. The totals are real.",
-          "rivals": 325,
-          "adsCollected": 108838,
-          "scans": 172
+          "note": "The brands, ads and tags are made up. The scale is real."
         }
       },
       "tr": {
@@ -948,18 +935,18 @@
         "name": "The Scrying Pool",
         "location": "NativeMinds. Rakip istihbaratı",
         "summary": "Suya bak. Herkesin ne yayınladığını gör.",
-        "headlineMetric": "325 rakip izleniyor",
+        "headlineMetric": "Yüzlerce rakip, her hafta",
         "bodyMd": "Kendi reklamlarını bilmek yetmez. Bu hafta herkesin neyi test ettiğini de bilmek istersin. The Scrying Pool rakiplerin Meta, Google ve TikTok'taki reklamlarını her hafta tarıyor; bir Gemini orkestratörü de her reklamı parçalarına ayırıp neden işleyebileceğine bakıyor.",
         "facts": {
           "heading": "Kayıtlarda",
           "items": [
             {
-              "term": "325 rakip",
-              "detail": "İzlenen aktif rakip; 108.838 reklamları toplandı."
+              "term": "Yüzlerce rakip",
+              "detail": "İzlenen aktif rakipler; on binlerce reklamları toplandı."
             },
             {
-              "term": "172 tarama",
-              "detail": "Meta, Google ve TikTok'ta haftalık otomatik taramalar."
+              "term": "Her hafta",
+              "detail": "Meta, Google ve TikTok'ta otomatik taramalar."
             },
             {
               "term": "3 strateji",
@@ -983,7 +970,7 @@
           ]
         },
         "seoTitle": null,
-        "seoDescription": "The Scrying Pool: 325 rakibin Meta, Google ve TikTok reklamlarını her hafta tarayan rakip istihbaratı. Şimdiye kadar 108 bin+ reklam.",
+        "seoDescription": "The Scrying Pool: yüzlerce rakibin Meta, Google ve TikTok reklamlarını her hafta tarayıp her birini parçalarına ayıran rakip istihbaratı.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Havuza bak",
@@ -1088,12 +1075,9 @@
               ]
             }
           ],
-          "counter": "{rivals} rakip izleniyor · {ads} reklamları toplandı · {scans} otomatik tarama",
+          "counter": "Yüzlerce rakip izleniyor · on binlerce reklamları toplandı · her hafta bir tarama",
           "seen": "Burada bakılan: {n}",
-          "note": "Markalar, reklamlar ve etiketler uydurma. Toplamlar gerçek.",
-          "rivals": 325,
-          "adsCollected": 108838,
-          "scans": 172
+          "note": "Markalar, reklamlar ve etiketler uydurma. Ölçek gerçek."
         }
       }
     }
@@ -1119,8 +1103,8 @@
           "heading": "On the record",
           "items": [
             {
-              "term": "16,792",
-              "detail": "Language versions made from 5,421 creatives. Some went out in 12 languages."
+              "term": "Thousands",
+              "detail": "Of language versions made from our creatives. Some went out in 12 languages."
             },
             {
               "term": "~2 min / ~49 min",
@@ -1131,14 +1115,14 @@
               "detail": "Languages we advertise in. Counting market variants, such as Brazilian Portuguese, the codes come to about 25."
             },
             {
-              "term": "~21%",
-              "detail": "More super-winner creatives after the localization line opened. One before/after reading (August 2026), not a controlled test."
+              "term": "Human-approved",
+              "detail": "Every version, image or video, is approved by a person before it ships anywhere."
             }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "The Babel Gate: ad localization in 20+ languages. 5,421 creatives became 16,792 language versions; an image takes about two minutes.",
+        "seoDescription": "The Babel Gate: ad localization in 20+ languages, images and video, with a human approving every version. An image takes minutes.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Send an ad through the gate",
@@ -1254,7 +1238,7 @@
             "scale": "Scaled: one minute here takes {s} s.",
             "run": "Run the clock"
           },
-          "note": "The ad is a toy, and the gate here is instant. The language counts and the median times are real."
+          "note": "The ad is a toy, and the gate here is instant. The languages and the median times are real."
         }
       },
       "tr": {
@@ -1268,8 +1252,8 @@
           "heading": "Kayıtlarda",
           "items": [
             {
-              "term": "16.792",
-              "detail": "5.421 kreatiften üretilen dil versiyonu. Bazıları 12 dilde yayına çıktı."
+              "term": "Binlerce",
+              "detail": "Kreatiflerimizden üretilen dil versiyonu. Bazıları 12 dilde yayına çıktı."
             },
             {
               "term": "~2 dk / ~49 dk",
@@ -1280,14 +1264,14 @@
               "detail": "Reklam verdiğimiz dil. Brezilya Portekizcesi gibi pazar varyantları da sayılınca dil kodu 25'e yaklaşıyor."
             },
             {
-              "term": "~%21",
-              "detail": "Lokalizasyon hattı açıldıktan sonra süper kazanan kreatif sayısındaki artış. Tek bir önce/sonra gözlemi (Ağustos 2026), kontrollü deney değil."
+              "term": "İnsan onaylı",
+              "detail": "Görsel ya da video, her versiyonu yayına çıkmadan önce bir insan onaylıyor."
             }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "The Babel Gate: 20+ dilde reklam lokalizasyonu. 5.421 kreatif 16.792 dil versiyonuna dönüştü; bir görsel yaklaşık iki dakikada hazır.",
+        "seoDescription": "The Babel Gate: 20+ dilde reklam lokalizasyonu; görsel ve video, her versiyon insan onaylı. Bir görsel dakikalar içinde hazır.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Reklamı kapıdan geçir",
@@ -1403,7 +1387,7 @@
             "scale": "Ölçekli: buradaki bir dakika {s} sn sürüyor.",
             "run": "Saati başlat"
           },
-          "note": "Reklam bir oyuncak, buradaki kapı da anında çalışıyor. Dil sayıları ve medyan süreler gerçek."
+          "note": "Reklam bir oyuncak, buradaki kapı da anında çalışıyor. Diller ve medyan süreler gerçek."
         }
       }
     }
@@ -1423,23 +1407,22 @@
         "name": "The Summoning Circle",
         "location": "NativeMinds. The company Knowledge Base, over MCP",
         "summary": "Every employee’s Claude, plugged into the marketing system.",
-        "headlineMetric": "~115 tools",
+        "headlineMetric": "The whole Marketing OS, in Claude",
         "bodyMd": "Every employee connects their own Claude to the company Knowledge Base over MCP. As its admin, I opened every capability of the Marketing OS to it: launching ads, changing rules, uploading creatives, scanning rivals. Every write goes plan, human approval, apply, with seven days to undo. Next to it run five MCP servers I built on Cloudflare Workers for the designers.",
         "facts": {
           "heading": "In use",
           "items": [
             {
-              "term": "~115 tools",
-              "detail": "Opened to the Knowledge Base from the Marketing OS (an approximate count)."
+              "term": "Every capability",
+              "detail": "Of the Marketing OS, opened to the Knowledge Base as tools."
             },
             {
-              "term": "891 + 3,327",
+              "term": "By chat",
               "detail": "Ad launches, and budget or status changes by the UA team, made by talking to Claude."
             },
-            { "term": "18 skills", "detail": "Company standards I own." },
             {
-              "term": "67 PRs",
-              "detail": "To the Knowledge Base repo, about 47% of all of them."
+              "term": "Plan → apply",
+              "detail": "Every write is planned, approved by a human, then applied. Company standards ship as skills I own."
             },
             {
               "term": "7 days",
@@ -1447,13 +1430,13 @@
             },
             {
               "term": "5 servers",
-              "detail": "MCP servers on Cloudflare Workers for 13 designers: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay. The fal.ai one has per-person endpoints, daily budget caps, a kill-switch and leak detection."
+              "detail": "MCP servers on Cloudflare Workers for the designers: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay. The fal.ai one has per-person endpoints, daily budget caps, a kill-switch and leak detection."
             }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "The Summoning Circle: the company Knowledge Base over MCP. ~115 tools let every employee’s Claude launch ads, change rules and scan rivals.",
+        "seoDescription": "The Summoning Circle: the company Knowledge Base over MCP. Every employee’s Claude can launch ads, change rules and scan rivals, a human approving.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Summon one. Or all five.",
@@ -1505,26 +1488,22 @@
         "name": "The Summoning Circle",
         "location": "NativeMinds. MCP üzerinden şirket Knowledge Base'i",
         "summary": "Her çalışanın Claude'u, pazarlama sistemine bağlı.",
-        "headlineMetric": "~115 araç",
+        "headlineMetric": "Bütün Marketing OS, Claude'da",
         "bodyMd": "Her çalışan kendi Claude'unu MCP üzerinden şirketin Knowledge Base'ine bağlıyor. Admini olarak Marketing OS'in her yeteneğini oraya açtım: reklam açmak, kural değiştirmek, kreatif yüklemek, rakip taramak. Her yazma işlemi plan, insan onayı ve uygulama sırasıyla ilerliyor; yedi gün içinde geri alınabiliyor. Yanında da tasarımcılar için Cloudflare Workers üzerinde kurduğum beş MCP server çalışıyor.",
         "facts": {
           "heading": "Kullanımda",
           "items": [
             {
-              "term": "~115 araç",
-              "detail": "Marketing OS'ten Knowledge Base'e açılan araç (yaklaşık sayım)."
+              "term": "Her yetenek",
+              "detail": "Marketing OS'in her yeteneği, araç olarak Knowledge Base'e açık."
             },
             {
-              "term": "891 + 3.327",
+              "term": "Sohbetle",
               "detail": "Claude'la konuşarak yapılan reklam açılışları ve UA ekibinin bütçe ya da durum değişiklikleri."
             },
             {
-              "term": "18 skill",
-              "detail": "Sahibi olduğum şirket standartları."
-            },
-            {
-              "term": "67 PR",
-              "detail": "Knowledge Base reposuna; toplamın yaklaşık %47'si."
+              "term": "Plan → uygula",
+              "detail": "Her yazma işlemi planlanıyor, bir insan onaylıyor, sonra uygulanıyor. Şirket standartları, sahibi olduğum skill'ler olarak geliyor."
             },
             {
               "term": "7 gün",
@@ -1532,13 +1511,13 @@
             },
             {
               "term": "5 server",
-              "detail": "13 tasarımcı için Cloudflare Workers üzerinde MCP server'ları: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay. fal.ai olanında kişiye özel endpoint'ler, günlük bütçe limitleri, kill-switch ve sızıntı tespiti var."
+              "detail": "Tasarımcılar için Cloudflare Workers üzerinde MCP server'ları: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay. fal.ai olanında kişiye özel endpoint'ler, günlük bütçe limitleri, kill-switch ve sızıntı tespiti var."
             }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "The Summoning Circle: MCP üzerinden şirket Knowledge Base'i. ~115 araçla her çalışanın Claude'u reklam açıyor, kural değiştiriyor, rakip tarıyor.",
+        "seoDescription": "The Summoning Circle: MCP üzerinden şirket Knowledge Base'i. Her çalışanın Claude'u insan onayıyla reklam açıyor, kural değiştiriyor, rakip tarıyor.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Birini çağır. Ya da beşini birden.",
@@ -1602,7 +1581,7 @@
         "name": "The Watchtower",
         "location": "NativeMinds. Performance rules, every 15 minutes",
         "summary": "An agent that reads the numbers every fifteen minutes.",
-        "headlineMetric": "22 ad accounts",
+        "headlineMetric": "Rules checked every 15 minutes",
         "bodyMd": "Every fifteen minutes the Sentinel reads the metrics of every ad set and campaign, checks them against the rules, and pauses, scales or reports. The UA team writes those rules by talking to Claude: plan, approve, apply, and undo if needed. Automation protects the winners and suggests the opportunities; a human still decides the budget.",
         "facts": {
           "heading": "On the record",
@@ -1612,8 +1591,8 @@
               "detail": "The Sentinel runs: read, decide, log, act."
             },
             {
-              "term": "5,099",
-              "detail": "Ad sets and campaigns it managed, across 22 ad accounts."
+              "term": "Thousands",
+              "detail": "Of ad sets and campaigns it manages, across many ad accounts."
             },
             {
               "term": "5 safeguards",
@@ -1628,7 +1607,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "The Watchtower: a rule engine that reads ad metrics every 15 minutes across 22 ad accounts and pauses or scales by rule, with a human on budget.",
+        "seoDescription": "The Watchtower: a rule engine that reads ad metrics every 15 minutes across many ad accounts and pauses or scales by rule, with a human on budget.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "sentinel": {
@@ -1811,7 +1790,7 @@
         "name": "The Watchtower",
         "location": "NativeMinds. 15 dakikada bir performans kuralları",
         "summary": "Rakamları on beş dakikada bir okuyan bir agent.",
-        "headlineMetric": "22 reklam hesabı",
+        "headlineMetric": "15 dakikada bir kural kontrolü",
         "bodyMd": "Nöbetçi on beş dakikada bir her reklam setinin ve kampanyanın metriklerini okuyor, kurallarla karşılaştırıyor; durduruyor, ölçekliyor ya da haber veriyor. UA ekibi bu kuralları Claude'la konuşarak yazıyor: plan, onay, uygula, gerekirse geri al. Otomasyon kazananı korur, fırsatı önerir; bütçeye yine bir insan karar verir.",
         "facts": {
           "heading": "Kayıtlarda",
@@ -1821,8 +1800,8 @@
               "detail": "Nöbetçi çalışır: oku, karar ver, kaydet, uygula."
             },
             {
-              "term": "5.099",
-              "detail": "22 reklam hesabında yönettiği reklam seti ve kampanya."
+              "term": "Binlerce",
+              "detail": "Birçok reklam hesabında yönettiği reklam seti ve kampanya."
             },
             {
               "term": "5 emniyet",
@@ -1837,7 +1816,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "The Watchtower: 22 reklam hesabında metrikleri 15 dakikada bir okuyup kurala göre durduran ya da ölçekleyen kural motoru; bütçe kararı insanda.",
+        "seoDescription": "The Watchtower: birçok reklam hesabında metrikleri 15 dakikada bir okuyup kurala göre durduran ya da ölçekleyen kural motoru; bütçe kararı insanda.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "sentinel": {
@@ -2031,50 +2010,47 @@
         "slug": "night-watch",
         "name": "The Night Watch",
         "location": "NativeMinds. Agents that run themselves",
-        "summary": "Ninety jobs that work while everyone sleeps.",
-        "headlineMetric": "90 scheduled jobs",
-        "bodyMd": "Most of the system runs with nobody watching. Ninety scheduled jobs tag new creatives, keep the spend ledger, raise the alarm when a bill jumps and make alternatives for the winners. At night, a triage agent reads the day’s errors and opens the fixes as pull requests.",
+        "summary": "Dozens of jobs that work while everyone sleeps.",
+        "headlineMetric": "Dozens of jobs on the night shift",
+        "bodyMd": "Most of the system runs with nobody watching. Dozens of scheduled jobs tag new creatives, keep the spend ledger, raise the alarm when a bill jumps and make alternatives for the winners. At night, a triage agent reads the day’s errors and opens the fixes as pull requests.",
         "facts": {
           "heading": "On the record",
           "items": [
             {
-              "term": "379 → 69",
-              "detail": "Errors the nightly triage agent investigated, and the fix PRs it opened. 68 were merged."
+              "term": "Nightly triage",
+              "detail": "An agent reads the day’s errors, groups them, and opens the fixes as pull requests. Most errors now get a fix PR before anyone wakes up."
             },
             {
-              "term": "375K events",
-              "detail": "Caught by our own error tracking and grouped into 4,140 error signatures (May–December 2026)."
+              "term": "Own error tracking",
+              "detail": "Every error is caught by our own tracking and grouped by signature, so one bug is one issue, not a thousand."
             },
             {
-              "term": "00:10",
-              "detail": "The nightly DNA auto-tag starts. 94K analyses so far."
+              "term": "Nightly",
+              "detail": "The DNA auto-tag runs over the day’s new creatives."
             },
             {
-              "term": "692K rows",
-              "detail": "In the spend ledger, written every hour."
+              "term": "Every hour",
+              "detail": "The spend ledger is written, call by call."
             },
             {
               "term": "5 and 15 min",
               "detail": "How often the spike alarm checks the providers’ balances."
             },
             {
-              "term": "156 alternatives",
-              "detail": "Made for winning creatives by an agent that runs every two hours (922 runs)."
+              "term": "Every 2 hours",
+              "detail": "An agent makes alternatives for the winning creatives."
             }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "The Night Watch: 90 scheduled jobs that run a marketing system overnight. A triage agent read 379 errors and opened 69 fix PRs.",
+        "seoDescription": "The Night Watch: dozens of scheduled jobs that run a marketing system overnight, and a triage agent that turns errors into fix PRs.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "One night on the watch",
-          "text": "Five of the 90 jobs, on a single night. Let it run, or drag the clock.",
+          "text": "Five of the scheduled jobs, on a single night. Let it run, or drag the clock.",
           "lanes": {
-            "autotag": {
-              "name": "DNA auto-tag",
-              "cadence": "nightly at 00:10"
-            },
+            "autotag": { "name": "DNA auto-tag", "cadence": "nightly" },
             "ledger": { "name": "Spend ledger", "cadence": "every hour" },
             "alarm": { "name": "Spike alarm", "cadence": "every 5 and 15 min" },
             "alts": {
@@ -2114,64 +2090,61 @@
             "tonight": "Tonight, for the picture: {errors} errors, {sigs} signatures, {prs} fix PRs.",
             "recordHeading": "On the record",
             "record": [
-              "379 errors investigated, 69 fix PRs opened, 68 merged.",
-              "375K events caught, grouped into 4,140 error signatures.",
-              "94K DNA analyses. 692K rows in the spend ledger.",
-              "922 alternatives runs, 156 alternatives for the winners.",
-              "90 scheduled jobs. Five of them are on this page."
+              "Most errors now get a fix PR before anyone wakes up.",
+              "Every error is caught and grouped by signature.",
+              "Every new creative is tagged. Every call lands in the ledger.",
+              "Winners get alternatives every two hours.",
+              "Dozens of scheduled jobs. Five of them are on this page."
             ]
           },
-          "note": "Cadences and totals are real; the hourly jobs sit on the hour for the picture. Tonight’s errors and PRs are made up."
+          "note": "Cadences are real; the hourly jobs sit on the hour for the picture. Tonight’s errors and PRs are made up."
         }
       },
       "tr": {
         "slug": "night-watch",
         "name": "The Night Watch",
         "location": "NativeMinds. Kendi kendine çalışan agent'lar",
-        "summary": "Herkes uyurken çalışan doksan iş.",
-        "headlineMetric": "90 zamanlanmış iş",
-        "bodyMd": "Sistemin çoğu kimse bakmazken çalışıyor. Doksan zamanlanmış iş yeni kreatifleri etiketliyor, harcama defterini tutuyor, bir fatura sıçrayınca alarm veriyor ve kazanan reklamlara alternatif üretiyor. Gece de bir triyaj agent'ı günün hatalarını okuyup düzeltmeleri pull request olarak açıyor.",
+        "summary": "Herkes uyurken çalışan onlarca iş.",
+        "headlineMetric": "Gece vardiyasında onlarca iş",
+        "bodyMd": "Sistemin çoğu kimse bakmazken çalışıyor. Onlarca zamanlanmış iş yeni kreatifleri etiketliyor, harcama defterini tutuyor, bir fatura sıçrayınca alarm veriyor ve kazanan reklamlara alternatif üretiyor. Gece de bir triyaj agent'ı günün hatalarını okuyup düzeltmeleri pull request olarak açıyor.",
         "facts": {
           "heading": "Kayıtlarda",
           "items": [
             {
-              "term": "379 → 69",
-              "detail": "Gece triyaj agent'ının incelediği hata ve açtığı düzeltme PR'ı. 68'i merge edildi."
+              "term": "Gece triyajı",
+              "detail": "Bir agent günün hatalarını okuyor, grupluyor ve düzeltmeleri pull request olarak açıyor. Hataların çoğu artık kimse uyanmadan bir düzeltme PR'ı alıyor."
             },
             {
-              "term": "375 bin olay",
-              "detail": "Kendi hata izleme altyapımızın yakaladığı; 4.140 hata imzasında toplandı (Mayıs–Aralık 2026)."
+              "term": "Kendi hata izlememiz",
+              "detail": "Her hata kendi izleme altyapımıza düşüyor ve imzasına göre gruplanıyor; tek bug tek kayıt oluyor, bin değil."
             },
             {
-              "term": "00:10",
-              "detail": "Gece DNA etiketlemesi başlar. Şimdiye kadar 94 bin analiz."
+              "term": "Her gece",
+              "detail": "DNA etiketlemesi günün yeni kreatiflerinin üstünden geçiyor."
             },
             {
-              "term": "692 bin satır",
-              "detail": "Saatte bir yazılan harcama defterinde."
+              "term": "Saatte bir",
+              "detail": "Harcama defteri çağrı çağrı yazılıyor."
             },
             {
               "term": "5 ve 15 dk",
               "detail": "Sıçrama alarmının sağlayıcı bakiyelerine bakma aralıkları."
             },
             {
-              "term": "156 alternatif",
-              "detail": "İki saatte bir çalışan bir agent'ın kazanan kreatifler için ürettiği (922 koşu)."
+              "term": "İki saatte bir",
+              "detail": "Bir agent kazanan kreatifler için alternatif üretiyor."
             }
           ]
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "The Night Watch: bir pazarlama sistemini gece boyunca yürüten 90 zamanlanmış iş. Triyaj agent'ı 379 hatayı okudu, 69 düzeltme PR'ı açtı.",
+        "seoDescription": "The Night Watch: bir pazarlama sistemini gece boyunca yürüten onlarca zamanlanmış iş ve hataları düzeltme PR'ına çeviren bir triyaj agent'ı.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Bir gecelik nöbet",
-          "text": "90 işten beşi, tek bir gecede. İstersen akıp gitsin, istersen saati kendin sürükle.",
+          "text": "Zamanlanmış işlerden beşi, tek bir gecede. İstersen akıp gitsin, istersen saati kendin sürükle.",
           "lanes": {
-            "autotag": {
-              "name": "DNA etiketleme",
-              "cadence": "her gece 00:10"
-            },
+            "autotag": { "name": "DNA etiketleme", "cadence": "her gece" },
             "ledger": { "name": "Harcama defteri", "cadence": "saatte bir" },
             "alarm": {
               "name": "Sıçrama alarmı",
@@ -2214,14 +2187,14 @@
             "tonight": "Bu gece, temsilen: {errors} hata, {sigs} imza, {prs} düzeltme PR'ı.",
             "recordHeading": "Kayıtlarda",
             "record": [
-              "379 hata incelendi, 69 düzeltme PR'ı açıldı, 68'i merge edildi.",
-              "375 bin olay yakalandı, 4.140 hata imzasında toplandı.",
-              "94 bin DNA analizi. Harcama defterinde 692 bin satır.",
-              "922 alternatif koşusu, kazananlar için 156 alternatif.",
-              "90 zamanlanmış iş. Beşi bu sayfada."
+              "Hataların çoğu artık kimse uyanmadan bir düzeltme PR'ı alıyor.",
+              "Her hata yakalanıyor ve imzasına göre gruplanıyor.",
+              "Her yeni kreatif etiketleniyor. Her çağrı deftere düşüyor.",
+              "Kazananlara iki saatte bir alternatif üretiliyor.",
+              "Onlarca zamanlanmış iş. Beşi bu sayfada."
             ]
           },
-          "note": "Aralıklar ve toplamlar gerçek; saatlik işler resim için saat başına yerleştirildi. Bu gecenin hataları ve PR'ları uydurma."
+          "note": "Aralıklar gerçek; saatlik işler resim için saat başına yerleştirildi. Bu gecenin hataları ve PR'ları uydurma."
         }
       }
     }
@@ -2241,22 +2214,22 @@
         "name": "The Treasury",
         "location": "NativeMinds. AI cost tracking (FinOps)",
         "summary": "Every generated frame has a price. Somebody counts.",
-        "headlineMetric": "~6% of the manual cost",
-        "bodyMd": "Generative AI is billed by the call, and the calls add up fast. Here every call carries its own cost, the ledger is checked against the vendors’ invoices, and spending has caps per person, per key and per account. I own FinOps for a six-figure annual generative-AI budget.",
+        "headlineMetric": "Every call carries its cost",
+        "bodyMd": "Generative AI is billed by the call, and the calls add up fast. Here every call carries its own cost, the ledger is checked against the vendors’ invoices, and spending has caps per person, per key and per account. I own FinOps for the studio’s generative-AI spend.",
         "facts": {
           "heading": "On the record",
           "items": [
             {
-              "term": "~6%",
-              "detail": "Monthly production spend, against doing the same work by hand. An estimate, at an assumed hourly rate."
+              "term": "Per call",
+              "detail": "Every generation is written to the ledger with its own cost, model and owner."
             },
             {
-              "term": "55%",
-              "detail": "Of one video model’s cost records were phantom. Found and fixed."
+              "term": "Phantom costs",
+              "detail": "One video model was recording costs that were never billed. Found and fixed."
             },
             {
-              "term": "12%",
-              "detail": "The gap between our ledger and the invoice. Found and closed: $0 unexplained."
+              "term": "Reconciled",
+              "detail": "The ledger is checked against the vendors’ invoices until every line is explained."
             },
             {
               "term": "Estimate first",
@@ -2270,7 +2243,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "The Treasury: FinOps for a six-figure generative-AI budget. Per-call costs, a ledger checked against invoices, phantom costs found and fixed.",
+        "seoDescription": "The Treasury: FinOps for generative-AI spend. Per-call costs, a ledger reconciled against invoices, spend caps, phantom costs found and fixed.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "money": "${n}",
@@ -2315,7 +2288,7 @@
                 "job": "#04",
                 "kind": "video",
                 "model": "model W",
-                "cents": 2600
+                "cents": 3600
               },
               {
                 "job": "#05",
@@ -2354,7 +2327,7 @@
               "original": "This {job} is the real one. Its twin further down is the phantom.",
               "real": "Job {job} is on the invoice. It stays.",
               "hint": "Hint: look for a job number that shows up twice.",
-              "done": "$0 unexplained. The ledger matches the invoice."
+              "done": "Nothing unexplained. The ledger matches the invoice."
             }
           },
           "cap": {
@@ -2382,7 +2355,7 @@
               "killed": "Kill-switch: the key stops at the cap. Every call after that is refused."
             }
           },
-          "note": "Amounts, jobs and models are toys. Real: a 12% ledger-vs-invoice gap closed to $0 unexplained, and 55% of one video model’s cost records found phantom."
+          "note": "Amounts, jobs, models and the size of the gap are toys. Real: the ledger is reconciled against the invoices, and one model’s phantom costs were found and fixed."
         }
       },
       "tr": {
@@ -2390,22 +2363,22 @@
         "name": "The Treasury",
         "location": "NativeMinds. AI maliyet takibi (FinOps)",
         "summary": "Üretilen her karenin bir bedeli var. Biri sayıyor.",
-        "headlineMetric": "Elle yapmanın ~%6'sı",
-        "bodyMd": "Üretken AI çağrı başına faturalanıyor ve çağrılar hızla birikiyor. Burada her çağrı kendi maliyetini taşıyor, defter sağlayıcıların faturalarıyla karşılaştırılıyor ve harcamanın kişi, anahtar ve hesap bazında tavanı var. Yıllık altı haneli bir üretken AI bütçesinin FinOps'u bende.",
+        "headlineMetric": "Her çağrı kendi maliyetini taşır",
+        "bodyMd": "Üretken AI çağrı başına faturalanıyor ve çağrılar hızla birikiyor. Burada her çağrı kendi maliyetini taşıyor, defter sağlayıcıların faturalarıyla karşılaştırılıyor ve harcamanın kişi, anahtar ve hesap bazında tavanı var. Stüdyonun üretken AI harcamasının FinOps'u bende.",
         "facts": {
           "heading": "Kayıtlarda",
           "items": [
             {
-              "term": "~%6",
-              "detail": "Aylık üretim harcamasının, aynı işi elle yapmanın maliyetine oranı. Tahmini, varsayılan bir saat ücretiyle."
+              "term": "Çağrı başına",
+              "detail": "Her üretim deftere kendi maliyeti, modeli ve sahibiyle yazılıyor."
             },
             {
-              "term": "%55",
-              "detail": "Bir video modelinin maliyet kayıtlarının hayali olan kısmı. Bulundu, düzeltildi."
+              "term": "Hayali maliyetler",
+              "detail": "Bir video modeli hiç faturalanmamış maliyetler kaydediyordu. Bulundu, düzeltildi."
             },
             {
-              "term": "%12",
-              "detail": "Defterimizle fatura arasındaki fark. Bulundu, kapatıldı: açıklanamayan $0."
+              "term": "Denk",
+              "detail": "Defter, her satır açıklanana kadar sağlayıcı faturalarıyla karşılaştırılıyor."
             },
             {
               "term": "Önce tahmin",
@@ -2419,7 +2392,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "The Treasury: altı haneli bir üretken AI bütçesinin FinOps'u. Çağrı başına maliyet, faturayla karşılaştırılan defter, bulunan hayali maliyetler.",
+        "seoDescription": "The Treasury: üretken AI harcamasının FinOps'u. Çağrı başına maliyet, faturayla denkleştirilen defter, harcama tavanları, bulunan hayali maliyetler.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "money": "${n}",
@@ -2464,7 +2437,7 @@
                 "job": "#04",
                 "kind": "video",
                 "model": "model W",
-                "cents": 2600
+                "cents": 3600
               },
               {
                 "job": "#05",
@@ -2503,7 +2476,7 @@
               "original": "Bu {job} gerçek olan. Aşağıdaki ikizi hayali.",
               "real": "{job} numaralı iş faturada var. Kalıyor.",
               "hint": "İpucu: iki kez geçen bir iş numarası ara.",
-              "done": "Açıklanamayan $0. Defter faturayla birebir tutuyor."
+              "done": "Açıklanamayan bir şey kalmadı. Defter faturayla birebir tutuyor."
             }
           },
           "cap": {
@@ -2531,7 +2504,7 @@
               "killed": "Kill-switch: anahtar tavanda duruyor. Ondan sonraki her çağrı reddediliyor."
             }
           },
-          "note": "Tutarlar, işler ve modeller oyuncak. Gerçek olanlar: defterle fatura arasındaki %12'lik fark kapatıldı, açıklanamayan $0 kaldı; bir video modelinin maliyet kayıtlarının %55'i hayali çıktı."
+          "note": "Tutarlar, işler, modeller ve farkın büyüklüğü oyuncak. Gerçek olanlar: defter faturalarla denkleştiriliyor; bir modelin hayali maliyetleri bulunup düzeltildi."
         }
       }
     }
@@ -2567,7 +2540,7 @@
             },
             {
               "term": "129 PRs",
-              "detail": "Reviewed so far by the local AI code reviewer: money paths, security, database and API standards. Findings come back as blocker, fix or note."
+              "detail": "Reviewed so far by the local AI code reviewer, against the repo’s own standard. Findings come back as blocker, fix or note."
             },
             {
               "term": "35 skills · 9 agents",
@@ -2716,7 +2689,7 @@
             },
             {
               "term": "129 PR",
-              "detail": "Yerel AI kod inceleyicinin şimdiye kadar incelediği: para yolları, güvenlik, veritabanı ve API standartları. Bulgular blocker, düzelt ya da not olarak dönüyor."
+              "detail": "Yerel AI kod inceleyicinin şimdiye kadar reponun kendi standardına göre incelediği. Bulgular blocker, düzelt ya da not olarak dönüyor."
             },
             {
               "term": "35 skill · 9 agent",
@@ -2865,38 +2838,26 @@
         "name": "The Guild Hall",
         "location": "NativeMinds. n8n automation for HR, marketing and design",
         "summary": "The paperwork of a whole company, moved by workflows.",
-        "headlineMetric": "2,200+ applications screened",
+        "headlineMetric": "Thousands screened by rule",
         "bodyMd": "Not every useful automation makes ads. In the Guild Hall, n8n runs the work around them. A leave request started in Slack, went to the manager, then to HR, and landed in Airtable, the calendar and the daily leave report, until the company moved leave to its own in-house system. Job applications come in through a form and are screened by rule, and the ones that don’t fit get their reply without anyone spending an evening on them.",
         "facts": {
           "heading": "On the record",
           "items": [
             {
-              "term": "373 requests",
-              "detail": "Leave requests handled by a 91-node n8n flow: Slack, manager, HR, then Airtable, the calendar and a daily report. 96% approved."
+              "term": "91 nodes",
+              "detail": "One n8n flow for leave: Slack, manager, HR, then Airtable, the calendar and a daily report. The request travels without anyone chasing it."
             },
             {
-              "term": "~1 hour",
-              "detail": "Median time to a decision. 74% were settled within 24 hours."
-            },
-            {
-              "term": "~4.5×",
-              "detail": "Growth in monthly requests as the company grew: from about 11 to 51 at the peak."
-            },
-            {
-              "term": "2,219 applications",
-              "detail": "Screened automatically for the Product Manager and UA Manager roles. 1,165 (52%) filtered out by rule with an automatic reply, 1,054 passed to a human."
-            },
-            {
-              "term": "~110–185 h",
-              "detail": "Of reading applications saved. An estimate, at 3–5 minutes each."
+              "term": "Thousands screened",
+              "detail": "Applications for the Product Manager and UA Manager roles, pre-screened by rule. The ones that didn’t fit got an automatic, polite reply; the rest reached a human."
             },
             {
               "term": "25+ workflows",
-              "detail": "In production on n8n: 450+ nodes, 12 reusable sub-workflows, 16+ services, across 12 products."
+              "detail": "In production on n8n: 450+ nodes, 12 reusable sub-workflows, 16+ services."
             },
             {
-              "term": "1.93x ROAS",
-              "detail": "The best template in a product × language × concept × voice video matrix: 54 Creatomate templates, 33 ElevenLabs voices, 11 languages."
+              "term": "Video matrix",
+              "detail": "Product × language × concept × voice, rendered from Creatomate templates with ElevenLabs voices. We measure which template wins; the best one clearly beat the rest."
             }
           ]
         },
@@ -2912,7 +2873,7 @@
           ]
         },
         "seoTitle": null,
-        "seoDescription": "The Guild Hall: n8n automation for HR and marketing. 373 leave requests settled in ~1 hour (median); 2,200+ job applications screened.",
+        "seoDescription": "The Guild Hall: n8n automation for HR and marketing. A 91-node leave flow from Slack to HR, and thousands of job applications pre-screened by rule.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "tabs": { "leave": "Leave request", "apps": "Applications" },
@@ -2948,14 +2909,9 @@
               "declinedHr": "Declined by HR after {time}. The flow stops there."
             },
             "yourTime": "Yours: {time}",
-            "realMedian": "Real median: ~{time}",
-            "realStats": "{requests} real requests, {approved} approved, {within} settled within 24 hours.",
+            "realFlow": "The real flow does the same: manager, HR, then Airtable, the calendar and the report, without anyone chasing it.",
             "nodeCount": 91,
-            "requests": 373,
-            "approvedPct": 96,
-            "medianMinutes": 60,
-            "within24Pct": 74,
-            "note": "The request and the people are made up. The counts are real."
+            "note": "The request and the people are made up. The 91 nodes are real."
           },
           "apps": {
             "heading": "Applications, screened before anyone reads them",
@@ -2995,16 +2951,10 @@
               "filtered": "Applicant #{n} did not meet “{rule}”. Filtered, reply email sent.",
               "full": "That is enough for a demo. Start over to run it again."
             },
-            "split": "Filtered in this run: {pct} (real: {real}).",
-            "realTotals": "The real run: {total} applications, {filtered} filtered, {emails} reply emails sent, {human} passed to a human.",
-            "saved": "About {min}–{max} hours of reading saved (an estimate).",
-            "total": 2219,
-            "filteredCount": 1165,
-            "emails": 1150,
-            "humanCount": 1054,
-            "hoursMin": 110,
-            "hoursMax": 185,
-            "note": "The applicants and the rules are made up. The counts are real."
+            "split": "Filtered in this run: {pct} (toy odds: {odds}).",
+            "realRun": "The real inbox: thousands of applications pre-screened by rule. The ones that didn’t fit got a polite reply automatically; the rest reached a human.",
+            "toyFilterPct": 40,
+            "note": "The applicants, the rules and the odds are made up. The mechanism is real."
           }
         }
       },
@@ -3013,38 +2963,26 @@
         "name": "The Guild Hall",
         "location": "NativeMinds. İK, pazarlama ve tasarım için n8n otomasyonu",
         "summary": "Koca bir şirketin evrak işi, workflow'larla yürüyor.",
-        "headlineMetric": "2.200+ başvuru elendi",
+        "headlineMetric": "Binlerce başvuru kuralla elendi",
         "bodyMd": "Her işe yarar otomasyon reklam üretmez. Guild Hall'da n8n, reklamların etrafındaki işi yürütüyor. İzin talebi Slack'te başlıyor, önce yöneticiye, sonra İK'ya gidiyor, Airtable'a, takvime ve günlük izin raporuna düşüyordu; şirket izni sonradan kendi iç sistemine taşıdı. İş başvuruları bir formdan geliyor ve kurallara göre ön elemeden geçiyor; uymayanlar, kimse akşamını harcamadan cevabını alıyor.",
         "facts": {
           "heading": "Kayıtlarda",
           "items": [
             {
-              "term": "373 talep",
-              "detail": "91 node'luk bir n8n akışının işlediği izin talebi: Slack, yönetici, İK, ardından Airtable, takvim ve günlük rapor. %96'sı onaylandı."
+              "term": "91 node",
+              "detail": "İzin için tek bir n8n akışı: Slack, yönetici, İK, ardından Airtable, takvim ve günlük rapor. Talep, kimse peşinden koşmadan yolunu buluyor."
             },
             {
-              "term": "~1 saat",
-              "detail": "Sonuçlanma süresi, medyan. Taleplerin %74'ü 24 saat içinde sonuçlandı."
-            },
-            {
-              "term": "~4,5×",
-              "detail": "Şirket büyüdükçe aylık talepteki artış: ayda yaklaşık 11'den zirvede 51'e."
-            },
-            {
-              "term": "2.219 başvuru",
-              "detail": "Product Manager ve UA Manager ilanları için otomatik ön elemeden geçti. 1.165'i (%52) kurallara göre elendi ve cevabı otomatik gitti; 1.054'ü bir insana ulaştı."
-            },
-            {
-              "term": "~110–185 saat",
-              "detail": "Başvuru okumaktan kurtulan zaman. Tahmini, başvuru başına 3–5 dakikayla."
+              "term": "Binlerce başvuru",
+              "detail": "Product Manager ve UA Manager ilanlarına gelen başvurular kurallarla ön elemeden geçti. Uymayanlara otomatik, kibar bir cevap gitti; gerisi bir insana ulaştı."
             },
             {
               "term": "25+ workflow",
-              "detail": "n8n'de production'da: 450+ node, 12 tekrar kullanılabilir sub-workflow, 16+ servis, 12 üründe."
+              "detail": "n8n'de production'da: 450+ node, 12 tekrar kullanılabilir sub-workflow, 16+ servis."
             },
             {
-              "term": "1.93x ROAS",
-              "detail": "Ürün × dil × konsept × ses video matrisindeki en iyi şablon: 54 Creatomate şablonu, 33 ElevenLabs sesi, 11 dil."
+              "term": "Video matrisi",
+              "detail": "Ürün × dil × konsept × ses; Creatomate şablonları ve ElevenLabs sesleriyle render ediliyor. Hangi şablonun kazandığını ölçüyoruz; en iyisi diğerlerini açık ara geçti."
             }
           ]
         },
@@ -3060,7 +2998,7 @@
           ]
         },
         "seoTitle": null,
-        "seoDescription": "The Guild Hall: İK ve pazarlama için n8n otomasyonu. 373 izin talebi medyan ~1 saatte sonuçlandı; 2.200+ iş başvurusu ön elemeden geçti.",
+        "seoDescription": "The Guild Hall: İK ve pazarlama için n8n otomasyonu. Slack'ten İK'ya 91 node'luk izin akışı; binlerce iş başvurusu kurallarla ön elemeden geçti.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "tabs": { "leave": "İzin talebi", "apps": "Başvurular" },
@@ -3096,14 +3034,9 @@
               "declinedHr": "İK {time} sonra reddetti. Akış orada duruyor."
             },
             "yourTime": "Senin süren: {time}",
-            "realMedian": "Gerçek medyan: ~{time}",
-            "realStats": "{requests} gerçek talep. Onay oranı {approved}; 24 saat içinde sonuçlanan {within}.",
+            "realFlow": "Gerçek akış da aynısını yapıyor: yönetici, İK, ardından Airtable, takvim ve rapor; kimse peşinden koşmadan.",
             "nodeCount": 91,
-            "requests": 373,
-            "approvedPct": 96,
-            "medianMinutes": 60,
-            "within24Pct": 74,
-            "note": "Talep ve kişiler uydurma. Sayılar gerçek."
+            "note": "Talep ve kişiler uydurma. 91 node gerçek."
           },
           "apps": {
             "heading": "Başvurular, kimse okumadan önce elemeden geçiyor",
@@ -3143,16 +3076,10 @@
               "filtered": "Aday #{n} “{rule}” kuralına takıldı. Elendi, cevap e-postası gitti.",
               "full": "Demo için bu kadarı yeter. Tekrar çalıştırmak için baştan başla."
             },
-            "split": "Bu turda elenen: {pct} (gerçekte: {real}).",
-            "realTotals": "Gerçek tur: {total} başvuru, {filtered} elendi, {emails} cevap e-postası gitti, {human} bir insana ulaştı.",
-            "saved": "Yaklaşık {min}–{max} saatlik okuma kurtuldu (tahmini).",
-            "total": 2219,
-            "filteredCount": 1165,
-            "emails": 1150,
-            "humanCount": 1054,
-            "hoursMin": 110,
-            "hoursMax": 185,
-            "note": "Adaylar ve kurallar uydurma. Sayılar gerçek."
+            "split": "Bu turda elenen: {pct} (oyuncak oran: {odds}).",
+            "realRun": "Gerçek gelen kutusu: binlerce başvuru kurallarla ön elemeden geçti. Uymayanlara kibar bir cevap otomatik gitti; gerisi bir insana ulaştı.",
+            "toyFilterPct": 40,
+            "note": "Adaylar, kurallar ve oran uydurma. İşleyiş gerçek."
           }
         }
       }

@@ -1,14 +1,14 @@
 ---
 key: meta-tiktok-ads-claude-mcp
 slug: claude-mcp-ile-meta-tiktok-reklam-yonetimi
-title: "Claude ve MCP ile Meta, TikTok reklam yönetimi: 891 yayından öğrendiklerimiz"
+title: "Claude ve MCP ile Meta, TikTok reklam yönetimi: sohbetten başlatılan yayınlardan öğrendiklerimiz"
 subtitle: "Platformların resmî MCP sunucuları mı, kendi katmanın mı; agent hangi işi yapabilir ve bütçe neden insanda kalır."
 date: 2026-12-16
 category: MarTech
 tags: ["#MCP", "#ADS", "#AGENTS"]
 read_time: 5 min
-seo_title: "Claude ve MCP ile Meta, TikTok Reklam Yönetimi"
-seo_description: "Meta reklam otomasyonu artık MCP ile Claude'dan yapılabiliyor. Sohbetten başlatılan 891 yayından onay, geri alma ve bütçe dersleri."
+seo_title: "Claude ve MCP ile Meta, TikTok reklam yönetimi"
+seo_description: "Meta reklam otomasyonu artık MCP ile Claude'dan yapılabiliyor. Sohbetten başlatılan yayınlardan onay, geri alma ve bütçe dersleri."
 ---
 
 Meta reklam otomasyonunda 2026'nın yeni parçası MCP: Claude gibi bir AI
@@ -21,10 +21,10 @@ Bağlamak işin kolay kısmı. Zor olan, agent'a hangi işleri bırakacağına
 karar vermek.
 
 NativeMinds'taki UA (user acquisition) ekibimiz bu kararı canlıda veriyor.
-891 reklam yayını Claude'la konuşarak başlatıldı, ekip aynı
-yoldan 3.327 bütçe ve durum değişikliği yaptı. Bu rakamlar resmî
+Yüzlerce reklam yayını Claude'la konuşarak başlatıldı, ekip bütçe ve durum
+değişikliklerini de her gün aynı yoldan yapıyor. Bunların hepsi resmî
 sunuculardan değil, kendi yayın pipeline'ımızın üstündeki kendi MCP
-katmanımızdan geliyor. Aşağıda ikisini karşılaştırıyorum, sonra da neyi
+katmanımızdan geçiyor. Aşağıda ikisini karşılaştırıyorum, sonra da neyi
 agent'a hiç bırakmadığımızı anlatıyorum.
 
 ## Meta ve TikTok 2026'da MCP sunucusu çıkardı
@@ -64,9 +64,10 @@ tartıyorum:
 | Geri alma | Elle | Her yazma işleminin içinde |
 
 Bize sağdaki sütun lazımdı, çünkü bizim yayınlarımız sıfırdan başlamıyor.
-NativeMinds'ta bir yayın insan onayıyla ~5 dakika sürüyor ve canlıya çıkmadan
-yedi ardışık kapıdan geçiyor. Onay kodlarıyla ve 70.968 yayınlanmış reklamla
-o pipeline ayrı bir yazının konusu:
+NativeMinds'ta bir yayın, bir insan onaylarken birkaç dakika sürüyor ve
+canlıya çıkmadan bir kapı zincirinden (yetki, imza, tek kullanımlık kod…)
+geçiyor. Onay kodlarıyla ve on binlerce yayınlanmış reklamla o pipeline ayrı
+bir yazının konusu:
 [insan onaylı reklam otomasyonu](/tr/research/insan-onayli-reklam-otomasyonu).
 Claude o kapıların yerine geçmiyor. Onlara açılan yeni bir ön kapı.
 
@@ -82,15 +83,8 @@ muhtemelen yeter. Oradan başla.
 - bu kampanyanın bütçesini verdiğim rakama çek
 - harcama kurulum olmadan fırlarsa beni uyaran bir kural yaz
 
-:::chart{caption="Claude'la konuşarak başlatılan işlemler, adet"}
-| İşlem | Adet |
-|---|---|
-| UA ekibinin bütçe ve durum değişiklikleri | 3327 |
-| Reklam yayınları | 891 |
-:::
-
-Manşete yayınlar çıkıyor. Sayılara bakınca günlük işin çoğunun küçük
-düzenlemeler olduğu görülüyor ve sohbet arayüzü kendini tam orada amorti
+Manşete yayınlar çıkıyor. Ama günlük işin çoğu, ortadaki iki madde gibi
+küçük düzenlemeler ve sohbet arayüzü kendini tam orada amorti
 ediyor: tek bir
 bütçeyi değiştirmek için Ads Manager'da tıklayıp durmak yerine yönetici bir
 cümle yazıp bir planı onaylıyor.
@@ -160,8 +154,15 @@ Okumaları cache'le.
 
 Attribution platformun görüşü. Claude "en iyi ROAS bu ad set'te" dediğinde
 platformun atfettiği rakamı tekrar ediyor. İşe yarar ama gerçeğin kendisi
-değil. Bizde ayrıca her kreatifi 6 saatte bir yeniden puanlayan bir verdict
-motoru çalışıyor.
+değil. Bu yüzden kendi kontrollerimizi de sabit bir saatle çalıştırıyoruz, kimse
+yalnızca platformun bakışına muhtaç kalmıyor:
+
+:::chart{caption="Kendi otomatik kontrollerimiz ne sıklıkla çalışıyor, dakika"}
+| Kontrol | Dakika |
+|---|---|
+| Sentinel ad set ve kampanya metriklerini okuyor | 15 |
+| Verdict motoru her kreatifi yeniden puanlıyor | 360 |
+:::
 
 Sohbet, etki alanını gizliyor. "Kaybedenleri durdur" kulağa küçük geliyor;
 plan kaç nesneye dokunacağını her seferinde göstermeli.

@@ -82,7 +82,7 @@ describe("seed source: what the prototype shows", () => {
       "Launch",
       "Read",
     ]);
-    expect(forge.headlineMetric).toBe("15K+ AI creatives");
+    expect(forge.headlineMetric).toBe("Thousands of AI creatives a month");
   });
 
   it("finds a quest by its slug in that language only", async () => {

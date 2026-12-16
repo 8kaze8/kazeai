@@ -9,10 +9,10 @@ describe("Scrying Pool demo copy", () => {
     ).not.toThrow();
   });
 
-  it("shows only the quest's real totals", () => {
+  it("states the real scale in words, never as a count", () => {
     for (const lang of ["en", "tr"] as const) {
       const c = scryingDemoSchema.parse(scrying[lang].demoContent);
-      expect([c.rivals, c.adsCollected, c.scans]).toEqual([325, 108838, 172]);
+      expect(c.counter).not.toMatch(/\d/);
     }
   });
 

@@ -1,21 +1,21 @@
 ---
 key: ai-ad-localization-pipeline
 slug: yapay-zeka-ile-reklam-yerellestirme
-title: "Reklamı çevirmek işin kolay kısmı: 16.792 dil versiyonundan notlar"
+title: "Reklamı çevirmek işin kolay kısmı: bir yerelleştirme hattından notlar"
 subtitle: "Bir reklam başka bir pazara geçerken neler değişiyor, görseli ve videoyu nasıl yeniden üretiyoruz, insan onayı nerede hâlâ şart."
 date: 2026-12-16
 category: Kreatif Teknoloji
 tags: ["#LOCALIZATION", "#ADS", "#VIDEO", "#AI"]
-read_time: 5 min
-seo_title: "Yapay Zeka ile Reklam Yerelleştirme: 12 Dile Kadar"
-seo_description: "Reklam yerelleştirme sahada nasıl işliyor: 5.421 kreatif 16.792 dil versiyonuna dönüştü. Görsel ~2 dk, video ~49 dk; insan kontrolü nerede?"
+read_time: 6 min
+seo_title: "Yapay zeka ile reklam yerelleştirme nasıl yapılır"
+seo_description: "Reklam yerelleştirme sahada nasıl işliyor: görsel dakikalar içinde, video bir saatin altında, her dil versiyonu insan onaylı. Neler değişiyor, neden?"
 ---
 
 Reklam yerelleştirme, bir reklamı başka bir pazar için yeniden üretmek demek.
 Metni çevirmek bunun küçük bir parçası. Görselin içine gömülü başlık, seslendirme,
 altyazı, kurguların zamanlaması ve harekete geçirici mesaj da değişiyor.
-NativeMinds'ta 5.421 kreatiften 16.792 dil versiyonu çıkardık.
-Bazıları 12 dilde yayına çıktı.
+NativeMinds'ta bir yerelleştirme hattı kazanan kreatifleri birçok dile
+taşıyor ve her versiyonu yayından önce bir insan onaylıyor.
 
 NativeMinds bir uygulama stüdyosu. En bilinen uygulaması kitUP'ın 37 milyonu
 aşkın kullanıcısı var ve reklamlarımız 20'den fazla dilde dönüyor. İngilizcede
@@ -65,10 +65,10 @@ Aşamalardan çok sıra önemli. Metin en başta, çünkü sonraki her adım nih
 metnin uzunluğuna bağlı. Onay en sonda; makinenin senin yerine yapamayacağı
 tek adım o.
 
-## Görsel yaklaşık iki dakikada: layout'u bozmadan metin değiştirmek
+## Görsel dakikalar içinde: layout'u bozmadan metin değiştirmek
 
-Bizde bir görseli yerelleştirmenin medyan süresi, onay dahil, ~2 dakika. Bu
-tür bir hız peşindeki herkese vereceğim kural şu: sırf kelimeler değişecek
+Bizde bir görsel, onay dahil, dakikalar içinde yerelleşiyor. Bu tür bir hız
+peşindeki herkese vereceğim kural şu: sırf kelimeler değişecek
 diye bütün reklamı bir görsel modeline baştan çizdirme.
 
 Görsele yeni metin koymanın iki yolu var. Şablondan yeniden render ederken
@@ -84,10 +84,10 @@ taşıyor mu, ölç. Font o dilin bütün karakterlerini içeriyor mu, bak (eksi
 Sağdan sola diller için layout'u çevir. Bunlar ucuz kontroller, yakaladıkları
 her bozuk versiyon da reviewer'ın reddetmek zorunda kalmadığı bir versiyon.
 
-## Video yaklaşık 49 dakikada: seslendirme, zamanlama, altyazı
+## Video bir saatin altında: seslendirme, zamanlama, altyazı
 
-Videoda medyan süre ~49 dakika, bu da onay dahil. Yani sayının hepsi işlem
-süresi değil; bir kısmı, versiyonun birinin bakmasını beklediği süre.
+Bir video bir saatin altında çıkıyor, bu da onay dahil. Yani o sürenin hepsi
+işlem süresi değil; bir kısmı, versiyonun birinin bakmasını beklediği süre.
 
 Hatta iki tür video giriyor ve ikisi çok farklı davranıyor.
 
@@ -115,11 +115,11 @@ ffmpeg -i original.mp4 -i dub_pt-BR.wav \
 Video akışı olduğu gibi kopyalanıyor, sadece ses değişiyor. Seslendirmenin
 çözmediği şey karelerdeki yazı. Kanca ilk saniyeye gömülüyse ya kaynak projeye,
 ya bir inpainting adımına, ya da üstünü kapatan bir altyazı bandına ihtiyacın
-var. Birine 12 dil sözü vermeden önce hangisi olacağına karar ver.
+var. Birine bir düzine dil sözü vermeden önce hangisi olacağına karar ver.
 
 ## İnsan nerede duruyor, ana dil kontrolü nerede şart
 
-Bizim hatta her dil versiyonu yayına çıkmadan önce bir insanın onayından geçiyor; yukarıdaki iki medyan süre de bu onayı içeriyor.
+Bizim hatta her dil versiyonu yayına çıkmadan önce bir insanın onayından geçiyor; yukarıdaki iki süre de bu onayı içeriyor.
 Kulağa yavaş geliyor. Pipeline'ın geri kalanının hızlı olabilmesinin sebebi de
 bu.
 
@@ -132,25 +132,30 @@ Birinciyi ve sonuncuyu, ana dili o dil olan biri herkesten iyi yakalıyor. Hacmi
 yüksekse ana dil kontrolünü en çok bütçe dönen pazarlara ayır, uzun kuyruğu
 otomatik kontroller ve tek bir onaylayıcı halletsin.
 
-## Sonuçlar ve ~%21'in dürüst okuması
+## Çevirmeden önce karakterleri bütçele
 
-:::chart{caption="NativeMinds'ta reklam yerelleştirme, kreatif adedi"}
-| Aşama | Adet |
+:::chart{caption="Aynı CTA, dile göre karakter sayısı (temsili)"}
+| Dil | Karakter |
 |---|---|
-| Yerelleştirilen kaynak kreatif | 5421 |
-| Üretilen dil versiyonu | 16792 |
+| İngilizce: Try it free | 11 |
+| Türkçe: Ücretsiz dene | 13 |
+| Fransızca: Essai gratuit | 13 |
+| Almanca: Kostenlos testen | 16 |
+| Portekizce: Experimente grátis | 18 |
 :::
 
-Bu, kaynak kreatif başına ortalama üçten biraz fazla versiyon demek. Bazı
-kreatifler 12 dilde yayına çıktı.
+Aynı buton, aynı anlam, ama en uzun versiyon İngilizcesinden epey uzun. Bunu
+bir başlık, bir altyazı ve bir seslendirme scriptiyle çarp; karakter
+bütçesinin neden sonradan bir kontrol değil, doğrudan prompt'un içinde olması
+gerektiğini görürsün.
 
-Diğer sayı daha çok alıntılanıyor, o yüzden çekincesiyle birlikte yazıyorum.
-Yerelleştirme hattı açıldıktan sonra ~%21 daha fazla super-winner kreatif
-gördük. Bu tek bir önce/sonra gözlemi, kontrollü bir test değil. Aynı dönemde
-başka şeyler de değişebilir; yerelleştirmeye zaten kazananlar seçiliyorsa,
-seçilimin kendisi bile sayıyı yukarı iter. Daha fazla dilin iyi bir
-kreatife kazanmak için daha fazla şans verdiğine inanıyorum. Ama o %21'i bir
-sunuma neden-sonuç diye koymam. Bir kreatifin "super-winner" etiketini nasıl
+Benim baktığım kazanç versiyon sayısı değil. Zaten çalışan bir kreatifin, için
+yapılmadığı bir pazarda adil bir şans alıp almadığı. Daha fazla dil, iyi bir
+kreatife kazanmak için daha fazla şans veriyor; yerelleştirilmiş versiyonların
+performansını da diğer her kreatif gibi ölçüyoruz. Böyle bir sonucu
+raporlarken çekinceyi aynı cümlede tut: önce/sonra karşılaştırması kontrollü
+bir test değil, yerelleştirmeye zaten kazananlar seçiliyorsa seçilimin kendisi
+bile sayıları iyi gösterir. Bir kreatifin "super-winner" etiketini nasıl
 aldığı ayrı bir konu, onu
 [reklam kreatifi analizi yazısında](/tr/research/reklam-kreatif-analizi-creative-dna)
 anlattım.
@@ -191,9 +196,9 @@ de (taşma, karakter seti, yazı yönü, ses süresi) insan bakmadan önce koşt
 
 İnsanı en sona koy. Hızı güvenli kılan o.
 
-Kazançları da çekinceleriyle raporla. ~%21 gerçek ve kontrolsüz; ikisi aynı
-cümlede durmalı.
+Kazançları da çekinceleriyle raporla. "Arttı" ile "kontrollü bir test
+değildi" aynı cümlede durmalı.
 
 Yerelleştirme hattı daha büyük bir fabrikanın tek odası. Gerisini :cmd[open forge]
-gösteriyor. On altı bin reklam hakkında okumak yerine bir tane yapmak
+gösteriyor. Binlerce reklam hakkında okumak yerine bir tane yapmak
 istersen: :cmd[forge].

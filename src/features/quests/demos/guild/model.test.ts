@@ -117,13 +117,13 @@ describe("clock", () => {
   });
 
   it("formats counts per language", () => {
-    expect(num(2219, "en")).toBe("2,219");
-    expect(num(2219, "tr")).toBe("2.219");
+    expect(num(1234, "en")).toBe("1,234");
+    expect(num(1234, "tr")).toBe("1.234");
   });
 });
 
 describe("application stream", () => {
-  const share = 1165 / 2219;
+  const share = 0.4;
   const rules = [
     { pass: 3, fail: 2 },
     { pass: 2, fail: 2 },
@@ -140,7 +140,7 @@ describe("application stream", () => {
     return { apps, s };
   };
 
-  it("stays within 1.5 of the real filtered share at every step", () => {
+  it("stays within 1.5 of the target filtered share at every step", () => {
     for (const seed of [1, 2, 3, 42, 0xdeadbeef]) {
       const { apps } = take(200, seed);
       let f = 0;

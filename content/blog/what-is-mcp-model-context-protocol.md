@@ -1,14 +1,14 @@
 ---
 key: what-is-mcp-model-context-protocol
 slug: what-is-mcp-model-context-protocol
-title: "What is MCP (Model Context Protocol)? A guide from ~115 production tools"
+title: "What is MCP (Model Context Protocol)? A guide from the admin's chair"
 subtitle: "The protocol explained from the operator's chair: roles, tools versus skills, the security checklist, and when a plain API is the better call."
 date: 2026-12-16
 category: AI Agents
 tags: ["#MCP", "#AGENTS", "#AI"]
 read_time: 7 min
-seo_title: "What Is MCP? A Practical Guide From Production"
-seo_description: "What is MCP? The Model Context Protocol explained by someone running ~115 MCP tools in production: roles, skills, security, and when to skip it."
+seo_title: "What is MCP? A practical guide from production"
+seo_description: "What is MCP? The Model Context Protocol explained by the admin of a production MCP server: roles, skills, security, and when to skip it."
 ---
 
 MCP (Model Context Protocol) is an open standard that lets an AI
@@ -22,10 +22,10 @@ and at the time of writing (December 2026) Claude, ChatGPT, VS Code and Cursor
 That's the dictionary answer. Mine is longer.
 
 At NativeMinds every employee connects their own Claude to our company
-Knowledge Base over MCP. I'm the KB admin. Through it I've opened ~115 tools
-from our Marketing OS: launching ads, changing rules, uploading creatives,
-scanning rivals. I also own 18 company skills and wrote 67 PRs to the KB repo
-(~47% of them). What follows is the admin's view, with the spec open in the
+Knowledge Base over MCP. I'm the KB admin. Through it I've opened a long list of
+tools from our Marketing OS: launching ads, changing rules, uploading
+creatives, scanning rivals. I also own a set of company skills and I'm one of
+the main contributors to the KB repo. What follows is the admin's view, with the spec open in the
 other tab.
 
 ## MCP in one paragraph, and where the USB-C metaphor breaks
@@ -68,7 +68,7 @@ Since 24 November 2026 there's a fourth:
 [MCP servers can deliver skills alongside their tools](https://claude.com/changelog/mcp-servers-now-deliver-skills),
 in beta at the time of writing.
 
-Our KB has ~115 tools and 18 skills, which says something about the split. A tool is "pause this ad set". A skill is the know-how around it:
+Our KB has far more tools than skills, and that says something about the split. A tool is "pause this ad set". A skill is the know-how around it:
 which checks to run first, which tools to call in which order, what a good
 answer looks like. A launch tool without the launch skill is a car without a
 driving lesson. Anthropic's note on the feature deserves repeating: a server
@@ -96,12 +96,15 @@ and not our real schema:
 The `description` is read by the model, every time. Write it like
 documentation for a careful new colleague, because that's who reads it.
 
-:::chart{caption="My side of the company Knowledge Base, counts (tools are approximate)"}
+The same split shows up in my own agent tooling outside the KB. Few servers,
+many skills, a handful of specialists:
+
+:::chart{caption="My own MCP and agent tooling, counts"}
 | What | Count |
 |---|---|
-| Tools opened from the Marketing OS (~) | 115 |
-| PRs to the KB repo | 67 |
-| Company skills owned | 18 |
+| Project skills in our codebase | 35 |
+| Specialist agents with memory | 9 |
+| MCP servers I built for designers | 5 |
 :::
 
 ## MCP vs API vs function calling
@@ -122,10 +125,10 @@ My rule of thumb: one app, one model, under ten tools, use function calling.
 Many people, many clients, a tool list that keeps growing, build an MCP
 server.
 
-## Remote MCP servers for 13 designers
+## Remote MCP servers for a design team
 
 Before the KB, I built five MCP servers in TypeScript on Cloudflare Workers
-for 13 designers: fal.ai, Gemini, ElevenLabs, MiniMax and Pixabay. Image,
+for our designers: fal.ai, Gemini, ElevenLabs, MiniMax and Pixabay. Image,
 video, voice and stock media, all reachable from chat.
 
 What made that safe to hand out was boring infrastructure:
@@ -157,8 +160,8 @@ next to it.
 
 For an ad account, an agent proposing a change is fine. An agent applying it
 without a human in the loop is the "you shall not pass" moment. How this
-plays out with real ad accounts, 891 launches and 3,327 budget and status
-changes later, is in
+plays out with real ad accounts, where launches and budget changes now start
+in chat, is in
 [Managing Meta and TikTok ads with Claude and MCP](/en/research/meta-tiktok-ads-claude-mcp).
 For the wider picture of what agents do in marketing, see
 [AI agents for marketing](/en/research/ai-agents-for-marketing).

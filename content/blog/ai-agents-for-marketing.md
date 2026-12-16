@@ -8,7 +8,7 @@ category: AI Agents
 tags: ["#AGENTS", "#ADS", "#AUTOMATION"]
 read_time: 6 min
 seo_title: "AI Agents for Marketing: What They Actually Do"
-seo_description: "AI agents for marketing, from production: a rule watcher on 5,099 ad sets, a creative judge, a competitor scout. What each does and what stays human."
+seo_description: "AI agents for marketing, from production: a rule watcher across ad accounts, a creative judge, a competitor scout. What each does and what stays human."
 ---
 
 AI agents for marketing are programs that run in a loop: they read data (ad metrics, creatives, competitor ads), decide something against rules or a model, and act through tools with limited permissions. The useful ones are boring. They watch, score and report on a schedule, and a human still decides the budget.
@@ -41,9 +41,9 @@ The scout works on a weekly rhythm, so it would need its own chart.
 
 ## Agent 1, the rule watcher: Sentinel, every 15 minutes
 
-Sentinel is our rule engine. Every 15 minutes it reads ad set and campaign metrics, evaluates rules built from AND/OR condition groups, logs the result and acts. The actions are deliberately few: notify, scale, pause, start. It covers 5,099 ad sets and campaigns across 22 ad accounts.
+Sentinel is our rule engine. Every 15 minutes it reads ad set and campaign metrics, evaluates rules built from AND/OR condition groups, logs the result and acts. The actions are deliberately few: notify, scale, pause, start. It covers thousands of ad sets and campaigns across many ad accounts.
 
-Meta has its own [rules engine in the Marketing API](https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules.md), with schedule-based and trigger-based rules, and for a single account it's a reasonable place to start. Ours covers 22 accounts on two platforms, so it lives in our own stack, next to the rest of the data.
+Meta has its own [rules engine in the Marketing API](https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-rules.md), with schedule-based and trigger-based rules, and for a single account it's a reasonable place to start. Ours covers many accounts on two platforms, so it lives in our own stack, next to the rest of the data.
 
 The rule language is the unremarkable part. The safeguards around it are what I'd copy: a kill-switch, shadow mode, an action cap, winner protection and a loop brake.
 
@@ -57,30 +57,30 @@ The portfolio version is [The Watchtower](/en/quests/watchtower), and :cmd[open 
 
 A creative's verdict is not a fact you record once. An ad that looked like a winner on Tuesday can be ordinary by Friday. So the verdict engine re-scores every creative every 6 hours.
 
-Its output is a verdict. Budget stays with people, as everywhere in this stack. A judge is also the easiest kind of agent to check: you can line its verdicts up against what the team believes and argue about the gaps. The creative analytics side, a 565-tag taxonomy across ~74K creatives, has its own post: [Creative DNA](/en/research/creative-analytics-ad-creative-taxonomy).
+Its output is a verdict. Budget stays with people, as everywhere in this stack. A judge is also the easiest kind of agent to check: you can line its verdicts up against what the team believes and argue about the gaps. The creative analytics side, a 565-tag taxonomy across tens of thousands of creatives, has its own post: [Creative DNA](/en/research/creative-analytics-ad-creative-taxonomy).
 
 The lesson here is cheap to apply anywhere. Before you build an agent that acts, build one that judges, and see whether people agree with its judgments.
 
-## Agent 3, the scout: 172 weekly competitor scans
+## Agent 3, the scout: weekly competitor scans
 
-Competitor ad monitoring is the job nobody wants and everybody needs. Ours runs as scheduled scans: 325 active competitors, 108,838 ads collected, 172 weekly automated scans across Meta, Google and TikTok.
+Competitor ad monitoring is the job nobody wants and everybody needs. Ours runs as scheduled scans: hundreds of active competitors, a mountain of their ads collected, automated scans every week across Meta, Google and TikTok.
 
 An earlier version ran on n8n: a Manifest V3 Chrome extension captured Facebook Ad Library data, and a 32-node LangChain and Gemini orchestrator extracted each ad's visual DNA, ran OCR, rewrote the copy for our brand and drafted three variation strategies per ad with fal.ai. The story is in [The Scrying Pool](/en/quests/scrying-pool), or type :cmd[open scrying] and touch the water.
 
-A scout needs a different guardrail from Sentinel's. It can't break an ad account, so the risk is noise. Nobody reads 108,838 ads. A scout earns its keep when it ends in a short list of things worth looking at.
+A scout needs a different guardrail from Sentinel's. It can't break an ad account, so the risk is noise. Nobody reads that many ads. A scout earns its keep when it ends in a short list of things worth looking at.
 
-## Agent 4, the alternatives agent: 922 runs, 156 alternatives
+## Agent 4, the alternatives agent: mostly nothing to report
 
-This one runs every 2 hours. In 922 runs it has produced 156 alternatives.
+This one runs every 2 hours and looks for alternatives worth proposing. Most runs end with nothing.
 
-That's my favourite pair of numbers in the post, because there are far fewer alternatives than runs. An agent that always finds something has learned to make things up. When you design one, decide up front that "nothing to report" is a valid, logged, boring result.
+That's my favourite fact in the post: over hundreds of runs it has produced far fewer alternatives than runs. An agent that always finds something has learned to make things up. When you design one, decide up front that "nothing to report" is a valid, logged, boring result.
 
 ## What stays human: budget, brand, final approval
 
 No agent in our stack decides these:
 
 1. Budget. Sentinel can scale within its rules and caps; setting the budget is a human call.
-2. What launches. The system plans a launch, and a person approves it with a time-limited code. That chain is in [how we launched 70,968 ads with human approval](/en/research/automated-ad-launch-human-approval).
+2. What launches. The system plans a launch, and a person approves it with a time-limited code. That chain is in [how our automated ad launches work with human approval](/en/research/automated-ad-launch-human-approval).
 3. What goes out under the brand. Pipelines generate and localize creatives ([localization](/en/research/ai-ad-localization-pipeline), [video](/en/research/ai-video-ad-pipeline-storyboard-to-video)), and a person approves before anything launches.
 4. Their own spend limits. Generative AI costs money per call; the caps, the ledger and the kill-switch are in [FinOps for generative AI](/en/research/finops-generative-ai-phantom-costs).
 

@@ -1,19 +1,19 @@
 ---
 key: finops-generative-ai-phantom-costs
 slug: yapay-zeka-maliyet-kontrolu
-title: "Yapay zeka maliyet kontrolü: kayıtlarının yarısından fazlası hayalet çıkan video modeli"
-subtitle: "Her çağrıda maliyet bilgisi, her üretimden önce bir tahmin ve açıklanamayan tutar sıfırlanana kadar faturayla eşleştirilen bir defter."
+title: "Yapay zeka maliyet kontrolü: bir video modelinin defterindeki hayalet satırları avlamak"
+subtitle: "Her çağrıda maliyet bilgisi, her üretimden önce bir tahmin ve her faturayla satır satır eşleştirilen bir defter."
 date: 2026-12-16
 category: Mühendislik
 tags: ["#COST", "#AI", "#VIDEO"]
 read_time: 6 min
 seo_title: "Yapay zeka maliyet kontrolü: hayalet maliyetler"
-seo_description: "Yapay zeka maliyet kontrolü pratikte: çağrı başına maliyet kaydı, faturayla eşleşen defter ve kayıtlarının %55'i hayalet çıkan bir video modeli."
+seo_description: "Yapay zeka maliyet kontrolü pratikte: çağrı başına maliyet kaydı, faturayla eşleşen defter ve hayalet maliyet kayıtları düzeltilen bir video modeli."
 ---
 
 Yapay zeka maliyet kontrolü, yaptığın her üretken yapay zeka çağrısının ne kadar tuttuğunu, kimin yaptığını ve tedarikçinin faturasının seninle aynı fikirde olup olmadığını bilmek demek. Pratikte: her çağrıda maliyet bilgisi, pahalı bir şey çalışmadan önce bir tahmin ve açıklanamayan tutar sıfır olana kadar faturayla eşleştirilen bir defter.
 
-NativeMinds'ta altı haneli yıllık bir üretken yapay zeka bütçesinin FinOps tarafı bende. Marketing OS bütün gün görsel ve video reklam üretiyor. Aşağıda kurduğumuz düzeni ve bu düzenin ortaya çıkardığı iki şeyi anlatıyorum: defterimizle fatura arasındaki %12'lik fark ve maliyet kayıtlarının %55'i hayalet çıkan bir video modeli.
+NativeMinds'ta üretken yapay zeka harcamasının FinOps tarafı bende. Marketing OS bütün gün görsel ve video reklam üretiyor. Aşağıda kurduğumuz düzeni ve bu düzenin ortaya çıkardığı iki şeyi anlatıyorum: defterimizle fatura arasındaki bir fark ve defterinde hiç faturalanmamış işler için maliyet kaydı biriken bir video modeli.
 
 ## FinOps nedir, yapay zeka faturası neden şaşırtır
 
@@ -58,7 +58,7 @@ type CostRecord = {
 
 Sondaki alanlar muhasebe ayrıntısı gibi duruyor. Eşleştirme günü lazım olan da onlar. Tedarikçinin request id'si yoksa kendi satırlarını fatura kalemleriyle eşleştiremezsin. Deneme numarası yoksa bir retry ikinci bir reklam gibi görünür.
 
-FinOps Foundation her API anahtarını tek bir ekibe, uygulamaya ve masraf merkezine bağlamayı öneriyor. Ben bir adım daha ileri gidip mümkünse kişiye bağlardım. Daha önce 13 tasarımcı için yazdığım beş MCP sunucusunda kişi başına endpoint ve günlük bütçe limiti vardı. "Tasarım ekibi çok harcadı" cümlesiyle kimse bir şey yapamaz.
+FinOps Foundation her API anahtarını tek bir ekibe, uygulamaya ve masraf merkezine bağlamayı öneriyor. Ben bir adım daha ileri gidip mümkünse kişiye bağlardım. Daha önce tasarım ekibi için yazdığım beş MCP sunucusunda kişi başına endpoint ve günlük bütçe limiti vardı. "Tasarım ekibi çok harcadı" cümlesiyle kimse bir şey yapamaz.
 
 ## Üretmeden önce tahmin et
 
@@ -66,9 +66,9 @@ Sistemde bir üretimi çalışmadan önce fiyatlayan bir araç var. Böyle bir a
 
 Tahminin iki işi var. Butona basan kişi rakamı önceden görüyor. Bir de elinde bir referans oluyor. Bir modelin gerçek maliyeti tahmininden sürekli uzaklaşıyorsa ya tedarikçi fiyatı değiştirmiştir ya da kayıtların yanlıştır. İkisini de fatura gününde değil, o hafta öğrenmek istersin.
 
-## Defter: saatlik 692 bin satır, faturayla eşleşiyor
+## Defter: her saat yazılıyor, faturayla eşleşiyor
 
-Harcama defteri her saat yazılıyor ve bugün 692 bin satır. Sistemin kimse bakmazken çalışan kısmı olan [The Night Watch](/tr/quests/night-watch) içindeki zamanlanmış işlerden biri; :cmd[open night] bir gecenin oyuncak versiyonunu gösteriyor.
+Harcama defteri her saat yazılıyor, o yüzden hızla büyüyor ve kimse elle okumuyor. Sistemin kimse bakmazken çalışan kısmı olan [The Night Watch](/tr/quests/night-watch) içindeki zamanlanmış işlerden biri; :cmd[open night] bir gecenin oyuncak versiyonunu gösteriyor.
 
 Defter tek başına bir şey kanıtlamıyor. İşe yaraması, tedarikçi faturasıyla tedarikçi ve dönem bazında eşleştirildiğinde başlıyor:
 
@@ -78,11 +78,11 @@ Defter tek başına bir şey kanıtlamıyor. İşe yaraması, tedarikçi faturas
 4. Her farkı isimli bir kovaya at: kredi, ay ortasında fiyat değişikliği, yuvarlama, tedarikçinin ücret almadığı başarısız iş.
 5. Geriye kalan "açıklanamayan". O kova sıfıra inmek zorunda.
 
-Bizde açıklanamayan tutar 0 dolar. Oraya giderken çıkan iki bulgu anlatmaya değer.
+Biz defterimizi her dönem faturalarla eşleştiriyoruz; benim gözüm hep o kovada. Yolda çıkan iki bulgu anlatmaya değer.
 
-## %12'lik fark ve %55 hayalet kayıt
+## Defterdeki fark ve hayalet kayıtlar
 
-Bir noktada defterimizle fatura arasında %12 fark vardı. Bulundu, kapatıldı. Daha ilginci tek bir video modeliydi: maliyet kayıtlarının %55'i hayaletti, yani defterde arkasında faturalanmış bir üretim olmayan satırlardı. Bulundu, düzeltildi.
+Bir noktada defterimizle fatura arasında yuvarlamayla açıklanamayacak bir fark vardı. Farkı bulduk, kapattık. Daha ilginci tek bir video modeliydi: hayalet maliyet kayıtları, yani defterde arkasında faturalanmış bir üretim olmayan satırlar. Kaydedilmiş ama hiç faturalanmamış maliyetler. Bulundu, düzeltildi.
 
 Bunu bizdeki vakanın otopsisine çevirmeyeceğim. Genel olarak bir video pipeline'ında hayalet satırlar en çok şu yollarla doğuyor:
 
@@ -109,7 +109,7 @@ Bunların hepsini artık kendin yazmak zorunda değilsin. [Cloudflare AI Gateway
 
 - Tahmin bir tahmin. Video süresi değişiyor, fiyatlar da. Bir teklif değil, referans olarak gör.
 - Faturalar aylık geliyor, yani bir hayalet kayıt eşleştirme yakalayana kadar haftalarca yaşayabiliyor. Saatlik defter ve alarmlar bu süreyi kısaltmak için var, aylık kontrolün yerine geçmek için değil.
-- Manşetteki tasarruf rakamları da tahmin. Aylık üretim harcamamız elle yapılan eşdeğerin ≈ %6'sı, varsayılan bir saatlik ücretle hesaplanmış. FinOps beni eşleştiremediğim her rakama karşı şüpheci yaptı, kendi rakamlarım dahil.
+- Elle yapılan işe göre tasarruf rakamları da tahmin: varsayılan bir saatlik ücrete dayanıyorlar ve yapmadığın iş için kimse sana fatura kesmiyor. FinOps beni eşleştiremediğim her rakama karşı şüpheci yaptı, kendi rakamlarım dahil.
 
 Hepsi [The Treasury](/tr/quests/treasury) sayfasında. :cmd[open treasury] faturayla eşleşene kadar defterden hayalet satırları sildiğin küçük bir oyun açıyor. Sitedeki en gösterişsiz görev bu, açıkçası.
 

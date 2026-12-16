@@ -1,24 +1,24 @@
 ---
 key: n8n-hr-automation-leave-requests-applicant-screening
 slug: n8n-ile-ik-otomasyonu-izin-talebi-aday-on-eleme
-title: "n8n ile İK otomasyonu: 373 izin talebi ve 2.219 başvurudan sonra"
-subtitle: "n8n üzerinde kurduğum iki İK akışı, 91 node'luk izin akışı ve kural tabanlı aday ön elemesi; sayılarıyla ve kopyalamaya değer parçalarıyla."
+title: "n8n ile İK otomasyonu: bir Slack izin akışı ve binlerce başvurudan sonra"
+subtitle: "n8n üzerinde kurduğum iki İK akışı, 91 node'luk izin akışı ve kural tabanlı aday ön elemesi; neyi ölçtüğümle ve kopyalamaya değer parçalarıyla."
 date: 2026-12-16
 category: Otomasyon
 tags: ["#N8N", "#AUTOMATION", "#WORKFLOWS"]
 read_time: 5 min
 seo_title: "n8n ile İK otomasyonu: izin talebi ve aday ön eleme"
-seo_description: "n8n ile İK otomasyonu: Slack'ten gelen izin talepleri medyanda ~1 saatte karara bağlanıyor, 2.219 başvuru kurallarla ön elemeden geçti. Mimarisiyle."
+seo_description: "n8n ile İK otomasyonu: 91 node'luk Slack izin akışı ve binlerce başvuruyu kurallarla ayıklayan ön eleme. Mimarisi ve kopyalanacak parçalarıyla."
 ---
 
 İK otomasyonu en iyi, öngörülebilir bir biçimde gelen taleplerde çalışıyor:
 Slack'te bir izin talebi, bir form üzerinden gelen iş başvurusu. Workflow her
 talebi doğru kişilere götürüyor, kararı Airtable'a yazıyor ve herkese ne
-olduğunu haber veriyor. NativeMinds'ta n8n üzerinde iki tane kurdum: izin
-talepleri (373 talep, karara kadar medyan ~1 saat; şirket izni sonradan kendi
-iç sistemine taşıdı) ve aday ön elemesi (2.219 başvuru).
+olduğunu haber veriyor. NativeMinds'ta n8n üzerinde iki tane kurdum: bir izin
+talebi akışı (şirket izni sonradan kendi iç sistemine taşıdı) ve binlerce
+başvuruyu işleyen bir aday ön elemesi.
 
-Aşağıda ikisinin nasıl kurulduğu, sayıların ne gösterdiği ve en çok
+Aşağıda ikisinin nasıl kurulduğu, neyi ölçmen gerektiği ve en çok
 savunacağım tasarım kararı var: ön elemeyi kurallar yapıyor, içinde LLM yok.
 
 ## İK evrak işi neden en iyi ilk otomasyon
@@ -38,17 +38,19 @@ var; izin istiyorsun, sonra hem yönetici hem İK olarak kendin onaylıyorsun.
 
 ## İzin talepleri: 91 node'luk Slack akışı
 
-Akış kâğıt üzerinde kısa:
+Akış kâğıt üzerinde kısaydı:
 
-1. Çalışan Slack'ten izin istiyor.
-2. Yönetici onaylıyor ya da reddediyor.
-3. İK onaylıyor ya da reddediyor.
-4. Onaylanan izin Airtable'a ve takvime düşüyor, günlük izin raporunda
-   görünüyor.
+1. Çalışan Slack'ten izin istedi.
+2. Yönetici onayladı ya da reddetti.
+3. İK onayladı ya da reddetti.
+4. Onaylanan izin Airtable'a ve takvime düştü, günlük izin raporunda
+   göründü.
 
-91 node tutmasının sebebi, her okun arkasında gerçek iş olması: yöneticinin kim
-olduğunu bulmak, iki adımdaki reddi ele almak, çalışana her aşamada haber
-vermek, iki sisteme yazmak ve günlük raporu bir takvime göre üretmek.
+91 node tutmasının sebebi, her okun arkasında gerçek iş olmasıydı: yöneticinin
+kim olduğunu bulmak, iki adımdaki reddi ele almak, çalışana her aşamada haber
+vermek, iki sisteme yazmak ve günlük raporu bir takvime göre üretmek. Talep
+yönetici → İK → Airtable, takvim ve rapor yolunu kimse peşine düşmeden
+tamamlıyordu.
 
 Kendin kuracaksan bazı mekanikler diğerlerinden daha önemli.
 
@@ -69,23 +71,24 @@ işlerin kendi dertleri var; onları
 [durable workflow yazısında](/tr/research/yapay-zeka-pipeline-durable-workflow)
 anlattım.)
 
-## Sayılar ne gösterdi
+## Akış çalışınca neyi ölçmeli
 
-373 talep boyunca:
+İzin akışı her adımda bir zaman damgası yazıyor, yani ölçüm bedavaya geliyor.
+Küçük bir dashboard'a koyacağım üç şey:
 
-- %96'sı onaylandı.
-- Karara kadar geçen medyan süre ~1 saat.
-- %74'ü 24 saat içinde karara bağlandı.
-- Aylık talep ~4,5 kat arttı: yaklaşık 11'den zirvede 51'e.
+- Kaç talep onaylanıyor, kaçı reddediliyor.
+- Talepten karara kadar geçen süre: hem medyan hem yavaş kuyruk.
+- Aylık talep sayısı; akışın benimsendiğini buradan görürsün.
 
-%96, onay adımının ne işe yaradığı hakkında bir şey söylüyor. Neredeyse kimse
-reddedilmiyor; kapı bekçiliği akışın işinin küçük bir parçası. Asıl iş hız ve
-temiz kayıt: kimsenin yöneticinin peşinden koşması, İK'nın takvimi hafızadan
-yeniden kurması gerekmiyor.
+Onay oranı, onay adımının asıl ne işe yaradığını söylüyor. Çoğu şirkette izin
+taleplerinin neredeyse hepsi sorunsuz; kapı bekçiliği akışın işinin küçük bir
+parçası. Asıl iş hız ve temiz kayıt: kimsenin yöneticinin peşinden koşması,
+İK'nın takvimi hafızadan yeniden kurması gerekmiyor.
 
-Benim daha çok baktığım sayı %74. Medyan hızlı, ama taleplerin kabaca dörtte
-biri bir günden uzun bekliyor. Akışı genişletecek olsam ilk iş, birkaç saat
-sonra onaylayana giden bir hatırlatma olurdu.
+Benim daha çok bakacağım yer kuyruk. Hızlı bir medyan, onaylayan tatilde
+olduğu için günlerce bekleyen talepleri saklayabiliyor. Akışı genişletecek
+olsam ilk iş, birkaç saat sonra onaylayana giden bir hatırlatma, ardından da
+yedek bir onaylayan olurdu.
 
 Kayıtlara geçsin: bu işte şansa yer yok. Akışta hiçbir adım :cmd[roll d20]
 atmıyor.
@@ -93,7 +96,7 @@ atmıyor.
 ## Tally, n8n ve Airtable ile aday ön eleme
 
 İkinci akış iki pozisyonun başvurularını işledi: Product Manager ve UA Manager.
-Mimari üç araçtan oluşuyor:
+Mimari üç araçtan oluşuyordu:
 
 - Başvuru formu Tally'de. Her gönderimde Tally yanıtı bir webhook adresine
   POST isteğiyle JSON olarak
@@ -103,10 +106,10 @@ Mimari üç araçtan oluşuyor:
 - n8n webhook'u alıyor ve geçti/elendi kurallarını uyguluyor.
 - Airtable her adayı ve sonucu tutuyor.
 
-Kuralları geçemeyen adaylara otomatik bir ret e-postası gidiyor. Geri kalan
-herkes bir insana gidiyor.
+Kurallara uymayan adaylara otomatik ve kibar bir ret e-postası gitti. Geri
+kalan herkes bir insana gitti.
 
-Kurallar, form cevaplarına karşı yapılan sade kontroller. Skor modeli yok,
+Kurallar, form cevaplarına karşı yapılan sade kontrollerdi. Skor modeli yok,
 prompt yok, CV ile ilan arasında benzerlik ölçümü yok.
 
 ## Ön elemede neden LLM'e yer vermezdim
@@ -134,24 +137,30 @@ karar veriyor; o yüzden kriterler yazılı olmalı, işe alım yöneticisiyle
 üzerinde anlaşılmalı ve gözden geçirilebilmeli. Modeli dışarıda tutmak bir kara
 kutuyu kaldırıyor, sorumluluğu kaldırmıyor.
 
-## 2.219 başvurudan sonra bir insan hâlâ neyi okuyor
+## Binlerce başvurudan sonra bir insan hâlâ neyi okuyor
 
-:::chart{caption="İki pozisyon için başvurular, sonuca göre, adet"}
-| Sonuç | Başvuru |
+Binlerce başvuru kurallarla ön elemeden geçti. Uymayanlara otomatik ve kibar
+bir cevap gitti. Gerisi bir insana ulaştı ve baştan sona okundu.
+
+Kazancı kendi süreçin için hesaplamak kolay, çünkü maliyet okuma süresi.
+Yuvarlak, uydurma bir parti için hesap şöyle:
+
+:::chart{caption="Temsili: elenen her 1.000 başvuruda kazanılan saat"}
+| Bir başvuruyu okuma (dk) | Kazanılan saat |
 |---|---|
-| Kuralla elendi | 1165 |
-| İnsana gitti | 1054 |
+| 2 | 33 |
+| 3 | 50 |
+| 4 | 67 |
+| 5 | 83 |
 :::
 
-2.219 başvurudan 1.165'i (%52) otomatik olarak elendi ve 1.150 ret e-postası
-gönderildi. Kalan 1.054'ü bir insana ulaştı.
+Bu sadece okuma süresini sayıyor, kimsenin yazmak zorunda kalmadığı
+e-postaları değil. Bir de kuralların, bir insanın da kenara koyacağı
+başvuruları elediğini varsayıyor. Bu varsayımı ara ara elenen yığından bir
+örneklem okuyarak kontrol et.
 
-Başvuru başına 3-5 dakikadan, elenen yarı ~110-185 saatlik okuma demek. Bu bir
-tahmin ve sadece okuma süresini sayıyor, kimsenin yazmak zorunda kalmadığı
-e-postaları değil.
-
-Hoşuma giden kısım: insanın önüne giden yığın hâlâ yarıya yakın. Ön eleme
-yazılı kurallara takılanları ayıkladı, gerisini insanlar okudu.
+Hoşuma giden kısım: ön eleme sadece yazılı kurallara takılanları ayıkladı,
+gerisini insanlar okudu. Takdir gerektiren kararlar insanda kaldı.
 
 ## İlk günden yeniden kullanılabilir yapacağım parçalar
 
@@ -174,12 +183,12 @@ workflow; gerçi hiç talep açmadı.
 
 ## Başlayan bir İK ekibine söyleyeceklerim
 
-- İzin talepleriyle başla. Süreç belli, risk düşük. Bir talep bir saatte
-  cevaplanınca insanlar da fark ediyor.
+- İzin talepleriyle başla. Süreç belli, risk düşük. Kimsenin cevap peşinde
+  koşmadığını insanlar da fark ediyor.
 - Airtable'ı (ya da ne kullanıyorsan onu) tek doğru kaynak yap, Slack'i
   bildirim katmanı olarak gör.
-- Karara kadar geçen süreyi ilk günden ölç. "Medyan ~1 saat, %74'ü 24 saat
-  içinde" bana hiçbir geri bildirim formunun söyleyemeyeceği şeyi söyledi.
+- Karara kadar geçen süreyi ilk günden ölç, hem medyanı hem yavaş kuyruğu.
+  Hiçbir geri bildirim formunun söyleyemeyeceği şeyi söylüyor.
 - Başvuruları adayın yüzüne söyleyebileceğin kurallarla ele, geçen her
   başvuruda bir insan olsun ve kriterleri yazıya dök.
 - Hâlâ araç seçiyorsan seçenekleri

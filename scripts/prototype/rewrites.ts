@@ -148,93 +148,90 @@ const WATCH_DEMO: DemoContent<"watch"> = {
 export const QUEST_REWRITES: Record<string, QuestFields> = {
   forge: {
     location: "NativeMinds. Active since December 2025",
-    headlineMetric: "15K+ AI creatives",
+    headlineMetric: "Thousands of AI creatives a month",
     bodyMd:
-      "NativeMinds is an app studio with a portfolio of 30 brands and products. The best known, kitUP, has more than 37 million users, and all of them need a lot of ads, in 20+ languages. I’m co-lead engineer on the in-house Marketing OS that takes a brief and returns finished video and static creative, around the clock.",
+      "NativeMinds is an app studio with a portfolio of brands and products. The best known, kitUP, has more than 37 million users, and all of them need a lot of ads, in 20+ languages. I’m co-lead engineer on the in-house Marketing OS that takes a brief and returns finished video and static creative, around the clock.",
     facts: {
       heading: "What is real",
       items: [
         {
-          term: "~1,000 → 8,200",
+          term: "Several-fold",
           detail:
-            "Creatives a month, before and after (November 2026 against the 12-month median). Counted the strict way, creatives actually tested: 2.8×.",
+            "How much monthly creative output grew once the factory was running, counted the strict way too: creatives actually tested.",
         },
         {
-          term: "~6 min",
+          term: "Minutes",
           detail:
-            "From brief to a finished static ad (median run). A storyboarded video takes about 51 minutes.",
+            "From brief to a finished static ad. A storyboarded video takes under an hour.",
         },
         {
-          term: "19 lines",
+          term: "Durable pipelines",
           detail:
-            "Durable, resumable production pipelines: 24,417 runs between April and December 2026.",
+            "A fleet of resumable production pipelines: a run that fails picks up where it stopped, not from the start.",
         },
         {
-          term: "72% → 98.5%",
-          detail: "Run success, April to November 2026.",
+          term: "Near-perfect",
+          detail:
+            "Run success, which went from shaky in spring 2026 to near-perfect by November.",
         },
         {
-          term: "90%+ cheaper",
+          term: "Per call",
           detail:
-            "Per creative, against making it by hand. An estimate: 30 minutes of manual work per creative at an assumed hourly rate, failed runs included.",
-        },
-        {
-          term: "~2,500 h",
-          detail:
-            "Of manual work a month, automated across the marketing system. An estimate; the range is 1,100–4,700 hours.",
+            "Every generation carries its own cost, and the ledger is reconciled against the invoices.",
         },
       ],
     },
   },
   dna: {
-    headlineMetric: "~74K creatives",
+    headlineMetric: "14 layers, 565 tags",
     bodyMd:
       "“This ad works” is not useful until you can say why. Creative DNA tags every creative on 14 layers, grouped into 6 super-layers, from a taxonomy of 565 tags, and every night an agent tags the new ones. Then the question gets interesting: which layers win, and which combinations win together?",
     facts: {
       heading: "So far",
       items: [
-        { term: "~74K", detail: "Creatives tagged, with 94K+ analyses." },
+        {
+          term: "Every creative",
+          detail:
+            "Tens of thousands tagged so far, and an agent tags the new ones every night.",
+        },
         {
           term: "14 / 6",
           detail: "Layers / super-layers, from a taxonomy of 565 tags.",
         },
         {
-          term: "~1.6–1.9×",
+          term: "Combinations",
           detail:
-            "LTV4 ROAS of the best DNA combinations, against the average.",
+            "We measure which layers win, and which combinations win together. A correlation, not a cause: products are mixed and only creatives with a verdict count.",
         },
         {
-          term: "~15 points",
-          detail:
-            "How far a question hook trails on win rate. A correlation, not a cause: products are mixed and only creatives with a verdict count.",
+          term: "Gemini",
+          detail: "Reads every image and video and fills in the tags.",
         },
-        { term: "~$0.07", detail: "Per video, to tag it with Gemini." },
       ],
     },
   },
   mcp: {
     location: "NativeMinds. The company Knowledge Base, over MCP",
     summary: "Every employee’s Claude, plugged into the marketing system.",
-    headlineMetric: "~115 tools",
+    headlineMetric: "The whole Marketing OS, in Claude",
     bodyMd:
       "Every employee connects their own Claude to the company Knowledge Base over MCP. As its admin, I opened every capability of the Marketing OS to it: launching ads, changing rules, uploading creatives, scanning rivals. Every write goes plan, human approval, apply, with seven days to undo. Next to it run five MCP servers I built on Cloudflare Workers for the designers.",
     facts: {
       heading: "In use",
       items: [
         {
-          term: "~115 tools",
-          detail:
-            "Opened to the Knowledge Base from the Marketing OS (an approximate count).",
+          term: "Every capability",
+          detail: "Of the Marketing OS, opened to the Knowledge Base as tools.",
         },
         {
-          term: "891 + 3,327",
+          term: "By chat",
           detail:
             "Ad launches, and budget or status changes by the UA team, made by talking to Claude.",
         },
-        { term: "18 skills", detail: "Company standards I own." },
         {
-          term: "67 PRs",
-          detail: "To the Knowledge Base repo, about 47% of all of them.",
+          term: "Plan → apply",
+          detail:
+            "Every write is planned, approved by a human, then applied. Company standards ship as skills I own.",
         },
         {
           term: "7 days",
@@ -244,7 +241,7 @@ export const QUEST_REWRITES: Record<string, QuestFields> = {
         {
           term: "5 servers",
           detail:
-            "MCP servers on Cloudflare Workers for 13 designers: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay. The fal.ai one has per-person endpoints, daily budget caps, a kill-switch and leak detection.",
+            "MCP servers on Cloudflare Workers for the designers: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay. The fal.ai one has per-person endpoints, daily budget caps, a kill-switch and leak detection.",
         },
       ],
     },
@@ -252,7 +249,7 @@ export const QUEST_REWRITES: Record<string, QuestFields> = {
   watch: {
     location: "NativeMinds. Performance rules, every 15 minutes",
     summary: "An agent that reads the numbers every fifteen minutes.",
-    headlineMetric: "22 ad accounts",
+    headlineMetric: "Rules checked every 15 minutes",
     bodyMd:
       "Every fifteen minutes the Sentinel reads the metrics of every ad set and campaign, checks them against the rules, and pauses, scales or reports. The UA team writes those rules by talking to Claude: plan, approve, apply, and undo if needed. Automation protects the winners and suggests the opportunities; a human still decides the budget.",
     facts: {
@@ -263,8 +260,9 @@ export const QUEST_REWRITES: Record<string, QuestFields> = {
           detail: "The Sentinel runs: read, decide, log, act.",
         },
         {
-          term: "5,099",
-          detail: "Ad sets and campaigns it managed, across 22 ad accounts.",
+          term: "Thousands",
+          detail:
+            "Of ad sets and campaigns it manages, across many ad accounts.",
         },
         {
           term: "5 safeguards",
@@ -288,12 +286,15 @@ export const LOOT_REWRITES: Record<
   { questKey?: string; name?: string; value?: string }
 > = {
   l1: {
-    name: "Hammer of Eight Thousand",
-    value: "Creatives a month: ~1,000 to 8,200",
+    name: "Hammer of the Endless Forge",
+    value: "Monthly creative output, grown several-fold",
   },
-  l2: { value: "14 layers on ~74K creatives" },
-  l3: { value: "~115 tools in the company Knowledge Base" },
-  l5: { questKey: "forge", value: "Pipeline runs: 72% to 98.5% success" },
+  l2: { value: "14 layers, 565 tags, on every creative" },
+  l3: { value: "The Marketing OS, opened to everyone’s Claude" },
+  l5: {
+    questKey: "forge",
+    value: "Pipeline runs: from shaky to near-perfect",
+  },
 };
 
 type Bundle = {

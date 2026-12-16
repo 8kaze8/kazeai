@@ -1,5 +1,7 @@
 # Kaze — verified fact sheet (the ONLY first-person facts a post may claim)
 
+> **PUBLISHING RULE:** this file is what is TRUE. What may be PUBLISHED is limited by `public-safe.md` (Kaze, 2026-12-16): no costs, no strategy/performance findings, no HR numbers, company-scale counts only as order of magnitude. Always apply public-safe.md.
+
 Sources: resume (~/Downloads/Kadir-Zeyrek-Resume.pdf), the company's verified "site content" sheet of 2026-12-16 (~/Desktop/Portfolyo-Site-Icerigi-2026-12-16.html), Kaze's HR message of 2026-12-16. Update this file when Kaze sends new verified numbers; never add numbers from anywhere else.
 
 Kadir Zeyrek ("Kaze"), Creative Technologist & MarTech AI Engineer. Ankara, Türkiye, remote. Site: kazeai.dev. Motto: "Product Brain, Developer Hands."

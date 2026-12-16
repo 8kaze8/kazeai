@@ -7,7 +7,7 @@ description: Add, change or remove a quest (a Dungeon room + its window, demo an
 
 A quest = a Dungeon room (floor 2) + a route window `/[locale]/quests/<slug>` with body, facts, an interactive demo, "built with" chips, related buttons, a bonus die, and the loot it grants when opened. 15 quests on 2026-12-16 (8 from the prototype + 7 added) + the Sealed Door room (not a quest).
 
-Read first: `docs/v2/architecture.md`, `docs/v2/engine-api.md` (§14 quests), `src/content/quest.ts`, `src/content/demo.ts`, one added quest (`scripts/prototype/added/night.ts`) and its demo (`src/features/quests/demos/night/`), `scripts/prototype/added/{types,index,merge}.ts`, `.claude/skills/kazeai-blog/facts.md` (numbers), `demo-brief.md` (this folder: the demo contract given to builders).
+Read first: `docs/v2/architecture.md`, `docs/v2/engine-api.md` (§14 quests), `src/content/quest.ts`, `src/content/demo.ts`, one added quest (`scripts/prototype/added/night.ts`) and its demo (`src/features/quests/demos/night/`), `scripts/prototype/added/{types,index,merge}.ts`, `.claude/skills/kazeai-blog/facts.md` (numbers; publish only what `.claude/skills/kazeai-blog/public-safe.md` allows), `demo-brief.md` (this folder: the demo contract given to builders).
 
 ## Where things live
 | Piece | File |

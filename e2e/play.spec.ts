@@ -278,13 +278,13 @@ test.describe("the D20 (P-DICE)", () => {
     const busy = await record(btn, "disabled");
     await rigged(page, ELEVEN, "#pane-leanbot .roll button");
     await expect(cap).toHaveText(
-      "11. Creative DNA reads a whole video for about $0.07.",
+      "11. Creative DNA reads a whole video, hook to end card, and tags it on 14 layers.",
     );
     // in the air: "Rolling…" and no second throw
     expect(await said()).toEqual([
       "Twenties are celebrated. Ones are remembered.",
       "Rolling…",
-      "11. Creative DNA reads a whole video for about $0.07.",
+      "11. Creative DNA reads a whole video, hook to end card, and tags it on 14 layers.",
     ]);
     expect(await busy()).toEqual(["false", "true", "false"]);
     await expect(btn).toHaveText("Roll again");
@@ -422,7 +422,7 @@ test.describe("the moon (P-MOON)", () => {
     await rigged(page, ELEVEN, ".moon");
     const cap = page.locator(".mooncap[role=status]");
     await expect(cap).toHaveText(
-      "11Creative DNA reads a whole video for about $0.07.",
+      "11Creative DNA reads a whole video, hook to end card, and tags it on 14 layers.",
     );
     await expect(cap.locator("b")).toHaveText("11");
     await expect(cap).toHaveCount(0, { timeout: 10_000 });

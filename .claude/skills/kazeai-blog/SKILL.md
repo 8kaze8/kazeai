@@ -8,7 +8,8 @@ description: Write, edit, review or publish a Research Lab blog post on kazeai.d
 Every post is two markdown files in `content/blog/`: `<key>.md` (English) and `<key>.tr.md` (Turkish). The seed build (`scripts/prototype/added/posts.ts`) reads them, publishes them on their `date` (09:00 UTC) and writes `supabase/seed/posts.json`. The live site reads Supabase, so a post is live only after the live DB is seeded (see "Publish").
 
 Read before writing anything:
-- `facts.md` (this folder): the ONLY first-person facts allowed. Every number about Kaze/NativeMinds/kitUP/OBK/projects comes from here with its qualifier.
+- `public-safe.md` (this folder): WHAT MAY BE PUBLISHED (confidentiality). It overrides facts.md. Read it first.
+- `facts.md` (this folder): the ONLY first-person facts allowed (true, but filtered by public-safe.md). Every number about Kaze/NativeMinds/kitUP/OBK/projects comes from here with its qualifier.
 - `writer-brief.md` (this folder): the full writer rules, the 14-point anti-slop list (EN + TR), the directives, sources discipline. It is the contract; this SKILL is the summary + process.
 - `editor-brief.md` (this folder): the second-pass editor contract.
 - One existing post in each language in `content/blog/` for the house voice, and `supabase/seed/quests.json` bodies for the site's tone.

@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { ROOT } from "./lib.mjs";
+import { ndaHits } from "./nda.mjs";
 
 const read = (f) => readFileSync(path.join(ROOT, f), "utf8");
 const errs = [];
@@ -52,6 +53,11 @@ const rowsCount = spans.reduce((a, s) => a + s, 0) / 12;
 const css = read("src/styles/shell.css");
 const cssRows = +(/\.map \{[\s\S]*?grid-template-rows: repeat\((\d+)/.exec(css)?.[1] ?? 0);
 if (Number.isInteger(rowsCount) && cssRows && cssRows !== rowsCount) errs.push(`shell.css .map has ${cssRows} rows but the Dungeon needs ${rowsCount}`);
+
+// Confidential figures must not reach the site (public-safe.md).
+for (const f of [...added.map((k) => `scripts/prototype/added/${k}.ts`), "scripts/prototype/rewrites.ts", "scripts/prototype/seo.ts"]) {
+  for (const h of ndaHits(read(f))) errs.push(`${f}: confidential figure (public-safe.md): ${h}`);
+}
 
 if (errs.length) {
   console.log(`quest-check (kazeai-quest skill):\n${errs.join("\n")}`);

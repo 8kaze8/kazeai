@@ -46,7 +46,7 @@ export function Applications({ c, locale }: { c: Content; locale: string }) {
     setShown(c.rules.length);
   });
 
-  const share = c.filteredCount / c.total;
+  const share = c.toyFilterPct / 100;
   const shape = c.rules.map((r) => ({
     pass: r.pass.length,
     fail: r.fail.length,
@@ -190,22 +190,11 @@ export function Applications({ c, locale }: { c: Content; locale: string }) {
           <p className={s.facts}>
             {fill(c.split, {
               pct: formatPercent(pct, locale),
-              real: formatPercent(share * 100, locale),
+              odds: formatPercent(c.toyFilterPct, locale),
             })}
           </p>
         ) : null}
-        <p className={s.facts}>
-          {fill(c.realTotals, {
-            total: num(c.total, locale),
-            filtered: num(c.filteredCount, locale),
-            emails: num(c.emails, locale),
-            human: num(c.humanCount, locale),
-          })}{" "}
-          {fill(c.saved, {
-            min: num(c.hoursMin, locale),
-            max: num(c.hoursMax, locale),
-          })}
-        </p>
+        <p className={s.facts}>{c.realRun}</p>
         <p className="note">{c.note}</p>
       </div>
     </>

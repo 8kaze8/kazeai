@@ -14,7 +14,7 @@ const ledgerLine = z.strictObject({
 /**
  * Demo copy for The Treasury: reconcile a toy ledger against a vendor
  * invoice by striking out phantom lines, then run a spike into a spend cap.
- * Every amount here is a toy; the real numbers live in the quest's facts.
+ * Every amount here is a toy, and so is the size of the gap.
  */
 export const treasuryDemoSchema = z.strictObject({
   /** "${n}" in toy dollars; `{n}` gets two decimals in the page language. */

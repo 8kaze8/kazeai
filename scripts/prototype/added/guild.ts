@@ -12,46 +12,31 @@ export const guild: AddedQuest<"guild"> = {
     name: "The Guild Hall",
     location: "NativeMinds. n8n automation for HR, marketing and design",
     summary: "The paperwork of a whole company, moved by workflows.",
-    headlineMetric: "2,200+ applications screened",
+    headlineMetric: "Thousands screened by rule",
     bodyMd:
       "Not every useful automation makes ads. In the Guild Hall, n8n runs the work around them. A leave request started in Slack, went to the manager, then to HR, and landed in Airtable, the calendar and the daily leave report, until the company moved leave to its own in-house system. Job applications come in through a form and are screened by rule, and the ones that don’t fit get their reply without anyone spending an evening on them.",
     facts: {
       heading: "On the record",
       items: [
         {
-          term: "373 requests",
+          term: "91 nodes",
           detail:
-            "Leave requests handled by a 91-node n8n flow: Slack, manager, HR, then Airtable, the calendar and a daily report. 96% approved.",
+            "One n8n flow for leave: Slack, manager, HR, then Airtable, the calendar and a daily report. The request travels without anyone chasing it.",
         },
         {
-          term: "~1 hour",
+          term: "Thousands screened",
           detail:
-            "Median time to a decision. 74% were settled within 24 hours.",
-        },
-        {
-          term: "~4.5×",
-          detail:
-            "Growth in monthly requests as the company grew: from about 11 to 51 at the peak.",
-        },
-        {
-          term: "2,219 applications",
-          detail:
-            "Screened automatically for the Product Manager and UA Manager roles. 1,165 (52%) filtered out by rule with an automatic reply, 1,054 passed to a human.",
-        },
-        {
-          term: "~110–185 h",
-          detail:
-            "Of reading applications saved. An estimate, at 3–5 minutes each.",
+            "Applications for the Product Manager and UA Manager roles, pre-screened by rule. The ones that didn’t fit got an automatic, polite reply; the rest reached a human.",
         },
         {
           term: "25+ workflows",
           detail:
-            "In production on n8n: 450+ nodes, 12 reusable sub-workflows, 16+ services, across 12 products.",
+            "In production on n8n: 450+ nodes, 12 reusable sub-workflows, 16+ services.",
         },
         {
-          term: "1.93x ROAS",
+          term: "Video matrix",
           detail:
-            "The best template in a product × language × concept × voice video matrix: 54 Creatomate templates, 33 ElevenLabs voices, 11 languages.",
+            "Product × language × concept × voice, rendered from Creatomate templates with ElevenLabs voices. We measure which template wins; the best one clearly beat the rest.",
         },
       ],
     },
@@ -61,7 +46,7 @@ export const guild: AddedQuest<"guild"> = {
     },
     seoTitle: null,
     seoDescription:
-      "The Guild Hall: n8n automation for HR and marketing. 373 leave requests settled in ~1 hour (median); 2,200+ job applications screened.",
+      "The Guild Hall: n8n automation for HR and marketing. A 91-node leave flow from Slack to HR, and thousands of job applications pre-screened by rule.",
     demoContent: {
       tabs: { leave: "Leave request", apps: "Applications" },
       leave: {
@@ -99,15 +84,10 @@ export const guild: AddedQuest<"guild"> = {
           declinedHr: "Declined by HR after {time}. The flow stops there.",
         },
         yourTime: "Yours: {time}",
-        realMedian: "Real median: ~{time}",
-        realStats:
-          "{requests} real requests, {approved} approved, {within} settled within 24 hours.",
+        realFlow:
+          "The real flow does the same: manager, HR, then Airtable, the calendar and the report, without anyone chasing it.",
         nodeCount: 91,
-        requests: 373,
-        approvedPct: 96,
-        medianMinutes: 60,
-        within24Pct: 74,
-        note: "The request and the people are made up. The counts are real.",
+        note: "The request and the people are made up. The 91 nodes are real.",
       },
       apps: {
         heading: "Applications, screened before anyone reads them",
@@ -149,17 +129,11 @@ export const guild: AddedQuest<"guild"> = {
             "Applicant #{n} did not meet “{rule}”. Filtered, reply email sent.",
           full: "That is enough for a demo. Start over to run it again.",
         },
-        split: "Filtered in this run: {pct} (real: {real}).",
-        realTotals:
-          "The real run: {total} applications, {filtered} filtered, {emails} reply emails sent, {human} passed to a human.",
-        saved: "About {min}–{max} hours of reading saved (an estimate).",
-        total: 2219,
-        filteredCount: 1165,
-        emails: 1150,
-        humanCount: 1054,
-        hoursMin: 110,
-        hoursMax: 185,
-        note: "The applicants and the rules are made up. The counts are real.",
+        split: "Filtered in this run: {pct} (toy odds: {odds}).",
+        realRun:
+          "The real inbox: thousands of applications pre-screened by rule. The ones that didn’t fit got a polite reply automatically; the rest reached a human.",
+        toyFilterPct: 40,
+        note: "The applicants, the rules and the odds are made up. The mechanism is real.",
       },
     },
   },
@@ -168,46 +142,31 @@ export const guild: AddedQuest<"guild"> = {
     name: "The Guild Hall",
     location: "NativeMinds. İK, pazarlama ve tasarım için n8n otomasyonu",
     summary: "Koca bir şirketin evrak işi, workflow'larla yürüyor.",
-    headlineMetric: "2.200+ başvuru elendi",
+    headlineMetric: "Binlerce başvuru kuralla elendi",
     bodyMd:
       "Her işe yarar otomasyon reklam üretmez. Guild Hall'da n8n, reklamların etrafındaki işi yürütüyor. İzin talebi Slack'te başlıyor, önce yöneticiye, sonra İK'ya gidiyor, Airtable'a, takvime ve günlük izin raporuna düşüyordu; şirket izni sonradan kendi iç sistemine taşıdı. İş başvuruları bir formdan geliyor ve kurallara göre ön elemeden geçiyor; uymayanlar, kimse akşamını harcamadan cevabını alıyor.",
     facts: {
       heading: "Kayıtlarda",
       items: [
         {
-          term: "373 talep",
+          term: "91 node",
           detail:
-            "91 node'luk bir n8n akışının işlediği izin talebi: Slack, yönetici, İK, ardından Airtable, takvim ve günlük rapor. %96'sı onaylandı.",
+            "İzin için tek bir n8n akışı: Slack, yönetici, İK, ardından Airtable, takvim ve günlük rapor. Talep, kimse peşinden koşmadan yolunu buluyor.",
         },
         {
-          term: "~1 saat",
+          term: "Binlerce başvuru",
           detail:
-            "Sonuçlanma süresi, medyan. Taleplerin %74'ü 24 saat içinde sonuçlandı.",
-        },
-        {
-          term: "~4,5×",
-          detail:
-            "Şirket büyüdükçe aylık talepteki artış: ayda yaklaşık 11'den zirvede 51'e.",
-        },
-        {
-          term: "2.219 başvuru",
-          detail:
-            "Product Manager ve UA Manager ilanları için otomatik ön elemeden geçti. 1.165'i (%52) kurallara göre elendi ve cevabı otomatik gitti; 1.054'ü bir insana ulaştı.",
-        },
-        {
-          term: "~110–185 saat",
-          detail:
-            "Başvuru okumaktan kurtulan zaman. Tahmini, başvuru başına 3–5 dakikayla.",
+            "Product Manager ve UA Manager ilanlarına gelen başvurular kurallarla ön elemeden geçti. Uymayanlara otomatik, kibar bir cevap gitti; gerisi bir insana ulaştı.",
         },
         {
           term: "25+ workflow",
           detail:
-            "n8n'de production'da: 450+ node, 12 tekrar kullanılabilir sub-workflow, 16+ servis, 12 üründe.",
+            "n8n'de production'da: 450+ node, 12 tekrar kullanılabilir sub-workflow, 16+ servis.",
         },
         {
-          term: "1.93x ROAS",
+          term: "Video matrisi",
           detail:
-            "Ürün × dil × konsept × ses video matrisindeki en iyi şablon: 54 Creatomate şablonu, 33 ElevenLabs sesi, 11 dil.",
+            "Ürün × dil × konsept × ses; Creatomate şablonları ve ElevenLabs sesleriyle render ediliyor. Hangi şablonun kazandığını ölçüyoruz; en iyisi diğerlerini açık ara geçti.",
         },
       ],
     },
@@ -217,7 +176,7 @@ export const guild: AddedQuest<"guild"> = {
     },
     seoTitle: null,
     seoDescription:
-      "The Guild Hall: İK ve pazarlama için n8n otomasyonu. 373 izin talebi medyan ~1 saatte sonuçlandı; 2.200+ iş başvurusu ön elemeden geçti.",
+      "The Guild Hall: İK ve pazarlama için n8n otomasyonu. Slack'ten İK'ya 91 node'luk izin akışı; binlerce iş başvurusu kurallarla ön elemeden geçti.",
     demoContent: {
       tabs: { leave: "İzin talebi", apps: "Başvurular" },
       leave: {
@@ -255,15 +214,10 @@ export const guild: AddedQuest<"guild"> = {
           declinedHr: "İK {time} sonra reddetti. Akış orada duruyor.",
         },
         yourTime: "Senin süren: {time}",
-        realMedian: "Gerçek medyan: ~{time}",
-        realStats:
-          "{requests} gerçek talep. Onay oranı {approved}; 24 saat içinde sonuçlanan {within}.",
+        realFlow:
+          "Gerçek akış da aynısını yapıyor: yönetici, İK, ardından Airtable, takvim ve rapor; kimse peşinden koşmadan.",
         nodeCount: 91,
-        requests: 373,
-        approvedPct: 96,
-        medianMinutes: 60,
-        within24Pct: 74,
-        note: "Talep ve kişiler uydurma. Sayılar gerçek.",
+        note: "Talep ve kişiler uydurma. 91 node gerçek.",
       },
       apps: {
         heading: "Başvurular, kimse okumadan önce elemeden geçiyor",
@@ -304,17 +258,11 @@ export const guild: AddedQuest<"guild"> = {
             "Aday #{n} “{rule}” kuralına takıldı. Elendi, cevap e-postası gitti.",
           full: "Demo için bu kadarı yeter. Tekrar çalıştırmak için baştan başla.",
         },
-        split: "Bu turda elenen: {pct} (gerçekte: {real}).",
-        realTotals:
-          "Gerçek tur: {total} başvuru, {filtered} elendi, {emails} cevap e-postası gitti, {human} bir insana ulaştı.",
-        saved: "Yaklaşık {min}–{max} saatlik okuma kurtuldu (tahmini).",
-        total: 2219,
-        filteredCount: 1165,
-        emails: 1150,
-        humanCount: 1054,
-        hoursMin: 110,
-        hoursMax: 185,
-        note: "Adaylar ve kurallar uydurma. Sayılar gerçek.",
+        split: "Bu turda elenen: {pct} (oyuncak oran: {odds}).",
+        realRun:
+          "Gerçek gelen kutusu: binlerce başvuru kurallarla ön elemeden geçti. Uymayanlara kibar bir cevap otomatik gitti; gerisi bir insana ulaştı.",
+        toyFilterPct: 40,
+        note: "Adaylar, kurallar ve oran uydurma. İşleyiş gerçek.",
       },
     },
   },
@@ -325,11 +273,12 @@ export const guild: AddedQuest<"guild"> = {
       icon: "guild",
       en: {
         name: "Seal of the Guild",
-        value: "373 leave requests, 2,200+ applications screened",
+        value: "A leave flow nobody chases, thousands of applications screened",
       },
       tr: {
         name: "Lonca Mührü",
-        value: "373 izin talebi, 2.200+ başvuru ön elemeden geçti",
+        value:
+          "Kimsenin kovalamadığı bir izin akışı, ön elemeden geçen binlerce başvuru",
       },
     },
   ],

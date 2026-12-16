@@ -189,7 +189,7 @@ test.describe("the reading view", () => {
     const p = pane(page);
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(p.locator("h1")).toHaveText(
-      "Guardrails for AI coding agents: nine hooks, one AI reviewer, 2,218 merged PRs",
+      "Guardrails for AI coding agents: nine hooks, one AI reviewer, 2,200+ merged PRs",
     );
     await expect(p.locator(".r-meta")).toContainText("16 December 2026");
     await expect(p.locator(".r-meta")).toContainText("5 min read");
@@ -412,7 +412,7 @@ test.describe("the reading view", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "tr");
     const p = pane(page);
     await expect(p.locator("h1")).toHaveText(
-      "Claude Code nedir, nasıl güvenli kullanılır? Dokuz hook, bir AI reviewer, 2.218 PR",
+      "Claude Code nedir, nasıl güvenli kullanılır? Dokuz hook, bir AI reviewer, 2.200+ PR",
     );
     await expect(p.locator(".r-meta")).toContainText("16 Aralık 2026");
     await expect(p.locator(".r-meta")).toContainText("4 dk okuma");

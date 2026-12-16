@@ -47,7 +47,7 @@ describe("treasury ledger", () => {
     });
   });
 
-  it("closes to $0 unexplained once the phantom is struck", () => {
+  it("closes to nothing unexplained once the phantom is struck", () => {
     const v = ledgerView(LINES, new Set([2]));
     expect(v.gapCents).toBe(0);
     expect(v.found).toBe(1);

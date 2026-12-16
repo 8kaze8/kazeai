@@ -1,14 +1,14 @@
 ---
 key: ai-coding-agent-guardrails-hooks-code-review
 slug: ai-coding-agent-guardrails-hooks-code-review
-title: "Guardrails for AI coding agents: nine hooks, one AI reviewer, 2,218 merged PRs"
+title: "Guardrails for AI coding agents: nine hooks, one AI reviewer, 2,200+ merged PRs"
 subtitle: "How we let agents co-author most of our commits without letting them push to main, drop a table or print a secret."
 date: 2026-12-16
 category: Engineering
 tags: ["#CODE", "#AGENTS", "#AI"]
 read_time: 5 min
 seo_title: "AI Code Review and Guardrails for AI Coding Agents"
-seo_description: "AI code review that scales: 9 Claude Code hooks, a local AI reviewer and ~21.5K tests behind 2,218 merged PRs. The setup, with real numbers."
+seo_description: "AI code review that scales: 9 Claude Code hooks, a local AI reviewer and ~21.5K tests behind 2,200+ merged PRs. The setup, with real numbers."
 ---
 
 AI code review works when it sits inside a stack of guardrails. Ours:
@@ -18,7 +18,7 @@ mutation testing catch more, and a human approves every merge. We go fast
 because we trust that stack, and we trust it because we test it.
 
 For context, the repo is the Marketing OS I co-lead at NativeMinds. Over
-eight months we merged 2,218 PRs, and ~68% of commits were co-authored with
+eight months we merged 2,200+ PRs, and ~68% of commits were co-authored with
 AI agents. I led our adoption of Claude Code and the Agent SDK and wrote the
 company-wide AI tooling standards. This post is the guardrail half of that
 story.
@@ -29,7 +29,7 @@ Two surveys from this year put numbers on it.
 
 [Sonar's developer survey](https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding/)
 (January 2026) found developers say 42% of the code they commit is
-AI-generated or assisted, 96% don't fully trust it, and only 48% always
+AI-generated or assisted, all but 4% don't fully trust it, and only 48% always
 verify it before committing.
 
 [LeadDev's AI Code Review Report 2026](https://leaddev.com/the-ai-code-review-report-2026/)
@@ -127,15 +127,15 @@ repos, the governance section of
 
 ## A local AI reviewer: blocker, fix, note
 
-The reviewer runs locally and reads every PR against our written repo
-standard. The standard singles out money paths (anything that spends, charges
-or moves budget), security, the database, and API exposure, meaning what a
-change makes reachable from outside.
+The reviewer runs locally and reads every PR against the repo's written
+standard. It looks hardest where any careful reviewer would: code that
+spends or moves money, security, the database, and API exposure, meaning
+what a change makes reachable from outside.
 
 Findings come in three levels. A blocker stops the merge. A fix should be
 addressed in this PR. A note is for the human to weigh. No PR
-merges without a human approval, whatever the reviewer says. So far it has
-reviewed 129 PRs.
+merges without a human approval, whatever the reviewer says. The reviewer
+advises; a person signs.
 
 I'd defend the three levels in any design review. A reviewer that reports
 everything at the same volume trains people to ignore it by Wednesday. One
@@ -174,9 +174,10 @@ The AI reviewer checks against the same repo standard the skills encode, so
 the agent that writes the code and the agent that reviews it answer to one
 written rulebook. Two people's memories would drift.
 
-The other place agents write code is at night. A triage agent investigated
-379 production errors and opened 69 fix PRs, 68 of them merged. Each one still
-needed a human's approval to merge. That story is in
+The other place agents write code is at night. A triage agent picks up
+production errors, investigates them and opens fix PRs, so most errors now
+have a fix waiting before anyone wakes up. Each one still needs a human's
+approval to merge. That story is in
 [durable workflows for AI pipelines](/en/research/durable-workflows-ai-pipelines).
 
 ## What I'd copy first

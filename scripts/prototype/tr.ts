@@ -52,7 +52,7 @@ export const tr: {
     tagline:
       "Agentic AI, LLM agent'ları, MCP. Reklam kreatifinden kampanya lansmanına AI pipeline'ları.",
     intro:
-      "Creative Technologist & MarTech AI Engineer. Uygulama stüdyosu NativeMinds'ta 30 markalık bir portföy için kreatiften lansmana AI pipeline'ları kuruyorum. Kedinin adı Alba. Buraya ilk o geldi.",
+      "Creative Technologist & MarTech AI Engineer. Uygulama stüdyosu NativeMinds'ta bir marka portföyü için kreatiften lansmana AI pipeline'ları kuruyorum. Kedinin adı Alba. Buraya ilk o geldi.",
     seoTitle: "Kadir Zeyrek · Creative Technologist & MarTech AI Engineer",
     seoDescription:
       "Kadir Zeyrek (Kaze), Creative Technologist ve MarTech AI Engineer. Uygulama stüdyosu NativeMinds'ta kreatiften lansmana AI pipeline'ları kuruyorum.",
@@ -76,40 +76,36 @@ export const tr: {
       name: "The Creative Factory",
       location: "NativeMinds. Aralık 2025'ten beri aktif",
       summary: "İçeri bir brief girer. Dışarı bitmiş reklamlar çıkar.",
-      headlineMetric: "15 bin+ AI kreatif",
+      headlineMetric: "Ayda binlerce AI kreatif",
       bodyMd:
-        "NativeMinds, 30 marka ve üründen oluşan bir portföyü olan bir uygulama stüdyosu. En bilineni kitUP'ın 37 milyondan fazla kullanıcısı var ve hepsinin 20'den fazla dilde bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi Marketing OS'in co-lead engineer'ıyım.",
+        "NativeMinds, marka ve ürünlerden oluşan bir portföyü olan bir uygulama stüdyosu. En bilineni kitUP'ın 37 milyondan fazla kullanıcısı var ve hepsinin 20'den fazla dilde bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi Marketing OS'in co-lead engineer'ıyım.",
       facts: {
         heading: "Gerçek olan",
         items: [
           {
-            term: "~1.000 → 8.200",
+            term: "Kat kat",
             detail:
-              "Ayda üretilen kreatif, önce ve sonra (Kasım 2026, 12 ayın medyanına karşı). Sıkı tanımla, yalnızca gerçekten test edilen kreatifler sayılınca: 2,8×.",
+              "Fabrika çalışmaya başlayınca aylık kreatif üretiminin büyümesi; sıkı tanımla, yalnızca gerçekten test edilenler sayılınca da.",
           },
           {
-            term: "~6 dk",
+            term: "Dakikalar",
             detail:
-              "Brief'ten bitmiş statik reklama (medyan koşu). Hikâyeli bir video yaklaşık 51 dakika sürüyor.",
+              "Brief'ten bitmiş statik reklama. Hikâyeli bir video bir saatin altında.",
           },
           {
-            term: "19 hat",
+            term: "Durable pipeline'lar",
             detail:
-              "Durable, kaldığı yerden devam edebilen production pipeline'ları: Nisan–Aralık 2026'da 24.417 koşu.",
+              "Kaldığı yerden devam edebilen production pipeline filosu: düşen bir koşu baştan değil, durduğu yerden başlıyor.",
           },
           {
-            term: "%72 → %98,5",
-            detail: "Koşu başarısı, Nisan'dan Kasım 2026'ya.",
+            term: "Neredeyse kusursuz",
+            detail:
+              "Koşu başarısı: 2026 baharında aksak, Kasım'a gelindiğinde neredeyse kusursuz.",
           },
           {
-            term: "%90+ ucuz",
+            term: "Çağrı başına",
             detail:
-              "Kreatif başına, elle yapmaya göre. Tahmini: kreatif başına 30 dakikalık manuel iş, varsayılan bir saat ücreti, başarısız koşular dahil.",
-          },
-          {
-            term: "~2.500 saat",
-            detail:
-              "Pazarlama sistemi genelinde ayda otomatikleşen manuel iş. Tahmini; aralık 1.100–4.700 saat.",
+              "Her üretim kendi maliyetini taşıyor; defter faturalarla denkleştiriliyor.",
           },
         ],
       },
@@ -141,7 +137,7 @@ export const tr: {
             {
               name: "Etiketle",
               description:
-                "Creative DNA sonucu 14 katmanda, 565 etiket arasından seçerek etiketler; video başına yaklaşık 0,07 $.",
+                "Creative DNA sonucu 14 katmanda, 565 etiket arasından seçerek etiketler; okumayı Gemini yapar.",
               result: "DNA eklendi",
             },
             {
@@ -187,7 +183,7 @@ export const tr: {
         },
         library: {
           heading: "Soru sorabileceğin bir kütüphane",
-          text: "Her reklamın etiketi olunca “elimizde ne var?” sorusu bir filtreye dönüşür. Bu on iki tanesi oyuncak. Gerçek kütüphanede 70 binden fazla kreatif var.",
+          text: "Her reklamın etiketi olunca “elimizde ne var?” sorusu bir filtreye dönüşür. Bu on iki tanesi oyuncak. Gerçek kütüphanede on binlercesi var.",
           count: "{n}/{total}",
           empty: "0/{total}. O reklamı henüz kimse yapmamış. Bu da bir cevap.",
           adLabel: "Oyuncak reklam {n}: {product}, hook: {hook}",
@@ -203,14 +199,14 @@ export const tr: {
               key: "runs",
               label: "Başarısız pipeline koşuları",
               before: {
-                value: "%28",
-                caption: "Her 1.000 koşunun 280'i, Nisan 2026",
+                value: "Aksak",
+                caption: "2026 baharı. Noktalar oyuncak, gerçek sayı değil",
               },
               after: {
-                value: "%1,5",
-                caption: "Her 1.000 koşunun 15'i, Kasım 2026",
+                value: "Neredeyse kusursuz",
+                caption: "Kasım 2026. Noktalar oyuncak, gerçek sayı değil",
               },
-              scale: { kind: "dots", total: 1000, before: 280, after: 15 },
+              scale: { kind: "dots", total: 1000, before: 200, after: 10 },
             },
             {
               key: "dash",
@@ -223,14 +219,14 @@ export const tr: {
               key: "made",
               label: "Ayda üretilen kreatif",
               before: {
-                value: "~1.000",
-                caption: "12 ayın medyanı. Her nokta 100 kreatif",
+                value: "Başlangıç",
+                caption: "Fabrikadan önce. Noktalar oyuncak, gerçek sayı değil",
               },
               after: {
-                value: "8.200",
-                caption: "Kasım 2026. Yalnızca test edilenler: 2,8×",
+                value: "Kat kat",
+                caption: "Kasım 2026. Noktalar oyuncak, gerçek sayı değil",
               },
-              scale: { kind: "dots", total: 82, before: 10, after: 82 },
+              scale: { kind: "dots", total: 50, before: 10, after: 50 },
             },
           ],
         },
@@ -269,33 +265,29 @@ export const tr: {
       name: "Creative DNA",
       location: "NativeMinds",
       summary: "Bir makineye reklamın neden işe yaradığını öğretmek.",
-      headlineMetric: "~74 bin kreatif",
+      headlineMetric: "14 katman, 565 etiket",
       bodyMd:
         "“Bu reklam işliyor” demek, nedenini söyleyemedikçe bir işe yaramaz. Creative DNA her kreatifi, 565 etiketlik bir taksonomiden 6 süper katmanda toplanan 14 katmanda etiketliyor; her gece bir agent yenilerini etiketliyor. Sonra soru ilginçleşiyor: hangi katmanlar kazandırıyor, hangi kombinasyonlar birlikte kazanıyor?",
       facts: {
         heading: "Şimdiye kadar",
         items: [
           {
-            term: "~74 bin",
-            detail: "Etiketlenen kreatif; 94 bin+ analiz.",
+            term: "Her kreatif",
+            detail:
+              "Şimdiye kadar on binlercesi etiketlendi; her gece bir agent yenilerini etiketliyor.",
           },
           {
             term: "14 / 6",
             detail: "Katman / süper katman; 565 etiketlik bir taksonomiden.",
           },
           {
-            term: "~1,6–1,9×",
+            term: "Kombinasyonlar",
             detail:
-              "En iyi DNA kombinasyonlarının LTV4 ROAS'ı, ortalamaya göre.",
+              "Hangi katmanların, hangi kombinasyonların birlikte kazandığını ölçüyoruz. İlişki, nedensellik değil: ürünler karışık ve yalnızca hüküm almış kreatifler sayılıyor.",
           },
           {
-            term: "~15 puan",
-            detail:
-              "Soru hook'unun kazanma oranında geride kaldığı fark. İlişki, nedensellik değil: ürünler karışık ve yalnızca hüküm almış kreatifler sayıldı.",
-          },
-          {
-            term: "~$0,07",
-            detail: "Bir videoyu Gemini ile etiketlemenin maliyeti.",
+            term: "Gemini",
+            detail: "Her görseli ve videoyu okuyup etiketleri dolduruyor.",
           },
         ],
       },
@@ -322,8 +314,8 @@ export const tr: {
           heading: "Bir reklam kütüphanesini okumanın maliyeti ne?",
           label: "Etiketlenecek video: {n}",
           output: "≈ {cost} $",
-          note: "Video başına yaklaşık 0,07 $.",
-          perVideoUsd: 0.07,
+          note: "Video başına 0,10 $'lık oyuncak bir fiyatla. Gerçeği defterde kalıyor.",
+          perVideoUsd: 0.1,
           min: 500,
           max: 50000,
           step: 500,
@@ -337,29 +329,26 @@ export const tr: {
       name: "The Summoning Circle",
       location: "NativeMinds. MCP üzerinden şirket Knowledge Base'i",
       summary: "Her çalışanın Claude'u, pazarlama sistemine bağlı.",
-      headlineMetric: "~115 araç",
+      headlineMetric: "Bütün Marketing OS, Claude'da",
       bodyMd:
         "Her çalışan kendi Claude'unu MCP üzerinden şirketin Knowledge Base'ine bağlıyor. Admini olarak Marketing OS'in her yeteneğini oraya açtım: reklam açmak, kural değiştirmek, kreatif yüklemek, rakip taramak. Her yazma işlemi plan, insan onayı ve uygulama sırasıyla ilerliyor; yedi gün içinde geri alınabiliyor. Yanında da tasarımcılar için Cloudflare Workers üzerinde kurduğum beş MCP server çalışıyor.",
       facts: {
         heading: "Kullanımda",
         items: [
           {
-            term: "~115 araç",
+            term: "Her yetenek",
             detail:
-              "Marketing OS'ten Knowledge Base'e açılan araç (yaklaşık sayım).",
+              "Marketing OS'in her yeteneği, araç olarak Knowledge Base'e açık.",
           },
           {
-            term: "891 + 3.327",
+            term: "Sohbetle",
             detail:
               "Claude'la konuşarak yapılan reklam açılışları ve UA ekibinin bütçe ya da durum değişiklikleri.",
           },
           {
-            term: "18 skill",
-            detail: "Sahibi olduğum şirket standartları.",
-          },
-          {
-            term: "67 PR",
-            detail: "Knowledge Base reposuna; toplamın yaklaşık %47'si.",
+            term: "Plan → uygula",
+            detail:
+              "Her yazma işlemi planlanıyor, bir insan onaylıyor, sonra uygulanıyor. Şirket standartları, sahibi olduğum skill'ler olarak geliyor.",
           },
           {
             term: "7 gün",
@@ -369,7 +358,7 @@ export const tr: {
           {
             term: "5 server",
             detail:
-              "13 tasarımcı için Cloudflare Workers üzerinde MCP server'ları: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay. fal.ai olanında kişiye özel endpoint'ler, günlük bütçe limitleri, kill-switch ve sızıntı tespiti var.",
+              "Tasarımcılar için Cloudflare Workers üzerinde MCP server'ları: fal.ai, Gemini, ElevenLabs, MiniMax, Pixabay. fal.ai olanında kişiye özel endpoint'ler, günlük bütçe limitleri, kill-switch ve sızıntı tespiti var.",
           },
         ],
       },
@@ -427,7 +416,7 @@ export const tr: {
       name: "The Watchtower",
       location: "NativeMinds. 15 dakikada bir performans kuralları",
       summary: "Rakamları on beş dakikada bir okuyan bir agent.",
-      headlineMetric: "22 reklam hesabı",
+      headlineMetric: "15 dakikada bir kural kontrolü",
       bodyMd:
         "Nöbetçi on beş dakikada bir her reklam setinin ve kampanyanın metriklerini okuyor, kurallarla karşılaştırıyor; durduruyor, ölçekliyor ya da haber veriyor. UA ekibi bu kuralları Claude'la konuşarak yazıyor: plan, onay, uygula, gerekirse geri al. Otomasyon kazananı korur, fırsatı önerir; bütçeye yine bir insan karar verir.",
       facts: {
@@ -438,8 +427,9 @@ export const tr: {
             detail: "Nöbetçi çalışır: oku, karar ver, kaydet, uygula.",
           },
           {
-            term: "5.099",
-            detail: "22 reklam hesabında yönettiği reklam seti ve kampanya.",
+            term: "Binlerce",
+            detail:
+              "Birçok reklam hesabında yönettiği reklam seti ve kampanya.",
           },
           {
             term: "5 emniyet",
@@ -806,20 +796,20 @@ export const tr: {
 
   loot: {
     l1: {
-      name: "Sekiz Binin Çekici",
-      value: "Ayda üretilen kreatif: ~1.000'den 8.200'e",
+      name: "Bitmeyen Örsün Çekici",
+      value: "Aylık kreatif üretimi, kat kat büyüdü",
       how: null,
       ...pub,
     },
     l2: {
       name: "565 Rünlü Kodeks",
-      value: "~74 bin kreatifte 14 katman",
+      value: "Her kreatifte 14 katman, 565 etiket",
       how: null,
       ...pub,
     },
     l3: {
       name: "Çağırma Borusu",
-      value: "Şirket Knowledge Base'inde ~115 araç",
+      value: "Marketing OS, herkesin Claude'una açık",
       how: null,
       ...pub,
     },
@@ -831,7 +821,7 @@ export const tr: {
     },
     l5: {
       name: "Hataya Karşı Muska",
-      value: "Pipeline koşuları: %72'den %98,5 başarıya",
+      value: "Pipeline koşuları: aksaktan neredeyse kusursuza",
       how: null,
       ...pub,
     },
@@ -920,7 +910,7 @@ export const tr: {
       whenLabel: "Ara 2025 – bugün",
       title: "AI Automation Developer, NativeMinds",
       detail:
-        "Bir uygulama stüdyosunda şirket içi Marketing OS: 30 marka ve ürün, en bilineni kitUP (37 milyon+ kullanıcı), 20+ dilde reklam, 70 bin+ reklam otomatik yayında. Kreatif pipeline'lar, Creative DNA, MCP server'ları, performans agent'ları.",
+        "Bir uygulama stüdyosunda şirket içi Marketing OS: bir marka ve ürün portföyü, en bilineni kitUP (37 milyon+ kullanıcı), 20+ dilde reklam, on binlerce reklam otomatik yayında. Kreatif pipeline'lar, Creative DNA, MCP server'ları, performans agent'ları.",
       ...pub,
     },
     "obk-automation": {
@@ -1176,7 +1166,7 @@ export const tr: {
         },
         {
           upTo: 13,
-          text: "Creative DNA koca bir videoyu yaklaşık 0,07 $'a okuyor.",
+          text: "Creative DNA koca bir videoyu hook'tan kapanış kartına kadar okuyup 14 katmanda etiketliyor.",
         },
         {
           upTo: 16,
@@ -1331,16 +1321,14 @@ export const tr: {
         items: [
           {
             term: "13",
-            detail:
-              "Production'daki 37 durable AI pipeline'ından benim yazdıklarım",
+            detail: "Marketing OS için yazdığım durable AI pipeline'ları",
           },
           {
-            term: "1,42 milyon",
-            detail:
-              "50 binden fazla kreatifte etiket, video başına yaklaşık 0,07 $",
+            term: "14 / 565",
+            detail: "Creative DNA katmanı ve etiketi, her kreatifte",
           },
-          { term: "~90 bin", detail: "MCP üzerinden ayda agent çağrısı" },
-          { term: "%5,7 → %1,8", detail: "Pipeline hata oranı" },
+          { term: "5", detail: "Tasarımcılar için kurduğum MCP server'ları" },
+          { term: "~%68", detail: "AI agent'larıyla birlikte yazılan commit" },
           { term: "9 sn → 0,7 sn", detail: "Dashboard açılış süresi" },
           { term: "25+", detail: "Production'da n8n workflow'u, 450+ node" },
         ],

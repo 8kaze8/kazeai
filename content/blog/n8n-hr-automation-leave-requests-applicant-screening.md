@@ -1,25 +1,25 @@
 ---
 key: n8n-hr-automation-leave-requests-applicant-screening
 slug: n8n-hr-automation-leave-requests-applicant-screening
-title: "n8n HR automation: 373 leave requests and 2,219 job applications later"
-subtitle: "Two HR workflows I built on n8n, a 91-node leave flow and a rule-based applicant screen, with the numbers and the parts worth copying."
+title: "n8n HR automation: a Slack leave flow and thousands of applications later"
+subtitle: "Two HR workflows I built on n8n, a 91-node leave flow and a rule-based applicant screen, with what I measured and the parts worth copying."
 date: 2026-12-16
 category: Automation
 tags: ["#N8N", "#AUTOMATION", "#WORKFLOWS"]
 read_time: 6 min
 seo_title: "n8n HR automation: leave requests and screening"
-seo_description: "n8n HR automation from production: a Slack leave flow with a ~1 h median decision, and rule-based screening of 2,219 applications. Architecture inside."
+seo_description: "n8n HR automation from production: a 91-node Slack leave flow and rule-based screening of thousands of applications. Architecture inside."
 ---
 
 n8n HR automation works best on requests that already arrive in a predictable
 shape: a leave request in Slack, a job application through a form. The
 workflow routes each one through the right people, records the decision in
 Airtable and tells everyone what happened. I built two of these at
-NativeMinds: leave requests (373 handled, median ~1 h to a decision; the
-company has since moved leave to its own in-house system) and applicant
-pre-screening (2,219 applications).
+NativeMinds: a leave-request flow (the company has since moved leave to its
+own in-house system) and applicant pre-screening, which handled thousands of
+applications.
 
-Below: how both are built, what the numbers showed, and the design choice
+Below: how both were built, what I'd measure, and the design choice
 I'd defend hardest. The screen runs on rules. There's no LLM in it.
 
 ## Why HR paperwork is the best first automation
@@ -40,18 +40,19 @@ HR.
 
 ## Leave requests: the 91-node Slack flow
 
-The path is short to describe:
+The path was short to describe:
 
-1. An employee requests leave in Slack.
-2. The manager approves or rejects.
-3. HR approves or rejects.
-4. The approved leave lands in Airtable and the calendar, and appears in a
+1. An employee requested leave in Slack.
+2. The manager approved or rejected.
+3. HR approved or rejected.
+4. The approved leave landed in Airtable and the calendar, and appeared in a
    daily leave report.
 
-It takes 91 nodes because each of those arrows hides real work: looking up who
-the manager is, handling a rejection at either step, telling the employee at
+It took 91 nodes because each of those arrows hid real work: looking up who
+the manager was, handling a rejection at either step, telling the employee at
 every stage, writing to two systems, and building the daily report on a
-schedule.
+schedule. The request travelled manager → HR → Airtable, calendar and report
+without anyone chasing it.
 
 A few mechanics matter more than the rest if you build one yourself.
 
@@ -72,23 +73,24 @@ two makes both harder to debug. (Scheduled jobs at a much larger scale have
 their own problems, covered in
 [durable workflows for AI pipelines](/en/research/durable-workflows-ai-pipelines).)
 
-## What the numbers showed
+## What to measure once it runs
 
-Across 373 requests:
+A leave flow writes a timestamp at every step, so the measurements come
+for free. The three I'd put on a small dashboard:
 
-- 96% were approved.
-- The median time to a decision was ~1 hour.
-- 74% were decided within 24 hours.
-- Monthly requests grew ~4.5×, from about 11 to 51 at the peak.
+- How many requests get approved versus rejected.
+- Time from request to decision, as a median and as the slow tail.
+- Requests per month, so you see the flow being adopted.
 
-The 96% says something about what the approval step is for. Almost nobody gets
-turned down, so gatekeeping is a small part of the flow's job. Most of it is
-speed and a clean record: nobody has to chase a manager, and HR doesn't have
-to rebuild the calendar from memory.
+The approval rate tells you what the approval step is really for. In most
+companies nearly every leave request is fine, so gatekeeping is a small part
+of the flow's job. Most of it is speed and a clean record: nobody has to chase
+a manager, and HR doesn't have to rebuild the calendar from memory.
 
-The 74% within 24 hours is the number I look at more. The median is fast, but
-roughly a quarter of requests wait longer than a day. If I were extending the
-flow, a reminder to the approver after a few hours would be first on the list.
+The tail is the number I'd look at more. A fast median can hide the requests
+that sit for days because one approver is on holiday. If I were extending the
+flow, a reminder to the approver after a few hours would be first on the list,
+with a fallback approver after that.
 
 None of this involves luck, for the record. No step in this flow does a
 :cmd[roll d20].
@@ -96,7 +98,7 @@ None of this involves luck, for the record. No step in this flow does a
 ## Applicant pre-screening with Tally, n8n and Airtable
 
 The second flow handled applications for two roles, Product Manager and UA
-Manager. The architecture is three tools:
+Manager. The architecture was three tools:
 
 - Tally hosts the application form. On each submission, Tally
   [sends the response](https://tally.so/help/webhooks) to a webhook URL as JSON
@@ -105,10 +107,10 @@ Manager. The architecture is three tools:
 - n8n receives the webhook and applies the pass/filter rules.
 - Airtable stores every applicant and the outcome.
 
-Applicants who don't pass the rules get an automatic rejection email. Everyone
-else goes to a human.
+Applicants who didn't fit the rules got an automatic, polite rejection email.
+Everyone else went to a human.
 
-The rules are plain checks against the form answers. No scoring model, no
+The rules were plain checks against the form answers. No scoring model, no
 prompt, no CV-to-job-description similarity.
 
 ## Why I'd keep an LLM out of the filter
@@ -136,24 +138,31 @@ decisions about people, so the criteria should be written down, agreed with the 
 manager, and reviewable. Keeping the model out removes a black box; it doesn't
 remove responsibility.
 
-## 2,219 applications later: what a human still reads
+## Thousands of applications later: what a human still reads
 
-:::chart{caption="Applications for two roles, by outcome, count"}
-| Outcome | Applications |
+Thousands of applications were pre-screened by rule. The ones that didn't fit
+got an automatic, polite reply. The rest reached a human, who read them in
+full.
+
+The saving is easy to estimate for your own pipeline, because reading time
+is the cost. Here is the arithmetic for a round, made-up batch:
+
+:::chart{caption="Illustrative: hours saved per 1,000 filtered applications"}
+| Minutes to read one | Hours saved |
 |---|---|
-| Filtered by rule | 1165 |
-| Sent to a human | 1054 |
+| 2 | 33 |
+| 3 | 50 |
+| 4 | 67 |
+| 5 | 83 |
 :::
 
-Of 2,219 applications, 1,165 (52%) were filtered automatically, and 1,150
-rejection emails went out. The other 1,054 reached a person.
+That only counts reading time, not the emails nobody had to write, and it
+assumes the rules filter out applications a person would also have set aside.
+Check that assumption by reading a sample of the filtered pile now and then.
 
-At 3 to 5 minutes per application, the filtered half is ~110–185 hours of
-reading saved. That's an estimate, and it only counts reading time, not the
-emails nobody had to write.
-
-The part I like: the human pile is still about half. The screen took out the
-applications that failed the stated rules, and people read everything else.
+The part I like: the screen only took out the applications that failed the
+stated rules, and people read everything else. The judgement calls stayed
+with people.
 
 ## The pieces I'd make reusable from day one
 
@@ -176,11 +185,11 @@ opinions about, though she has never filed one.
 ## What I'd tell an HR team starting out
 
 - Start with leave requests. The process is known and the risk is low.
-  People also notice when a request gets answered in an hour.
+  People also notice when nobody has to chase an answer.
 - Make Airtable (or whatever you use) the source of truth, and treat Slack as
   the notification layer.
-- Measure time to decision from day one. "Median ~1 hour, 74% within 24 hours"
-  told me more than any feedback form would.
+- Measure time to decision from day one, the median and the slow tail. It
+  tells you more than any feedback form would.
 - Screen applications with rules you could say to a candidate's face, keep a
   human on everything that passes, and write the criteria down.
 - If you're still picking a tool, I compared the options in

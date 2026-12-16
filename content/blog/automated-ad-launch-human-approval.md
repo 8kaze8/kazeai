@@ -1,32 +1,25 @@
 ---
 key: automated-ad-launch-human-approval
 slug: automated-ad-launch-human-approval
-title: "70,968 ads, one human approval at a time: how our automated ad launch works"
-subtitle: "A plan, a person-bound approval code, seven gates in a row, and a launch that stops the moment it can't verify something."
+title: "Tens of thousands of ads, one human approval at a time: how our automated ad launch works"
+subtitle: "A plan, a person-bound approval code, a chain of gates in a row, and a launch that stops the moment it can't verify something."
 date: 2026-12-16
 category: MarTech
 tags: ["#ADS", "#AUTOMATION", "#WORKFLOWS"]
 read_time: 6 min
-seo_title: "How We Launched 70,968 Ads With Human Approval"
-seo_description: "Automated ad launch on Meta and TikTok with a human in the loop: approval codes, seven gates, fail-closed linking. 70,968 ads, ~5 min per launch."
+seo_title: "Automated ad launch with human approval gates"
+seo_description: "Automated ad launch on Meta and TikTok with a human in the loop: expiring approval codes, a chain of gates, fail-closed linking, minutes per launch."
 ---
 
-An automated ad launch takes a plan (campaigns, ad sets, creatives, budget), gets a human to approve it, then creates everything through the Meta and TikTok APIs with checks at every step. Ours has launched 70,968 ads in 1,842 campaigns since May 2026. A launch takes ~5 min, human approval included, and anything it can't verify stops it.
+An automated ad launch takes a plan (campaigns, ad sets, creatives, budget), gets a human to approve it, then creates everything through the Meta and TikTok APIs with checks at every step. Ours has launched tens of thousands of ads on Meta and TikTok since May 2026. A launch takes minutes, human approval included, and anything it can't verify stops it.
 
 The speed doesn't come from removing the human. It comes from removing the clicking.
 
 ## The problem: creative volume outran manual launching
 
-At NativeMinds we make ads for a portfolio of apps, kitUP being the best known, in 20+ languages. Monthly creative output went from ~1,000 to 8,200. That's November 2026 against the 12-month median, and the two periods aren't like-for-like, so read it as a direction rather than a multiplier.
+At NativeMinds we make ads for a portfolio of apps, kitUP being the best known, in 20+ languages. Monthly creative output grew several-fold within a year, and launching by hand stopped scaling long before that.
 
-:::chart{caption="Creatives produced per month, approximate (not like-for-like)"}
-| Period | Creatives |
-|---|---|
-| 12-month median | 1000 |
-| November 2026 | 8200 |
-:::
-
-Nobody uploads eight thousand creatives a month by hand, picks the right ad account for each, copies the naming convention correctly and sets the budget right every time. People get tired. Tired people paste the wrong budget.
+Nobody uploads thousands of creatives a month by hand, picks the right ad account for each, copies the naming convention correctly and sets the budget right every time. People get tired. Tired people paste the wrong budget.
 
 Meta is pushing the same way. [Campaign Asia reported](https://www.campaignasia.com/article/meta-aims-to-fully-automate-ad-creation-with-ai-by-2026/502831) that Meta aims to let advertisers generate complete ads from a product image and a budget by 2026. Launching has to keep up with that volume and stay safe while it does.
 
@@ -51,11 +44,11 @@ It's bound to a person. The code belongs to whoever approved, so every launch ha
 
 It also expires. Monday's approval for Monday's plan shouldn't still be valid on Thursday, when the budget or the creatives may have changed. With a short life, a stale plan has to be approved again.
 
-Both matter twice over when launches start from chat. 891 of our launches were started by talking to Claude, and the same approval step applies; [running Meta and TikTok ads through Claude and MCP](/en/research/meta-tiktok-ads-claude-mcp) covers that side.
+Both matter twice over when launches start from chat. Plenty of our launches start with someone talking to Claude, and the same approval step applies there; [running Meta and TikTok ads through Claude and MCP](/en/research/meta-tiktok-ads-claude-mcp) covers that side.
 
-## Seven sequential gates
+## A chain of sequential gates
 
-After approval, the launch passes through 7 gates, in order. Three of them are a permission gate, a signature and a one-time code. In general terms, a permission check asks whether this person may launch into this account at all. A signature ties the launch to the exact plan that was approved, so an edited plan can't ride on an old approval. A one-time code can't be replayed.
+After approval, the launch passes through a chain of gates, in order: a permission gate, a signature, a one-time code and a few more. In general terms, a permission check asks whether this person may launch into this account at all. A signature ties the launch to the exact plan that was approved, so an edited plan can't ride on an old approval. A one-time code can't be replayed.
 
 The list is ours. The shape is what I'd copy into any system. The gates run in sequence, so gate 4 never runs if gate 3 failed, and there's no "most of them passed". A gate that can't decide, because an API timed out or data is missing, counts as a failure. And all of it happens before the first write: nothing is opened in the ad account until the gates and the verify step are done.
 
@@ -83,11 +76,21 @@ The `catch` that returns `false` is the whole philosophy in one line. You shall 
 
 Verify checks the creatives before anything opens. The typical problem is boring: say a creative exists in 1:1 and the placement wants 9:16. A human would notice, sigh, and go resize it.
 
-Our verify step generates the missing sizes instead. Here the creative pipeline and the launch pipeline meet, and it's why I think of them as one system: [The Creative Factory](/en/quests/creative-factory) makes the creatives, and the launcher makes each one fit where it's going. If you want to make one ad instead of reading about seventy thousand, :cmd[forge] opens a toy version in the terminal.
+Our verify step generates the missing sizes instead. Here the creative pipeline and the launch pipeline meet, and it's why I think of them as one system: [The Creative Factory](/en/quests/creative-factory) makes the creatives, and the launcher makes each one fit where it's going. If you want to make one ad instead of reading about tens of thousands, :cmd[forge] opens a toy version in the terminal.
 
 ## Tiered budget caps and fail-closed creative→ad linking
 
-Only after verify does anything open: the campaign and ad sets, under a tiered budget cap. Tiered means a small test and a large scale-up don't share one ceiling. Budget is still a human decision; the cap makes sure the human's decision is the one that happens.
+Only after verify does anything open: the campaign and ad sets, under a tiered budget cap. Tiered means a small test and a large scale-up don't share one ceiling. The numbers below are made up to show the shape, not our settings:
+
+:::chart{caption="Tiered budget caps, relative ceiling per tier (illustrative)"}
+| Tier | Relative cap |
+|---|---|
+| New creative test | 1 |
+| Validated winner | 5 |
+| Scale-up | 25 |
+:::
+
+Budget is still a human decision; the cap makes sure the human's decision is the one that happens.
 
 The last step links each creative to its ad. If the system can't verify a creative→ad link, it stops. No skipping that ad and carrying on. A launch that half-succeeds quietly is worse than one that fails loudly, because the half nobody noticed keeps spending.
 
@@ -95,9 +98,9 @@ The launch itself is a durable workflow, like every pipeline in the Marketing OS
 
 ## Results, May to December 2026
 
-70,968 ads in 1,842 campaigns went out automatically on Meta and TikTok. A launch takes ~5 min with a human approving. And 2.8× more creatives were actually tested.
+Tens of thousands of ads went out automatically on Meta and TikTok, across thousands of ad sets. A launch takes minutes with a human approving. And several times more creatives were actually tested than before.
 
-That last one is the number I care about. An uploaded creative that never spends teaches you nothing, so "tested" is the honest metric for a launcher.
+That last one is the number I care about. An uploaded creative that never spends teaches you nothing, so "tested" is the honest metric for a launcher. Volume is easy to brag about; tested creatives are what the budget actually learns from.
 
 To see the flow as a toy, :cmd[open catapult] runs a small launch through plan, gates, verify and open, and shows where it stops. The portfolio page is [The C'ad'apult](/en/quests/cadapult).
 
@@ -105,7 +108,7 @@ To see the flow as a toy, :cmd[open catapult] runs a small launch through plan, 
 
 More creatives isn't automatically better. An [AdExchanger piece on Andromeda](https://www.adexchanger.com/data-driven-thinking/what-metas-andromeda-update-actually-changes-and-what-it-doesnt/) makes the point that when creative supply far outweighs budget, "learning slows, delivery fragments." A fast launcher makes that mistake easier to make at scale. The launch system should make it cheap to test, and someone still has to decide what's worth testing. That's where [creative analytics](/en/research/creative-analytics-ad-creative-taxonomy) comes in.
 
-The human is the bottleneck, by design. ~5 min includes approval. If approvals pile up, launches wait. I'd rather have that than the alternative, but it means approval has to be quick to read, which puts the pressure back on the plan.
+The human is the bottleneck, by design. Those few minutes include approval. If approvals pile up, launches wait. I'd rather have that than the alternative, but it means approval has to be quick to read, which puts the pressure back on the plan.
 
 A cap stops an overspend. It won't tell you the campaign was a bad idea. Spend tracking and caps on the generation side are a separate problem, covered in [FinOps for generative AI](/en/research/finops-generative-ai-phantom-costs).
 

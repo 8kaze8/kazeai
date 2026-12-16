@@ -19,9 +19,9 @@ export const babel: AddedQuest<"babel"> = {
       heading: "On the record",
       items: [
         {
-          term: "16,792",
+          term: "Thousands",
           detail:
-            "Language versions made from 5,421 creatives. Some went out in 12 languages.",
+            "Of language versions made from our creatives. Some went out in 12 languages.",
         },
         {
           term: "~2 min / ~49 min",
@@ -34,16 +34,16 @@ export const babel: AddedQuest<"babel"> = {
             "Languages we advertise in. Counting market variants, such as Brazilian Portuguese, the codes come to about 25.",
         },
         {
-          term: "~21%",
+          term: "Human-approved",
           detail:
-            "More super-winner creatives after the localization line opened. One before/after reading (August 2026), not a controlled test.",
+            "Every version, image or video, is approved by a person before it ships anywhere.",
         },
       ],
     },
     builtWith: null,
     seoTitle: null,
     seoDescription:
-      "The Babel Gate: ad localization in 20+ languages. 5,421 creatives became 16,792 language versions; an image takes about two minutes.",
+      "The Babel Gate: ad localization in 20+ languages, images and video, with a human approving every version. An image takes minutes.",
     demoContent: {
       heading: "Send an ad through the gate",
       intro:
@@ -159,7 +159,7 @@ export const babel: AddedQuest<"babel"> = {
         scale: "Scaled: one minute here takes {s} s.",
         run: "Run the clock",
       },
-      note: "The ad is a toy, and the gate here is instant. The language counts and the median times are real.",
+      note: "The ad is a toy, and the gate here is instant. The languages and the median times are real.",
     },
   },
   tr: {
@@ -174,9 +174,9 @@ export const babel: AddedQuest<"babel"> = {
       heading: "Kayıtlarda",
       items: [
         {
-          term: "16.792",
+          term: "Binlerce",
           detail:
-            "5.421 kreatiften üretilen dil versiyonu. Bazıları 12 dilde yayına çıktı.",
+            "Kreatiflerimizden üretilen dil versiyonu. Bazıları 12 dilde yayına çıktı.",
         },
         {
           term: "~2 dk / ~49 dk",
@@ -189,16 +189,16 @@ export const babel: AddedQuest<"babel"> = {
             "Reklam verdiğimiz dil. Brezilya Portekizcesi gibi pazar varyantları da sayılınca dil kodu 25'e yaklaşıyor.",
         },
         {
-          term: "~%21",
+          term: "İnsan onaylı",
           detail:
-            "Lokalizasyon hattı açıldıktan sonra süper kazanan kreatif sayısındaki artış. Tek bir önce/sonra gözlemi (Ağustos 2026), kontrollü deney değil.",
+            "Görsel ya da video, her versiyonu yayına çıkmadan önce bir insan onaylıyor.",
         },
       ],
     },
     builtWith: null,
     seoTitle: null,
     seoDescription:
-      "The Babel Gate: 20+ dilde reklam lokalizasyonu. 5.421 kreatif 16.792 dil versiyonuna dönüştü; bir görsel yaklaşık iki dakikada hazır.",
+      "The Babel Gate: 20+ dilde reklam lokalizasyonu; görsel ve video, her versiyon insan onaylı. Bir görsel dakikalar içinde hazır.",
     demoContent: {
       heading: "Reklamı kapıdan geçir",
       intro:
@@ -314,7 +314,7 @@ export const babel: AddedQuest<"babel"> = {
         scale: "Ölçekli: buradaki bir dakika {s} sn sürüyor.",
         run: "Saati başlat",
       },
-      note: "Reklam bir oyuncak, buradaki kapı da anında çalışıyor. Dil sayıları ve medyan süreler gerçek.",
+      note: "Reklam bir oyuncak, buradaki kapı da anında çalışıyor. Diller ve medyan süreler gerçek.",
     },
   },
   loot: [
@@ -324,11 +324,11 @@ export const babel: AddedQuest<"babel"> = {
       icon: "babel",
       en: {
         name: "Tongue of Many Lands",
-        value: "5,421 creatives, 16,792 language versions",
+        value: "One ad, remade in 20+ languages",
       },
       tr: {
         name: "Çok Diyarın Dili",
-        value: "5.421 kreatif, 16.792 dil versiyonu",
+        value: "Tek reklam, 20+ dilde yeniden yapıldı",
       },
     },
   ],

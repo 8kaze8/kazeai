@@ -7,9 +7,9 @@ describe("guild demo content", () => {
     expect(() => guildDemoSchema.parse(guild[lang].demoContent)).not.toThrow();
   });
 
-  it("keeps the real split: filtered + human = total", () => {
-    const { apps } = guild.en.demoContent;
-    expect(apps.filteredCount + apps.humanCount).toBe(apps.total);
-    expect(guild.tr.demoContent.apps.total).toBe(apps.total);
+  it("uses the same toy odds and node count in both languages", () => {
+    const { en, tr } = { en: guild.en.demoContent, tr: guild.tr.demoContent };
+    expect(tr.apps.toyFilterPct).toBe(en.apps.toyFilterPct);
+    expect(tr.leave.nodeCount).toBe(en.leave.nodeCount);
   });
 });

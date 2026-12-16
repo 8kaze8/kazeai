@@ -3,7 +3,7 @@
  * The Scrying Pool: touch the water (or press Scry) and a toy rival ad
  * rises out of it. Gemini's read of its visual DNA drops in layer by
  * layer, three variation strategies follow, and the picture is outpainted
- * from 4:5 to 9:16. The ads are invented; the counter's totals are real.
+ * from 4:5 to 9:16. The ads are invented; the counter states the real scale in words.
  */
 import {
   useEffect,
@@ -225,13 +225,7 @@ function Scrying({ content }: { content: Content }) {
       <h2 className="h3">{content.heading}</h2>
       <p>{content.text}</p>
       <div className="lab">
-        <p className={css.counter}>
-          {fill(content.counter, {
-            rivals: n(content.rivals),
-            ads: n(content.adsCollected),
-            scans: n(content.scans),
-          })}
-        </p>
+        <p className={css.counter}>{content.counter}</p>
         <canvas
           ref={pool}
           className={css.pool}

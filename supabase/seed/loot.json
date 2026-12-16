@@ -10,14 +10,14 @@
     "icon": "forge",
     "translations": {
       "en": {
-        "name": "Hammer of Eight Thousand",
-        "value": "Creatives a month: ~1,000 to 8,200",
+        "name": "Hammer of the Endless Forge",
+        "value": "Monthly creative output, grown several-fold",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
-        "name": "Sekiz Binin Çekici",
-        "value": "Ayda üretilen kreatif: ~1.000'den 8.200'e",
+        "name": "Bitmeyen Örsün Çekici",
+        "value": "Aylık kreatif üretimi, kat kat büyüdü",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }
@@ -35,13 +35,13 @@
     "translations": {
       "en": {
         "name": "Ward against Failure",
-        "value": "Pipeline runs: 72% to 98.5% success",
+        "value": "Pipeline runs: from shaky to near-perfect",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
         "name": "Hataya Karşı Muska",
-        "value": "Pipeline koşuları: %72'den %98,5 başarıya",
+        "value": "Pipeline koşuları: aksaktan neredeyse kusursuza",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }
@@ -58,14 +58,14 @@
     "icon": "catapult",
     "translations": {
       "en": {
-        "name": "Siege Engine of Seventy Thousand",
-        "value": "70K+ ads launched on Meta and TikTok",
+        "name": "Siege Engine of Endless Volleys",
+        "value": "Tens of thousands of ads launched on Meta and TikTok",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
-        "name": "Yetmiş Binlik Kuşatma Makinesi",
-        "value": "Meta ve TikTok'ta 70 bin+ reklam yayında",
+        "name": "Durmayan Yaylımın Kuşatma Makinesi",
+        "value": "Meta ve TikTok'ta on binlerce reklam yayında",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }
@@ -83,13 +83,13 @@
     "translations": {
       "en": {
         "name": "Codex of 565 Runes",
-        "value": "14 layers on ~74K creatives",
+        "value": "14 layers, 565 tags, on every creative",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
         "name": "565 Rünlü Kodeks",
-        "value": "~74 bin kreatifte 14 katman",
+        "value": "Her kreatifte 14 katman, 565 etiket",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }
@@ -107,13 +107,13 @@
     "translations": {
       "en": {
         "name": "Seeing Stone",
-        "value": "325 rivals, 108K+ of their ads",
+        "value": "Hundreds of rivals, read ad by ad",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
         "name": "Gören Taş",
-        "value": "325 rakip, 108 bin+ reklamları",
+        "value": "Yüzlerce rakip, reklam reklam okundu",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }
@@ -131,13 +131,13 @@
     "translations": {
       "en": {
         "name": "Tongue of Many Lands",
-        "value": "5,421 creatives, 16,792 language versions",
+        "value": "One ad, remade in 20+ languages",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
         "name": "Çok Diyarın Dili",
-        "value": "5.421 kreatif, 16.792 dil versiyonu",
+        "value": "Tek reklam, 20+ dilde yeniden yapıldı",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }
@@ -155,13 +155,13 @@
     "translations": {
       "en": {
         "name": "Horn of Summoning",
-        "value": "~115 tools in the company Knowledge Base",
+        "value": "The Marketing OS, opened to everyone’s Claude",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
         "name": "Çağırma Borusu",
-        "value": "Şirket Knowledge Base'inde ~115 araç",
+        "value": "Marketing OS, herkesin Claude'una açık",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }
@@ -203,13 +203,13 @@
     "translations": {
       "en": {
         "name": "Lantern of the Night Shift",
-        "value": "379 errors read overnight, 69 fix PRs",
+        "value": "Errors read overnight, fixes waiting by morning",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
         "name": "Gece Vardiyasının Feneri",
-        "value": "Gece okunan 379 hata, 69 düzeltme PR'ı",
+        "value": "Gece okunan hatalar, sabaha hazır düzeltmeler",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }
@@ -227,13 +227,13 @@
     "translations": {
       "en": {
         "name": "Ledger of the Phantom Coin",
-        "value": "55% phantom costs found in one model’s records",
+        "value": "Phantom costs found in one model’s records, and struck out",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
         "name": "Hayalet Sikkenin Defteri",
-        "value": "Bir modelin kayıtlarında %55 hayali maliyet bulundu",
+        "value": "Bir modelin kayıtlarındaki hayali maliyetler bulundu ve silindi",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }
@@ -275,13 +275,13 @@
     "translations": {
       "en": {
         "name": "Seal of the Guild",
-        "value": "373 leave requests, 2,200+ applications screened",
+        "value": "A leave flow nobody chases, thousands of applications screened",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       },
       "tr": {
         "name": "Lonca Mührü",
-        "value": "373 izin talebi, 2.200+ başvuru ön elemeden geçti",
+        "value": "Kimsenin kovalamadığı bir izin akışı, ön elemeden geçen binlerce başvuru",
         "how": null,
         "publishedAt": "2026-12-15T00:00:00Z"
       }

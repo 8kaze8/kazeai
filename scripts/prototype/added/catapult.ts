@@ -12,16 +12,16 @@ export const catapult: AddedQuest<"catapult"> = {
     name: "The C‘ad’apult",
     location: "NativeMinds. Launch automation for Meta and TikTok",
     summary: "Plan first, launch second. Then the ads fly.",
-    headlineMetric: "70K+ ads launched",
+    headlineMetric: "Tens of thousands of ads, launched",
     bodyMd:
-      "Making an ad is half the job. Somebody still has to launch it, in the right account, with the right budget. The Cadapult does that on Meta and TikTok (yes, cadapult: it throws ads). Plan first, launch second: every launch carries a plan, a human approval code and seven gates in a row, and anything it can’t verify stops.",
+      "Making an ad is half the job. Somebody still has to launch it, in the right account, with the right budget. The Cadapult does that on Meta and TikTok (yes, cadapult: it throws ads). Plan first, launch second: every launch carries a plan, a human approval code and a chain of gates, and anything it can’t verify stops.",
     facts: {
       heading: "On the record",
       items: [
         {
-          term: "70K+ ads",
+          term: "Tens of thousands",
           detail:
-            "70,968 ads in 1,842 campaigns on Meta and TikTok, launched by the system between May and December 2026.",
+            "Of ads launched by the system on Meta and TikTok since May 2026, across thousands of ad sets in many ad accounts.",
         },
         {
           term: "~5 min",
@@ -29,9 +29,9 @@ export const catapult: AddedQuest<"catapult"> = {
             "A campaign, its ad sets and its ads, launched in about five minutes, with a human approving.",
         },
         {
-          term: "891 launches",
+          term: "By chat",
           detail:
-            "Started by talking to Claude instead of clicking. The same launch also runs from a screen or on a schedule.",
+            "A launch can start by talking to Claude instead of clicking. The same launch also runs from a screen or on a schedule.",
         },
         {
           term: "Meta + TikTok",
@@ -40,7 +40,8 @@ export const catapult: AddedQuest<"catapult"> = {
         },
         {
           term: "8 rules",
-          detail: "A Google Ads account audit: 4,721 findings so far.",
+          detail:
+            "A Google Ads account audit that flags what a human should look at.",
         },
       ],
     },
@@ -57,7 +58,7 @@ export const catapult: AddedQuest<"catapult"> = {
     },
     seoTitle: null,
     seoDescription:
-      "The Cadapult: launch automation on Meta and TikTok. 70K+ ads in 1,842 campaigns, each through a plan, human approval and seven gates.",
+      "The Cadapult: launch automation on Meta and TikTok. Tens of thousands of ads, each through a plan, human approval and a chain of gates.",
     demoContent: {
       heading: "Pull the lever",
       intro:
@@ -75,7 +76,7 @@ export const catapult: AddedQuest<"catapult"> = {
       },
       stages: [
         { name: "Plan", hint: "Opens nothing. A person approves it." },
-        { name: "Gates", hint: "Seven checks, one after another." },
+        { name: "Gates", hint: "A chain of checks, one after another." },
         { name: "Verify", hint: "Checks every ad, makes missing sizes." },
         { name: "Open", hint: "Campaign, then ad set, under a budget cap." },
         { name: "Link", hint: "Each creative to its ad, or stop." },
@@ -119,7 +120,7 @@ export const catapult: AddedQuest<"catapult"> = {
       },
       canvasLabel:
         "A pixel catapult throws the ad tiles onto the platform’s pad once every gate has passed.",
-      note: "The steps are the real process. The ads, the timing and the order of the gates are not.",
+      note: "The steps are the real process. The ads, the timing, and the number and order of the gates are not.",
     },
   },
   tr: {
@@ -127,16 +128,16 @@ export const catapult: AddedQuest<"catapult"> = {
     name: "The C‘ad’apult",
     location: "NativeMinds. Meta ve TikTok için yayın otomasyonu",
     summary: "Önce plan, sonra yayın. Sonra reklamlar uçar.",
-    headlineMetric: "70 bin+ reklam yayında",
+    headlineMetric: "On binlerce reklam yayında",
     bodyMd:
-      "Reklamı üretmek işin yarısı. Birinin onu doğru hesapta, doğru bütçeyle yayına alması da gerekiyor. Cadapult bunu Meta ve TikTok'ta yapıyor (evet, cadapult: reklam fırlatıyor). Önce plan, sonra yayın: her açılış bir plan, bir insan onay kodu ve art arda yedi kapıdan geçiyor; doğrulanamayan her şey duruyor.",
+      "Reklamı üretmek işin yarısı. Birinin onu doğru hesapta, doğru bütçeyle yayına alması da gerekiyor. Cadapult bunu Meta ve TikTok'ta yapıyor (evet, cadapult: reklam fırlatıyor). Önce plan, sonra yayın: her açılış bir plan, bir insan onay kodu ve art arda dizilmiş kapılardan geçiyor; doğrulanamayan her şey duruyor.",
     facts: {
       heading: "Kayıtlarda",
       items: [
         {
-          term: "70 bin+ reklam",
+          term: "On binlerce reklam",
           detail:
-            "Sistemin Mayıs–Aralık 2026 arasında Meta ve TikTok'ta açtığı 1.842 kampanyada 70.968 reklam.",
+            "Sistemin Mayıs 2026'dan beri Meta ve TikTok'ta açtığı reklamlar; birçok reklam hesabında binlerce ad set.",
         },
         {
           term: "~5 dk",
@@ -144,9 +145,9 @@ export const catapult: AddedQuest<"catapult"> = {
             "Bir kampanya, set'leri ve reklamları yaklaşık beş dakikada, insan onayıyla açılıyor.",
         },
         {
-          term: "891 açılış",
+          term: "Sohbetle",
           detail:
-            "Tıklayarak değil, Claude'la konuşarak başlatıldı. Aynı açılış ekrandan ya da zamanlayıcıyla da çalışıyor.",
+            "Bir açılış tıklayarak değil, Claude'la konuşarak da başlayabiliyor. Aynı açılış ekrandan ya da zamanlayıcıyla da çalışıyor.",
         },
         {
           term: "Meta + TikTok",
@@ -155,7 +156,8 @@ export const catapult: AddedQuest<"catapult"> = {
         },
         {
           term: "8 kural",
-          detail: "Google Ads hesap denetimi: şimdiye kadar 4.721 bulgu.",
+          detail:
+            "Bir insanın bakması gerekenleri işaretleyen Google Ads hesap denetimi.",
         },
       ],
     },
@@ -172,7 +174,7 @@ export const catapult: AddedQuest<"catapult"> = {
     },
     seoTitle: null,
     seoDescription:
-      "The Cadapult: Meta ve TikTok'ta yayın otomasyonu. 1.842 kampanyada 70 bin+ reklam; her biri plan, insan onayı ve yedi kapıdan geçiyor.",
+      "The Cadapult: Meta ve TikTok'ta yayın otomasyonu. On binlerce reklam; her biri plan, insan onayı ve art arda kapılardan geçiyor.",
     demoContent: {
       heading: "Kolu çek",
       intro:
@@ -190,7 +192,7 @@ export const catapult: AddedQuest<"catapult"> = {
       },
       stages: [
         { name: "Plan", hint: "Hiçbir şey açmaz. Bir insan onaylar." },
-        { name: "Kapılar", hint: "Art arda yedi kontrol." },
+        { name: "Kapılar", hint: "Art arda dizilmiş kontroller." },
         {
           name: "Doğrula",
           hint: "Her reklamı kontrol eder, eksik boyutu üretir.",
@@ -237,7 +239,7 @@ export const catapult: AddedQuest<"catapult"> = {
       },
       canvasLabel:
         "Bütün kapılar geçilince piksel bir mancınık reklam karolarını platformun alanına fırlatıyor.",
-      note: "Adımlar gerçek süreç. Reklamlar, süreler ve kapıların sırası değil.",
+      note: "Adımlar gerçek süreç. Reklamlar, süreler, kapıların sayısı ve sırası değil.",
     },
   },
   loot: [
@@ -246,12 +248,12 @@ export const catapult: AddedQuest<"catapult"> = {
       tier: "epic",
       icon: "catapult",
       en: {
-        name: "Siege Engine of Seventy Thousand",
-        value: "70K+ ads launched on Meta and TikTok",
+        name: "Siege Engine of Endless Volleys",
+        value: "Tens of thousands of ads launched on Meta and TikTok",
       },
       tr: {
-        name: "Yetmiş Binlik Kuşatma Makinesi",
-        value: "Meta ve TikTok'ta 70 bin+ reklam yayında",
+        name: "Durmayan Yaylımın Kuşatma Makinesi",
+        value: "Meta ve TikTok'ta on binlerce reklam yayında",
       },
     },
   ],

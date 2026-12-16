@@ -7,7 +7,6 @@
 import { useRef, useState } from "react";
 import type { DemoContent } from "@/content/demo";
 import { fill } from "@/content/fill";
-import { formatPercent } from "@/lib/format";
 import { anim, useDemoScope } from "../shared";
 import s from "./guild.module.css";
 import {
@@ -219,18 +218,11 @@ export function Leave({ c, locale }: { c: Content; locale: string }) {
         </div>
         <div className={s.clock}>
           <div>{fill(c.yourTime, { time })}</div>
-          <div>{fill(c.realMedian, { time: hms(c.medianMinutes * 60) })}</div>
         </div>
         <p className={s.status} role="status">
           {status}
         </p>
-        <p className={s.caption}>
-          {fill(c.realStats, {
-            requests: num(c.requests, locale),
-            approved: formatPercent(c.approvedPct, locale),
-            within: formatPercent(c.within24Pct, locale),
-          })}
-        </p>
+        <p className={s.caption}>{c.realFlow}</p>
         <p className="note">{c.note}</p>
       </div>
     </>

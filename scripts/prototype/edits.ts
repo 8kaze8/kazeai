@@ -32,7 +32,7 @@ export const EN_EDITS: Edit[] = [
   {
     at: "profile/en/intro",
     from: "Creative Technologist & MarTech AI Engineer. I build AI pipelines that run from ad creative to campaign launch. The cat is Alba. She was here first.",
-    to: "Creative Technologist & MarTech AI Engineer at NativeMinds, an app studio. I build AI pipelines from ad creative to campaign launch for a portfolio of 30 brands. The cat is Alba. She was here first.",
+    to: "Creative Technologist & MarTech AI Engineer at NativeMinds, an app studio. I build AI pipelines from ad creative to campaign launch for a portfolio of brands. The cat is Alba. She was here first.",
   },
 
   /* The Creative Factory (its copy is rewritten in rewrites.ts) */
@@ -45,6 +45,11 @@ export const EN_EDITS: Edit[] = [
     at: `${PIPE}/1/description`,
     from: "Pipelines turn the brief into finished video and static ads. fal.ai, Gemini, ElevenLabs, MiniMax and Pixabay each sit behind their own MCP server.",
     to: "Pipelines turn the brief into finished video and static ads with fal.ai, Gemini and ElevenLabs. Designers reach the same models from chat, through five MCP servers.",
+  },
+  {
+    at: `${PIPE}/3/description`,
+    from: "Creative DNA labels the result across 14 layers, choosing from 565 tags, for about $0.07 a video.",
+    to: "Creative DNA labels the result across 14 layers, choosing from 565 tags, with Gemini doing the reading.",
   },
   {
     at: `${PIPE}/4/description`,
@@ -73,12 +78,15 @@ export const EN_EDITS: Edit[] = [
     to: {
       key: "runs",
       label: "Failed pipeline runs",
-      before: { value: "28%", caption: "280 of every 1,000 runs, April 2026" },
-      after: {
-        value: "1.5%",
-        caption: "15 of every 1,000 runs, November 2026",
+      before: {
+        value: "Shaky",
+        caption: "Spring 2026. Toy dots, not the count",
       },
-      scale: { kind: "dots", total: 1000, before: 280, after: 15 },
+      after: {
+        value: "Near-perfect",
+        caption: "November 2026. Toy dots, not the count",
+      },
+      scale: { kind: "dots", total: 1000, before: 200, after: 10 },
     },
   },
   {
@@ -94,20 +102,30 @@ export const EN_EDITS: Edit[] = [
       key: "made",
       label: "Creatives a month",
       before: {
-        value: "~1,000",
-        caption: "12-month median. Each dot is 100 creatives",
+        value: "Baseline",
+        caption: "Before the factory. Toy dots, not the count",
       },
       after: {
-        value: "8,200",
-        caption: "November 2026. Counting only tested ones: 2.8×",
+        value: "Several-fold",
+        caption: "November 2026. Toy dots, not the count",
       },
-      scale: { kind: "dots", total: 82, before: 10, after: 82 },
+      scale: { kind: "dots", total: 50, before: 10, after: 50 },
     },
+  },
+  {
+    at: "quests/dna/en/demoContent/cost/note",
+    from: "At about $0.07 a video.",
+    to: "At a toy price of $0.10 a video. The real one stays in the ledger.",
+  },
+  {
+    at: "quests/dna/en/demoContent/cost/perVideoUsd",
+    from: 0.07,
+    to: 0.1,
   },
   {
     at: `${FORGE}/demoContent/library/text`,
     from: "Once every ad has tags, “show me what we have” becomes a filter. These twelve are toys. The real library has more than 50K creatives.",
-    to: "Once every ad has tags, “show me what we have” becomes a filter. These twelve are toys. The real library has more than 70K creatives.",
+    to: "Once every ad has tags, “show me what we have” becomes a filter. These twelve are toys. The real library holds tens of thousands.",
   },
   {
     at: `${FORGE}/demoContent/related`,
@@ -220,7 +238,7 @@ export const EN_EDITS: Edit[] = [
   {
     at: "timeline/nativeminds/en/detail",
     from: "In-house creative factory and growth platform for an app with more than 37M users. Creative pipelines, Creative DNA, MCP servers, performance agents.",
-    to: "In-house Marketing OS at an app studio: 30 brands and products, the best known kitUP (37M+ users), ads in 20+ languages, 70K+ ads launched automatically. Creative pipelines, Creative DNA, MCP servers, performance agents.",
+    to: "In-house Marketing OS at an app studio: a portfolio of brands and products, the best known kitUP (37M+ users), ads in 20+ languages, tens of thousands of ads launched automatically. Creative pipelines, Creative DNA, MCP servers, performance agents.",
   },
   {
     at: "timeline/earlier/en/whenLabel",
@@ -272,7 +290,28 @@ export const EN_EDITS: Edit[] = [
   {
     at: "blocks/view.cv/en/results/items/0/detail",
     from: "AI creative pipelines, brief to finished ad",
-    to: "Durable AI pipelines I authored, of 37 in production",
+    to: "Durable AI pipelines I authored for the Marketing OS",
+  },
+  {
+    at: "blocks/view.cv/en/results/items/1",
+    from: {
+      term: "1.42M",
+      detail: "Tags on 50K+ creatives, about $0.07 a video",
+    },
+    to: {
+      term: "14 / 565",
+      detail: "Creative DNA layers and tags, on every creative",
+    },
+  },
+  {
+    at: "blocks/view.cv/en/results/items/2",
+    from: { term: "~90K", detail: "Agent calls a month through MCP" },
+    to: { term: "5", detail: "MCP servers I built for the designers" },
+  },
+  {
+    at: "blocks/view.cv/en/results/items/3",
+    from: { term: "5.7% → 1.8%", detail: "Pipeline error rate" },
+    to: { term: "~68%", detail: "Of commits co-authored with AI agents" },
   },
   {
     at: "blocks/view.cv/en/projects/items/2/detail",
@@ -317,6 +356,11 @@ export const EN_EDITS: Edit[] = [
     at: "blocks/dice.notes/en/notes/1/text",
     from: "218 overnight incidents walked into a triage agent. 16 jobs walked out.",
     to: "218 incidents walked into a nightly triage agent. 16 jobs walked out.",
+  },
+  {
+    at: "blocks/dice.notes/en/notes/4/text",
+    from: "Creative DNA reads a whole video for about $0.07.",
+    to: "Creative DNA reads a whole video, hook to end card, and tags it on 14 layers.",
   },
   {
     at: "blocks/dice.notes/en/notes/5/text",
