@@ -7,7 +7,10 @@
  * - `sections`: one `<section data-sec>` per chapter (lab.js `markdown()`),
  *   which the reading view watches;
  * - tables: column/row headers (`scope`), the first column as row headers;
- * - links: external ones open in a new tab (P-POST-04);
+ * - links: external ones open in a new tab (P-POST-04); in-page `#x` links
+ *   point at the prefixed ids (`#s-x`), as the sanitizer renamed them;
+ * - images: only from the site itself or this project's public Storage
+ *   (what the CSP's img-src loads); any other becomes its alt text;
  * - directives: their localized labels, and the chart's bars.
  */
 import type { Element, ElementContent, Properties, Root } from "hast";
@@ -193,10 +196,44 @@ function tableHeaders(table: Element): void {
   }
 }
 
+/** The public Storage URL prefix of the Supabase project at `url`. */
+export function storageImagePrefix(url: string): string {
+  return `${new URL(url).origin}/storage/v1/object/public/`;
+}
+
+/** A stand-in origin for resolving the site's own paths. */
+const SELF = "https://self.invalid";
+
+/**
+ * Whether an image may load: a path on the site itself (`/…`), or an https
+ * URL under one of `prefixes`. Both are judged after the browser's own URL
+ * parsing, so `//host`, `/\host` or `..` cannot escape.
+ */
+export function allowedImage(
+  src: string,
+  prefixes: readonly string[],
+): boolean {
+  let url: URL;
+  try {
+    url = new URL(src, SELF);
+  } catch {
+    return false;
+  }
+  if (url.origin === SELF) return src.startsWith("/");
+  const at = `${url.origin}${url.pathname}`;
+  return url.protocol === "https:" && prefixes.some((p) => at.startsWith(p));
+}
+
 /** Everything a sanitized tree gets before it becomes React. */
 export function enhance(
   tree: Root,
-  o: { locale: ContentLocale; labels: ProseLabels; origin?: ProseOrigin },
+  o: {
+    locale: ContentLocale;
+    labels: ProseLabels;
+    origin?: ProseOrigin;
+    /** Absolute image URL prefixes allowed besides the site's own paths. */
+    images?: readonly string[];
+  },
 ): void {
   visit(tree, "element", (node, index, parent) => {
     switch (node.tagName) {
@@ -205,13 +242,27 @@ export function enhance(
         if (typeof href === "string" && /^https?:/i.test(href)) {
           node.properties.target = "_blank";
           node.properties.rel = ["noopener", "noreferrer"];
+        } else if (typeof href === "string" && /^#./.test(href)) {
+          node.properties.href = `#${ID_PREFIX}${href.slice(1)}`;
         }
         return;
       }
-      case "img":
+      case "img": {
+        const src = node.properties.src;
+        if (typeof src !== "string" || !allowedImage(src, o.images ?? [])) {
+          if (!parent || index === undefined) return;
+          const alt = node.properties.alt;
+          parent.children.splice(
+            index,
+            1,
+            ...(typeof alt === "string" && alt ? [txt(alt)] : []),
+          );
+          return index;
+        }
         node.properties.loading = "lazy";
         node.properties.decoding = "async";
         return;
+      }
       case "table":
         tableHeaders(node);
         return;

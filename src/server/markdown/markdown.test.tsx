@@ -2,7 +2,13 @@ import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import type { ContentLocale } from "@/content/common";
-import { chartBars, parseAmount, type ProseLabels } from "./enhance";
+import {
+  allowedImage,
+  chartBars,
+  parseAmount,
+  storageImagePrefix,
+  type ProseLabels,
+} from "./enhance";
 import { processMarkdown } from "./pipeline";
 import { toReact, type DirectiveComponents } from "./render";
 
@@ -128,6 +134,17 @@ describe("directives", () => {
     expect(out).toContain("<p>[^1]: The source.</p>");
     expect(out).not.toContain("<sup");
   });
+
+  it("footnotes stay plain text inside lists and quotes too", async () => {
+    const r = await html(
+      "- a claim[^n]\n\n> quoted[^q]\n\n[^n]: Note.\n\n[^q]: Quote note.",
+    );
+    expect(r.html).toContain("<li>a claim[^n]</li>");
+    expect(r.html).toContain("quoted[^q]");
+    expect(r.html).toContain("<p>[^n]: Note.</p>");
+    expect(r.html).not.toMatch(/<sup|footnote|user-content|<h2/i);
+    expect(r.toc).toEqual([]);
+  });
 });
 
 describe("sanitizer", () => {
@@ -155,12 +172,14 @@ describe("sanitizer", () => {
     );
     expect(out).not.toMatch(/javascript:|vbscript:|data:/i);
     expect(out).toContain("<a>a</a>");
-    expect(out).toContain('<img alt="d" loading="lazy" decoding="async"/>');
+    // An image without a usable source is its alt text.
+    expect(out).not.toContain("<img");
+    expect(out).toContain("<a>c</a> d e</p>");
   });
 
   it("keeps safe links; external ones open in a new tab", async () => {
     const { html: out } = await html(
-      "[site](https://kazeai.dev) [mail](mailto:hey@kazeai.dev) [here](/en/cv) [top](#s-x)",
+      "[site](https://kazeai.dev) [mail](mailto:hey@kazeai.dev) [here](/en/cv) [top](#x)",
     );
     expect(out).toContain(
       '<a href="https://kazeai.dev" target="_blank" rel="noopener noreferrer">site</a>',
@@ -178,6 +197,57 @@ describe("sanitizer", () => {
     expect(out).toContain('title=Show Alba">hi</span>');
     expect(out).not.toMatch(/<b[ >]|<img /);
     expect(out).toContain("say=&lt;img src=x onerror=y&gt;");
+  });
+
+  it("points in-page links at the prefixed ids", async () => {
+    const { html: out } = await html(
+      "## The brief\n\nSee [the brief](#the-brief) or [İlk](#ilk-adım).\n\n## İlk adım",
+    );
+    expect(out).toContain('<h2 id="s-the-brief"');
+    expect(out).toContain('<a href="#s-the-brief">the brief</a>');
+    expect(out).toContain('<h2 id="s-ilk-adım"');
+    // The URL is percent-encoded; the browser decodes it to match the id.
+    expect(out).toContain(
+      `<a href="#s-${encodeURIComponent("ilk-adım")}">İlk</a>`,
+    );
+    // A bare `#` is not a section link.
+    expect((await html("[x](#)")).html).toContain('<a href="#">x</a>');
+  });
+
+  it("loads images only from the site and this project's Storage", async () => {
+    const storage = "https://proj.supabase.co/storage/v1/object/public/";
+    const render = async (src: string) => {
+      const r = await processMarkdown(`![alt text](${src})`, {
+        locale: "en",
+        labels,
+        images: [storage],
+      });
+      return renderToStaticMarkup(<>{toReact(r.tree, probe)}</>);
+    };
+    for (const ok of [`${storage}media/a.png`, "/images/a.png"]) {
+      expect(await render(ok), ok).toContain(
+        `<img src="${ok}" alt="alt text" loading="lazy" decoding="async"/>`,
+      );
+    }
+    for (const bad of [
+      "http://proj.supabase.co/storage/v1/object/public/media/a.png",
+      "https://i.imgur.com/a.png",
+      "https://proj.supabase.co/rest/v1/posts",
+      `${storage}../../../rest/v1/posts`,
+      "https://proj.supabase.co.evil.dev/storage/v1/object/public/a.png",
+      "//evil.dev/a.png",
+      "a.png",
+    ]) {
+      const out = await render(bad);
+      expect(out, bad).not.toContain("<img");
+      expect(out, bad).toContain("alt text");
+    }
+    // Spellings markdown would percent-encode, judged as a browser would.
+    for (const bad of ["/\\evil.dev/a.png", "/\t/evil.dev/a.png"]) {
+      expect(allowedImage(bad, [storage]), bad).toBe(false);
+    }
+    expect(allowedImage("/a.png", [])).toBe(true);
+    expect(storageImagePrefix("https://proj.supabase.co/")).toBe(storage);
   });
 
   it("prefixes ids against DOM clobbering", async () => {

@@ -14,16 +14,16 @@ export type DirectiveComponents = Record<
   ElementType
 >;
 
-export function toReact(
-  tree: Root,
-  components: DirectiveComponents,
-): ReactNode {
+/** The directives, plus optional element overrides (quest leads). */
+export type ProseComponents = DirectiveComponents & { p?: ElementType };
+
+export function toReact(tree: Root, components: ProseComponents): ReactNode {
   return toJsxRuntime(tree, {
     Fragment,
     jsx,
     jsxs,
     // Custom tag names are not in JSX.IntrinsicElements; the map is typed
-    // by DirectiveComponents above instead.
+    // by ProseComponents above instead.
     components: components as Partial<Components>,
     ignoreInvalidStyle: true,
   });

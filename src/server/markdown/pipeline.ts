@@ -40,6 +40,11 @@ export interface ProcessOptions {
   labels: ProseLabels;
   /** The post the text belongs to (for "Back to the post"). */
   origin?: ProseOrigin;
+  /**
+   * Absolute image URL prefixes allowed besides the site's own paths (the
+   * project's public Storage); other images become their alt text.
+   */
+  images?: readonly string[];
 }
 
 export interface Processed {

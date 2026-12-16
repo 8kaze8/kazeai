@@ -3,6 +3,8 @@
  * markdown + GFM + the three directives produce survives. No `class`, no
  * `style`, no event handlers, no raw HTML (remark-rehype already drops it;
  * this is the second line), and links/images only to safe protocols.
+ * Images are then narrowed to the hosts the CSP loads (`allowedImage` in
+ * ./enhance.ts).
  *
  * Ids are prefixed with `s-` (DOM clobbering protection): a `## Heading`
  * becomes `id="s-heading"`, the anchor the contents list scrolls to.
@@ -69,7 +71,7 @@ export const sanitizeSchema: Options = {
   required: { input: { type: "checkbox", disabled: true } },
   protocols: {
     href: ["http", "https", "mailto"],
-    src: ["http", "https"],
+    src: ["https"],
   },
   ancestors: {
     li: ["ol", "ul"],

@@ -217,7 +217,7 @@ function quest(locale: Locale, q: Quest, s: Shared): PageSeo {
     group: `quest:${q.key}`,
     path,
     title: s.full(q.seoTitle ?? q.name),
-    description: q.seoDescription ?? `${q.summary} ${q.bodyMd}`,
+    description: q.seoDescription ?? q.summary,
     type: "WebPage",
     aboutKaze: false,
     home: s.home,

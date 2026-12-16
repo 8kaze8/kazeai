@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Link } from "@/i18n/link";
 import { pathsFromAlternates } from "@/lib/seo/pageMeta";
 import { getAlternates, getBlock, getQuest, getQuests } from "@/server/data";
+import { proseLabels, renderQuestBody } from "@/server/markdown";
 import { QuestJsonLd } from "@/server/seo/PageJsonLd";
 import { Facts } from "@/features/windows/ui/Facts";
 import { NotFoundWindow } from "@/features/windows/ui/NotFoundWindow";
@@ -14,6 +15,7 @@ import type { ViewLink } from "@/content/common";
 import type { Locale } from "@/i18n/locales";
 import { pageLocale } from "../../locale";
 import { routeMeta } from "../../meta";
+import { questHref } from "../../shell-data";
 
 /**
  * An unknown slug must render completely before the response starts (that
@@ -55,7 +57,7 @@ export async function generateMetadata({
   return routeMeta(locale, {
     paths: pathsFromAlternates("/quests", alternates),
     title: quest.seoTitle ?? quest.name,
-    description: quest.seoDescription ?? `${quest.summary} ${quest.bodyMd}`,
+    description: quest.seoDescription ?? quest.summary,
     type: "article",
   });
 }
@@ -81,14 +83,22 @@ export default async function QuestPage({
 }: PageProps<"/[locale]/quests/[slug]">) {
   const { locale, quest } = await load(params);
   if (!quest) return <NotFoundWindow locale={locale} />;
-  const [shell, dice, related] = await Promise.all([
+  const [shell, dice, lab, related] = await Promise.all([
     getBlock(locale, "quests.shell"),
     getBlock(locale, "dice.notes"),
+    getBlock(locale, "lab.copy"),
     relatedItems(
       locale,
       quest.demo.demoKey === "forge" ? quest.demo.content.related : [],
     ),
   ]);
+  const body = await renderQuestBody(
+    locale,
+    quest.slug,
+    quest.bodyMd,
+    proseLabels(lab),
+    { href: questHref(quest), title: quest.name },
+  );
   return (
     <Pane id={quest.key}>
       <QuestJsonLd locale={locale} quest={quest} />
@@ -97,13 +107,7 @@ export default async function QuestPage({
       </Link>
       <h1 tabIndex={-1}>{quest.name}</h1>
       <p className="meta">{quest.location}</p>
-      {/* TODO(P7): bodyMd through the markdown pipeline (server/markdown).
-          Quest leads hold plain sentences today, one paragraph each. */}
-      {quest.bodyMd.split(/\n{2,}/).map((p) => (
-        <p key={p} className="lead">
-          {p}
-        </p>
-      ))}
+      {body}
       <QuestDemo demo={quest.demo} />
       {quest.facts ? (
         <>
