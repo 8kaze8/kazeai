@@ -128,6 +128,7 @@ export async function loadShell(locale: Locale) {
     friend,
     albaFile,
     road: mordor.road,
+    adforge,
     profile: {
       name: profile.name,
       intro: profile.intro,

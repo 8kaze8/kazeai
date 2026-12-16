@@ -7,6 +7,10 @@
   width: 100%;
   font: 500 14px/1.4 var(--mono);
   color: var(--dim);
+  /* P5 fix (prototype bug): at 100 % the walker's full-width car box sits
+     past the bar and made its window scroll sideways. Nothing drawn ever
+     leaves the bar horizontally, and the flame/eagle above stay visible. */
+  overflow-x: clip;
 }
 .md svg {
   display: block;

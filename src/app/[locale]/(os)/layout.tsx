@@ -14,6 +14,7 @@ import "@/styles/dice.css";
 import "@/styles/alba.css";
 import "@/styles/mordor.css";
 import "@/styles/lab.css";
+import "@/styles/quests.css";
 
 /**
  * Every public page must be producible at build time (or on first request

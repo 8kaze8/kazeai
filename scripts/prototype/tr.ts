@@ -283,7 +283,7 @@ export const tr: {
         cost: {
           heading: "Bir reklam kütüphanesini okumanın maliyeti ne?",
           label: "Etiketlenecek video: {n}",
-          output: "≈ ${cost}",
+          output: "≈ {cost} $",
           note: "Video başına yaklaşık 0,07 $.",
           perVideoUsd: 0.07,
           min: 500,

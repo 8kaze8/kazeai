@@ -436,12 +436,12 @@ The persistent shell is `src/app/[locale]/(os)/layout.tsx` → `<Shell>`
 
 **Hooks for later phases.**
 
-- `features/windows/ui/apps/registry.tsx` `APP_PANES`: TODO(P6) terminal,
-  TODO(P5) Ad Forge. Panes take no props; copy comes from `useShell()` or
-  their own data.
-- `features/quests/demos/registry.ts` `DEMOS`: TODO(P5), one lazy loader per
-  `demoKey`; `<QuestDemo demo>` renders it inside the quest window (between
-  the lead and the facts).
+- `features/windows/ui/apps/registry.tsx` `APP_PANES`: TODO(P6) terminal;
+  `adforge` is the Ad Forge (P5, §12). Panes take no props; copy comes from
+  `useShell()` or their own data.
+- `features/quests/demos/registry.ts` `DEMOS`: one lazy loader per
+  `demoKey` (P5, §12); `<QuestDemo demo>` renders it inside the quest window
+  (between the lead and the facts).
 - `features/os/model/shell-bridge.ts` `getShellBridge()`: `openRoute(href)`,
   `openApp(id)`, `closeWindow()`, `go(floor, { quiet })`, `floor()`,
   `world()` (the meter: `wakeAll`, `calmDown`), `setToy(mode)` — for the
@@ -506,3 +506,48 @@ alternates. P9 adds OG images, JSON-LD and the sitemap.
 7. Lab floor (until P7): index card and the pile as links; no filters,
    wall canvas or clickable tags yet; the "found" line says "N of N" while
    no finished post is published (the seed's article is unpublished).
+
+## 12. Quest demos and the Ad Forge (P5)
+
+**Ad engine** (`features/ad-forge/engine/ad.ts`, framework-free, ad.js):
+
+- `adSpec(o?, rnd?)` (seeded; every pick drawn in ad.js order),
+  `adPlan(spec, fmt)`, `drawAd(canvas, spec, fmt, S, vocab, steps?)`
+  (returns `AdInfo`), `adTags(spec, info, vocab)`, `productArt(id, n)`, `contrast`,
+  `CONTRAST_MIN` (4.5), `safeArea`, `wrapText`, `FULL`/`EMPTY` steps,
+  `loadAdFont(texts)` (loads the Jersey subsets the words need first).
+- The words come in as `AdVocab` (a `Pick` of the `adforge.copy` block),
+  which the shell shares as `useShell().copy.adforge`.
+- Pixel-identical to the prototype for the same seed (16 ads + 3 variants
+  hashed equal in both pages).
+- `features/ad-forge/model/forge.ts`: the 3510 ms pipeline (`FORGE_STEPS`).
+- `features/ad-forge/ui/AdForge.tsx`: the `adforge` pane. "Put it on the
+  moon" emits `moon` with a 1:1 canvas, then closes the window (the shell
+  moves to the Roof and says so; the moon skins itself).
+
+**Quest demos** (`features/quests/demos/<key>/`): one lazy client component
+per `demoKey`, its pure logic in `model.ts` (unit-tested). They share
+`demos/shared.ts`:
+
+- `useDemoScope(onStop?)`: a scope that lives while the demo is mounted
+  _and visible_. A route tab that is not in front stays inside React's
+  `<Activity>` with its state but without effects, so `onStop` resets
+  whatever was mid-flight (busy flags) for when the tab comes back.
+- `anim(scope, ms, f, end?)` (quests2.js `anim`, on the shared scheduler;
+  reduced motion jumps to p = 1) and `wait(scope, ms) → Promise<boolean>`
+  (≤ 60 ms under reduced motion; false when the scope ends).
+- The Creative Factory's "related" buttons are rendered by the quest page
+  after the facts (`features/quests/ui/RelatedRow.tsx`), as in quests2.js.
+
+**Deviations (P5, deliberate).**
+
+1. The Mordor bar clips horizontal overflow (`.md { overflow-x: clip }`):
+   in the prototype the walker's full-width car box sat past the bar at
+   100 % and made the Ad Forge and quest windows scroll sideways (90 px
+   desktop, 96 px phones). Nothing drawn leaves the bar horizontally.
+2. Section headings (`h2.h3`) wrap like the prototype's h3, not balanced
+   like titles.
+3. Creative DNA's cost slider groups digits per language ("10.000",
+   "≈ 700 $" in Turkish; the prototype formats en-US everywhere).
+4. A demo whose tab is hidden mid-run stops cleanly (busy flags reset,
+   timers cancelled) instead of running on unseen.
