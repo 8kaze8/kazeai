@@ -22,15 +22,8 @@ export async function GET() {
     `/storage/v1/object/public/documents/${path}`,
     env.NEXT_PUBLIC_SUPABASE_URL,
   );
-  // Saved as "Kadir-Zeyrek-CV.pdf", not "cv.pdf" (E-17): Storage answers
-  // `?download=<name>` with a Content-Disposition of that name.
-  const who = profile.name
-    .replace(/\(.*?\)/g, "")
-    .trim()
-    .normalize("NFD")
-    .replace(/[^A-Za-z0-9 ]/g, "")
-    .replace(/\s+/g, "-");
-  target.searchParams.set("download", `${who || "CV"}-CV.pdf`);
+  // No `?download=`: the PDF opens in the browser's viewer (a recruiter
+  // reads it there; saving it is one click).
   return new Response(null, {
     status: 307,
     headers: { Location: target.href },

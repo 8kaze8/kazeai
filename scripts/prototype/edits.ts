@@ -371,11 +371,6 @@ export const EN_EDITS: Edit[] = [
 
   /* Ad Forge and the Lab */
   {
-    at: "blocks/adforge.copy/en/steps/check",
-    from: "check: contrast {ratio}:1 {contrast}, safe area {safe}",
-    to: "check: contrast {ratio}:1 {contrast}, margins {safe}",
-  },
-  {
     at: "blocks/lab.copy/en/sample/lead",
     from: "Coming soon. The pages under this string are blank.",
     to: "Coming soon. This one is still tied up with string, and the pages are blank.",

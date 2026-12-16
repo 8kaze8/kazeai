@@ -910,7 +910,7 @@
         "talent": "talent: one cat, {pose}",
         "copy": "copy: typing…",
         "button": "button, brand line",
-        "check": "check: contrast {ratio}:1 {contrast}, margins {safe}",
+        "check": "check: contrast {ratio}:1 {contrast}, safe area {safe}",
         "pass": "pass",
         "fail": "fail"
       },
@@ -1030,7 +1030,7 @@
         "talent": "oyuncu: bir kedi, {pose}",
         "copy": "metin: yazılıyor…",
         "button": "buton, marka satırı",
-        "check": "kontrol: kontrast {ratio}:1 {contrast}, kenar payı {safe}",
+        "check": "kontrol: kontrast {ratio}:1 {contrast}, güvenli alan {safe}",
         "pass": "geçti",
         "fail": "kaldı"
       },

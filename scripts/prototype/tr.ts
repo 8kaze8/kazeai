@@ -1333,7 +1333,7 @@ export const tr: {
         talent: "oyuncu: bir kedi, {pose}",
         copy: "metin: yazılıyor…",
         button: "buton, marka satırı",
-        check: "kontrol: kontrast {ratio}:1 {contrast}, kenar payı {safe}",
+        check: "kontrol: kontrast {ratio}:1 {contrast}, güvenli alan {safe}",
         pass: "geçti",
         fail: "kaldı",
       },

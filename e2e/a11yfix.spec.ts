@@ -147,10 +147,10 @@ test.describe("A-03 / A-10: the page's own words and numbers", () => {
     const pane = page.locator("#pane-adforge");
     await pane.locator(".forge .btn.main").click();
     await expect(pane.locator(".steplog")).toHaveText(
-      /^kontrol: kontrast \d+,\d:1 (geçti|kaldı), kenar payı (geçti|kaldı)$/,
+      /^kontrol: kontrast \d+,\d:1 (geçti|kaldı), güvenli alan (geçti|kaldı)$/,
       { timeout: 15_000 },
     );
-    await expect(pane.locator(".steplog")).toContainText("kenar payı geçti");
+    await expect(pane.locator(".steplog")).toContainText("güvenli alan geçti");
   });
 
   test("English: the date and man kaze", async ({ page }) => {
