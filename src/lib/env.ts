@@ -36,6 +36,16 @@ const schema = z
       path: ["CONTENT_PREVIEW_DRAFTS"],
       message: "drafts are never served in production",
     },
+  )
+  // The seed default is for local and preview builds. In production it
+  // would silently serve the bundled JSON, and admin edits would never
+  // show: refuse to start instead.
+  .refine(
+    (e) => !(e.VERCEL_ENV === "production" && e.CONTENT_SOURCE !== "supabase"),
+    {
+      path: ["CONTENT_SOURCE"],
+      message: "production must read content from supabase",
+    },
   );
 
 /** Validated environment. Public values are referenced explicitly so Next can inline them. */

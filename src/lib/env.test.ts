@@ -48,7 +48,36 @@ describe("env", () => {
         .CONTENT_PREVIEW_DRAFTS,
     ).toBe("1");
     await expect(
-      load({ ...vars, CONTENT_PREVIEW_DRAFTS: "1", VERCEL_ENV: "production" }),
+      load({
+        ...vars,
+        CONTENT_SOURCE: "supabase",
+        CONTENT_PREVIEW_DRAFTS: "1",
+        VERCEL_ENV: "production",
+      }),
     ).rejects.toThrow(/never served in production/);
+  });
+  it("reads content from supabase in production, never the seed", async () => {
+    const vars = { ...base, ADMIN_HOST: "", CONTENT_PREVIEW_DRAFTS: "" };
+    for (const source of ["", "seed"]) {
+      await expect(
+        load({ ...vars, CONTENT_SOURCE: source, VERCEL_ENV: "production" }),
+      ).rejects.toThrow(/production must read content from supabase/);
+    }
+    expect(
+      (
+        await load({
+          ...vars,
+          CONTENT_SOURCE: "supabase",
+          VERCEL_ENV: "production",
+        })
+      ).CONTENT_SOURCE,
+    ).toBe("supabase");
+    // Preview builds may use either source; local builds have no VERCEL_ENV.
+    for (const env of ["preview", "development", ""]) {
+      expect(
+        (await load({ ...vars, CONTENT_SOURCE: "seed", VERCEL_ENV: env }))
+          .CONTENT_SOURCE,
+      ).toBe("seed");
+    }
   });
 });
