@@ -1,8 +1,18 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { LOCALE_CODES } from "./src/i18n/locales";
+import { adminCsp, publicCsp } from "./src/lib/security/csp";
 
 const PRODUCTION_HOST = "kazeai.dev";
+
+/** Static CSPs (src/lib/security/csp.ts explains why no nonces). */
+const cspOptions = {
+  supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
+  dev: process.env.NODE_ENV === "development",
+  preview: process.env.VERCEL_ENV === "preview",
+};
+const csp = (value: string) => [{ key: "Content-Security-Policy", value }];
+const adminHost = process.env.ADMIN_HOST?.toLowerCase();
 
 const securityHeaders = [
   {
@@ -70,6 +80,20 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Later rules win for the same header: the admin's CSP replaces the
+      // public one under /admin and on the admin host.
+      { source: "/:path*", headers: csp(publicCsp(cspOptions)) },
+      { source: "/admin", headers: csp(adminCsp(cspOptions)) },
+      { source: "/admin/:path*", headers: csp(adminCsp(cspOptions)) },
+      ...(adminHost
+        ? [
+            {
+              source: "/:path*",
+              has: [{ type: "host" as const, value: adminHost }],
+              headers: csp(adminCsp(cspOptions)),
+            },
+          ]
+        : []),
       {
         // Previews and any non-production host must never be indexed.
         source: "/:path*",

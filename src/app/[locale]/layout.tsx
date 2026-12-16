@@ -6,6 +6,7 @@ import { locale as rootLocale } from "next/root-params";
 import { routing } from "@/i18n/routing";
 import { env } from "@/lib/env";
 import { fontVariables } from "@/features/os/ui/fonts";
+import { VercelInsights } from "@/features/os/ui/VercelInsights";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -38,7 +39,11 @@ export default async function LocaleLayout({
       {/* No NextIntlClientProvider: client components get their strings as
           props from the server (architecture §7), and locale-aware links
           come from @/i18n/link. */}
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Only on Vercel, where /_vercel/insights and speed-insights exist. */}
+        {process.env.VERCEL ? <VercelInsights /> : null}
+      </body>
     </html>
   );
 }
