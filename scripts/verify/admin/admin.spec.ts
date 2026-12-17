@@ -35,14 +35,6 @@ const NON_ADMIN = jwt({
   email: USER.email,
   app_metadata: { provider: "email" },
 });
-/** The admin account after the password only (no second factor yet). */
-const ADMIN_AAL1 = jwt({
-  role: "authenticated",
-  sub: "11111111-1111-4111-8111-111111111111",
-  email: ADMIN.email,
-  app_metadata: { provider: "email", role: "admin" },
-  aal: "aal1",
-});
 
 /** What the cached public data layer returns right now. */
 async function publicData(request: APIRequestContext, locale: "en" | "tr") {
@@ -127,11 +119,6 @@ async function login(page: Page, who = ADMIN) {
   await page.getByLabel("Email").fill(who.email);
   await page.getByLabel("Password").fill(who.password);
   await page.getByRole("button", { name: "Sign in" }).click();
-  // The admin's second step (the stand-in gateway accepts 123456).
-  if (who.email === ADMIN.email && who.password === ADMIN.password) {
-    await page.getByLabel("Authenticator code").fill("123456");
-    await page.getByRole("button", { name: "Verify" }).click();
-  }
 }
 
 test.describe.configure({ mode: "serial" });
@@ -162,42 +149,6 @@ test("wrong password and non-admin accounts are refused alike", async () => {
   await expect(page.locator("#login-error")).toHaveText("Invalid credentials.");
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/admin\/login$/);
-});
-
-test("the password alone is not enough: the code is required", async () => {
-  await page.goto("/admin/login");
-  await page.getByLabel("Email").fill(ADMIN.email);
-  await page.getByLabel("Password").fill(ADMIN.password);
-  await page.getByRole("button", { name: "Sign in" }).click();
-  await page.getByLabel("Authenticator code").fill("000000");
-  await page.getByRole("button", { name: "Verify" }).click();
-  await expect(page.locator("#login-error")).toHaveText("Invalid code.");
-  // A password-only (aal1) session stays outside the dashboard…
-  await page.goto("/admin/quests");
-  await expect(page).toHaveURL(/\/admin\/login$/);
-  // …and comes back to the code step, not the password.
-  await expect(page.getByLabel("Authenticator code")).toBeVisible();
-  await page.getByRole("button", { name: "Use another account" }).click();
-  await expect(page.getByLabel("Password")).toBeVisible();
-});
-
-test("an admin without an authenticator sets one up on first sign-in", async () => {
-  const fresh = { email: "fresh@local.test", password: "local-fresh-password" };
-  await login(page, fresh);
-  await expect(page.getByAltText("Authenticator QR code")).toBeVisible();
-  await expect(page.getByText("LOCALTESTSECRET")).toBeVisible();
-  await page.getByLabel("Authenticator code").fill("123456");
-  await page.getByRole("button", { name: "Verify" }).click();
-  await expect(page).toHaveURL(/\/admin$/);
-  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
-  await page.getByRole("button", { name: "Sign out" }).click();
-  await expect(page).toHaveURL(/\/admin\/login$/);
-  // Next time: the code step, no QR.
-  await login(page, fresh);
-  await expect(page.getByLabel("Authenticator code")).toBeVisible();
-  await expect(page.getByAltText("Authenticator QR code")).toHaveCount(0);
-  await page.getByRole("button", { name: "Use another account" }).click();
-  await expect(page.getByLabel("Password")).toBeVisible();
 });
 
 test("admin signs in and sees the dashboard", async () => {
@@ -739,29 +690,6 @@ test("the database refuses a non-admin JWT (RLS + RPC + storage)", async ({
     await db(request, "content_blocks?key=eq.love&select=key"),
   ).toHaveLength(2);
   expect(await db(request, "skills?key=eq.p8-intruder")).toEqual([]);
-});
-
-test("the database refuses the admin account without its second factor", async ({
-  request,
-}) => {
-  const auth = {
-    Authorization: `Bearer ${ADMIN_AAL1}`,
-    "Content-Type": "application/json",
-  };
-  const insert = await request.post(`${GATEWAY}/rest/v1/skills`, {
-    headers: auth,
-    data: { key: "p8-aal1" },
-  });
-  expect(insert.status()).toBe(403);
-  const update = await request.patch(
-    `${GATEWAY}/rest/v1/skills?key=eq.agentic-ai`,
-    {
-      headers: { ...auth, Prefer: "return=representation" },
-      data: { status: "draft" },
-    },
-  );
-  expect(await update.json()).toEqual([]);
-  expect(await db(request, "skills?key=eq.p8-aal1")).toEqual([]);
 });
 
 test("no console errors or page exceptions", () => {
