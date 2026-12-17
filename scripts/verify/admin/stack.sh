@@ -31,6 +31,20 @@ reset() {
     npx tsx scripts/seed.ts)
   rm -rf "$STATE/storage"
   $PSQL -d kaze -c "notify pgrst, 'reload schema'"
+  # The database was dropped under PostgREST: it reconnects with a backoff
+  # (~5 s). Wait for it, or the first page that reads data hangs a test.
+  curl -sf -m 2 -X POST http://127.0.0.1:54341/auth/v1/__reset >/dev/null || true
+  if [ -f "$STATE/postgrest.pid" ] && kill -0 "$(cat "$STATE/postgrest.pid")" 2>/dev/null; then
+    local anon i
+    anon=$(cd "$REPO" && node "$HERE/gateway.mjs" sign '{"role":"anon","iss":"local","exp":2000000000}')
+    for i in $(seq 1 60); do
+      curl -sf -m 2 "http://127.0.0.1:54340/skills?select=key&limit=1" \
+        -H "Authorization: Bearer $anon" >/dev/null && return 0
+      sleep 0.5
+    done
+    echo "PostgREST did not come back" >&2
+    return 1
+  fi
 }
 
 case "${1:-}" in

@@ -54,9 +54,10 @@ export const iconSchema = z.string().max(40).regex(KEBAB);
 
 /**
  * The URL allowlist, identical to the DB CHECK: `https://…`, `mailto:…` or a
- * site path (`/…`, never protocol-relative `//host`).
+ * site path (`/…`, never protocol-relative `//host` — nor `/\host`, which
+ * browsers read the same way).
  */
-export const SAFE_URL = /^(?:https:\/\/\S+|mailto:\S+|\/(?:[^/\s]\S*)?)$/;
+export const SAFE_URL = /^(?:https:\/\/\S+|mailto:\S+|\/(?:[^/\\\s]\S*)?)$/;
 export const safeUrlSchema = z.string().max(500).regex(SAFE_URL);
 
 export const accentSchema = z.enum([

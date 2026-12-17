@@ -31,6 +31,7 @@ describe("common rules", () => {
       "http://kazeai.dev",
       "javascript:alert(1)",
       "//evil.example",
+      "/\\evil.example",
       "data:text/html,x",
       "https://",
       " https://x.dev",

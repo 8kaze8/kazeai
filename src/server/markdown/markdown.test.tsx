@@ -177,6 +177,17 @@ describe("sanitizer", () => {
     expect(out).toContain("<a>c</a> d e</p>");
   });
 
+  it("drops links browsers would resolve off-site (//, /\\, \\\\)", async () => {
+    const { html: out } = await html(
+      "[a](//evil.example) [b](/\\evil.example) [c](\\\\evil.example) [d](/quests)",
+    );
+    // `//host` loses its href; a backslash is percent-encoded (`/%5C…`),
+    // which browsers keep on this site.
+    expect(out).not.toMatch(/href="[/\\]{2}/);
+    expect(out).toContain("<a>a</a>");
+    expect(out).toContain('<a href="/quests">d</a>');
+  });
+
   it("keeps safe links; external ones open in a new tab", async () => {
     const { html: out } = await html(
       "[site](https://kazeai.dev) [mail](mailto:hey@kazeai.dev) [here](/en/cv) [top](#x)",

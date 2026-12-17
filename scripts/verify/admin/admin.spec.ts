@@ -35,6 +35,14 @@ const NON_ADMIN = jwt({
   email: USER.email,
   app_metadata: { provider: "email" },
 });
+/** The admin account after the password only (no second factor yet). */
+const ADMIN_AAL1 = jwt({
+  role: "authenticated",
+  sub: "11111111-1111-4111-8111-111111111111",
+  email: ADMIN.email,
+  app_metadata: { provider: "email", role: "admin" },
+  aal: "aal1",
+});
 
 /** What the cached public data layer returns right now. */
 async function publicData(request: APIRequestContext, locale: "en" | "tr") {
@@ -119,6 +127,11 @@ async function login(page: Page, who = ADMIN) {
   await page.getByLabel("Email").fill(who.email);
   await page.getByLabel("Password").fill(who.password);
   await page.getByRole("button", { name: "Sign in" }).click();
+  // The admin's second step (the stand-in gateway accepts 123456).
+  if (who.email === ADMIN.email && who.password === ADMIN.password) {
+    await page.getByLabel("Authenticator code").fill("123456");
+    await page.getByRole("button", { name: "Verify" }).click();
+  }
 }
 
 test.describe.configure({ mode: "serial" });
@@ -151,17 +164,46 @@ test("wrong password and non-admin accounts are refused alike", async () => {
   await expect(page).toHaveURL(/\/admin\/login$/);
 });
 
+test("the password alone is not enough: the code is required", async () => {
+  await page.goto("/admin/login");
+  await page.getByLabel("Email").fill(ADMIN.email);
+  await page.getByLabel("Password").fill(ADMIN.password);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await page.getByLabel("Authenticator code").fill("000000");
+  await page.getByRole("button", { name: "Verify" }).click();
+  await expect(page.locator("#login-error")).toHaveText("Invalid code.");
+  // A password-only (aal1) session stays outside the dashboard…
+  await page.goto("/admin/quests");
+  await expect(page).toHaveURL(/\/admin\/login$/);
+  // …and comes back to the code step, not the password.
+  await expect(page.getByLabel("Authenticator code")).toBeVisible();
+  await page.getByRole("button", { name: "Use another account" }).click();
+  await expect(page.getByLabel("Password")).toBeVisible();
+});
+
+test("an admin without an authenticator sets one up on first sign-in", async () => {
+  const fresh = { email: "fresh@local.test", password: "local-fresh-password" };
+  await login(page, fresh);
+  await expect(page.getByAltText("Authenticator QR code")).toBeVisible();
+  await expect(page.getByText("LOCALTESTSECRET")).toBeVisible();
+  await page.getByLabel("Authenticator code").fill("123456");
+  await page.getByRole("button", { name: "Verify" }).click();
+  await expect(page).toHaveURL(/\/admin$/);
+  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page).toHaveURL(/\/admin\/login$/);
+  // Next time: the code step, no QR.
+  await login(page, fresh);
+  await expect(page.getByLabel("Authenticator code")).toBeVisible();
+  await expect(page.getByAltText("Authenticator QR code")).toHaveCount(0);
+  await page.getByRole("button", { name: "Use another account" }).click();
+  await expect(page.getByLabel("Password")).toBeVisible();
+});
+
 test("admin signs in and sees the dashboard", async () => {
   await login(page);
   await expect(page).toHaveURL(/\/admin$/);
   await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
-  // The seeded draft post exists in both languages, both unpublished.
-  await expect(
-    page.getByText("English is not published").first(),
-  ).toBeVisible();
-  await expect(
-    page.getByText("Turkish is not published").first(),
-  ).toBeVisible();
 });
 
 test("every list and editor renders live data", async () => {
@@ -186,10 +228,10 @@ test("every list and editor renders live data", async () => {
   }
   for (const [list, item] of [
     ["/admin/quests", "The Creative Factory"],
-    ["/admin/loot", "Hammer of Thirteen Pipelines"],
+    ["/admin/loot", "Hammer of the Endless Forge"],
     [
       "/admin/posts",
-      "I Hired an AI to Design My Portfolio. Then I Argued With It.",
+      "Translating the ad is the easy part: notes from a production localization line",
     ],
     ["/admin/links", "Email"],
     ["/admin/timeline", null],
@@ -393,10 +435,11 @@ test("quest: base, translation, facts rows, demo copy, slug → alternates", asy
 
 test("quest reorder and the server-side demo rule", async ({ request }) => {
   await page.goto("/admin/quests");
-  await page.getByRole("button", { name: "Move dna up" }).click();
+  // Seed order: forge, catapult, dna, …
+  await page.getByRole("button", { name: "Move catapult up" }).click();
   await expect
     .poll(async () => (await publicData(request, "en")).quests[0]?.[0])
-    .toBe("dna");
+    .toBe("catapult");
   await page.getByRole("button", { name: "Move forge up" }).click();
   await expect
     .poll(async () => (await publicData(request, "en")).quests[0]?.[0])
@@ -416,35 +459,34 @@ test("quest reorder and the server-side demo rule", async ({ request }) => {
   await page.reload();
 });
 
-test("posts: one language first (publish EN, unpublish again)", async ({
+test("posts: one language at a time (unpublish EN, publish it again)", async ({
   request,
 }) => {
+  const KEY = "ai-ad-localization-pipeline";
   await page.goto("/admin/posts");
-  await openItem(page, page.getByRole("link", { name: /I Hired an AI/ }));
+  await openItem(page, page.getByRole("link", { name: /Translating the ad/ }));
   const en = column(page, "en");
-  await expect(
-    en.getByRole("button", { name: "Publish now and save" }),
-  ).toBeVisible();
   await expect(
     en.getByLabel("Preview").getByRole("heading").first(),
   ).toBeVisible();
-  expect(
-    (await publicData(request, "en")).posts.map((p) => p[0]),
-  ).not.toContain("i-hired-an-ai-to-design-my-portfolio");
-  await en.getByRole("button", { name: "Publish now and save" }).click();
-  await toast(page, "English saved.");
-  expect((await publicData(request, "en")).posts[0]?.[0]).toBe(
-    "i-hired-an-ai-to-design-my-portfolio",
+  expect((await publicData(request, "en")).posts.map((p) => p[0])).toContain(
+    KEY,
   );
-  expect(
-    (await publicData(request, "tr")).postsMissing.map((p) => p.key),
-  ).toContain("i-hired-an-ai-to-design-my-portfolio");
   await en.getByRole("button", { name: "Unpublish and save" }).click();
   await toast(page, "English saved.");
   expect(
     (await publicData(request, "en")).posts.map((p) => p[0]),
-  ).not.toContain("i-hired-an-ai-to-design-my-portfolio");
-  expect((await publicData(request, "tr")).postsMissing).toEqual([]);
+  ).not.toContain(KEY);
+  // Turkish is still out, so English lists it as missing.
+  expect(
+    (await publicData(request, "en")).postsMissing.map((p) => p.key),
+  ).toContain(KEY);
+  await en.getByRole("button", { name: "Publish now and save" }).click();
+  await toast(page, "English saved.");
+  expect((await publicData(request, "en")).posts.map((p) => p[0])).toContain(
+    KEY,
+  );
+  expect((await publicData(request, "en")).postsMissing).toEqual([]);
 });
 
 test("blocks: Turkish falls back to English after a delete; English edits reach it", async ({
@@ -502,7 +544,7 @@ test("profile and loot rules", async ({ request }) => {
   await page.goto("/admin/loot");
   await openItem(
     page,
-    page.getByRole("link", { name: "Hammer of Thirteen Pipelines" }),
+    page.getByRole("link", { name: "Hammer of the Endless Forge" }),
   );
   await page
     .getByLabel("Kind")
@@ -697,6 +739,29 @@ test("the database refuses a non-admin JWT (RLS + RPC + storage)", async ({
     await db(request, "content_blocks?key=eq.love&select=key"),
   ).toHaveLength(2);
   expect(await db(request, "skills?key=eq.p8-intruder")).toEqual([]);
+});
+
+test("the database refuses the admin account without its second factor", async ({
+  request,
+}) => {
+  const auth = {
+    Authorization: `Bearer ${ADMIN_AAL1}`,
+    "Content-Type": "application/json",
+  };
+  const insert = await request.post(`${GATEWAY}/rest/v1/skills`, {
+    headers: auth,
+    data: { key: "p8-aal1" },
+  });
+  expect(insert.status()).toBe(403);
+  const update = await request.patch(
+    `${GATEWAY}/rest/v1/skills?key=eq.agentic-ai`,
+    {
+      headers: { ...auth, Prefer: "return=representation" },
+      data: { status: "draft" },
+    },
+  );
+  expect(await update.json()).toEqual([]);
+  expect(await db(request, "skills?key=eq.p8-aal1")).toEqual([]);
 });
 
 test("no console errors or page exceptions", () => {

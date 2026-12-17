@@ -2,6 +2,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { env } from "@/lib/env";
+import { AUTH_COOKIE_OPTIONS } from "./cookies";
 
 /** Cookie-bound client for the admin panel (auth + RLS-checked writes). */
 export async function createAdminClient() {
@@ -10,6 +11,7 @@ export async function createAdminClient() {
     env.NEXT_PUBLIC_SUPABASE_URL,
     env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     {
+      cookieOptions: AUTH_COOKIE_OPTIONS,
       cookies: {
         getAll: () => cookieStore.getAll(),
         setAll: (toSet) => {

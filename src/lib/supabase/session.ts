@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import type { NextRequest, NextResponse } from "next/server";
 import { env } from "@/lib/env";
+import { AUTH_COOKIE_OPTIONS } from "./cookies";
 import { isAdminClaims } from "@/server/auth/claims";
 
 /**
@@ -15,6 +16,7 @@ export async function refreshAdminSession(
     env.NEXT_PUBLIC_SUPABASE_URL,
     env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     {
+      cookieOptions: AUTH_COOKIE_OPTIONS,
       cookies: {
         getAll: () => request.cookies.getAll(),
         setAll: (toSet, headers) => {

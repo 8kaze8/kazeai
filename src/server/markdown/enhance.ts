@@ -239,6 +239,11 @@ export function enhance(
     switch (node.tagName) {
       case "a": {
         const href = node.properties.href;
+        // `//host`, `/\host`, `\\host`: browsers resolve all of them off-site.
+        if (typeof href === "string" && /^[/\\]{2}/.test(href)) {
+          delete node.properties.href;
+          return;
+        }
         if (typeof href === "string" && /^https?:/i.test(href)) {
           node.properties.target = "_blank";
           node.properties.rel = ["noopener", "noreferrer"];

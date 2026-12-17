@@ -1,6 +1,7 @@
 // A local stand-in for the Supabase API gateway on :54341, enough for the
 // admin panel (see ./stack.sh): /rest/v1 → PostgREST (:54340), a tiny
-// GoTrue (password sign-in, refresh, user, logout) and Storage (signed
+// GoTrue (password sign-in, refresh, user, logout, a TOTP second factor:
+// the admin has one verified factor and the code is always 123456) and Storage (signed
 // uploads, list, delete, public read). Storage permission checks run the
 // REAL storage RLS policies from the migration, as `authenticated` with
 // the caller's JWT claims, inside Postgres. Local testing only: the JWT
@@ -25,6 +26,12 @@ const USERS = {
   "admin@local.test": {
     id: "11111111-1111-4111-8111-111111111111",
     password: "local-admin-password",
+    app_metadata: { provider: "email", role: "admin" },
+  },
+  // An admin with no authenticator yet: sign-in sets one up (QR, code).
+  "fresh@local.test": {
+    id: "44444444-4444-4444-8444-444444444444",
+    password: "local-fresh-password",
     app_metadata: { provider: "email", role: "admin" },
   },
   "user@local.test": {
@@ -58,9 +65,31 @@ function verify(token) {
 const bearer = (req) =>
   verify((req.headers.authorization ?? "").replace(/^Bearer /, ""));
 
+const TOTP = {
+  id: "33333333-3333-4333-8333-333333333333",
+  code: "123456",
+};
+/** Factors set up during this gateway's life: email → factor. */
+const ENROLLED = new Map();
+const VERIFIED = {
+  id: TOTP.id,
+  friendly_name: "KazeOS admin",
+  factor_type: "totp",
+  status: "verified",
+  created_at: "2026-12-16T00:00:00Z",
+  updated_at: "2026-12-16T00:00:00Z",
+};
+
 function userOf(email) {
   const u = USERS[email];
+  const factors =
+    email === "admin@local.test"
+      ? [VERIFIED]
+      : ENROLLED.has(email)
+        ? [ENROLLED.get(email)]
+        : [];
   return {
+    factors,
     id: u.id,
     aud: "authenticated",
     role: "authenticated",
@@ -73,7 +102,7 @@ function userOf(email) {
     updated_at: "2026-12-16T00:00:00Z",
   };
 }
-function session(email) {
+function session(email, aal = "aal1") {
   const u = USERS[email];
   const now = Math.floor(Date.now() / 1000);
   const claims = {
@@ -86,13 +115,17 @@ function session(email) {
     iat: now,
     exp: now + 3600,
     session_id: randomUUID(),
+    aal,
+    amr: [{ method: "password", timestamp: now }].concat(
+      aal === "aal2" ? [{ method: "totp", timestamp: now }] : [],
+    ),
   };
   return {
     access_token: sign(claims),
     token_type: "bearer",
     expires_in: 3600,
     expires_at: now + 3600,
-    refresh_token: `refresh:${email}:${randomUUID()}`,
+    refresh_token: `refresh:${email}:${aal}:${randomUUID()}`,
     user: userOf(email),
   };
 }
@@ -312,6 +345,11 @@ async function storage(req, res, url) {
 
 async function auth(req, res, url) {
   const route = url.pathname.slice("/auth/v1".length);
+  // stack.sh reset: forget the authenticators set up since the last reset.
+  if (route === "/__reset" && req.method === "POST") {
+    ENROLLED.clear();
+    return send(res, 204);
+  }
   if (route === "/token" && req.method === "POST") {
     const body = JSON.parse((await readBody(req)).toString() || "{}");
     const grant = url.searchParams.get("grant_type");
@@ -327,15 +365,72 @@ async function auth(req, res, url) {
       return send(res, 200, session(body.email));
     }
     if (grant === "refresh_token") {
-      const email = String(body.refresh_token ?? "").split(":")[1];
+      const [, email, aal] = String(body.refresh_token ?? "").split(":");
       if (!USERS[email])
         return send(res, 400, {
           code: 400,
           error_code: "refresh_token_not_found",
           msg: "Invalid Refresh Token",
         });
-      return send(res, 200, session(email));
+      return send(res, 200, session(email, aal));
     }
+  }
+  // TOTP setup: POST /factors (enroll), DELETE /factors/:id (unenroll)
+  if (route === "/factors" && req.method === "POST") {
+    const claims = bearer(req);
+    if (!claims?.email) return send(res, 401, { code: 401 });
+    const f = {
+      ...VERIFIED,
+      id: randomUUID(),
+      status: "unverified",
+    };
+    ENROLLED.set(claims.email, f);
+    return send(res, 200, {
+      id: f.id,
+      type: "totp",
+      friendly_name: f.friendly_name,
+      totp: {
+        // A tiny SVG stands in for the QR code.
+        qr_code:
+          "data:image/svg+xml;utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><rect width='8' height='8'/></svg>",
+        secret: "LOCALTESTSECRET",
+        uri: "otpauth://totp/local",
+      },
+    });
+  }
+  const del = route.match(/^\/factors\/([^/]+)$/);
+  if (del && req.method === "DELETE") {
+    const claims = bearer(req);
+    if (claims?.email && ENROLLED.get(claims.email)?.id === del[1]) {
+      ENROLLED.delete(claims.email);
+    }
+    return send(res, 200, { id: del[1] });
+  }
+  // TOTP: POST /factors/:id/challenge, then /factors/:id/verify
+  const factor = route.match(/^\/factors\/([^/]+)\/(challenge|verify)$/);
+  if (factor && req.method === "POST") {
+    const claims = bearer(req);
+    const body = JSON.parse((await readBody(req)).toString() || "{}");
+    const mine =
+      factor[1] === TOTP.id ||
+      ENROLLED.get(claims?.email ?? "")?.id === factor[1];
+    if (!claims?.email || !mine) {
+      return send(res, 404, { code: 404, error_code: "mfa_factor_not_found" });
+    }
+    if (factor[2] === "challenge") {
+      const now = Math.floor(Date.now() / 1000);
+      return send(res, 200, { id: randomUUID(), type: "totp", expires_at: now + 300 });
+    }
+    if (body.code !== TOTP.code) {
+      return send(res, 422, {
+        code: 422,
+        error_code: "mfa_verification_failed",
+        msg: "Invalid TOTP code entered",
+      });
+    }
+    const f = ENROLLED.get(claims.email);
+    if (f?.id === factor[1]) f.status = "verified";
+    return send(res, 200, session(claims.email, "aal2"));
   }
   if (route === "/user" && req.method === "GET") {
     const claims = bearer(req);

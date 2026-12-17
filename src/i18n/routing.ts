@@ -7,4 +7,6 @@ export const routing = defineRouting({
   localePrefix: "always",
   // hreflang is emitted once, in HTML, by our own `getAlternates()` helper.
   alternateLinks: false,
+  // HTTPS-only site (HSTS; .dev is preloaded): the language cookie is Secure.
+  localeCookie: { secure: true },
 });

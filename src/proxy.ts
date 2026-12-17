@@ -24,6 +24,12 @@ function carry(from: NextResponse, to: NextResponse) {
   return to;
 }
 
+/** Admin responses carry a session: never stored by a CDN or the browser. */
+function noStore(response: NextResponse) {
+  response.headers.set("cache-control", "private, no-store");
+  return response;
+}
+
 /**
  * Admin requests: refresh the session and send non-admins to the login page
  * before anything renders. Pages and actions re-check with `requireAdmin()`.
@@ -51,9 +57,9 @@ async function handleAdmin(
     const target = request.nextUrl.clone();
     target.pathname = onAdminHost ? dest.slice("/admin".length) || "/" : dest;
     target.search = "";
-    return carry(response, NextResponse.redirect(target, 307));
+    return noStore(carry(response, NextResponse.redirect(target, 307)));
   }
-  return response;
+  return noStore(response);
 }
 
 export async function proxy(request: NextRequest) {
