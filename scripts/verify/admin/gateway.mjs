@@ -236,6 +236,55 @@ async function storage(req, res, url) {
       return send(res, 200, { Key: `${bucket}/${name}` });
     }
   }
+  // POST /object/copy  { bucketId, sourceKey, destinationKey }
+  if (parts[0] === "object" && parts[1] === "copy" && req.method === "POST") {
+    const claims = bearer(req);
+    if (!claims)
+      return send(res, 400, {
+        statusCode: "403",
+        error: "Unauthorized",
+        message: "invalid JWT",
+      });
+    const { bucketId, sourceKey, destinationKey } = JSON.parse(
+      (await readBody(req)).toString() || "{}",
+    );
+    const src = path.join(STORE, bucketId, sourceKey);
+    const dst = path.join(STORE, bucketId, destinationKey);
+    if (!dst.startsWith(path.join(STORE, bucketId) + path.sep))
+      return send(res, 400, { message: "bad path" });
+    const [row] =
+      await sql`select metadata from storage.objects where bucket_id = ${bucketId} and name = ${sourceKey}`;
+    if (!row || !fs.existsSync(src))
+      return send(res, 400, {
+        statusCode: "404",
+        error: "not_found",
+        message: "Object not found",
+      });
+    const [existing] =
+      await sql`select id from storage.objects where bucket_id = ${bucketId} and name = ${destinationKey}`;
+    if (existing)
+      return send(res, 400, {
+        statusCode: "409",
+        error: "Duplicate",
+        message: "The resource already exists",
+      });
+    try {
+      await asUser(
+        claims,
+        (tx) =>
+          tx`insert into storage.objects (bucket_id, name, metadata) values (${bucketId}, ${destinationKey}, ${sql.json(row.metadata)})`,
+      );
+    } catch (e) {
+      return send(res, 400, {
+        statusCode: "403",
+        error: "Unauthorized",
+        message: String(e.message),
+      });
+    }
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    fs.copyFileSync(src, dst);
+    return send(res, 200, { Key: `${bucketId}/${destinationKey}` });
+  }
   // POST /object/list/:bucket
   if (parts[0] === "object" && parts[1] === "list" && req.method === "POST") {
     const claims = bearer(req) ?? { role: "anon" };

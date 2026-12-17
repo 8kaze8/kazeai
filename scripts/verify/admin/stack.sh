@@ -75,6 +75,10 @@ EOF
       [ -f "$STATE/$p.pid" ] && kill "$(cat "$STATE/$p.pid")" 2>/dev/null || true
       rm -f "$STATE/$p.pid"
     done
+    # A stray gateway or PostgREST (lost pid file) would serve stale code.
+    for port in 54340 54341; do
+      lsof -tiTCP:$port -sTCP:LISTEN 2>/dev/null | xargs kill 2>/dev/null || true
+    done
     "$PG/pg_ctl" -D "$STATE/pgdata" -m fast stop >/dev/null 2>&1 || true
     ;;
   *) echo "usage: $0 up|reset|anon|down"; exit 1 ;;

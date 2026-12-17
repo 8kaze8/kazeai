@@ -28,6 +28,24 @@ export async function saveProfileBase(
   const { supabase } = await requireAdmin();
   const p = profileBaseInput.safeParse(input);
   if (!p.success) return invalid(p.error, "base");
+  // A new name: the current PDF is copied there first, so /cv.pdf never
+  // points at a missing file (the old one stays; Media can delete it).
+  const { data: current } = await supabase
+    .from("site_profile")
+    .select("cv_path")
+    .eq("id", PROFILE_ID);
+  const from = z
+    .array(z.object({ cv_path: z.string() }))
+    .parse(current ?? [])[0]?.cv_path;
+  if (from && from !== p.data.cvPath) {
+    const copied = await supabase.storage
+      .from("documents")
+      .copy(from, p.data.cvPath);
+    // Already there (a re-upload) or nothing to copy: the path still saves.
+    if (copied.error && !/exist|not.?found/i.test(copied.error.message)) {
+      return fail("Could not copy the CV to its new name.");
+    }
+  }
   const { data, error } = await supabase
     .from("site_profile")
     .update({ cv_path: p.data.cvPath })

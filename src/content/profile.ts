@@ -7,7 +7,9 @@ export const profileBaseSchema = z.strictObject({
   cvPath: z
     .string()
     .max(200)
-    .regex(/^[a-z0-9][a-z0-9._-]*(?:\/[a-z0-9][a-z0-9._-]*)*\.pdf$/),
+    .regex(/^[A-Za-z0-9][A-Za-z0-9._-]*(?:\/[A-Za-z0-9][A-Za-z0-9._-]*)*\.pdf$/, {
+      message: "Letters, digits, . _ - only (no spaces), ending in .pdf.",
+    }),
 });
 
 /** `site_profile_translations`: who Kaze is, in one language. */

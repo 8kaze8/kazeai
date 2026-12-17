@@ -558,6 +558,26 @@ test("media: upload, list, public URL, delete; CV replace", async ({
     ).status(),
   ).toBe(200);
 
+  // A new CV name (capitals allowed): the PDF is copied there on save,
+  // so /cv.pdf follows without a re-upload.
+  await page.goto("/admin/profile");
+  await page.getByLabel("CV file").fill("Kadir_Zeyrek_Resume.pdf");
+  await page.getByRole("button", { name: "Save", exact: true }).first().click();
+  await toast(page, /saved/i);
+  await expect
+    .poll(async () =>
+      (
+        await request.get(
+          `${GATEWAY}/storage/v1/object/public/documents/Kadir_Zeyrek_Resume.pdf`,
+        )
+      ).status(),
+    )
+    .toBe(200);
+  await page.getByLabel("CV file").fill("cv.pdf");
+  await page.getByRole("button", { name: "Save", exact: true }).first().click();
+  await toast(page, /saved/i);
+  await page.goto("/admin/media");
+
   await page.getByRole("button", { name: "Delete" }).first().click();
   await page
     .getByRole("dialog")
