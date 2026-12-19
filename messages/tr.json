@@ -101,6 +101,9 @@
         "story": "9:16 Reels · TikTok",
         "square": "1:1 Kare"
       }
+    },
+    "tour": {
+      "step": "Adım {n}/{total}"
     }
   }
 }

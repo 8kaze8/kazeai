@@ -1030,8 +1030,8 @@ body {
 }
 /* The meter's buttons say what they do ("Wake the whole world"): on a
    narrower strip they wrap to two lines instead of pushing the tools off
-   screen. */
-@media (min-width: 761px) and (max-width: 1400px) {
+   screen (up to 1480px since the strip got its Tour button). */
+@media (min-width: 761px) and (max-width: 1480px) {
   .strip .world button {
     white-space: normal;
     text-wrap: balance;
@@ -1072,7 +1072,7 @@ body {
     flex: 1;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .strip .tools button {
     flex-direction: column;
@@ -1091,6 +1091,12 @@ body {
   }
   .strip .tools .lg {
     display: none;
+  }
+  /* six tools on the narrowest phones: "Terminal" (TR) still fits */
+  @media (max-width: 340px) {
+    .strip .tools button {
+      font-size: 12px;
+    }
   }
   .frame {
     top: 172px !important;

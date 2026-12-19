@@ -1601,6 +1601,7 @@ function buildBlocks(kos: Kos, html: { about: string; cv: string }): Blocks {
       },
       done: "That's everything. I'll be around, probably asleep on something important.",
       restart: "Tour",
+      command: "Alba shows you around",
       start: {
         title: "Start here",
         lead: "The guided tour as plain links. On the desktop, Alba does it with more walking.",

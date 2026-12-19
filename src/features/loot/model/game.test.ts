@@ -122,6 +122,28 @@ describe("game store", () => {
     expect(sanitizeGame({ words: 1.5 }).words).toBe(0);
     expect(sanitizeGame({ words: "3" }).words).toBe(0);
   });
+  it("remembers the tour's answer, without a version bump; reset asks again", async () => {
+    expect(useGame.getState().tour).toBe("new");
+    useGame.getState().setTour("declined");
+    const raw = JSON.parse(localStorage.getItem(GAME_STORAGE_KEY) ?? "{}");
+    expect(raw.version).toBe(1);
+    expect(raw.state.tour).toBe("declined");
+    useGame.setState({ ...GAME_DEFAULTS }, false);
+    localStorage.setItem(GAME_STORAGE_KEY, JSON.stringify(raw));
+    await rehydrateGame();
+    expect(useGame.getState().tour).toBe("declined");
+    useGame.getState().setTour("done");
+    expect(useGame.getState().tour).toBe("done");
+    useGame.getState().reset();
+    expect(useGame.getState().tour).toBe("new");
+  });
+  it("reads saves from before the tour, and tampered tour values", () => {
+    expect(sanitizeGame({ loot: ["c1"], words: 2 }).tour).toBe("new");
+    expect(sanitizeGame({ tour: "declined" }).tour).toBe("declined");
+    expect(sanitizeGame({ tour: "done" }).tour).toBe("done");
+    expect(sanitizeGame({ tour: "maybe" }).tour).toBe("new");
+    expect(sanitizeGame({ tour: true }).tour).toBe("new");
+  });
   it("counts meals and resets progress", () => {
     expect(useGame.getState().eat()).toBe(0);
     expect(useGame.getState().eat()).toBe(1);

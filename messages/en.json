@@ -101,6 +101,9 @@
         "story": "9:16 Reels · TikTok",
         "square": "1:1 Square"
       }
+    },
+    "tour": {
+      "step": "Step {n} of {total}"
     }
   }
 }

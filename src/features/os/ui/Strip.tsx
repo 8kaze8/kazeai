@@ -17,6 +17,8 @@ export function Strip({
   onForge,
   onTerminal,
   onLoot,
+  tourLabel,
+  onTour,
 }: {
   copy: Block<"os.chrome">["strip"];
   world: ReactNode;
@@ -26,6 +28,9 @@ export function Strip({
   onForge: (el: Element) => void;
   onTerminal: (el: Element) => void;
   onLoot: () => void;
+  /** Alba's tour, again (`tour.restart`). */
+  tourLabel: string;
+  onTour: () => void;
 }) {
   const found = useGame((s) => s.loot.length);
   return (
@@ -54,6 +59,10 @@ export function Strip({
           <b>
             {found}/{total}
           </b>
+        </button>
+        <button type="button" className="tour-btn" onClick={onTour}>
+          <PixelIcon name="paw" />
+          <span>{tourLabel}</span>
         </button>
       </div>
     </footer>

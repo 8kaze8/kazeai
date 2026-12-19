@@ -15,8 +15,11 @@ export interface ShellBridge {
   openApp(app: AppId): void;
   /** Close the window and all its tabs. */
   closeWindow(): void;
-  /** Move the camera; `quiet` keeps an open window open (`sl`). */
-  go(n: Floor, opts?: { quiet?: boolean }): void;
+  /**
+   * Move the camera; `quiet` keeps an open window open (`sl`);
+   * `navigate: false` leaves the URL alone (a window route follows).
+   */
+  go(n: Floor, opts?: { quiet?: boolean; navigate?: boolean }): void;
   floor(): Floor;
   /** The world meter (`wake`, `calm` in the terminal). */
   world(): WorldMeter | null;

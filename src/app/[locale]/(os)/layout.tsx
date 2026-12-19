@@ -16,6 +16,7 @@ import "@/styles/mordor.css";
 import "@/styles/lab.css";
 import "@/styles/quests.css";
 import "@/styles/shout.css";
+import "@/styles/tour.css";
 
 /**
  * Every public page must be producible at build time (or on first request

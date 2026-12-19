@@ -2057,6 +2057,7 @@ export const tr: {
       },
       done: "Hepsi bu. Buralardayım, muhtemelen önemli bir şeyin üstünde uyuyorum.",
       restart: "Tur",
+      command: "Alba seni gezdirir",
       start: {
         title: "Buradan başla",
         lead: "Rehberli tur, düz linklerle. Masaüstünde Alba aynı turu daha çok yürüyerek yapıyor.",

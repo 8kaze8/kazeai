@@ -103,6 +103,8 @@ export interface AppEvents {
   /** Layout moved (window drag/open/close, floor transition end, fonts):
    *  cached rects must be re-measured. */
   layout: Empty;
+  /** Start Alba's tour from its first stop (Strip button, `tour`). */
+  tour: Empty;
   /** Ask Alba to do a backflip (nat 20 eclipse end, world 5, train). */
   "alba:trick": Empty;
   /** Ask Alba to say something in a speech puff. Offsets are in Alba units

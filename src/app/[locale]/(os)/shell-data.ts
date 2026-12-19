@@ -2,6 +2,7 @@ import "server-only";
 import { getTranslations } from "next-intl/server";
 import type { Post } from "@/content/post";
 import type { Quest } from "@/content/quest";
+import type { TourStop } from "@/content/blocks/tour";
 import type { Locale } from "@/i18n/locales";
 import { fill } from "@/content/fill";
 import { env } from "@/lib/env";
@@ -82,6 +83,7 @@ export async function loadShell(locale: Locale) {
     help,
     adforge,
     agent,
+    tour,
     dice,
     t,
     fix,
@@ -111,10 +113,24 @@ export async function loadShell(locale: Locale) {
     getBlock(locale, "terminal.help"),
     getBlock(locale, "adforge.copy"),
     getBlock(locale, "agent"),
+    getBlock(locale, "tour"),
     diceCopy(locale),
     getTranslations({ locale, namespace: "shell" }),
     getTranslations({ locale, namespace: "a11yfix" }),
   ]);
+
+  // Alba's tour: lines filled, the Lab stop opens the newest article (as on
+  // /start); with no article it just takes the lift to the Lab.
+  const newest = posts.find((p) => p.kind === "article");
+  const tourValues = {
+    others: Math.max(0, quests.length - 1),
+    loot: loot.length,
+  };
+  const tourStop = (s: TourStop): TourStop => ({
+    ...s,
+    line: fill(s.line, tourValues),
+    href: s.href ?? (s.id === "lab" && newest ? postHref(newest) : null),
+  });
 
   const copy: ShellCopy = {
     chrome,
@@ -147,6 +163,21 @@ export async function loadShell(locale: Locale) {
       terminal: agent.terminal.map((l) =>
         fill(l, { site: env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "") }),
       ),
+    },
+    tour: {
+      offer: tour.offer,
+      progress: tour.progress,
+      next: tour.next,
+      back: tour.back,
+      skip: tour.skip,
+      finish: tour.finish,
+      label: tour.label,
+      done: tour.done,
+      restart: tour.restart,
+      stops: tour.stops.map(tourStop),
+      bonus: { ...tour.bonus, stops: tour.bonus.stops.map(tourStop) },
+      // next-intl would read {n} and {total} as its own arguments
+      step: fix.raw("tour.step") as string,
     },
     profile: {
       name: profile.name,

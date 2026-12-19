@@ -396,9 +396,9 @@ test.describe("the reading view", () => {
     );
     const total = await page.locator(".pile li").count();
     await expect(page.locator(".f3 .found")).toHaveText(
-      `2 of ${total} on the bench.`,
+      `3 of ${total} on the bench.`,
     );
-    await expect(page.locator(".pile li:not(.off)")).toHaveCount(2);
+    await expect(page.locator(".pile li:not(.off)")).toHaveCount(3);
   });
 
   test("both languages link to each other", async ({ page }) => {

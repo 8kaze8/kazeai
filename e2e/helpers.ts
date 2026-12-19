@@ -37,7 +37,26 @@ export async function record(
 }
 
 /** Console errors and page errors, failing the test unless expected. */
-export const test = base.extend<{ consoleErrors: string[] }>({
+export const test = base.extend<{ consoleErrors: string[]; noTour: void }>({
+  /**
+   * Alba offers her tour after 5 s idle on a floor. Specs that are not
+   * about the tour start with it declined (only when nothing is saved yet,
+   * so a spec that seeds its own save keeps it); tour specs opt out with
+   * `test.use({ noTour: undefined })` and clear the key themselves.
+   */
+  noTour: [
+    async ({ page }, use) => {
+      await page.addInitScript(() => {
+        if (localStorage.getItem("kazeos:game") === null)
+          localStorage.setItem(
+            "kazeos:game",
+            JSON.stringify({ state: { tour: "declined" }, version: 1 }),
+          );
+      });
+      await use();
+    },
+    { auto: true },
+  ],
   consoleErrors: [
     async ({ page }, use) => {
       const errors: string[] = [];

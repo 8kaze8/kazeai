@@ -46,6 +46,8 @@ export interface TerminalData {
   casper: Block<"roof.casper">;
   /** `agent`: its palette line and what it prints (filled). */
   agent: { description: string; lines: string[] };
+  /** `tour`: its palette line and the tour's name (it starts the tour). */
+  tour: { description: string; label: string };
   /** Mordor quips by threshold (`walk`). */
   quips: Array<[number, string]>;
   links: TerminalLink[];

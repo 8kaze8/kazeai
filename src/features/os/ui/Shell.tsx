@@ -63,6 +63,7 @@ import {
   type WindowsApi,
 } from "@/features/windows/ui/context";
 import { findPane, WindowHost } from "@/features/windows/ui/WindowHost";
+import { TourHost } from "@/features/tour/ui/TourHost";
 import { useStore } from "zustand";
 import { bus, type Floor, type ToyMode } from "../model/bus";
 import type { LootCard, Room, ShellCopy } from "../model/copy";
@@ -881,7 +882,7 @@ export function Shell({
       openRoute: (href) => nav(href, "push"),
       openApp: (app) => openApp(app),
       closeWindow: () => closeAll(),
-      go: (n, o) => go(n, { quiet: o?.quiet }),
+      go: (n, o) => go(n, { quiet: o?.quiet, navigate: o?.navigate }),
       floor: () => floorRef.current,
       world: () => meterRef.current,
       setToy,
@@ -897,6 +898,10 @@ export function Shell({
 
   const { chrome } = copy;
   const meterFn = () => meterRef.current;
+  const windowOpen = useCallback(() => {
+    const s = store.getState();
+    return s.tabs.length > 0 && !s.closing;
+  }, [store]);
 
   return (
     <ShellContext value={shellApi}>
@@ -1032,6 +1037,8 @@ export function Shell({
                 openerRef.current = document.activeElement;
               nav("/inventory", "push");
             }}
+            tourLabel={copy.tour.restart}
+            onTour={() => bus.emit("tour", {})}
           />
           <LazyAlba
             unit={geo.unit}
@@ -1057,6 +1064,13 @@ export function Shell({
             }}
           />
           <LootToast loot={loot} copy={copy.loot} />
+          <TourHost
+            copy={copy.tour}
+            arrived={classifyPath(boot.path).kind === "floor"}
+            ready={ready.promise}
+            windowOpen={windowOpen}
+            puff={copy.alba.puffs.purr[1] ?? copy.alba.puffs.purr[0] ?? ""}
+          />
           <LazyDiceLayer copy={copy.dice} />
           <LazyReboot
             line1={copy.reboot.line1}

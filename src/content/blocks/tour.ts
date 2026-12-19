@@ -39,6 +39,8 @@ export const tourSchema = z.strictObject({
   }),
   done: text(200),
   restart: text(30),
+  /** The terminal's `tour` line in help and the slash palette. */
+  command: text(80),
   start: z.strictObject({
     title: text(60),
     lead: text(300),

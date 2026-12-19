@@ -8,6 +8,7 @@ import type { LootKind, LootTier, LootTrigger } from "@/content/loot";
 import type { Accent } from "@/content/common";
 import type { DiceCopy } from "@/features/dice/model/copy";
 import type { FeedingCopy } from "@/features/alba/model/feeding";
+import type { TourCopy } from "@/features/tour/model/tour";
 
 export interface ShellUiCopy {
   /** Locale switch nav label. */
@@ -61,6 +62,8 @@ export interface ShellCopy {
    * `agent`). `terminal` lines are filled ({site}).
    */
   agent: { line: string; linkLabel: string; terminal: string[] };
+  /** Alba's guided tour (lines filled, the Lab stop's href resolved). */
+  tour: TourCopy;
   /** The Dungeon floor's heading (an h1 on /quests). */
   dungeonHeading: string;
   ui: ShellUiCopy;

@@ -1,7 +1,8 @@
 /**
  * The game store (architecture §3): loot, world level and its bookkeeping,
  * secrets, the sealed door, Alba's coat, meals, the D20 pity counter and
- * the Word Wall's learned words (P-DEC-11).
+ * the Word Wall's learned words (P-DEC-11) and whether Alba's tour was
+ * taken or turned down.
  *
  * Persisted to localStorage under `kazeos:game` (version 1, P-DEC-03) with
  * `skipHydration: true`: the server and the first client render both use the
@@ -14,6 +15,9 @@ import { WORLD_MAX } from "./world";
 
 export const GAME_STORAGE_KEY = "kazeos:game";
 export const GAME_VERSION = 1;
+
+/** Alba's tour: never offered yet, turned down, or taken (or skipped). */
+export type TourStatus = "new" | "declined" | "done";
 
 /** Persisted shape. */
 export interface GameData {
@@ -28,6 +32,8 @@ export interface GameData {
   rollsSinceCrit: number;
   /** Word Wall: how many of its three words Alba knows (0…3). */
   words: number;
+  /** Alba's tour: offered once, never again after a no. */
+  tour: TourStatus;
 }
 
 /** The Word Wall's words (FUS, RO, DAH). */
@@ -44,6 +50,7 @@ export const GAME_DEFAULTS: GameData = {
   fed: 0,
   rollsSinceCrit: 0,
   words: 0,
+  tour: "new",
 };
 
 /*
@@ -76,6 +83,8 @@ export function sanitizeGame(raw: unknown): GameData {
     rollsSinceCrit: count(r.rollsSinceCrit, Number.MAX_SAFE_INTEGER, 0),
     // added after v1 shipped: older saves simply have none yet
     words: count(r.words, WORD_COUNT, 0),
+    // added after v1 shipped, like `words`: no version bump
+    tour: r.tour === "declined" || r.tour === "done" ? r.tour : "new",
   };
 }
 
@@ -100,6 +109,8 @@ export interface GameActions {
   learnWord(): number;
   /** All three words at once (`fusrodah` in the terminal). */
   learnAll(): void;
+  /** Alba's tour was turned down or taken. */
+  setTour(t: TourStatus): void;
   /** "Reset progress": back to defaults (and storage). */
   reset(): void;
 }
@@ -192,6 +203,9 @@ export const useGame = create<GameState>()(
       learnAll() {
         if (get().words !== WORD_COUNT) set({ words: WORD_COUNT });
       },
+      setTour(t) {
+        if (get().tour !== t) set({ tour: t });
+      },
       reset() {
         set({ ...GAME_DEFAULTS });
       },
@@ -215,6 +229,7 @@ export const useGame = create<GameState>()(
         fed: s.fed,
         rollsSinceCrit: s.rollsSinceCrit,
         words: s.words,
+        tour: s.tour,
       }),
       // v1 is the first version: anything else is sanitized to v1.
       migrate: (persisted) => sanitizeGame(persisted),
