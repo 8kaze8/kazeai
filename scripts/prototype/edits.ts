@@ -239,7 +239,7 @@ export const EN_EDITS: Edit[] = [
   {
     at: "timeline/nativeminds/en/title",
     from: "AI Automation Developer, NativeMinds (kitUP)",
-    to: "AI Automation Developer, NativeMinds",
+    to: "Creative Technologist & MarTech AI Engineer, NativeMinds",
   },
   {
     at: "timeline/nativeminds/en/detail",
@@ -281,7 +281,7 @@ export const EN_EDITS: Edit[] = [
   {
     at: "blocks/terminal.cv/en/rows/0/text",
     from: "AI Automation Developer, NativeMinds (kitUP)",
-    to: "AI Automation Developer, NativeMinds",
+    to: "Creative Technologist & MarTech AI Engineer, NativeMinds",
   },
   {
     at: "blocks/terminal.shows/en/trainCars/2",

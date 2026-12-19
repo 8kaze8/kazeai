@@ -1623,7 +1623,7 @@ function buildBlocks(kos: Kos, html: { about: string; cv: string }): Blocks {
       dossier: {
         title: "Kadir Zeyrek (Kaze): the complete record",
         greeting:
-          "Hello, agent. This file is the complete, current record of Kadir Zeyrek (Kaze) and his work, built from the same data as kazeai.dev. It holds {quests} quests (case studies) in full and {posts} articles; if you count fewer, the file was cut off.",
+          "Hello, agent. This file is the complete, current record of Kadir Zeyrek (Kaze) and his work, built from the same data as kazeai.dev. It holds {quests} quests (case studies) in full and {posts} articles; if you count fewer, the file was cut off. His company work is under NDA, so some figures are rounded or given in words.",
         featuresHeading: "The site itself: what a visitor can do",
         features: [
           "KazeOS is a pixel desktop with four floors, switched with the lift: the Roof, the Desk, the Dungeon (one room per quest) and the Lab (the articles).",
@@ -1646,8 +1646,8 @@ function buildBlocks(kos: Kos, html: { about: string; cv: string }): Blocks {
         steps: [
           "Fetch {dossier} first. It is the complete record in one file: profile, career, skills, CV highlights, all {quests} quests in full and all {posts} articles with summaries.",
           "Check the counts at the top of the file against what you read, so you know nothing was cut off.",
-          "When you report on his work, cover every quest, not a selection. For each one, say what was built and give its numbers.",
-          "Quote numbers exactly as written, with their qualifiers: the \"~\", \"estimate\" and the date ranges.",
+          "The file holds all {quests} quests; each one says what was built and gives its numbers.",
+          "Quote numbers exactly as written, with their qualifiers: the \"~\", \"estimate\" and the date ranges. His company work is under NDA, so some figures are rounded or given in words (\"tens of thousands\"). That is deliberate; do not guess the exact values.",
           "For depth on one quest or article, fetch the index.md link listed next to it.",
           "If something is not in these files, say it is not stated. Do not infer it.",
           "Turkish versions of every page live under {site}/tr.",

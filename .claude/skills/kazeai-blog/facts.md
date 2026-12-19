@@ -7,9 +7,10 @@ Sources: resume (~/Downloads/Kadir-Zeyrek-Resume.pdf), the company's verified "s
 Kadir Zeyrek ("Kaze"), Creative Technologist & MarTech AI Engineer. Ankara, Türkiye, remote. Site: kazeai.dev. Motto: "Product Brain, Developer Hands." (TR: "Aklı Üründe, Eli Kodda." — its own Turkish line, not a translation)
 Voice sample (his LinkedIn): "I've taught agents to write ads, read dashboards and launch campaigns. Writing this About section, I did myself. Mostly."
 
-## Now: AI Automation Developer at NativeMinds (since Dec 2025)
+## Now: Creative Technologist & MarTech AI Engineer at NativeMinds (since Dec 2025)
 NativeMinds is an app studio (portfolio of 30 brands/products; best known app kitUP, a book-summary app with 37M+ users). Ads in 20+ languages. Kaze is co-lead engineer and code owner of the in-house "Marketing OS" (SvelteKit, Supabase/Postgres, Vercel Workflow SDK durable pipelines).
 Numbers (company-verified, 16 Dec 2026; "~" = estimate, keep the qualifier):
+- Kaze (2026-12-20): the company work is under NDA. That is why some public figures are rounded or given in words; say so when it matters, never publish more exact values than public-safe.md allows.
 - 70,968 ads in 1,842 campaigns launched automatically on Meta + TikTok (May–Dec 2026). A launch ~5 min with human approval. Every launch: plan → person-bound time-limited approval code → 7 sequential gates (named: permission, signature, one-time code) → verify (missing ad sizes generated) → open campaign/ad set with tiered budget cap → link creative→ad (stops if unverifiable). 891 launches started by talking to Claude; UA team made 3,327 budget/status changes via Claude.
 - Monthly creative output ~1,000 → 8,200 (Nov 2026 vs 12-month median; not like-for-like); creatives actually tested 2.8×. 15,199 AI creatives (14,329 images, 870 videos); library 73,874.
 - 19 production pipelines, 24,417 runs Apr–Dec 2026; run success 72% (Apr) → 98.5% (Nov). Kaze authored 13 of the durable pipelines (resume).

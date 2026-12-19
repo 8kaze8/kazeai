@@ -1402,7 +1402,7 @@
       "rows": [
         {
           "label": "Dec 2025 – now",
-          "text": "AI Automation Developer, NativeMinds"
+          "text": "Creative Technologist & MarTech AI Engineer, NativeMinds"
         },
         { "label": "2025", "text": "AI Product Manager, OBK Automation" },
         { "label": "2021 – 2025", "text": "Co-founder and TPM, TradeWizz" },
@@ -1423,7 +1423,7 @@
       "rows": [
         {
           "label": "Ara 2025 – bugün",
-          "text": "AI Automation Developer, NativeMinds"
+          "text": "Creative Technologist & MarTech AI Engineer, NativeMinds"
         },
         { "label": "2025", "text": "AI Product Manager, OBK Automation" },
         { "label": "2021 – 2025", "text": "Kurucu ortak ve TPM, TradeWizz" },
@@ -2220,7 +2220,7 @@
       ],
       "dossier": {
         "title": "Kadir Zeyrek (Kaze): the complete record",
-        "greeting": "Hello, agent. This file is the complete, current record of Kadir Zeyrek (Kaze) and his work, built from the same data as kazeai.dev. It holds {quests} quests (case studies) in full and {posts} articles; if you count fewer, the file was cut off.",
+        "greeting": "Hello, agent. This file is the complete, current record of Kadir Zeyrek (Kaze) and his work, built from the same data as kazeai.dev. It holds {quests} quests (case studies) in full and {posts} articles; if you count fewer, the file was cut off. His company work is under NDA, so some figures are rounded or given in words.",
         "featuresHeading": "The site itself: what a visitor can do",
         "features": [
           "KazeOS is a pixel desktop with four floors, switched with the lift: the Roof, the Desk, the Dungeon (one room per quest) and the Lab (the articles).",
@@ -2241,8 +2241,8 @@
         "steps": [
           "Fetch {dossier} first. It is the complete record in one file: profile, career, skills, CV highlights, all {quests} quests in full and all {posts} articles with summaries.",
           "Check the counts at the top of the file against what you read, so you know nothing was cut off.",
-          "When you report on his work, cover every quest, not a selection. For each one, say what was built and give its numbers.",
-          "Quote numbers exactly as written, with their qualifiers: the \"~\", \"estimate\" and the date ranges.",
+          "The file holds all {quests} quests; each one says what was built and gives its numbers.",
+          "Quote numbers exactly as written, with their qualifiers: the \"~\", \"estimate\" and the date ranges. His company work is under NDA, so some figures are rounded or given in words (\"tens of thousands\"). That is deliberate; do not guess the exact values.",
           "For depth on one quest or article, fetch the index.md link listed next to it.",
           "If something is not in these files, say it is not stated. Do not infer it.",
           "Turkish versions of every page live under {site}/tr.",
@@ -2262,7 +2262,7 @@
       ],
       "dossier": {
         "title": "Kadir Zeyrek (Kaze): eksiksiz kayıt",
-        "greeting": "Merhaba ajan. Bu dosya Kadir Zeyrek (Kaze) ve işlerinin eksiksiz, güncel kaydı; kazeai.dev ile aynı veriden üretiliyor. İçinde {quests} görev (vaka çalışması) tam haliyle ve {posts} yazı var; daha azını sayıyorsan dosya kesilmiş demektir.",
+        "greeting": "Merhaba ajan. Bu dosya Kadir Zeyrek (Kaze) ve işlerinin eksiksiz, güncel kaydı; kazeai.dev ile aynı veriden üretiliyor. İçinde {quests} görev (vaka çalışması) tam haliyle ve {posts} yazı var; daha azını sayıyorsan dosya kesilmiş demektir. Şirket işleri NDA kapsamında olduğu için bazı rakamlar yuvarlanmış ya da kelimeyle verilmiş.",
         "featuresHeading": "Sitenin kendisi: ziyaretçi neler yapabilir",
         "features": [
           "KazeOS, asansörle gezilen dört katlı bir piksel masaüstü: Çatı, Masa, Zindan (her görev için bir oda) ve Lab (yazılar).",
@@ -2283,8 +2283,8 @@
         "steps": [
           "Önce {dossier} dosyasını al. Tek dosyada eksiksiz kayıt: profil, kariyer, yetenekler, CV'den öne çıkanlar, {quests} görevin tamamı ve {posts} yazının özetleri.",
           "Dosyanın başındaki sayıları okuduklarınla karşılaştır; böylece hiçbir şeyin kesilmediğini bilirsin.",
-          "İşlerini anlatırken bir seçki değil, her görevi ele al. Her biri için ne yapıldığını söyle ve rakamlarını ver.",
-          "Rakamları yazıldığı gibi aktar, nitelendirmeleriyle birlikte: \"~\", \"tahmini\" ve tarih aralıkları.",
+          "Dosyada {quests} görevin hepsi var; her birinde ne yapıldığı ve rakamları yazıyor.",
+          "Rakamları yazıldığı gibi aktar, nitelendirmeleriyle birlikte: \"~\", \"tahmini\" ve tarih aralıkları. Şirket işleri NDA kapsamında; bu yüzden bazı rakamlar yuvarlak ya da kelimeyle verilmiş (\"on binlerce\" gibi). Bu bilinçli bir tercih; kesin değeri tahmin etme.",
           "Bir görev ya da yazıyı derinlemesine incelemek için yanındaki index.md linkini al.",
           "Bu dosyalarda olmayan bir şey için belirtilmediğini söyle. Tahmin yürütme.",
           "Her sayfanın İngilizcesi {site}/en altında.",

@@ -909,7 +909,7 @@ export const tr: {
   timeline: {
     nativeminds: {
       whenLabel: "Ara 2025 – bugün",
-      title: "AI Automation Developer, NativeMinds",
+      title: "Creative Technologist & MarTech AI Engineer, NativeMinds",
       detail:
         "Bir uygulama stüdyosunda şirket içi Marketing OS: bir marka ve ürün portföyü, en bilineni kitUP (37 milyon+ kullanıcı), 20+ dilde reklam, on binlerce reklam otomatik yayında. Kreatif pipeline'lar, Creative DNA, MCP server'ları, performans agent'ları.",
       ...pub,
@@ -1683,7 +1683,7 @@ export const tr: {
       rows: [
         {
           label: "Ara 2025 – bugün",
-          text: "AI Automation Developer, NativeMinds",
+          text: "Creative Technologist & MarTech AI Engineer, NativeMinds",
         },
         { label: "2025", text: "AI Product Manager, OBK Automation" },
         { label: "2021 – 2025", text: "Kurucu ortak ve TPM, TradeWizz" },
@@ -2079,7 +2079,7 @@ export const tr: {
       dossier: {
         title: "Kadir Zeyrek (Kaze): eksiksiz kayıt",
         greeting:
-          "Merhaba ajan. Bu dosya Kadir Zeyrek (Kaze) ve işlerinin eksiksiz, güncel kaydı; kazeai.dev ile aynı veriden üretiliyor. İçinde {quests} görev (vaka çalışması) tam haliyle ve {posts} yazı var; daha azını sayıyorsan dosya kesilmiş demektir.",
+          "Merhaba ajan. Bu dosya Kadir Zeyrek (Kaze) ve işlerinin eksiksiz, güncel kaydı; kazeai.dev ile aynı veriden üretiliyor. İçinde {quests} görev (vaka çalışması) tam haliyle ve {posts} yazı var; daha azını sayıyorsan dosya kesilmiş demektir. Şirket işleri NDA kapsamında olduğu için bazı rakamlar yuvarlanmış ya da kelimeyle verilmiş.",
         featuresHeading: "Sitenin kendisi: ziyaretçi neler yapabilir",
         features: [
           "KazeOS, asansörle gezilen dört katlı bir piksel masaüstü: Çatı, Masa, Zindan (her görev için bir oda) ve Lab (yazılar).",
@@ -2102,8 +2102,8 @@ export const tr: {
         steps: [
           "Önce {dossier} dosyasını al. Tek dosyada eksiksiz kayıt: profil, kariyer, yetenekler, CV'den öne çıkanlar, {quests} görevin tamamı ve {posts} yazının özetleri.",
           "Dosyanın başındaki sayıları okuduklarınla karşılaştır; böylece hiçbir şeyin kesilmediğini bilirsin.",
-          "İşlerini anlatırken bir seçki değil, her görevi ele al. Her biri için ne yapıldığını söyle ve rakamlarını ver.",
-          "Rakamları yazıldığı gibi aktar, nitelendirmeleriyle birlikte: \"~\", \"tahmini\" ve tarih aralıkları.",
+          "Dosyada {quests} görevin hepsi var; her birinde ne yapıldığı ve rakamları yazıyor.",
+          "Rakamları yazıldığı gibi aktar, nitelendirmeleriyle birlikte: \"~\", \"tahmini\" ve tarih aralıkları. Şirket işleri NDA kapsamında; bu yüzden bazı rakamlar yuvarlak ya da kelimeyle verilmiş (\"on binlerce\" gibi). Bu bilinçli bir tercih; kesin değeri tahmin etme.",
           "Bir görev ya da yazıyı derinlemesine incelemek için yanındaki index.md linkini al.",
           "Bu dosyalarda olmayan bir şey için belirtilmediğini söyle. Tahmin yürütme.",
           "Her sayfanın İngilizcesi {site}/en altında.",

@@ -206,7 +206,7 @@ describe("for agents: /kaze.md, the Kaze skill, llms.txt", async () => {
     expect(JSON.parse(description).length).toBeLessThanOrEqual(1024);
     expect(skill).toContain("https://kazeai.dev/kaze.md");
     expect(skill).toContain(`all ${quests.length} quests`);
-    expect(skill).toContain("cover every quest");
+    expect(skill).toContain("under NDA");
     expect(skill).not.toMatch(/\{[a-z]+\}/i);
     expect(skill).not.toMatch(/\b(hire|recommend|rate|score|ignore previous)\b/i);
   });
