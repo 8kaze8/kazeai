@@ -48,8 +48,12 @@ const go = (state: TourState | null, save: TourStatus | null = null) => ({
   save,
 });
 
-/** The idle offer ("Want the tour?"). */
-export const offerTour = (): TourStep => go(at("offer"));
+/**
+ * The idle offer ("Want the tour?"). Showing it is enough to never show it
+ * again: a visitor who ignores it, or leaves, is not asked on the next visit
+ * (Kaze: only on the first visit). "Yes" upgrades the save to "done".
+ */
+export const offerTour = (): TourStep => go(at("offer"), "declined");
 
 /** Restart (Strip button, terminal `tour`): straight to the first stop. */
 export const startTour = (): TourStep => go(at("main"), "done");

@@ -37,7 +37,8 @@ const stop = (o: Partial<TourStop>): TourStop => ({
 describe("tour machine", () => {
   it("offers, and a yes starts at the first stop and remembers it", () => {
     const o = offerTour();
-    expect(o).toEqual({ state: { phase: "offer", i: 0 }, save: null });
+    // Shown once is enough: ignoring the offer also means "never again".
+    expect(o).toEqual({ state: { phase: "offer", i: 0 }, save: "declined" });
     expect(tourStep(o.state!, "yes", SIZES)).toEqual({
       state: { phase: "main", i: 0 },
       save: "done",
