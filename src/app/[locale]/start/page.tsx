@@ -6,6 +6,7 @@ import { Link } from "@/i18n/link";
 import { routing } from "@/i18n/routing";
 import { samePathEverywhere } from "@/lib/seo/pageMeta";
 import { getBlock, getLoot, getPosts, getQuests } from "@/server/data";
+import { SectionJsonLd } from "@/server/seo/PageJsonLd";
 import { sectionSeo } from "@/server/seo/pages";
 import { routeMeta } from "../(os)/meta";
 import "@/styles/tokens.css";
@@ -83,6 +84,7 @@ export default async function StartPage({
   );
   return (
     <main className={s.page}>
+      <SectionJsonLd locale={locale} path="/start" />
       <div className={s.inner}>
         <Link href="/" className={s.home}>
           KazeOS

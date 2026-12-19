@@ -211,9 +211,13 @@ async function section(
       return {
         ...base,
         title: s.full(tour.start.title),
-        description: `${tour.start.lead} ${tour.stops
-          .map((x) => x.title)
-          .join(", ")}.`,
+        // the stops, then the lead if it still fits a snippet (≤160)
+        description: ((stops) =>
+          `${stops} ${tour.start.lead}`.length <= 160
+            ? `${stops} ${tour.start.lead}`
+            : stops)(
+          `${tour.start.title}: ${tour.stops.map((x) => x.title).join(", ")}.`,
+        ),
         crumbs: [{ name: tour.start.title, path }],
         lastModified: since(f, "blocks"),
         og: og(tour.start.title, "d20", "cyan"),
