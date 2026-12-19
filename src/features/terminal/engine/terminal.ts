@@ -109,7 +109,9 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
       ? { description: data.shout.description }
       : c.name === "casper"
         ? { description: data.casper.terminal.description }
-        : help.commands[c.name]) ?? { description: "" };
+        : c.name === "agent"
+          ? { description: data.agent.description }
+          : help.commands[c.name]) ?? { description: "" };
   const describe = (c: CommandDef) => helpOf(c).description;
   const argHint = (c: CommandDef) => helpOf(c).arg ?? "";
 
@@ -792,7 +794,8 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
       if (a0 === "hack") out(T.hackAlias, "dim");
       const { runHack } = await import("./hack");
       await runHack(ctx, forcedHack(arg));
-    } else if (a === "whoami")
+    } else if (a === "agent") out(data.agent.lines.join("\n"), "cy");
+    else if (a === "whoami")
       out([T.whoami.join("\n"), " ", link("about", T.more)]);
     else if ((a === "ls" && arg.startsWith("loot")) || a === "loot") {
       const l = deps.loot();

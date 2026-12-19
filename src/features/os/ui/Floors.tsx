@@ -132,6 +132,10 @@ export function Desk({
         </RouteHeading>
         <p className="who">{profile.name}</p>
         <p className="role">{profile.intro}</p>
+        {/* For AI agents, in plain sight: the same words for everyone. */}
+        <p className="agent-note">
+          {copy.agent.line} <a href="/kaze.md">{copy.agent.linkLabel}</a>
+        </p>
         <div
           className="toys seg"
           data-quiet=""

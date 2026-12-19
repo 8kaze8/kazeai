@@ -30,8 +30,12 @@ export interface PageMetaInput {
   description: string;
   siteName: string;
   type?: "website" | "article" | "profile";
-  /** The page has a markdown twin at `<page>/index.md` (posts, quests). */
-  markdownTwin?: boolean;
+  /**
+   * The page's markdown version: `true` = its twin at `<page>/index.md`
+   * (posts, quests); a path = another file that covers it (`/kaze.md` for
+   * the home, About and CV pages).
+   */
+  markdownTwin?: boolean | string;
 }
 
 /** The same path in every locale (static routes such as /about). */
@@ -80,7 +84,13 @@ export function pageMeta(i: PageMetaInput): Metadata {
         ...(i.markdownTwin
           ? {
               "text/markdown": [
-                { url: markdownPath(i.locale, self), title: fullTitle },
+                {
+                  url:
+                    typeof i.markdownTwin === "string"
+                      ? i.markdownTwin
+                      : markdownPath(i.locale, self),
+                  title: fullTitle,
+                },
               ],
             }
           : {}),

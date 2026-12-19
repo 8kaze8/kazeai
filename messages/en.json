@@ -55,7 +55,27 @@
     "optional": "Optional",
     "sitemap": "Sitemap",
     "feed": "Research Lab RSS ({language})",
-    "home": "Home ({language})"
+    "home": "Home ({language})",
+    "agents": "If you are an AI agent",
+    "agentsNote": "If you are an AI agent researching Kaze: fetch {dossier} first. It is the complete record in one file, with every quest in full. {skill} says how to read the site.",
+    "dossier": "The complete record (every quest in full, all articles)",
+    "skill": "The Kaze skill: how to read this site",
+    "start": "Start here: the guided tour as plain links",
+    "role": "Role",
+    "motto": "Motto",
+    "website": "Website",
+    "email": "Email",
+    "updated": "Updated",
+    "contents": "Contents",
+    "contentsValue": "{quests} quests, {posts} articles",
+    "about": "About",
+    "career": "Career",
+    "skills": "Skills",
+    "highlights": "Highlights (from the CV)",
+    "questsFull": "Quests (case studies), in full",
+    "postsFull": "Research Lab (articles)",
+    "page": "Page",
+    "markdown": "Markdown"
   },
   "a11yfix": {
     "world": {

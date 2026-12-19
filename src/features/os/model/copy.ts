@@ -56,6 +56,11 @@ export interface ShellCopy {
     motto: string;
     mottoLines: string[];
   };
+  /**
+   * What the site says to AI agents, visible to everyone (Desk, terminal
+   * `agent`). `terminal` lines are filled ({site}).
+   */
+  agent: { line: string; linkLabel: string; terminal: string[] };
   /** The Dungeon floor's heading (an h1 on /quests). */
   dungeonHeading: string;
   ui: ShellUiCopy;

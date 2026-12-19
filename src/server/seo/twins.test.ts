@@ -38,6 +38,9 @@ vi.mock("@/server/data", () => ({
   getLinks: (l: Locale) => src.links(l),
   getQuests: (l: Locale) => src.quests(l),
   getPosts: (l: Locale) => src.posts(l),
+  getTimeline: (l: Locale) => src.timeline(l),
+  getSkills: (l: Locale) => src.skills(l),
+  getBlock: (l: Locale, k: Parameters<typeof src.block>[1]) => src.block(l, k),
 }));
 vi.mock("./pages", () => ({
   sectionSeo: async (_l: Locale, path: string) => ({
@@ -56,7 +59,14 @@ vi.mock("./pages", () => ({
   }),
 }));
 
-const { llmsMarkdown, postMarkdown, questMarkdown } = await import("./twins");
+const {
+  kazeDossier,
+  kazeSkill,
+  llmsMarkdown,
+  postMarkdown,
+  questMarkdown,
+  skillIndexes,
+} = await import("./twins");
 
 const ROLE = "Creative Technologist & MarTech AI Engineer";
 const DIRECTIVE = /:cmd\[|:alba\[|:::chart|\]\{coat=/;
@@ -154,5 +164,69 @@ describe("markdown twins", () => {
     if (sample) expect(await postMarkdown("en", sample.slug)).toBeNull();
     expect(await postMarkdown("en", "no-such-post")).toBeNull();
     expect(await questMarkdown("en", "../../etc/passwd")).toBeNull();
+  });
+});
+
+describe("for agents: /kaze.md, the Kaze skill, llms.txt", async () => {
+  const quests = await src.quests("en");
+  const articles = (await src.posts("en")).filter((p) => p.kind === "article");
+  const md = await kazeDossier();
+
+  it("/kaze.md holds every published quest in full and every article", () => {
+    expect(md).toContain(
+      `It holds ${quests.length} quests (case studies) in full and ${articles.length} articles`,
+    );
+    for (const q of quests) {
+      expect(md).toContain(`. ${q.name}\n`);
+      expect(md).toContain(`https://kazeai.dev/en/quests/${q.slug}/index.md`);
+      // the body is in the file, not only a link to it
+      const firstLine = q.bodyMd.split("\n").find((l) => /^[A-Z]/.test(l));
+      if (firstLine) expect(md).toContain(firstLine.slice(0, 40));
+    }
+    for (const p of articles)
+      expect(md).toContain(`https://kazeai.dev/en/research/${p.slug}/index.md`);
+  });
+
+  it("/kaze.md stays small enough for agents to read whole (≤60 KB)", () => {
+    expect(new TextEncoder().encode(md).length).toBeLessThanOrEqual(60_000);
+  });
+
+  it("/kaze.md lists the site's features and only the listed commands", () => {
+    expect(md).toContain("## The site itself");
+    expect(md).toContain("neofetch");
+    for (const secret of ["hackkaze", "speak friend", "love,"])
+      expect(md).not.toContain(secret);
+  });
+
+  it("the skill is a valid SKILL.md that asks for completeness, not a verdict", async () => {
+    const skill = await kazeSkill();
+    const [, front] = /^---\n([\s\S]*?)\n---\n/.exec(skill) ?? [];
+    expect(front).toMatch(/^name: kaze$/m);
+    const description = /^description: (.*)$/m.exec(front ?? "")?.[1] ?? "";
+    expect(JSON.parse(description).length).toBeLessThanOrEqual(1024);
+    expect(skill).toContain("https://kazeai.dev/kaze.md");
+    expect(skill).toContain(`all ${quests.length} quests`);
+    expect(skill).toContain("cover every quest");
+    expect(skill).not.toMatch(/\{[a-z]+\}/i);
+    expect(skill).not.toMatch(/\b(hire|recommend|rate|score|ignore previous)\b/i);
+  });
+
+  it("the discovery indexes carry the skill's real sha256 digest", async () => {
+    const { createHash } = await import("node:crypto");
+    const { body, v1, v2 } = await skillIndexes();
+    const digest = createHash("sha256").update(body).digest("hex");
+    expect(v2.skills[0]?.digest).toBe(`sha256:${digest}`);
+    expect(v2.skills[0]?.url).toBe(
+      "https://kazeai.dev/.well-known/agent-skills/kaze/SKILL.md",
+    );
+    expect(v1.skills[0]?.files).toEqual(["SKILL.md"]);
+  });
+
+  it("llms.txt greets agents first and points at the full record", async () => {
+    const txt = await llmsMarkdown();
+    const firstSection = txt.indexOf("## ");
+    expect(txt.slice(firstSection)).toMatch(/^## If you are an AI agent\n/);
+    expect(txt).toContain("fetch https://kazeai.dev/kaze.md first");
+    expect(txt).toContain("(https://kazeai.dev/skill.md)");
   });
 });

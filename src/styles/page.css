@@ -71,6 +71,15 @@ body {
 .role {
   max-width: 52ch;
 }
+.agent-note {
+  margin-top: 8px;
+  max-width: 52ch;
+  font: 400 var(--t-sm) / 1.4 var(--mono);
+  color: var(--dim);
+}
+.agent-note a {
+  color: var(--cyan);
+}
 .toys {
   margin-top: 16px;
 }

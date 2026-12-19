@@ -80,6 +80,17 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Pages (not files: a markdown twin's own Link names its canonical)
+      // point agents at llms.txt and the full record (Mintlify's rel names).
+      {
+        source: "/:path((?!.*\\.).*)",
+        headers: [
+          {
+            key: "Link",
+            value: '</llms.txt>; rel="llms-txt", </kaze.md>; rel="llms-full-txt"',
+          },
+        ],
+      },
       // Later rules win for the same header: the admin's CSP replaces the
       // public one under /admin and on the admin host.
       { source: "/:path*", headers: csp(publicCsp(cspOptions)) },

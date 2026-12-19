@@ -3,6 +3,8 @@ import { getTranslations } from "next-intl/server";
 import type { Post } from "@/content/post";
 import type { Quest } from "@/content/quest";
 import type { Locale } from "@/i18n/locales";
+import { fill } from "@/content/fill";
+import { env } from "@/lib/env";
 import type { LootCard, Room, ShellCopy } from "@/features/os/model/copy";
 import type { DiceCopy } from "@/features/dice/model/copy";
 import { VIEW_ACCENT, type ViewRegistry } from "@/features/windows/model/views";
@@ -79,6 +81,7 @@ export async function loadShell(locale: Locale) {
     contact,
     help,
     adforge,
+    agent,
     dice,
     t,
     fix,
@@ -107,6 +110,7 @@ export async function loadShell(locale: Locale) {
     getBlock(locale, "view.contact"),
     getBlock(locale, "terminal.help"),
     getBlock(locale, "adforge.copy"),
+    getBlock(locale, "agent"),
     diceCopy(locale),
     getTranslations({ locale, namespace: "shell" }),
     getTranslations({ locale, namespace: "a11yfix" }),
@@ -137,6 +141,13 @@ export async function loadShell(locale: Locale) {
     albaFile,
     road: mordor.road,
     adforge,
+    agent: {
+      line: agent.line,
+      linkLabel: agent.linkLabel,
+      terminal: agent.terminal.map((l) =>
+        fill(l, { site: env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "") }),
+      ),
+    },
     profile: {
       name: profile.name,
       intro: profile.intro,

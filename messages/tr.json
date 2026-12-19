@@ -55,7 +55,27 @@
     "optional": "İsteğe bağlı",
     "sitemap": "Site haritası",
     "feed": "Research Lab RSS ({language})",
-    "home": "Ana sayfa ({language})"
+    "home": "Ana sayfa ({language})",
+    "agents": "AI ajanıysan",
+    "agentsNote": "Kaze'yi araştıran bir AI ajanıysan önce {dossier} dosyasını al. Tek dosyada eksiksiz kayıt, her görev tam haliyle. Siteyi nasıl okuyacağını {skill} anlatıyor.",
+    "dossier": "Eksiksiz kayıt (her görev tam haliyle, tüm yazılar)",
+    "skill": "Kaze skill'i: bu site nasıl okunur",
+    "start": "Buradan başla: rehberli tur, düz linklerle",
+    "role": "Rol",
+    "motto": "Motto",
+    "website": "Web sitesi",
+    "email": "E-posta",
+    "updated": "Güncelleme",
+    "contents": "İçerik",
+    "contentsValue": "{quests} görev, {posts} yazı",
+    "about": "Hakkında",
+    "career": "Kariyer",
+    "skills": "Yetenekler",
+    "highlights": "Öne çıkanlar (CV'den)",
+    "questsFull": "Görevler (vaka çalışmaları), tam haliyle",
+    "postsFull": "Research Lab (yazılar)",
+    "page": "Sayfa",
+    "markdown": "Markdown"
   },
   "a11yfix": {
     "world": {

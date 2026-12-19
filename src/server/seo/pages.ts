@@ -27,6 +27,7 @@ export const SECTION_PATHS = [
   "/contact",
   "/archives",
   "/inventory",
+  "/start",
 ] as const;
 export type SectionPath = (typeof SECTION_PATHS)[number];
 
@@ -203,6 +204,19 @@ async function section(
         crumbs: [{ name: v.title, path }],
         lastModified: since(f, "timeline", "blocks"),
         og: og(v.heading, "folder", "sky"),
+      };
+    }
+    case "/start": {
+      const tour = await getBlock(locale, "tour");
+      return {
+        ...base,
+        title: s.full(tour.start.title),
+        description: `${tour.start.lead} ${tour.stops
+          .map((x) => x.title)
+          .join(", ")}.`,
+        crumbs: [{ name: tour.start.title, path }],
+        lastModified: since(f, "blocks"),
+        og: og(tour.start.title, "d20", "cyan"),
       };
     }
     case "/inventory": {

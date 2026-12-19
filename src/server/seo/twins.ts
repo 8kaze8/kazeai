@@ -4,16 +4,28 @@ import type { Locale } from "@/i18n/locales";
 import { LOCALE_CODES, LOCALES } from "@/i18n/locales";
 import { env } from "@/lib/env";
 import { pageUrl } from "@/lib/seo/jsonld";
+import { fill } from "@/content/fill";
+import { COMMANDS } from "@/features/terminal/model/commands";
 import {
+  dossier,
   llmsTxt,
   markdownPath,
+  skillMd,
   postTwin,
   questTwin,
   type LlmsLink,
   type TwinLabels,
 } from "@/lib/seo/twins";
 import { absoluteUrl, feedPath } from "@/lib/seo/urls";
-import { getLinks, getPosts, getProfile, getQuests } from "@/server/data";
+import {
+  getBlock,
+  getLinks,
+  getPosts,
+  getProfile,
+  getQuests,
+  getSkills,
+  getTimeline,
+} from "@/server/data";
 import { plainMarkdown } from "@/server/markdown/plain";
 import { postSeo, questSeo, sectionSeo, type PageSeo } from "./pages";
 
@@ -151,11 +163,23 @@ export async function llmsMarkdown(): Promise<string> {
       profile.seoDescription ??
       `${profile.name}, ${profile.role}. ${profile.tagline}`,
     details: [
+      t("agentsNote", {
+        dossier: abs(AGENT_PATHS.dossier),
+        skill: abs(AGENT_PATHS.skill),
+      }),
       t("studio"),
       t("site"),
       ...(email ? [t("contact", { email })] : []),
     ],
     sections: [
+      {
+        heading: t("agents"),
+        links: [
+          { name: t("dossier"), url: abs(AGENT_PATHS.dossier) },
+          { name: t("skill"), url: abs(AGENT_PATHS.skill) },
+          { name: t("start"), url: pageUrl(site(), locale, "/start") },
+        ],
+      },
       { heading: t("pages"), links: [page(about), page(cv), page(contact)] },
       {
         heading: t("quests"),
@@ -191,4 +215,189 @@ export async function llmsMarkdown(): Promise<string> {
       },
     ],
   });
+}
+
+/** Where the agent-facing files live (absolute paths on the site). */
+export const AGENT_PATHS = {
+  dossier: "/kaze.md",
+  skill: "/skill.md",
+  wellKnownSkill: "/.well-known/agent-skills/kaze/SKILL.md",
+  wellKnownSkillV1: "/.well-known/skills/kaze/SKILL.md",
+} as const;
+
+/** Kaze's email from `links`, without `mailto:`. */
+async function email(locale: Locale): Promise<string | null> {
+  const links = await getLinks(locale);
+  return (
+    links.find((l) => l.kind === "email")?.url.replace(/^mailto:/, "") ?? null
+  );
+}
+
+/** Published articles (not samples). */
+async function articles(locale: Locale) {
+  return (await getPosts(locale)).filter((p) => p.kind === "article");
+}
+
+/**
+ * `/kaze.md` and `/llms-full.txt`: everything about Kaze in one English
+ * file, so an agent can report all of it. Published content only.
+ */
+export async function kazeDossier(): Promise<string> {
+  const locale: Locale = "en";
+  const [t, profile, links, quests, posts, timeline, skills, cv, agent, mail] =
+    await Promise.all([
+      getTranslations({ locale, namespace: "llms" }),
+      getProfile(locale),
+      getLinks(locale),
+      getQuests(locale),
+      articles(locale),
+      getTimeline(locale),
+      getSkills(locale),
+      getBlock(locale, "view.cv"),
+      getBlock(locale, "agent"),
+      email(locale),
+    ]);
+  if (!profile) throw new Error(`profile is missing for "${locale}"`);
+  if (!agent) throw new Error(`block "agent" is missing for "${locale}"`);
+  const abs = (path: string) => absoluteUrl(site(), path);
+  const counts = { quests: quests.length, posts: posts.length };
+  const dates = [
+    ...quests.map((q) => q.publishedAt),
+    ...posts.map((p) => p.dated),
+  ].filter((d): d is string => !!d && Number.isFinite(Date.parse(d)));
+  const updated = dates.length
+    ? new Date(Math.max(...dates.map((d) => Date.parse(d))))
+        .toISOString()
+        .slice(0, 10)
+    : null;
+  const profiles = links.filter((l) => l.kind !== "email");
+  return dossier({
+    title: agent.dossier.title,
+    greeting: fill(agent.dossier.greeting, counts),
+    facts: [
+      [t("role"), profile.role],
+      [t("motto"), profile.motto],
+      [t("website"), pageUrl(site(), locale, "/")],
+      ...(mail ? [[t("email"), mail] as [string, string]] : []),
+      ...profiles.map(
+        (l) =>
+          [l.label, l.url.startsWith("/") ? abs(l.url) : l.url] as [
+            string,
+            string,
+          ],
+      ),
+      [t("contents"), t("contentsValue", counts)],
+      ...(updated ? [[t("updated"), updated] as [string, string]] : []),
+    ],
+    sections: {
+      about: {
+        heading: t("about"),
+        body: [profile.intro, profile.tagline].join("\n\n"),
+      },
+      career: {
+        heading: t("career"),
+        items: timeline.map((e) => ({
+          when: e.whenLabel,
+          title: e.title,
+          detail: e.detail,
+        })),
+      },
+      skills: { heading: t("skills"), items: skills.map((s) => s.name) },
+      highlights: {
+        heading: t("highlights"),
+        lists: cv ? [cv.results, cv.projects] : [],
+      },
+      quests: {
+        heading: t("questsFull"),
+        labels: { page: t("page"), markdown: t("markdown") },
+        items: quests.map((q) => ({
+          name: q.name,
+          location: q.location,
+          summary: q.summary,
+          body: plainMarkdown(q.bodyMd, { site: site() }),
+          facts: q.facts,
+          builtWith: q.builtWith,
+          url: pageUrl(site(), locale, `/quests/${q.slug}`),
+          markdownUrl: abs(markdownPath(locale, `/quests/${q.slug}`)),
+        })),
+      },
+      posts: {
+        heading: t("postsFull"),
+        items: posts.map((p) => ({
+          title: p.title,
+          summary: p.seoDescription ?? p.subtitle,
+          category: p.category,
+          dated: p.dated,
+          url: pageUrl(site(), locale, `/research/${p.slug}`),
+          markdownUrl: abs(markdownPath(locale, `/research/${p.slug}`)),
+        })),
+      },
+      site: {
+        heading: agent.dossier.featuresHeading,
+        items: agent.dossier.features,
+        commands: fill(agent.dossier.commandsLine, {
+          commands: COMMANDS.filter((c) => c.cat !== "secrets")
+            .map((c) => c.name)
+            .join(", "),
+        }),
+      },
+    },
+  });
+}
+
+/** The Kaze skill (SKILL.md, agentskills.io), in English. */
+export async function kazeSkill(): Promise<string> {
+  const locale: Locale = "en";
+  const [agent, quests, posts, mail] = await Promise.all([
+    getBlock(locale, "agent"),
+    getQuests(locale),
+    articles(locale),
+    email(locale),
+  ]);
+  if (!agent) throw new Error(`block "agent" is missing for "${locale}"`);
+  const values = {
+    dossier: absoluteUrl(site(), AGENT_PATHS.dossier),
+    site: site().replace(/\/$/, ""),
+    email: mail ?? "",
+    quests: quests.length,
+    posts: posts.length,
+  };
+  return skillMd({
+    name: "kaze",
+    description: agent.skill.description,
+    title: agent.skill.title,
+    intro: agent.skill.intro,
+    steps: agent.skill.steps
+      .filter((s) => mail || !s.includes("{email}"))
+      .map((s) => fill(s, values)),
+  });
+}
+
+
+/** The skill discovery indexes, both versions, with the file's digest. */
+export async function skillIndexes() {
+  const { createHash } = await import("node:crypto");
+  const [body, agent] = await Promise.all([
+    kazeSkill(),
+    getBlock("en", "agent"),
+  ]);
+  const digest = `sha256:${createHash("sha256").update(body).digest("hex")}`;
+  const description = agent?.skill.description ?? "";
+  return {
+    body,
+    /** Cloudflare agent-skills discovery RFC v0.2.0. */
+    v2: {
+      skills: [
+        {
+          name: "kaze",
+          type: "skill-md",
+          description,
+          url: absoluteUrl(site(), AGENT_PATHS.wellKnownSkill),
+          digest,
+        },
+      ],
+    },
+    /** v0.1 (`files` next to the index), as treg.to serves it. */
+    v1: { skills: [{ name: "kaze", description, files: ["SKILL.md"] }] },
+  };
 }

@@ -25,6 +25,8 @@ export async function generateMetadata({
     title: v.title,
     description: `${profile.name}. ${profile.role}. ${profile.tagline}`,
     type: "profile",
+    // the full record of Kaze, for agents (same words as the site)
+    markdownTwin: "/kaze.md",
   });
 }
 

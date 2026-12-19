@@ -2,7 +2,7 @@
 import { spawn } from "node:child_process"; import { writeFileSync } from "node:fs";
 const [url, out, w, h, mob, ...cmds] = process.argv.slice(2);
 const CH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"; const port = 9400 + Math.floor(Math.random() * 500);
-const p = spawn(CH, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${process.env.PROF}`, "about:blank"], { stdio: "ignore" });
+const p = spawn(CH, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${process.env.PROF ?? (await import("node:fs")).mkdtempSync((await import("node:path")).join((await import("node:os")).tmpdir(), "kos-cdp-"))}`, "about:blank"], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let ws; for (let i = 0; i < 40; i++) { try { ws = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((x) => x.type === "page").webSocketDebuggerUrl; break; } catch { await sleep(250); } }
 const sock = new WebSocket(ws); await new Promise((r) => (sock.onopen = r));

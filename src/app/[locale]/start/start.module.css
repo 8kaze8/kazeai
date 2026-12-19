@@ -1,0 +1,72 @@
+/* /start: the tour as a plain page (no desktop). It scrolls on its own:
+   base.css keeps <body> from scrolling for the desktop. */
+.page {
+  height: 100dvh;
+  overflow-y: auto;
+  background: var(--bg);
+}
+.inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 16px 64px;
+}
+.home {
+  font: 400 var(--d-sm) / 1 var(--display);
+  color: var(--cyan);
+  text-decoration: none;
+}
+.title {
+  font: 400 clamp(44px, 9vw, 72px) / 0.9 var(--display);
+  margin: 24px 0 12px;
+}
+.lead {
+  color: var(--dim);
+  max-width: 56ch;
+}
+.agent {
+  margin: 20px 0 32px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  font: 400 var(--t-sm) / 1.5 var(--mono);
+  color: var(--dim);
+}
+.agent a,
+.stop a,
+.list a {
+  color: var(--cyan);
+}
+.h2 {
+  font: 400 var(--d-md) / 1 var(--display);
+  margin: 32px 0 12px;
+}
+.stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  counter-reset: stop;
+}
+.stop {
+  counter-increment: stop;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.stop h3 {
+  font: 600 var(--t-lg) / 1.3 var(--body);
+  margin: 0 0 4px;
+}
+.stop h3::before {
+  content: counter(stop) ". ";
+  color: var(--amber);
+}
+.stop p {
+  margin: 0 0 8px;
+}
+.list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: var(--t-sm);
+  columns: 2 240px;
+}

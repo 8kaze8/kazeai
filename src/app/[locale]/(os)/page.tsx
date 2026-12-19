@@ -13,6 +13,8 @@ export async function generateMetadata({
   return routeMeta(locale, {
     paths: samePathEverywhere("/"),
     absoluteTitle: profile.seoTitle ?? profile.name,
+    // the full record of Kaze, for agents (same words as the site)
+    markdownTwin: "/kaze.md",
   });
 }
 

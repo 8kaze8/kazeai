@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import { adforgeCopySchema } from "./adforge";
+import { agentSchema } from "./agent";
 import {
   albaLinesSchema,
   bootLinesSchema,
@@ -20,6 +21,7 @@ import {
   worldLevelsSchema,
 } from "./shell";
 import { labCopySchema, loveSchema } from "./stories";
+import { tourSchema } from "./tour";
 import {
   terminalCatLinesSchema,
   terminalChipsSchema,
@@ -76,6 +78,8 @@ export const blockSchemas = {
   "terminal.hackkaze": terminalHackkazeSchema,
   love: loveSchema,
   "lab.copy": labCopySchema,
+  agent: agentSchema,
+  tour: tourSchema,
 } as const;
 
 export type BlockKey = keyof typeof blockSchemas;

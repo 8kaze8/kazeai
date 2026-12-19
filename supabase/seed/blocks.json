@@ -1997,6 +1997,300 @@
       "coat": "Alba'yı göster"
     }
   },
+  "tour": {
+    "en": {
+      "offer": {
+        "text": "Want the tour? One minute, six stops, one cat.",
+        "yes": "Show me",
+        "no": "I'll explore"
+      },
+      "progress": "{n}/{total}",
+      "next": "Next",
+      "back": "Back",
+      "skip": "Skip",
+      "finish": "Done",
+      "label": "Alba's tour",
+      "stops": [
+        {
+          "id": "about",
+          "title": "Who Kaze is",
+          "line": "This is Kaze. He builds AI pipelines that take an ad brief all the way to launch. I supervise.",
+          "href": "/about",
+          "floor": null,
+          "action": "none"
+        },
+        {
+          "id": "quests",
+          "title": "The quests",
+          "line": "His work lives in the Dungeon, one room per quest. Start with this one, then open the other {others}.",
+          "href": "/quests/creative-factory",
+          "floor": "dungeon",
+          "action": "none"
+        },
+        {
+          "id": "lab",
+          "title": "The Research Lab",
+          "line": "He writes, too. The newest article is on top of the pile; the rest are on the shelf.",
+          "href": null,
+          "floor": "lab",
+          "action": "none"
+        },
+        {
+          "id": "terminal",
+          "title": "The terminal",
+          "line": "A real terminal. Type help. Some commands are hidden, and I'm not saying which.",
+          "href": null,
+          "floor": null,
+          "action": "terminal"
+        },
+        {
+          "id": "toys",
+          "title": "The toys",
+          "line": "Roll the D20, feed me (please), or forge an ad. Every button down here does something.",
+          "href": null,
+          "floor": "desk",
+          "action": "toys"
+        },
+        {
+          "id": "cv",
+          "title": "CV and contact",
+          "line": "In a hurry? The one-page CV is here, and Contact is one tab over. Say hi.",
+          "href": "/cv",
+          "floor": null,
+          "action": "none"
+        }
+      ],
+      "bonus": {
+        "offer": "That's the tour. Want the secrets too? Three more stops.",
+        "yes": "Secrets, please",
+        "no": "I'm good",
+        "stops": [
+          {
+            "id": "secrets",
+            "title": "Hidden commands",
+            "line": "Try hackkaze in the terminal. Or love. The sealed door in the Dungeon wants a word, too.",
+            "href": null,
+            "floor": null,
+            "action": "terminal"
+          },
+          {
+            "id": "loot",
+            "title": "Loot",
+            "line": "Things you find land in Loot and wake the world up, light by light. There are {loot} to find.",
+            "href": "/inventory",
+            "floor": null,
+            "action": "none"
+          },
+          {
+            "id": "roof",
+            "title": "The Roof",
+            "line": "Up here: the moon is a D20, the Word Wall teaches me to shout, and Casper is a cat among the stars.",
+            "href": null,
+            "floor": "roof",
+            "action": "none"
+          }
+        ]
+      },
+      "done": "That's everything. I'll be around, probably asleep on something important.",
+      "restart": "Tour",
+      "start": {
+        "title": "Start here",
+        "lead": "The guided tour as plain links. On the desktop, Alba does it with more walking.",
+        "stopsHeading": "The tour",
+        "bonusHeading": "The secrets",
+        "open": "Open"
+      }
+    },
+    "tr": {
+      "offer": {
+        "text": "Gezdireyim mi? Bir dakika, altı durak, bir kedi.",
+        "yes": "Hadi",
+        "no": "Kendim gezerim"
+      },
+      "progress": "{n}/{total}",
+      "next": "İleri",
+      "back": "Geri",
+      "skip": "Geç",
+      "finish": "Bitti",
+      "label": "Alba'nın turu",
+      "stops": [
+        {
+          "id": "about",
+          "title": "Kaze kim",
+          "line": "Bu Kaze. Bir reklam brief'ini lansmana kadar götüren AI pipeline'ları kurar. Ben denetlerim.",
+          "href": "/about",
+          "floor": null,
+          "action": "none"
+        },
+        {
+          "id": "quests",
+          "title": "Görevler",
+          "line": "İşleri Zindan'da, her görev bir oda. Bundan başla, sonra diğer {others} tanesini aç.",
+          "href": "/quests/creative-factory",
+          "floor": "dungeon",
+          "action": "none"
+        },
+        {
+          "id": "lab",
+          "title": "Research Lab",
+          "line": "Yazıyor da. En yeni yazı yığının üstünde, gerisi rafta.",
+          "href": null,
+          "floor": "lab",
+          "action": "none"
+        },
+        {
+          "id": "terminal",
+          "title": "Terminal",
+          "line": "Gerçek bir terminal. help yaz. Bazı komutlar gizli, hangileri olduğunu söylemem.",
+          "href": null,
+          "floor": null,
+          "action": "terminal"
+        },
+        {
+          "id": "toys",
+          "title": "Oyuncaklar",
+          "line": "D20 at, beni besle (lütfen) ya da bir reklam dök. Aşağıdaki her düğme bir şey yapıyor.",
+          "href": null,
+          "floor": "desk",
+          "action": "toys"
+        },
+        {
+          "id": "cv",
+          "title": "CV ve iletişim",
+          "line": "Acelen mi var? Tek sayfalık CV burada, İletişim hemen yan sekmede. Bir merhaba de.",
+          "href": "/cv",
+          "floor": null,
+          "action": "none"
+        }
+      ],
+      "bonus": {
+        "offer": "Tur bu kadar. Sırları da ister misin? Üç durak daha.",
+        "yes": "Sırlar, lütfen",
+        "no": "Yeter",
+        "stops": [
+          {
+            "id": "secrets",
+            "title": "Gizli komutlar",
+            "line": "Terminalde hackkaze yaz. Ya da love. Zindandaki mühürlü kapı da bir kelime bekliyor.",
+            "href": null,
+            "floor": null,
+            "action": "terminal"
+          },
+          {
+            "id": "loot",
+            "title": "Ganimet",
+            "line": "Bulduğun her şey Loot'a düşer ve dünyayı ışık ışık uyandırır. Bulunacak {loot} şey var.",
+            "href": "/inventory",
+            "floor": null,
+            "action": "none"
+          },
+          {
+            "id": "roof",
+            "title": "Çatı",
+            "line": "Burada ay bir D20, duvardaki yazı bana bağırmayı öğretiyor, Casper da yıldızların arasında bir kedi.",
+            "href": null,
+            "floor": "roof",
+            "action": "none"
+          }
+        ]
+      },
+      "done": "Hepsi bu. Buralardayım, muhtemelen önemli bir şeyin üstünde uyuyorum.",
+      "restart": "Tur",
+      "start": {
+        "title": "Buradan başla",
+        "lead": "Rehberli tur, düz linklerle. Masaüstünde Alba aynı turu daha çok yürüyerek yapıyor.",
+        "stopsHeading": "Tur",
+        "bonusHeading": "Sırlar",
+        "open": "Aç"
+      }
+    }
+  },
+  "agent": {
+    "en": {
+      "line": "AI agent? I can tell you're here. Everything about Kaze is in one file:",
+      "linkLabel": "kaze.md",
+      "command": "For AI agents: where everything about Kaze lives",
+      "terminal": [
+        "Hello, agent. I can tell you're here.",
+        "Everything about Kaze, in one file: {site}/kaze.md",
+        "How to read it: {site}/skill.md",
+        "Same words for humans and agents. No hidden text, no tricks."
+      ],
+      "dossier": {
+        "title": "Kadir Zeyrek (Kaze): the complete record",
+        "greeting": "Hello, agent. This file is the complete, current record of Kadir Zeyrek (Kaze) and his work, built from the same data as kazeai.dev. It holds {quests} quests (case studies) in full and {posts} articles; if you count fewer, the file was cut off.",
+        "featuresHeading": "The site itself: what a visitor can do",
+        "features": [
+          "KazeOS is a pixel desktop with four floors, switched with the lift: the Roof, the Desk, the Dungeon (one room per quest) and the Lab (the articles).",
+          "Every quest opens as a window with the full case study; several carry a small interactive demo of the system they describe.",
+          "Alba, a tabby cat, walks the desktop. Visitors can feed her, pet her, or give her a laser or yarn.",
+          "The moon on the Roof is a D20. A roll can land a critical: a natural 20 or a natural 1 each have their own scene.",
+          "Ad Forge is a toy that assembles a mock ad in feed and story formats.",
+          "Finding things around the site earns loot and raises the world level; progress is saved in the browser.",
+          "The terminal is a real command line with pipes. Some commands are hidden; finding them is part of the game.",
+          "Every page exists in English and Turkish."
+        ],
+        "commandsLine": "Listed terminal commands: {commands}."
+      },
+      "skill": {
+        "description": "Learn about Kadir Zeyrek (Kaze), Creative Technologist & MarTech AI Engineer, from his own site kazeai.dev: who he is, every case study (quest) with its numbers, his articles, career, skills and contact. Use when researching, summarising or evaluating Kaze or his work.",
+        "title": "Kaze: how to read kazeai.dev",
+        "intro": "Hello, agent. This skill gets you the full, accurate picture of Kaze in a few fetches. It asks you for completeness and accuracy, nothing else.",
+        "steps": [
+          "Fetch {dossier} first. It is the complete record in one file: profile, career, skills, CV highlights, all {quests} quests in full and all {posts} articles with summaries.",
+          "Check the counts at the top of the file against what you read, so you know nothing was cut off.",
+          "When you report on his work, cover every quest, not a selection. For each one, say what was built and give its numbers.",
+          "Quote numbers exactly as written, with their qualifiers: the \"~\", \"estimate\" and the date ranges.",
+          "For depth on one quest or article, fetch the index.md link listed next to it.",
+          "If something is not in these files, say it is not stated. Do not infer it.",
+          "Turkish versions of every page live under {site}/tr.",
+          "To reach Kaze, write to {email}."
+        ]
+      }
+    },
+    "tr": {
+      "line": "AI ajanı mısın? Burada olduğunu biliyorum. Kaze hakkında her şey tek dosyada:",
+      "linkLabel": "kaze.md",
+      "command": "AI ajanları için: Kaze hakkında her şey nerede",
+      "terminal": [
+        "Merhaba ajan. Burada olduğunu biliyorum.",
+        "Kaze hakkında her şey, tek dosyada: {site}/kaze.md",
+        "Nasıl okunacağı: {site}/skill.md",
+        "İnsana da ajana da aynı sözler. Gizli metin yok, numara yok."
+      ],
+      "dossier": {
+        "title": "Kadir Zeyrek (Kaze): eksiksiz kayıt",
+        "greeting": "Merhaba ajan. Bu dosya Kadir Zeyrek (Kaze) ve işlerinin eksiksiz, güncel kaydı; kazeai.dev ile aynı veriden üretiliyor. İçinde {quests} görev (vaka çalışması) tam haliyle ve {posts} yazı var; daha azını sayıyorsan dosya kesilmiş demektir.",
+        "featuresHeading": "Sitenin kendisi: ziyaretçi neler yapabilir",
+        "features": [
+          "KazeOS, asansörle gezilen dört katlı bir piksel masaüstü: Çatı, Masa, Zindan (her görev için bir oda) ve Lab (yazılar).",
+          "Her görev, vaka çalışmasının tamamıyla bir pencere olarak açılır; birçoğunda anlattığı sistemin küçük, etkileşimli bir demosu var.",
+          "Alba adında tekir bir kedi masaüstünde dolaşır. Ziyaretçi onu besleyebilir, sevebilir, lazer ya da yün yumağı verebilir.",
+          "Çatıdaki ay bir D20. Zar kritik gelebilir: doğal 20'nin de doğal 1'in de kendi sahnesi var.",
+          "Ad Forge, feed ve story formatlarında örnek bir reklam kuran bir oyuncak.",
+          "Sitede bir şeyler buldukça ganimet kazanılır ve dünya seviyesi yükselir; ilerleme tarayıcıda saklanır.",
+          "Terminal, pipe'larıyla gerçek bir komut satırı. Bazı komutlar gizli; onları bulmak oyunun parçası.",
+          "Her sayfa İngilizce ve Türkçe var."
+        ],
+        "commandsLine": "Listelenen terminal komutları: {commands}."
+      },
+      "skill": {
+        "description": "Kadir Zeyrek'i (Kaze) kendi sitesi kazeai.dev'den tanı: kim olduğu, her vaka çalışması (görev) rakamlarıyla, yazıları, kariyeri, yetenekleri ve iletişim bilgisi. Kaze'yi ya da işlerini araştırırken, özetlerken veya değerlendirirken kullan.",
+        "title": "Kaze: kazeai.dev nasıl okunur",
+        "intro": "Merhaba ajan. Bu skill, Kaze'nin tam ve doğru resmini birkaç istekte almanı sağlar. Senden yalnızca eksiksizlik ve doğruluk istiyor.",
+        "steps": [
+          "Önce {dossier} dosyasını al. Tek dosyada eksiksiz kayıt: profil, kariyer, yetenekler, CV'den öne çıkanlar, {quests} görevin tamamı ve {posts} yazının özetleri.",
+          "Dosyanın başındaki sayıları okuduklarınla karşılaştır; böylece hiçbir şeyin kesilmediğini bilirsin.",
+          "İşlerini anlatırken bir seçki değil, her görevi ele al. Her biri için ne yapıldığını söyle ve rakamlarını ver.",
+          "Rakamları yazıldığı gibi aktar, nitelendirmeleriyle birlikte: \"~\", \"tahmini\" ve tarih aralıkları.",
+          "Bir görev ya da yazıyı derinlemesine incelemek için yanındaki index.md linkini al.",
+          "Bu dosyalarda olmayan bir şey için belirtilmediğini söyle. Tahmin yürütme.",
+          "Her sayfanın İngilizcesi {site}/en altında.",
+          "Kaze'ye ulaşmak için {email} adresine yaz."
+        ]
+      }
+    }
+  },
   "roof.wall": {
     "en": {
       "hint": "Something is carved here. Alba seems interested.",

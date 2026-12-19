@@ -15,10 +15,11 @@ export const CATEGORIES: readonly CommandCategory[] = [
 
 /**
  * Commands added after the prototype; their copy lives with their feature
- * (`fusrodah`: the `roof.wall` block; `casper`: `roof.casper`), not in
+ * (`fusrodah`: the `roof.wall` block; `casper`: `roof.casper`; `agent`:
+ * the `agent` block), not in
  * `terminal.help`.
  */
-export type AddedCommand = "fusrodah" | "casper";
+export type AddedCommand = "fusrodah" | "casper" | "agent";
 export type CommandName = TerminalCommand | AddedCommand;
 
 export interface CommandDef {
@@ -51,6 +52,7 @@ export const COMMANDS: readonly CommandDef[] = [
   C("core", "open", { ask: true }),
   C("core", "cv"),
   C("core", "contact"),
+  C("core", "agent"),
   C("core", "loot"),
   C("core", "date"),
   C("core", "echo", { ask: true }),

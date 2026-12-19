@@ -28,6 +28,10 @@ export const ALLOWED: Record<string, string> = {
     "docs/v2/blog is the post's source; US spelling after the copy audit",
   "blocks.adforge.copy.en.backdrops.*":
     "ad.js capitalises the backdrop key for its tag (`s.bg[0].toUpperCase()+…`)",
+  "blocks.tour.en.*":
+    "Alba's tour and /start (Kaze, 2026-12-19); added after the prototype",
+  "blocks.agent.en.*":
+    "the agent walkthrough (Kaze, 2026-12-19): /kaze.md, the Kaze skill, the Desk note; added after the prototype",
 };
 
 const SKIP_KEYS = new Set([

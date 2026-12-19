@@ -44,6 +44,8 @@ export interface TerminalData {
   shout: Block<"roof.wall">["terminal"];
   /** `casper` (P-DEC-14): his line and the listening copy. */
   casper: Block<"roof.casper">;
+  /** `agent`: its palette line and what it prints (filled). */
+  agent: { description: string; lines: string[] };
   /** Mordor quips by threshold (`walk`). */
   quips: Array<[number, string]>;
   links: TerminalLink[];

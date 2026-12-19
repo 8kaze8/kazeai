@@ -18,6 +18,8 @@ export async function generateMetadata({
     title: v.title,
     description: v.lead,
     type: "profile",
+    // the full record of Kaze, for agents (same words as the site)
+    markdownTwin: "/kaze.md",
   });
 }
 
