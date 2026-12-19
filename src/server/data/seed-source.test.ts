@@ -167,10 +167,10 @@ describe("seed source: what the prototype shows", () => {
 });
 
 describe("seed source: publishing rules (same as RLS)", () => {
-  it("thirteen articles in both languages; a draft is invisible", async () => {
+  it("fourteen articles in both languages; a draft is invisible", async () => {
     for (const locale of ["en", "tr"] as const) {
       const posts = await source().posts(locale);
-      expect(posts, locale).toHaveLength(13);
+      expect(posts, locale).toHaveLength(14);
       expect(posts.every((p) => p.kind === "article" && !!p.bodyMd)).toBe(true);
     }
     const s = source(withDraft());

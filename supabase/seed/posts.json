@@ -1,9 +1,43 @@
 [
   {
-    "key": "ai-ad-localization-pipeline",
+    "key": "ai-slop-where-i-draw-the-line",
     "kind": "article",
     "status": "published",
     "sortOrder": 10,
+    "dated": "2026-12-19",
+    "coverPath": null,
+    "translations": {
+      "en": {
+        "slug": "ai-slop-where-i-draw-the-line",
+        "title": "I build with AI every day. Here's where I draw the line",
+        "subtitle": "AI slop is work nobody owned, whatever wrote it. Five lines I hold on a platform where ~68% of commits are co-authored with agents.",
+        "category": "Engineering",
+        "tags": ["#AI", "#CODE", "#CREATIVE"],
+        "bodyMd": "AI slop is work that nobody owned: text nobody read before sending it, a\nclaim nobody checked. Whether a model helped write it is a separate\nquestion. On the platform I co-lead, ~68% of commits are co-authored with\nAI agents, and I'm fine with that number. What I won't ship is something\nnobody would sign.\n\nIf you only have thirty seconds, here are my five lines:\n\n- I don't send what I haven't read.\n- AI doesn't get to invent facts about me.\n- Dangerous actions hit a wall, not a guideline.\n- I say when AI helped.\n- A person decides when something ships.\n\nThe rest of this post is why, with the receipts.\n\n## This month the internet had the same fight three times\n\nOn r/gamedev, a post arguing that the\n[\"all or nothing\" AI stigma is hurting small indies](https://www.reddit.com/r/gamedev/comments/1ynxxxb/the_all_or_nothing_ai_stigma_is_hurting_small/)\nhad 907 upvotes and 671 comments at the time of writing. The author's\npoint: \"we have collapsed ten completely different things into one\nradioactive word.\"\n\nOn r/webdev, a developer wrote that a client returned\n[16 pages of AI slop as website feedback](https://www.reddit.com/r/webdev/comments/1ynz9t4/client_sent_us_16_pages_of_ai_slop_as_website/).\nReading and annotating the document took them four hours.\n\nAnd on LinkedIn, everybody is arguing about how much of the feed is written\nby machines. GPTZero scanned more than 43 million posts across nine\nplatforms and\n[reported these shares as likely AI-written](https://dailycaller.com/2026/12/04/gptzero-finds-nearly-half-linkedin-posts-read-ai-written/)\nfor July to October 2026:\n\n:::chart{caption=\"Posts flagged as likely AI-written, Jul–Oct 2026, % (GPTZero)\"}\n| Platform | Flagged |\n|---|---|\n| LinkedIn | 41.6 |\n| Facebook | 24.8 |\n| X | 13.1 |\n| YouTube | 5.1 |\n| Reddit | 4.4 |\n:::\n\nTake that with salt. It's a detector's verdict, and detectors guess.\n\nThe webdev story is the one I keep thinking about. I don't know whether the\nclient read those sixteen pages. I know who spent four hours finding out\nwhat was in them, and it wasn't the person who pressed send.\n\n## Line 1: I don't send what I haven't read\n\nThis is the whole rule. The other four are this one wearing different hats.\n\nAt work, agents write a big share of the code, so the first reader is a\nlocal AI code reviewer. It reads every PR against the repo's written\nstandard: does the change fit the code around it, is it good code, and does\nit read like slop. Findings come back as blocker, fix or note. So far it has\nreviewed 129 PRs.\n\nYes, that's an AI checking AI for slop. It works because it answers to a\nwritten standard and it never gets the last word. No PR merges without a\nhuman approval, whatever the reviewer says. The reviewer advises; a person\nsigns. Every creative and every localized version a pipeline produces gets\nchecked by a human before it ships.\n\nReading costs time, and that's the point. If something isn't worth my time\nto read, it isn't worth yours. The developer in that thread paid four hours\nfor someone else's shortcut.\n\nThe setup behind this, hooks plus an AI reviewer, has its own post:\n[guardrails for AI coding agents](/en/research/ai-coding-agent-guardrails-hooks-code-review).\nOr open the dungeon room where it lives: :cmd[open workshop].\n\n## Line 2: AI doesn't get to invent facts about me\n\nWhile rebuilding this site, I wrote in the design brief that Alba is a black\ncat. The design agent looked at the reference images I'd uploaded and\npolitely disagreed: she's a\n:alba[brown tabby with a white chest]{coat=tabby say=\"Tabby. Write it down.\"}.\nIt was right. I had typed a detail from nowhere.\n\nSo the rule binds me too. Every first-person fact on this site comes from\none fact file that I keep. Numbers carry their qualifiers (\"~68%\", never a\nbare \"68%\"). If a draft says \"we chose X because Y\" and the file doesn't say\nit, the sentence goes, including in drafts I wrote myself.\n\nA model filling a gap with something plausible is the cheapest kind of slop,\nbecause it reads fine. You only notice when it's about you.\n\n## Line 3: dangerous actions hit a wall, not a guideline\n\nSome actions are expensive to get wrong. Pushing to main, force-pushing and\ndestructive SQL are the usual examples. In our repo, hooks stop actions like\nthese before the agent's command runs, and only a human can lift a block.\n\nA rule the agent can argue with is a suggestion. I don't want suggestions\nbetween an agent and the production database.\n\nThis is where the \"all or nothing\" crowd and I partly agree. Some things\nshould be nothing. I just draw that circle around a short list of actions\nand leave the tool outside it.\n\n## Line 4: I say when AI helped\n\nThe research doesn't make this one easy. A pre-registered study with 647\npeople,\n[Blissful (A)Ignorance](https://arxiv.org/abs/2501.15678v1), found strong\nnegative effects on how people judged a sender once a message was disclosed\nas AI-generated. When AI use wasn't highlighted, readers showed no\nskepticism at all. The same paper notes that 46% of its participants had\nused AI to write messages in the previous two weeks.\n\nSo honesty has a price, at least today. I pay it anyway.\n\nMy job is building things with AI. Hiding the tool would be like a carpenter\nhiding the saw. Trust also compounds in the wrong direction: the day someone\nfinds out you hid it, every earlier piece gets re-read with suspicion.\n\n## Line 5: a person decides when something ships\n\nAgents are good at producing options. Picking one is taste, and taste is the\npart I don't hand over.\n\nAt work this is literal. Our ad rule engine can run in shadow mode, where it\nlogs what it would do without doing it, and it has a kill-switch. People\ndecide budget. Every launch waits for a human approval.\n\nOn this site it means the jokes and the D20 are my calls, even when an agent\ndrafted the code that rolls the die. You can test its mood with\n:cmd[roll d20].\n\n## Where I'm happy to use AI\n\nNone of the above is anti-AI. My yes list, roughly in order of how much I\nlean on it:\n\n- first drafts of code, then tests for that code\n- research summaries, as long as I open the sources myself\n- a first pass at a translation, which a human then approves\n- structure and editing for posts like this one\n\nFor the record: the opinions and the lines in this post are mine. Claude\nhelped me structure and edit it, and I read every line before it went up.\n\n## A slop check you can run on Monday\n\nBefore you send, post or merge something an AI helped with, ask:\n\n1. Did I read all of it, or just the top?\n2. Is every fact about me, my team or my numbers from a source I could\n   point to?\n3. If it touches money or production, is there a wall, or only a good\n   intention?\n4. Would I be fine with the reader knowing AI helped?\n5. Would I sign it?\n\nFive yeses and it isn't slop, however it was made. One no and it's worth\nanother ten minutes.\n\nIf you want to see what I build when I hold myself to this, :cmd[quests]\nlists it all, with the numbers I'm allowed to share.",
+        "readingMinutes": 5,
+        "seoTitle": "AI slop vs AI-assisted work: where I draw the line",
+        "seoDescription": "AI slop is work nobody read or checked before it shipped. Five lines I hold where ~68% of our commits are co-authored with AI agents.",
+        "publishedAt": "2026-12-19T09:00:00Z"
+      },
+      "tr": {
+        "slug": "ai-slop-nedir-yapay-zeka-ile-cizgi",
+        "title": "Her gün yapay zeka ile üretiyorum. Çizgiyi şuradan çekiyorum",
+        "subtitle": "AI slop, neyle yazıldığına bakmaksızın kimsenin sahiplenmediği iş. Commit'lerin ~%68'inin AI agent'larıyla birlikte yazıldığı bir platformda tuttuğum beş çizgi.",
+        "category": "Mühendislik",
+        "tags": ["#AI", "#CODE", "#CREATIVE"],
+        "bodyMd": "AI slop, kimsenin sahiplenmediği iş demek: göndermeden önce kimsenin\nokumadığı metin, kimsenin kontrol etmediği iddia. Bir modelin yazıp\nyazmadığı ayrı bir konu. Lead engineer'larından biri olduğum platformda\ncommit'lerin ~%68'i AI agent'larıyla birlikte yazılıyor ve bu oran beni hiç\nrahatsız etmiyor. Benim derdim, kimsenin altına imza atmayacağı bir şeyin\nyayına çıkması.\n\nOtuz saniyen varsa, beş çizgim şunlar:\n\n- Okumadığım şeyi göndermem.\n- AI benim hakkımda bilgi uyduramaz.\n- Tehlikeli işlemler bir tavsiyeye değil, bir duvara çarpar.\n- AI yardım ettiyse bunu söylerim.\n- Bir şeyin yayına çıkacağına bir insan karar verir.\n\nYazının geri kalanı nedenlerini, kanıtlarıyla anlatıyor.\n\n## Bu ay internette aynı kavga üç kez çıktı\n\nr/gamedev'de\n[\"ya hep ya hiç\" AI damgasının küçük indie geliştiricilere zarar verdiğini](https://www.reddit.com/r/gamedev/comments/1ynxxxb/the_all_or_nothing_ai_stigma_is_hurting_small/)\nsavunan bir post, bu yazıyı yazarken 907 upvote ve 671 yorum almıştı.\nYazarın derdi şu: on farklı şeyi tek bir \"radyoaktif kelime\"nin altına\ntoplamışız.\n\nr/webdev'de bir geliştirici, müşterinin site için geri bildirim olarak\n[16 sayfa AI slop gönderdiğini](https://www.reddit.com/r/webdev/comments/1ynz9t4/client_sent_us_16_pages_of_ai_slop_as_website/)\nyazdı. Dokümanı okuyup üzerine not almak dört saatini almış.\n\nLinkedIn'de ise herkes akışın ne kadarını makinelerin yazdığını tartışıyor.\nGPTZero dokuz platformda 43 milyondan fazla gönderiyi taradı ve Temmuz-Ekim\n2026 için\n[şu oranları muhtemelen AI ile yazılmış olarak işaretledi](https://dailycaller.com/2026/12/04/gptzero-finds-nearly-half-linkedin-posts-read-ai-written/):\n\n:::chart{caption=\"Muhtemelen AI ile yazılmış gönderiler, Tem–Eki 2026, % (GPTZero)\"}\n| Platform | İşaretlenen |\n|---|---|\n| LinkedIn | 41.6 |\n| Facebook | 24.8 |\n| X | 13.1 |\n| YouTube | 5.1 |\n| Reddit | 4.4 |\n:::\n\nBu sayılara temkinli yaklaş. Sonuçta bir dedektörün tahmini, dedektörler de\nyanılır.\n\nAklımdan çıkmayan, webdev hikâyesi. Müşteri o on altı sayfayı okudu mu,\nbilmiyorum. Ama içinde ne olduğunu bulmak için dört saat harcayanın\n\"gönder\"e basan kişi olmadığını biliyorum.\n\n## Çizgi 1: Okumadığım şeyi göndermem\n\nKuralın tamamı bu. Diğer dördü, aynı kuralın kılık değiştirmiş hali.\n\nİş yerinde kodun büyük kısmını agent'lar yazıyor, o yüzden ilk okuyucu\nyerel bir AI kod inceleyicisi. Her PR'ı repo'nun yazılı standardına göre\nokuyor: değişiklik çevresindeki kodla tutarlı mı, kod kaliteli mi, slop\nkokuyor mu. Bulguları blocker, fix ya da note olarak dönüyor. Şimdiye kadar\n129 PR inceledi.\n\nEvet, AI'ın slop'unu yine bir AI yakalıyor. İşe yaramasının sebebi, yazılı\nbir standarda bağlı olması ve son sözün hiçbir zaman ona kalmaması. İnceleyici\nne derse desin, hiçbir PR insan onayı olmadan merge olmuyor. İnceleyici\nfikrini söylüyor, imzayı bir insan atıyor. Pipeline'ların ürettiği her\nkreatifi ve her dil versiyonunu yayına çıkmadan önce bir insan kontrol\nediyor.\n\nOkumak zaman alıyor, zaten mesele de bu. Bir şey benim okuma zamanıma\ndeğmiyorsa, seninkine de değmez. O thread'deki geliştirici, başkasının\nkestirmesinin bedelini dört saatle ödedi.\n\nBunun arkasındaki düzenin (hook'lar artı bir AI reviewer) ayrı bir yazısı\nvar:\n[AI kodlama agent'ları için güvenlik bariyerleri](/tr/research/claude-code-hook-yapay-zeka-kod-inceleme).\nYa da yaşadığı zindan odasını aç: :cmd[open workshop].\n\n## Çizgi 2: AI benim hakkımda bilgi uyduramaz\n\nBu siteyi yeniden yaparken tasarım brief'ine Alba'nın siyah bir kedi\nolduğunu yazdım. Tasarım agent'ı yüklediğim referans görsellere baktı ve\nkibarca itiraz etti: o\n:alba[beyaz göğüslü kahverengi tekir bir kedi]{coat=tabby say=\"Tekirim. Not al.\"}.\nHaklıydı. Detayı ben yoktan uydurmuştum.\n\nYani kural beni de bağlıyor. Bu sitede benimle ilgili her bilgi, kendi\ntuttuğum tek bir bilgi dosyasından geliyor. Sayılar başındaki \"~\" işaretiyle\nyazılıyor, çıplak \"%68\" yok. Taslakta \"X'i Y yüzünden seçtik\" yazıyorsa ve\ndosyada böyle bir şey yoksa, o cümle siliniyor. Taslağı ben yazmış olsam\nbile.\n\nBir modelin boşluğu makul görünen bir şeyle doldurması, slop'un en ucuz\ntürü. Çünkü okurken gayet doğal duruyor. Ancak konu sen olunca fark\nediyorsun.\n\n## Çizgi 3: Tehlikeli işlemler bir tavsiyeye değil, bir duvara çarpar\n\nBazı işlemlerde hata pahalıya patlıyor. Main'e push, force-push ve yıkıcı\nSQL bunun bilinen örnekleri. Bizim repoda bu tür işlemleri, agent'ın komutu\nçalışmadan önce hook'lar durduruyor ve engeli sadece bir insan\nkaldırabiliyor.\n\nAgent'ın pazarlık edebildiği bir kural, olsa olsa bir öneridir. Agent ile\nproduction veritabanı arasında öneri istemiyorum.\n\n\"Ya hep ya hiç\" diyenlerle kısmen burada anlaşıyorum. Bazı şeyler gerçekten\n\"hiç\" olmalı. Ben o çemberi kısa bir işlem listesinin etrafına çiziyorum,\naraç dışarıda kalıyor.\n\n## Çizgi 4: AI yardım ettiyse bunu söylerim\n\nAraştırmalar bu çizgiyi kolaylaştırmıyor. 647 kişiyle yapılan ön kayıtlı\n(pre-registered) bir çalışma,\n[Blissful (A)Ignorance](https://arxiv.org/abs/2501.15678v1), bir mesajın AI\nile yazıldığı açıklanınca göndericiye dair izlenimlerin ciddi şekilde\nkötüleştiğini buldu. AI kullanımı öne çıkarılmadığında ise okurlar hiç\nşüphelenmedi. Aynı çalışmada katılımcıların %46'sı son iki haftada mesaj\nyazmak için AI kullandığını söylüyor.\n\nYani dürüstlüğün bir bedeli var, en azından bugün. Ben yine de ödüyorum.\n\nBenim işim AI ile bir şeyler inşa etmek. Aracı saklamak, bir marangozun\ntestereyi saklamasına benzerdi. Güven de ters yönde birikiyor: sakladığın\nortaya çıktığı gün, önceki her işin şüpheyle yeniden okunur.\n\n## Çizgi 5: Bir şeyin yayına çıkacağına bir insan karar verir\n\nAgent'lar seçenek üretmekte iyi. Aralarından birini seçmek ise zevk işi ve\nzevk, devretmediğim kısım.\n\nİş yerinde bu mecaz değil. Reklam kural motorumuz shadow mode'da\nçalışabiliyor: yapacağı işi yapmadan sadece logluyor. Bir de kill-switch'i\nvar. Bütçeye insanlar karar veriyor. Her reklam yayına alınmadan önce bir\ninsan onayı bekliyor.\n\nBu sitede de esprilere ve D20'ye ben karar veriyorum, zarı atan kodun\ntaslağını bir agent yazmış olsa bile. Zarın keyfini :cmd[roll d20] ile\nyoklayabilirsin.\n\n## AI'ı seve seve kullandığım yerler\n\nYukarıdakilerin hiçbiri AI karşıtlığı değil. Ne kadar yaslandığıma göre\nkabaca sıraladığım \"evet\" listem:\n\n- kodun ilk taslağı, sonra o kodun testleri\n- araştırma özetleri, kaynakları kendim açtığım sürece\n- çevirinin ilk hali, sonra bir insan onaylıyor\n- bunun gibi yazıların yapısı ve editi\n\nKayda geçsin: bu yazıdaki görüşler ve çizgiler benim. Claude yapısını\nkurmama ve editlememe yardım etti, ben de yayına girmeden önce her satırını\nokudum.\n\n## Pazartesi uygulayabileceğin bir slop testi\n\nAI'ın yardım ettiği bir şeyi göndermeden, paylaşmadan ya da merge etmeden\nönce kendine sor:\n\n1. Hepsini okudum mu, yoksa sadece başını mı?\n2. Benimle, ekibimle ya da sayılarımla ilgili her bilgi gösterebileceğim\n   bir kaynağa mı dayanıyor?\n3. Para ya da production'a dokunuyorsa bir duvar var mı, yoksa sadece iyi\n   niyet mi?\n4. Okur AI'ın yardım ettiğini bilse, bu bana uyar mı?\n5. Altına imzamı atar mıyım?\n\nBeş evet varsa, nasıl yapılmış olursa olsun slop değil. Tek bir hayır bile\nvarsa, on dakika daha ayırmaya değer.\n\nBu kurala uyarken neler yaptığımı görmek istersen :cmd[quests] hepsini,\npaylaşmama izin verilen sayılarla birlikte listeliyor.",
+        "readingMinutes": 5,
+        "seoTitle": "AI slop nedir? Yapay zeka ile çalışırken çizgim",
+        "seoDescription": "AI slop, yayına çıkmadan önce kimsenin okumadığı, kontrol etmediği iş. Commit'lerin ~%68'i AI ile yazılan bir platformda tuttuğum beş çizgi.",
+        "publishedAt": "2026-12-19T09:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "ai-ad-localization-pipeline",
+    "kind": "article",
+    "status": "published",
+    "sortOrder": 11,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -37,7 +71,7 @@
     "key": "ai-agents-for-marketing",
     "kind": "article",
     "status": "published",
-    "sortOrder": 11,
+    "sortOrder": 12,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -71,7 +105,7 @@
     "key": "ai-coding-agent-guardrails-hooks-code-review",
     "kind": "article",
     "status": "published",
-    "sortOrder": 12,
+    "sortOrder": 13,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -105,7 +139,7 @@
     "key": "ai-video-ad-pipeline-storyboard-to-video",
     "kind": "article",
     "status": "published",
-    "sortOrder": 13,
+    "sortOrder": 14,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -139,7 +173,7 @@
     "key": "automated-ad-launch-human-approval",
     "kind": "article",
     "status": "published",
-    "sortOrder": 14,
+    "sortOrder": 15,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -173,7 +207,7 @@
     "key": "creative-analytics-ad-creative-taxonomy",
     "kind": "article",
     "status": "published",
-    "sortOrder": 15,
+    "sortOrder": 16,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -207,7 +241,7 @@
     "key": "durable-workflows-ai-pipelines",
     "kind": "article",
     "status": "published",
-    "sortOrder": 16,
+    "sortOrder": 17,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -241,7 +275,7 @@
     "key": "finops-generative-ai-phantom-costs",
     "kind": "article",
     "status": "published",
-    "sortOrder": 17,
+    "sortOrder": 18,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -275,7 +309,7 @@
     "key": "hybrid-search-rag-production-lessons",
     "kind": "article",
     "status": "published",
-    "sortOrder": 18,
+    "sortOrder": 19,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -309,7 +343,7 @@
     "key": "meta-tiktok-ads-claude-mcp",
     "kind": "article",
     "status": "published",
-    "sortOrder": 19,
+    "sortOrder": 20,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -343,7 +377,7 @@
     "key": "n8n-hr-automation-leave-requests-applicant-screening",
     "kind": "article",
     "status": "published",
-    "sortOrder": 20,
+    "sortOrder": 21,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -377,7 +411,7 @@
     "key": "n8n-vs-zapier-vs-make-ai-workflows",
     "kind": "article",
     "status": "published",
-    "sortOrder": 21,
+    "sortOrder": 22,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -411,7 +445,7 @@
     "key": "what-is-mcp-model-context-protocol",
     "kind": "article",
     "status": "published",
-    "sortOrder": 22,
+    "sortOrder": 23,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {

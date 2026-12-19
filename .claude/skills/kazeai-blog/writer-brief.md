@@ -84,3 +84,12 @@ Every post must feel like it belongs on KazeOS, not on any blog. Use the site's 
 (Turkish file: same structure, Turkish labels/caption; decimal comma is fine in labels but keep the numeric column plain like `98.5`.)
 3. **`:alba[...]{coat=tabby say="…"}` — at most 1, optional.** A clickable phrase that makes Alba (the site's cat) react with a short speech bubble (`say`, one line, ≤ 40 chars (hard limit)). Use only where it's genuinely funny, e.g. a phrase about the cat or about something going wrong at night. `coat` is `tabby` (her real coat).
 Voice: match the site — the quest pages and his first post (read docs/v2/blog/i-hired-an-ai-to-design-my-portfolio.md and skim /Users/kaze/Projeler/kazeai-v2/supabase/seed/quests.json bodyMd/facts for the house tone): short, dry, concrete, a little D&D/LOTR wink is allowed once (quests, loot, "you shall not pass") but never forced.
+
+## Attention format (Kaze, 2026-12-19: "ADHD-friendly", toys included)
+Readers scan in an F/E shape and read every word only when committed (NN/g eyetracking, https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/). Write for the scanner first:
+1. The first two paragraphs carry the whole answer. Right after them, a "30 seconds" list (3–6 bullets) that IS the post in miniature.
+2. Headings state the claim, not the topic ("Line 1: I don't send what I haven't read", not "Reviewing output"), so reading only the headings tells the story. Start headings and bullets with the information-carrying words.
+3. Paragraphs ≤ 4 lines; mix in one-liners. Something to look at or touch roughly every 300 words: a chart, a :cmd button, the Alba line, a short list, a code block.
+4. One real, current hook from the week (a thread, a study) with numbers you opened and linked.
+5. End with something the reader can do Monday: a checklist or a test, not a summary.
+6. Opinion posts are welcome (Kaze's perspective on what interests him), but every first-person fact still comes from facts.md; opinions get confirmed by Kaze before publishing.
