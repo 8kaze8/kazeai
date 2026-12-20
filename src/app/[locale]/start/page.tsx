@@ -92,7 +92,8 @@ export default async function StartPage({
         <h1 className={s.title}>{tour.start.title}</h1>
         <p className={s.lead}>{tour.start.lead}</p>
         <p className={s.agent}>
-          {agent.line} <a href="/kaze.md">{agent.linkLabel}</a>
+          {agent.line} <a href="/kaze.md">{agent.linkLabel}</a>.{" "}
+          {agent.skillLead} <a href="/skill.md">{agent.skillLabel}</a>
         </p>
         <h2 className={s.h2}>{tour.start.stopsHeading}</h2>
         <ol className={s.stops}>{tour.stops.map(stop)}</ol>

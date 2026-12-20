@@ -17,6 +17,9 @@ import { template, text } from "@/content/common";
 export const agentSchema = z.strictObject({
   line: text(160),
   linkLabel: text(40),
+  /** The second link, to the skill: "How to read it:" + "skill.md". */
+  skillLead: text(60),
+  skillLabel: text(40),
   /** The `agent` command's line in the palette. */
   command: text(80),
   terminal: z.array(text(200)).min(1).max(8),

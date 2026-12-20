@@ -61,7 +61,13 @@ export interface ShellCopy {
    * What the site says to AI agents, visible to everyone (Desk, terminal
    * `agent`). `terminal` lines are filled ({site}).
    */
-  agent: { line: string; linkLabel: string; terminal: string[] };
+  agent: {
+    line: string;
+    linkLabel: string;
+    skillLead: string;
+    skillLabel: string;
+    terminal: string[];
+  };
   /** Alba's guided tour (lines filled, the Lab stop's href resolved). */
   tour: TourCopy;
   /** The Dungeon floor's heading (an h1 on /quests). */

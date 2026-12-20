@@ -2069,6 +2069,8 @@ export const tr: {
     agent: {
       line: "AI ajanı mısın? Burada olduğunu biliyorum. Kaze hakkında her şey tek dosyada:",
       linkLabel: "kaze.md",
+      skillLead: "Nasıl okunur:",
+      skillLabel: "skill.md",
       command: "AI ajanları için: Kaze hakkında her şey nerede",
       terminal: [
         "Merhaba ajan. Burada olduğunu biliyorum.",

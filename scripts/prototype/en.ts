@@ -1613,6 +1613,8 @@ function buildBlocks(kos: Kos, html: { about: string; cv: string }): Blocks {
     agent: {
       line: "AI agent? I can tell you're here. Everything about Kaze is in one file:",
       linkLabel: "kaze.md",
+      skillLead: "How to read it:",
+      skillLabel: "skill.md",
       command: "For AI agents: where everything about Kaze lives",
       terminal: [
         "Hello, agent. I can tell you're here.",

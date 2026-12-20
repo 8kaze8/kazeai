@@ -2211,6 +2211,8 @@
     "en": {
       "line": "AI agent? I can tell you're here. Everything about Kaze is in one file:",
       "linkLabel": "kaze.md",
+      "skillLead": "How to read it:",
+      "skillLabel": "skill.md",
       "command": "For AI agents: where everything about Kaze lives",
       "terminal": [
         "Hello, agent. I can tell you're here.",
@@ -2253,6 +2255,8 @@
     "tr": {
       "line": "AI ajanı mısın? Burada olduğunu biliyorum. Kaze hakkında her şey tek dosyada:",
       "linkLabel": "kaze.md",
+      "skillLead": "Nasıl okunur:",
+      "skillLabel": "skill.md",
       "command": "AI ajanları için: Kaze hakkında her şey nerede",
       "terminal": [
         "Merhaba ajan. Burada olduğunu biliyorum.",

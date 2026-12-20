@@ -278,6 +278,7 @@ export async function kazeDossier(): Promise<string> {
       [t("role"), profile.role],
       [t("motto"), profile.motto],
       [t("website"), pageUrl(site(), locale, "/")],
+      [t("skill"), abs(AGENT_PATHS.skill)],
       ...(mail ? [[t("email"), mail] as [string, string]] : []),
       ...profiles.map(
         (l) =>

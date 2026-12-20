@@ -176,6 +176,8 @@ describe("for agents: /kaze.md, the Kaze skill, llms.txt", async () => {
     expect(md).toContain(
       `It holds ${quests.length} quests (case studies) in full and ${articles.length} articles`,
     );
+    // An agent that lands on kaze.md first still finds the skill.
+    expect(md).toContain("- The Kaze skill: how to read this site: https://kazeai.dev/skill.md");
     for (const q of quests) {
       expect(md).toContain(`. ${q.name}\n`);
       expect(md).toContain(`https://kazeai.dev/en/quests/${q.slug}/index.md`);

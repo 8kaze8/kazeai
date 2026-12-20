@@ -160,6 +160,8 @@ export async function loadShell(locale: Locale) {
     agent: {
       line: agent.line,
       linkLabel: agent.linkLabel,
+      skillLead: agent.skillLead,
+      skillLabel: agent.skillLabel,
       terminal: agent.terminal.map((l) =>
         fill(l, { site: env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "") }),
       ),
