@@ -35,7 +35,7 @@ export const scrying: AddedQuest<"scrying"> = {
         {
           term: "Manifest V3",
           detail:
-            "A Chrome extension that captures Facebook Ad Library data from its GraphQL traffic.",
+            "A Chrome extension that collects competitor ads from the Facebook Ad Library.",
         },
       ],
     },
@@ -189,7 +189,7 @@ export const scrying: AddedQuest<"scrying"> = {
         {
           term: "Manifest V3",
           detail:
-            "Facebook Ad Library verisini GraphQL trafiğinden yakalayan bir Chrome eklentisi.",
+            "Rakip reklamlarını Facebook Ad Library'den toplayan bir Chrome eklentisi.",
         },
       ],
     },
