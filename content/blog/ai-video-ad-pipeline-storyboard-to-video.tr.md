@@ -20,7 +20,7 @@ polling, state ve retry.
 NativeMinds'ta storyboard'lu bir video brief'ten bitmiş reklama bir saatin
 altında çıkıyor, statik bir reklam ise dakikalar içinde. Ürettiklerimizin
 çoğu hâlâ görsel; video daha küçük, daha yavaş ve daha pahalı kısım, mühendislik
-tercihlerinin en çok göründüğü yer de orası. Aşağıda video tarafının nasıl kurulduğunu ve bugün baştan
+kararlarının en çok kendini gösterdiği yer de orası. Aşağıda video tarafının nasıl kurulduğunu ve bugün baştan
 başlasam neleri farklı yapacağımı anlatıyorum.
 
 ## Ölçekte reklam videosu yapmanın iki yolu: şablon ya da üretken
@@ -58,12 +58,12 @@ anlattım.
 Matrisin bir de prompt'tan videoya giden bir kolu vardı: sahneleri Claude
 planlıyor, Kling ilk ve son kareden canlandırıyor, klipleri FFmpeg
 birleştiriyordu. O kol üretken pipeline'ın küçük bir hali. Yazının geri kalanı
-onun şeklini takip ediyor.
+onun yapısını izliyor.
 
 ## LLM ile storyboard çıkarmak
 
 Storyboard, sonrasındaki her şeyin sözleşmesi. Modelden yapılandırılmış çıktı
-iste: her sahne için bir obje, sonraki aşamaların ihtiyaç duyduğu her şeyle.
+iste: her sahne için, sonraki aşamaların ihtiyaç duyduğu her şeyi içeren bir obje.
 Örnek temsilî, gerçek bir brief'ten değil:
 
 ```json
@@ -113,7 +113,7 @@ oturuyor.
 Tutorial'ların çoğunun atladığı kısım bu. Video isteği sana video döndürmüyor.
 fal'da kuyruğa bir istek atıyorsun, karşılığında bir request id alıyorsun.
 [Kuyruk dokümantasyonu](https://fal.ai/docs/documentation/model-apis/inference/queue)
-üç durum tanımlıyor (`IN_QUEUE`, `IN_PROGRESS`, `COMPLETED`), poll edeceğin bir
+üç durum tanımlıyor (`IN_QUEUE`, `IN_PROGRESS`, `COMPLETED`); bunun yanında poll edeceğin bir
 status endpoint'i ve iş bitince çağıracağın bir result endpoint'i var. En
 sade haliyle bir polling döngüsü (temsilî, production kodumuz değil):
 
@@ -144,11 +144,11 @@ id'yi kaydet. Bir şey yarıda kırıldığında (altı sahne ve iki modelle bir
 mutlaka kırılacak) birinci sahne için tekrar para ödemek yerine son sağlam
 state'ten devam ediyorsun.
 
-Kuyruk dokümantasyonunda kodda karşılık bulması gereken iki detay daha var.
+Kuyruk dokümantasyonunda kodda da karşılığı olması gereken iki detay daha var.
 Webhook polling'in yerine geçebiliyor, ama fal aynı webhook'u birden fazla kez
 gönderebiliyor, yani request id üzerinden tekilleştir. Çalışan bir isteği iptal
 etmek de sadece bir sinyal gönderiyor: iş yine de tamamlanabilir. Maliyet
-kayıtların öldü sandığın işleri de hesaba katmalı. Maliyet kayıtlarıyla
+kayıtların öldü sandığın işleri de saymalı. Kayıtlarla
 gerçeğin birbirinden kopması
 [yapay zeka maliyet kontrolü yazısının](/tr/research/yapay-zeka-maliyet-kontrolu)
 konusu.
@@ -173,12 +173,12 @@ encode olmadan yapılan stream copy olarak tanımlıyor. Hızlı ve kayıpsız o
 bundan. Klipler farklı modellerden geliyorsa çoğu zaman uyuşmuyor, o zaman sabit
 boyut ve frame rate ile bir kez yeniden encode etmen gerekiyor. Birleştirmeden
 sonra seslendirme, müzik, altyazı ve kapanış kartı geliyor. Bunlar sahne sayısı
-ne olursa olsun aynı, o yüzden kendi bitirme adımlarında dursunlar.
+ne olursa olsun aynı, o yüzden kendi adımlarında dursunlar.
 
 ## Bir saatin altı: süre nereye gidiyor
 
-Elimde adım adım bir döküm yok. Söyleyebileceğim şu: video koşusunda statik
-reklamdan çok daha fazla adım var ve bunların epeyi beklemek: üretim kuyruğu,
+Elimde adım adım bir döküm yok. Söyleyebileceğim şu: video akışında statik
+reklamdan çok daha fazla adım var ve bunların epeyi bekleme: üretim kuyruğu,
 kötü bir klipten sonraki retry, kareye bakacak insan. Daha hızlı bir model tek
 bir beklemeyi kısaltır. State'ten devam etmek ve onaylanmış bir sahneyi asla
 yeniden üretmemek geri kalanını kısaltır.

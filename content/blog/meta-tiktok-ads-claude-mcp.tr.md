@@ -11,7 +11,7 @@ seo_title: "Claude ve MCP ile Meta, TikTok reklam yönetimi"
 seo_description: "Meta reklam otomasyonu artık MCP ile mümkün. Neden resmî sunucular yerine kendi MCP katmanımızı kullanıyoruz: onay kapıları, geri alma, tek araç seti."
 ---
 
-Meta reklam otomasyonunda 2026'nın yeni parçası MCP: Claude gibi bir AI
+Meta reklam otomasyonuna 2026'da giren yeni parça MCP: Claude gibi bir AI
 agent, Model Context Protocol üzerinden raporları okuyup kampanya, ad set ve
 reklam açıp düzenleyebiliyor. Meta barındırdığı Ads MCP sunucusunu
 [Temmuz 2026'da geliştiricilere açtı](https://developers.facebook.com/blog/post/2026/07/16/meta-ads-mcp-server/),
@@ -21,7 +21,7 @@ Bağlamak işin kolay kısmı. Zor olan, agent'a hangi işleri bırakacağına
 karar vermek.
 
 NativeMinds'taki UA (user acquisition) ekibimiz bu kararı canlıda veriyor.
-Yüzlerce reklam yayını Claude'la konuşarak başlatıldı, ekip bütçe ve durum
+Yüzlerce reklam yayını Claude'la konuşarak başlatıldı; ekip bütçe ve durum
 değişikliklerini de her gün aynı yoldan yapıyor. Bunların hepsi resmî
 sunuculardan değil, kendi yayın pipeline'ımızın üstündeki kendi MCP
 katmanımızdan geçiyor. Aşağıda ikisini karşılaştırıyorum, sonra da neyi
@@ -64,7 +64,7 @@ ekip için kendi katmanımız, platform sunucusunun yapamadığı işleri yapıy
 | Geri alma            | Elle                      | Her yazma işleminin içinde                            |
 | Şirket kuralları     | Platformun varsayılanları | Bizim tavanlarımız, isimlendirmemiz, kazanan koruması |
 
-Sağdaki her satır, katmanı tutmamızın bir sebebi. En büyüğü şu: bizim
+Sağdaki her satır, kendi katmanımızı tutmamızın bir sebebi. En büyüğü şu: bizim
 yayınlarımız sıfırdan başlamıyor.
 NativeMinds'ta bir yayın, bir insan onaylarken birkaç dakika sürüyor ve
 canlıya çıkmadan bir kapı zincirinden (yetki, imza, tek kullanımlık kod…)
@@ -89,11 +89,10 @@ katmanını isteyeceksin.
 - bu kampanyanın bütçesini verdiğim rakama çek
 - harcama kurulum olmadan fırlarsa beni uyaran bir kural yaz
 
-Manşete yayınlar çıkıyor. Ama günlük işin çoğu, ortadaki iki madde gibi
-küçük düzenlemeler ve sohbet arayüzü kendini tam orada amorti
-ediyor: tek bir
+Manşetlere yayınlar çıkıyor ama günlük işin çoğu, ortadaki iki madde gibi
+küçük düzenlemeler. Sohbet arayüzü kendini tam orada amorti ediyor: tek bir
 bütçeyi değiştirmek için Ads Manager'da tıklayıp durmak yerine yönetici bir
-cümle yazıp bir planı onaylıyor.
+cümle yazıp planı onaylıyor.
 
 ## Onay döngüsü: plan, onay, uygula, geri al
 
@@ -120,11 +119,11 @@ yazısında; kuleyi doğrudan açmak istersen :cmd[open watch].
 
 Okuma ucuz ve güvenli, o yüzden cömertiz. Yazmada katıyız.
 
-Geçmediğimiz bir çizgi var: bütçeye insan karar verir. Claude bütçe
+Aşmadığımız bir çizgi var: bütçeye insan karar verir. Claude bütçe
 değişikliğini uygulayabilir, ama rakamı bir insan verdikten ve planı
 onayladıktan sonra. Rakamı Claude seçmiyor. Sentinel de ancak bir insanın
-yazdığı kurallar içinde, aksiyon limitine takılarak ölçekleyebiliyor. Kimse agent'a açık çek ve
-hedef ROAS verip en iyisini ummuyor.
+yazdığı kurallar içinde, aksiyon limitinin içinde kalarak ölçekleyebiliyor. Kimse agent'a açık çek ve
+hedef ROAS verip gerisini şansa bırakmıyor.
 
 Meta'nın tasarımı da aynı yönü gösteriyor. Duyurudaki
 [agent kuralları](https://developers.facebook.com/blog/post/2026/07/16/meta-ads-mcp-server/),
@@ -132,7 +131,7 @@ bir AI agent'ın belirli bir reklam hesabında ya da katalogda neyi yapıp
 neyi yapamayacağını tanımlıyor; örneğin bütçeye, kampanyaya ya da kreatife
 dokunmadan performans verisini okumak. Meta, hesapları salt okunur ya da
 onay gerektiren modda başlatıp erişimi zamanla genişletmeyi de anlatıyor.
-Hangi yolu seçersen seç ben de bu sırayı izlerdim.
+Hangi yolu seçersen seç, ben de bu sırayı izlerdim.
 
 ## Yetkiler: platform kuralları ve kendi rollerin
 
@@ -140,17 +139,17 @@ Hangi yolu seçersen seç ben de bu sırayı izlerdim.
 
 Meta'nın kuralları hesaba bağlı: burada herhangi bir agent ne yapabilir.
 Bizim rollerimiz kişiye bağlı: bu insan, agent'ı
-aracılığıyla, bütün hesaplarda ve iki platformda ne yapabilir. Tasarımcı ile
+üzerinden, bütün hesaplarda ve iki platformda ne yapabilir. Tasarımcı ile
 UA yöneticisi farklı tool'lar görüyor ve audit log kimin neyi onayladığını
 tutuyor.
 
-Muhtemelen ikisini de istersin. Platform kuralları dış surun; kendi
-katmanında bir bug olsa bile son kontrol. Kişi bazlı roller ise pazartesi
-sabahı "bunu kim değiştirdi?" sorusunu cevaplatan şey.
+Muhtemelen ikisini de istersin. Platform kuralları dış sur; kendi
+katmanında bir bug olsa bile son kontrol noktası. Kişi bazlı roller ise pazartesi
+sabahı "bunu kim değiştirdi?" sorusunu cevaplayan şey.
 
 ## Beklemen gereken sınırlar
 
-Erişim token'larının bir ömrü var ve agent bunu, bir çağrı iş ortasında
+Erişim token'larının bir ömrü var ve agent bunu, bir çağrı ortasında
 patlayana kadar fark etmiyor. Token sağlığını kullanırken değil, zamanlanmış
 bir job'la kontrol et.
 
@@ -158,10 +157,10 @@ bir job'la kontrol et.
 baştan okuyan geveze bir agent, zamanlanmış job'larının kotasını yiyor.
 Okumaları cache'le.
 
-Attribution platformun görüşü. Claude "en iyi ROAS bu ad set'te" dediğinde
+Attribution, platformun kendi bakış açısı. Claude "en iyi ROAS bu ad set'te" dediğinde
 platformun atfettiği rakamı tekrar ediyor. İşe yarar ama gerçeğin kendisi
-değil. Bu yüzden kendi kontrollerimizi de sabit bir saatle çalıştırıyoruz, kimse
-yalnızca platformun bakışına muhtaç kalmıyor:
+değil. Bu yüzden kendi kontrollerimizi de düzenli aralıklarla çalıştırıyoruz, böylece
+kimse sadece platformun bakışına bağımlı kalmıyor:
 
 :::chart{caption="Kendi otomatik kontrollerimiz ne sıklıkla çalışıyor, dakika"}
 
@@ -170,11 +169,11 @@ yalnızca platformun bakışına muhtaç kalmıyor:
 | Sentinel ad set ve kampanya metriklerini okuyor | 15     |
 | Verdict motoru her kreatifi yeniden puanlıyor   | 360    |
 :::
-Sohbet, etki alanını gizliyor. "Kaybedenleri durdur" kulağa küçük geliyor;
+Sohbet, değişikliğin kapsamını gizliyor. "Kaybedenleri durdur" kulağa küçük geliyor;
 plan kaç nesneye dokunacağını her seferinde göstermeli.
 
-Bir de resmî sunucularda, Meta'nın kendi duyurusuna göre, her tool henüz her
-hesaba ulaşmış değil.
+Bir de resmî sunucuda, Meta'nın kendi duyurusuna göre, her tool henüz her
+hesapta yok.
 
 ## Senin yerinde olsam
 

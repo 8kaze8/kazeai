@@ -124,7 +124,7 @@ export interface StopPlan {
   /** Open this window (locale-less href). */
   route: string | null;
   /** Open this routeless tool window. */
-  app: "terminal" | null;
+  app: "terminal" | "adforge" | null;
   /** Close the window: the stop is about a floor or the toolbar. */
   close: boolean;
   /** Point at the tool strip. */
@@ -135,8 +135,8 @@ export function planStop(stop: TourStop): StopPlan {
   const floor = stop.floor ? FLOOR_OF[stop.floor] : null;
   if (stop.href)
     return { floor, route: stop.href, app: null, close: false, strip: false };
-  if (stop.action === "terminal")
-    return { floor, route: null, app: "terminal", close: false, strip: false };
+  if (stop.action === "terminal" || stop.action === "adforge")
+    return { floor, route: null, app: stop.action, close: false, strip: false };
   return {
     floor,
     route: null,

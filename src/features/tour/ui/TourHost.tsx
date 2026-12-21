@@ -32,16 +32,13 @@ const TourCoach = dynamic(
   { ssr: false },
 );
 
-/** No pointer, key, touch, wheel or scroll for this long → the offer. */
-export const IDLE_MS = 5000;
-const INPUT = [
-  "pointerdown",
-  "pointermove",
-  "keydown",
-  "touchstart",
-  "wheel",
-  "scroll",
-] as const;
+/**
+ * The offer comes this long after arriving on a floor, whatever the visitor
+ * is doing (Kaze: waiting for "idle" made it come far too late). It still
+ * waits while a window is open or the boot walk is on.
+ */
+export const OFFER_MS = 5000;
+const RETRY_MS = 1000;
 
 export interface TourHostProps {
   copy: TourCopy;
@@ -125,28 +122,21 @@ export function TourHost({
     apply(step);
   };
 
-  /* the idle offer */
+  /* the first-visit offer */
   const offering = arrived && hydrated && !tour && status === "new";
   useEffect(() => {
     if (!offering) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const arm = () => {
-      clearTimeout(timer);
-      timer = setTimeout(fire, IDLE_MS);
-    };
     const fire = () => {
-      if (document.hidden || windowOpen() || document.querySelector(".md-boot"))
-        return arm();
+      if (document.hidden || windowOpen() || document.querySelector(".md-boot")) {
+        timer = setTimeout(fire, RETRY_MS);
+        return;
+      }
       if (useGame.getState().tour !== "new") return;
       begin(offerTour());
     };
-    for (const k of INPUT)
-      addEventListener(k, arm, { capture: true, passive: true });
-    arm();
-    return () => {
-      clearTimeout(timer);
-      for (const k of INPUT) removeEventListener(k, arm, true);
-    };
+    timer = setTimeout(fire, OFFER_MS);
+    return () => clearTimeout(timer);
     // `begin` is a fresh closure each render; the offer only cares about
     // `offering` (and the probe, which is stable).
     // eslint-disable-next-line react-hooks/exhaustive-deps

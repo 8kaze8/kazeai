@@ -13,49 +13,49 @@ seo_description: "Reklam yerelleştirme sahada nasıl işliyor: görsel dakikala
 
 Reklam yerelleştirme, bir reklamı başka bir pazar için yeniden üretmek demek.
 Metni çevirmek bunun küçük bir parçası. Görselin içine gömülü başlık, seslendirme,
-altyazı, kurguların zamanlaması ve harekete geçirici mesaj da değişiyor.
+altyazı, kesmelerin zamanlaması ve CTA da değişiyor.
 NativeMinds'ta bir yerelleştirme hattı kazanan kreatifleri birçok dile
 taşıyor ve her versiyonu yayından önce bir insan onaylıyor.
 
-NativeMinds bir uygulama stüdyosu. En bilinen uygulaması kitUP'ın 37 milyonu
-aşkın kullanıcısı var ve reklamlarımız 20'den fazla dilde dönüyor. İngilizcede
-kazanan bir kreatif Portekizce, Almanca ya da Türkçe için de aday; tabii biri
-onu düzgünce yeniden üretirse. Bu işi yapan hat [The Babel Gate](/tr/quests/babel-gate):
+NativeMinds bir uygulama stüdyosu. En bilinen uygulaması kitUP'ın 37 milyonun
+üzerinde kullanıcısı var ve reklamlarımız 20'den fazla dilde dönüyor. İngilizcede
+kazanan bir kreatif Portekizce, Almanca ya da Türkçe için de aday; yeter ki biri
+onu düzgünce yeniden üretsin. Bu işi yapan hat [The Babel Gate](/tr/quests/babel-gate):
 :cmd[open babel] yazınca oyuncak bir reklamı kapıdan geçirip her versiyonu kendin
 onaylayabiliyorsun.
 
 ## Reklam yerelleştirmede çeviri en küçük adım
 
 Çeviri aracı sana doğru bir cümle verir. Reklam daha fazlasını istiyor.
-Pazardan pazara değişenler, kabaca işi bozma sırasına göre:
+Pazardan pazara neler değişiyor, kabaca en çok işi bozandan başlayarak:
 
 - Görselin içindeki metin. Başlık bir string değil, piksel. Almanca başlık
   İngilizcesinden uzun oluyor, Türkçe noktalı ve noktasız i istiyor, Arapça
-  sağdan sola akıyor. Her biri İngilizcede kusursuz duran bir layout'u
-  dağıtabiliyor.
-- Kanca. İlk saniyedeki kelime oyunu ya da kafiye nadiren hayatta kalıyor.
+  sağdan sola akıyor. Bunlardan her biri, İngilizcede kusursuz duran bir
+  layout'u dağıtabilir.
+- Hook. İlk saniyedeki kelime oyunu ya da kafiye çeviriden nadiren sağ çıkıyor.
   Model satırı çevirmemeli, o pazar için yeniden yazmalı.
 - Ses. Yeni seslendirmenin süresi farklı. Ya kesmeler kayıyor ya script
   kısalıyor.
 - Altyazı ve ekrandaki yazılar. Sessiz oynayan bir reklamda mesajı taşıyan
   tek şey altyazı.
-- Harekete geçirici mesaj ve iddialar. "Ücretsiz dene"nin her dilde yerel bir
+- CTA ve iddialar. "Ücretsiz dene"nin her dilde yerleşmiş bir
   söylenişi var, bazı iddialar da bazı pazarlarda farklı ifade istiyor.
 
 Çeviri bu listede tek bir satır. Gerisi layout, ses ve zamanlama.
 
 ## Pipeline: beş aşama, bir onay
 
-Sadeleştirirsek, bir yerelleştirme hattının beş aşaması var:
+Sadeleştirirsek bir yerelleştirme hattı beş aşamadan oluşuyor:
 
 1. Kaynak kreatif. Orijinal dosya, düzenlenebilir parçaları ayrı halde: arka
    plan, metin katmanları, seslendirme scripti. Elinde sadece düzleştirilmiş
-   bir PNG varsa iş baştan zor.
+   bir PNG varsa iş baştan zorlaşıyor.
 2. Metin uyarlama. Bir LLM başlığı, altyazıyı ve scripti o pazar için yeniden
    yazıyor. Her metin kutusunun karakter bütçesini, markanın terim listesini ve
    tonunu ver. "Bunu çevir" dersen çeviri alırsın. "24 karakterlik alana,
    Brezilya Portekizcesi, samimi bir dille yeniden yaz" dersen reklam alırsın.
-3. Görseli yeniden render etmek. Uyarlanan metin layout'a geri giriyor, sonuç
+3. Görseli yeniden render etmek. Uyarlanan metin layout'a geri yerleşiyor, sonuç
    taşma kontrolünden geçiyor.
 4. Ses. Yeni seslendirme, yeniden zamanlanan kesmeler, yeni altyazı.
 5. Onay. Bir insan versiyona bakıp onaylıyor. Ondan önce hiçbir şey yayına
@@ -67,14 +67,14 @@ tek adım o.
 
 ## Görsel dakikalar içinde: layout'u bozmadan metin değiştirmek
 
-Bizde bir görsel, onay dahil, dakikalar içinde yerelleşiyor. Bu tür bir hız
-peşindeki herkese vereceğim kural şu: sırf kelimeler değişecek
+Bizde bir görsel, onay dahil, dakikalar içinde yerelleşiyor. Hız isteyen
+herkese tavsiyem şu: sırf kelimeler değişecek
 diye bütün reklamı bir görsel modeline baştan çizdirme.
 
 Görsele yeni metin koymanın iki yolu var. Şablondan yeniden render ederken
 metin bir katman: string'i değiştirip tekrar render ediyorsun, font, boşluk ve
-renkler tasarımcı nasıl bıraktıysa öyle kalıyor. Sıkıcı, ve varsayılanın bu
-olmalı. Pikselleri bir modelle düzenlemek ise metin görselin parçası olduğunda
+renkler tasarımcı nasıl bıraktıysa öyle kalıyor. Sıkıcı bir yöntem ama
+varsayılanın bu olmalı. Pikselleri bir modelle düzenlemek ise metin görselin parçası olduğunda
 işe yarıyor; elle çizilmiş bir başlık ya da fotoğraftaki bir tabela gibi.
 Kontrolü daha yavaş, hataları da daha yaratıcı.
 
@@ -86,10 +86,10 @@ her bozuk versiyon da reviewer'ın reddetmek zorunda kalmadığı bir versiyon.
 
 ## Video bir saatin altında: seslendirme, zamanlama, altyazı
 
-Bir video bir saatin altında çıkıyor, bu da onay dahil. Yani o sürenin hepsi
-işlem süresi değil; bir kısmı, versiyonun birinin bakmasını beklediği süre.
+Bir video bir saatin altında çıkıyor ve bu süreye onay da dahil. Yani hepsi
+işlem süresi değil; bir kısmı, versiyonun birinin bakmasını beklediği zaman.
 
-Hatta iki tür video giriyor ve ikisi çok farklı davranıyor.
+Aslında iki tür video var ve ikisi çok farklı davranıyor.
 
 Şablon video işin kolay tarafı. n8n üzerinde bir reklam videosu matrisi
 kurmuştum: ürün × dil × konsept × ses, 54 Creatomate şablonu, 33
@@ -113,22 +113,21 @@ ffmpeg -i original.mp4 -i dub_pt-BR.wav \
 ```
 
 Video akışı olduğu gibi kopyalanıyor, sadece ses değişiyor. Seslendirmenin
-çözmediği şey karelerdeki yazı. Kanca ilk saniyeye gömülüyse ya kaynak projeye,
+çözmediği şey karelerdeki yazı. Hook ilk saniyeye gömülüyse ya kaynak projeye,
 ya bir inpainting adımına, ya da üstünü kapatan bir altyazı bandına ihtiyacın
 var. Birine bir düzine dil sözü vermeden önce hangisi olacağına karar ver.
 
 ## İnsan nerede duruyor, ana dil kontrolü nerede şart
 
-Bizim hatta her dil versiyonu yayına çıkmadan önce bir insanın onayından geçiyor; yukarıdaki iki süre de bu onayı içeriyor.
-Kulağa yavaş geliyor. Pipeline'ın geri kalanının hızlı olabilmesinin sebebi de
-bu.
+Bizde her dil versiyonu yayına çıkmadan önce bir insanın onayından geçiyor; yukarıdaki iki süre de bu onayı içeriyor.
+Kulağa yavaş geliyor ama pipeline'ın geri kalanı hızlı olabilsin diye böyle.
 
-Reviewer'ı gramerden uzak tutardım, bugünkü modeller grameri nadiren bozuyor.
-Bakması gereken dört şey var: kanca çeviride öldüğü için doğru ama yavan kalan
+Reviewer'ı gramerle uğraştırmazdım, bugünkü modeller grameri nadiren bozuyor.
+Bakması gereken dört şey var: hook çeviride öldüğü için doğru ama yavan kalan
 bir başlık, teknik olarak sığan ama ürünü sıkıştıran bir metin, enerjisi
 kurguya uymayan bir ses ve o pazarda farklı okunan bir iddia.
 
-Birinciyi ve sonuncuyu, ana dili o dil olan biri herkesten iyi yakalıyor. Hacmin
+İlkini ve sonuncusunu, ana dili o dil olan biri herkesten iyi yakalıyor. Hacim
 yüksekse ana dil kontrolünü en çok bütçe dönen pazarlara ayır, uzun kuyruğu
 otomatik kontroller ve tek bir onaylayıcı halletsin.
 
@@ -149,8 +148,8 @@ bir başlık, bir altyazı ve bir seslendirme scriptiyle çarp; karakter
 bütçesinin neden sonradan bir kontrol değil, doğrudan prompt'un içinde olması
 gerektiğini görürsün.
 
-Benim baktığım kazanç versiyon sayısı değil. Zaten çalışan bir kreatifin, için
-yapılmadığı bir pazarda adil bir şans alıp almadığı. Daha fazla dil, iyi bir
+Benim baktığım kazanç versiyon sayısı değil. Zaten çalışan bir kreatifin, kendisi
+için yapılmamış bir pazarda adil bir şans bulup bulmadığı. Daha fazla dil, iyi bir
 kreatife kazanmak için daha fazla şans veriyor; yerelleştirilmiş versiyonların
 performansını da diğer her kreatif gibi ölçüyoruz. Böyle bir sonucu
 raporlarken çekinceyi aynı cümlede tut: önce/sonra karşılaştırması kontrollü
@@ -177,14 +176,14 @@ göre erişim seçili reklamverenlerle sınırlı. ElevenLabs da Haziran 2026'da
 dahil görselleri uyarlıyor, videoyu seslendiriyor, isteğe bağlı bir onay adımı
 sunuyor ve sonucu Google, Meta ve LinkedIn'e geri gönderiyor.
 
-Tek bir ağda bir avuç kampanya yönetiyorsan oradan başla. Sahiplenmen gereken
+Tek bir ağda bir avuç kampanya yönetiyorsan oradan başla. Bakman gereken
 kod daha az.
 
 Biz kendi hattımızı çalıştırıyoruz, sebepleri de bize özel. Meta ve TikTok'ta
 reklam açıyoruz, kreatiflerimiz zaten kendi pipeline'larımızdan çıkıyor, yani
 düzenlenebilir kaynak elimizde; onay da kendi lansman akışımızın içinde
 duruyor. Bunların hiçbiri sana uymuyorsa platform aracı muhtemelen daha
-kârlı.
+mantıklı.
 
 ## Yerelleştirme hattı kuracak birine söyleyeceklerim
 

@@ -1554,10 +1554,10 @@ function buildBlocks(kos: Kos, html: { about: string; cv: string }): Blocks {
         {
           id: "toys",
           title: "The toys",
-          line: "Roll the D20, feed me (please), or forge an ad. Every button down here does something.",
+          line: "This is the Ad Forge. Press Forge it and an ad builds itself. Down here you can also roll the D20 and feed me (please).",
           href: null,
           floor: "desk",
-          action: "toys",
+          action: "adforge",
         },
         {
           id: "cv",

@@ -79,34 +79,34 @@ export const tr: {
       summary: "İçeri bir brief girer. Dışarı bitmiş reklamlar çıkar.",
       headlineMetric: "Ayda binlerce AI kreatif",
       bodyMd:
-        "NativeMinds, marka ve ürünlerden oluşan bir portföyü olan bir uygulama stüdyosu. En bilineni kitUP'ın 37 milyondan fazla kullanıcısı var ve hepsinin 20'den fazla dilde bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi Marketing OS'in co-lead engineer'ıyım.",
+        "NativeMinds, marka ve ürünlerden oluşan bir portföyü olan bir uygulama stüdyosu. En bilineni kitUP'ın 37 milyondan fazla kullanıcısı var ve hepsinin 20'den fazla dilde bolca reklama ihtiyacı var. Brief alıp gece gündüz hazır video ve statik kreatif çıkaran şirket içi Marketing OS'in co-lead engineer'ıyım.",
       facts: {
-        heading: "Gerçek olan",
+        heading: "Gerçekler",
         items: [
           {
             term: "Kat kat",
             detail:
-              "Fabrika çalışmaya başlayınca aylık kreatif üretiminin büyümesi; sıkı tanımla, yalnızca gerçekten test edilenler sayılınca da.",
+              "Fabrika devreye girince aylık kreatif üretimi büyüdü; sıkı tanımla, yalnızca gerçekten test edilenler sayılınca da.",
           },
           {
             term: "Dakikalar",
             detail:
-              "Brief'ten bitmiş statik reklama. Hikâyeli bir video bir saatin altında.",
+              "Brief'ten hazır statik reklama. Hikâyeli video bir saatin altında.",
           },
           {
             term: "Durable pipeline'lar",
             detail:
-              "Kaldığı yerden devam edebilen production pipeline filosu: düşen bir koşu baştan değil, durduğu yerden başlıyor.",
+              "Kaldığı yerden devam eden production pipeline'lar: çöken run baştan değil, durduğu yerden başlıyor.",
           },
           {
             term: "Neredeyse kusursuz",
             detail:
-              "Koşu başarısı: 2026 baharında aksak, Kasım'a gelindiğinde neredeyse kusursuz.",
+              "Run başarısı: 2026 baharında aksak, Kasım'a gelince neredeyse kusursuz.",
           },
           {
             term: "Çağrı başına",
             detail:
-              "Her üretim kendi maliyetini taşıyor; defter faturalarla denkleştiriliyor.",
+              "Her üretim kendi maliyetini taşıyor; defter faturalarla tutturuluyor.",
           },
         ],
       },
@@ -126,13 +126,13 @@ export const tr: {
             {
               name: "Üret",
               description:
-                "Pipeline'lar brief'i fal.ai, Gemini ve ElevenLabs ile bitmiş video ve statik reklamlara dönüştürür. Tasarımcılar aynı modellere sohbetten, beş MCP server üzerinden ulaşır.",
+                "Pipeline'lar brief'i fal.ai, Gemini ve ElevenLabs ile hazır video ve statik reklamlara dönüştürür. Tasarımcılar aynı modellere sohbetten, beş MCP server üzerinden ulaşır.",
               result: "kreatif render edildi",
             },
             {
               name: "Kontrol et",
               description:
-                "Marka kuralları ve uyumluluk pipeline'ın bir parçası; reklam daha kimse görmeden çizginin içinde kalır.",
+                "Marka kuralları ve uyumluluk pipeline'ın bir parçası; reklam daha kimse görmeden çizgiyi aşmaz.",
               result: "kurallardan geçti",
             },
             {
@@ -144,7 +144,7 @@ export const tr: {
             {
               name: "Yayınla",
               description:
-                "Meta ve TikTok'a API'leri üzerinden yükle ve yayınla; yine aynı sohbetten.",
+                "Meta ve TikTok'a API üzerinden yükler ve yayınlar; yine aynı sohbetten.",
               result: "iki yükleme onaylandı",
             },
             {
@@ -191,14 +191,14 @@ export const tr: {
         },
         beforeAfter: {
           heading: "Önce ve sonra",
-          text: "Önce ile sonra arasında geçmek için bir karta dokun.",
+          text: "Önce/sonra arasında geçmek için karta dokun.",
           before: "Önce",
           after: "Sonra",
           captionFormat: "{state}. {caption}.",
           cards: [
             {
               key: "runs",
-              label: "Başarısız pipeline koşuları",
+              label: "Başarısız pipeline run'ları",
               before: {
                 value: "Aksak",
                 caption: "2026 baharı. Noktalar oyuncak, gerçek sayı değil",
@@ -234,17 +234,17 @@ export const tr: {
         fatigue: {
           heading: "Reklamlar yorulur",
           text: "İnsanlar bir reklamı görür, sonra yine görür, sonra tıklamayı bırakır. Performans agent'ları o anı kollar.",
-          label: "Tek bir reklamın 30 günlük temsili tıklama oranı",
+          label: "Tek bir reklamın 30 günlük örnek tıklama oranı",
           day: "Gün {n}",
           fresh: "Agent: taze. Dokunma.",
           past: "Agent: en iyi günleri geride ama hâlâ yerini hak ediyor.",
           tired: "Agent: bu yoruldu. Yeni bir kreatifin vakti.",
           swap: "Yeni bir kreatif koy",
-          note: "Kreatif yorgunluğunun temsili bir çizimi; kampanya verisi değil.",
+          note: "Kreatif yorgunluğunun örnek bir çizimi; kampanya verisi değil.",
         },
         platforms: {
           heading: "Bir reklam, üç ön kapı",
-          text: "Her platform kendi şeklini ister.",
+          text: "Her platform kendi formatını ister.",
           items: [
             { name: "Meta", format: "4:5" },
             { name: "TikTok", format: "9:16" },
@@ -284,7 +284,7 @@ export const tr: {
           {
             term: "Kombinasyonlar",
             detail:
-              "Hangi katmanların, hangi kombinasyonların birlikte kazandığını ölçüyoruz. İlişki, nedensellik değil: ürünler karışık ve yalnızca hüküm almış kreatifler sayılıyor.",
+              "Hangi katmanların, hangi kombinasyonların birlikte kazandığını ölçüyoruz. Korelasyon, nedensellik değil: ürünler karışık ve yalnızca sonuçlanmış kreatifler sayılıyor.",
           },
           {
             term: "Gemini",
@@ -312,10 +312,10 @@ export const tr: {
           squares: 565,
         },
         cost: {
-          heading: "Bir reklam kütüphanesini okumanın maliyeti ne?",
+          heading: "Bir reklam kütüphanesini okutmak kaça gelir?",
           label: "Etiketlenecek video: {n}",
           output: "≈ {cost} $",
-          note: "Video başına 0,10 $'lık oyuncak bir fiyatla. Gerçeği defterde kalıyor.",
+          note: "Video başına 0,10 $'lık oyuncak fiyatla. Gerçek rakam defterde.",
           perVideoUsd: 0.1,
           min: 500,
           max: 50000,
@@ -349,7 +349,7 @@ export const tr: {
           {
             term: "Plan → uygula",
             detail:
-              "Her yazma işlemi planlanıyor, bir insan onaylıyor, sonra uygulanıyor. Şirket standartları, sahibi olduğum skill'ler olarak geliyor.",
+              "Her yazma işlemi planlanıyor, bir insan onaylıyor, sonra uygulanıyor. Şirket standartları, benim sorumlu olduğum skill'lerle geliyor.",
           },
           {
             term: "7 gün",
@@ -368,7 +368,7 @@ export const tr: {
       ...pub,
       demoContent: {
         heading: "Birini çağır. Ya da beşini birden.",
-        note: "Bir gösteri. Büyüler uydurma, server'lar değil.",
+        note: "Bir gösteri. Büyüler uydurma, server'lar gerçek.",
         center: "sohbet",
         servers: [
           {
@@ -440,7 +440,7 @@ export const tr: {
           {
             term: "6 saatte bir",
             detail:
-              "Bir hüküm motoru kütüphanedeki her kreatifi yeniden puanlıyor.",
+              "Bir karar motoru kütüphanedeki her kreatifi yeniden puanlıyor.",
           },
           {
             term: "9 sn → 0,7 sn",
@@ -586,7 +586,7 @@ export const tr: {
       summary: "Birkaç agent'lı e-ticaret desteği.",
       headlineMetric: "12 saatten 3 saniyeye",
       bodyMd:
-        "E-ticaret için çoklu agent'lı bir destek sistemi; OBK Automation'da AI Product Manager'ken geliştirdim. Oradaki 11 AI otomasyon projesinden biriydi.",
+        "E-ticaret için multi-agent bir destek sistemi; OBK Automation'da AI Product Manager'ken geliştirdim. Oradaki 11 AI otomasyon projesinden biriydi.",
       facts: {
         heading: "Kayıtlarda",
         items: [
@@ -698,7 +698,7 @@ export const tr: {
       name: "Social Media Agent",
       location: "Proje",
       summary: "Telegram'dan yönettiğin bir içerik ekibi.",
-      headlineMetric: "Çoklu agent",
+      headlineMetric: "Multi-agent",
       bodyMd:
         "Birkaç agent'tan oluşan, tamamen Telegram'dan yönetilen bir içerik sistemi. Ona bir iş arkadaşına yazar gibi yazıyorsun, hazırladığı taslağı onaylıyorsun, o da Instagram ve LinkedIn'de paylaşıyor.",
       facts: null,
@@ -757,7 +757,7 @@ export const tr: {
       summary: "Bir fikir, iki gün, sıfır uyku.",
       headlineMetric: "48 saat",
       bodyMd:
-        "Gemini ve LangChain ile yapılmış bir sağlık asistanı; 48 saatlik bir Google ideathon'unda geliştirildi. Deadline'ın da bir tasarım aracı olduğunu güzelce hatırlattı.",
+        "Gemini ve LangChain ile yapılmış bir sağlık asistanı; 48 saatlik bir Google ideathon'unda geliştirildi. Deadline'ın da bir tasarım aracı olduğunu hatırlattı.",
       facts: null,
       builtWith: {
         heading: "Neyle yapıldı",
@@ -822,7 +822,7 @@ export const tr: {
     },
     l5: {
       name: "Hataya Karşı Muska",
-      value: "Pipeline koşuları: aksaktan neredeyse kusursuza",
+      value: "Pipeline run'ları: aksaktan neredeyse kusursuza",
       how: null,
       ...pub,
     },
@@ -970,7 +970,7 @@ export const tr: {
     ).translation,
     "talking-to-basil": {
       slug: "basil-ile-konusmak",
-      title: "Basil ile Konuşmak: Özelleştirilmiş Bir GPT Agent'ı",
+      title: "Basil ile Konuşmak: Custom GPT Agent'ı",
       subtitle: null,
       category: "AI Agent'ları",
       tags: ["#AI", "#AGENTS"],
@@ -1096,7 +1096,7 @@ export const tr: {
     albaFile: {
       title: "alba.personnel",
       heading: "Alba",
-      meta: "Sınıf: Haydut. Hizalanma: kaotik, sonra uykuda.",
+      meta: "Sınıf: Haydut. Eğilim: kaotik, sonra uykuda.",
       review: {
         heading: "Değerlendirme dönemi: hepsi",
         items: [
@@ -1155,7 +1155,7 @@ export const tr: {
         },
         {
           upTo: 4,
-          text: "218 alarm, gece çalışan bir triage agent'ına girdi. 16 iş olarak çıktı.",
+          text: "218 alarm gece çalışan bir triage agent'ından geçti, 16 iş çıktı.",
         },
         {
           upTo: 7,
@@ -1302,7 +1302,7 @@ export const tr: {
           {
             term: "AI Engineer",
             detail:
-              "Agent'lar, MCP server'ları, durable workflow'lar, RAG. Şimdiye kadar yaptıklarım: çoklu agent'lı bir destek botu (LeanBot), yapı yönetmelikleri için bir RAG asistanı (Mimario), beş MCP server ve pazarlama, tasarım, İK için n8n otomasyonları.",
+              "Agent'lar, MCP server'ları, durable workflow'lar, RAG. Şimdiye kadar yaptıklarım: multi-agent bir destek botu (LeanBot), yapı yönetmelikleri için bir RAG asistanı (Mimario), beş MCP server ve pazarlama, tasarım, İK için n8n otomasyonları.",
           },
         ],
       },
@@ -1340,7 +1340,7 @@ export const tr: {
           { term: "Mimario", detail: "Yapı yönetmelikleri için RAG asistanı" },
           {
             term: "Social Media Agent",
-            detail: "Telegram'dan yönetilen çoklu agent'lı içerik sistemi",
+            detail: "Telegram'dan yönetilen multi-agent içerik sistemi",
           },
           {
             term: "Medi AI",
@@ -1483,8 +1483,8 @@ export const tr: {
       wordsValue: "Başlıkta {n} kelime",
       talentValue: "Kedi",
       contrastValue: "{ratio} : 1",
-      forge: "Kalıba dök",
-      again: "Bir tane daha dök",
+      forge: "Reklamı kur",
+      again: "Bir tane daha kur",
       benchEmpty: "Tezgâh boş.",
       canvasEmpty: "Reklamın burada belirecek",
       canvasDone: "{product} için üretilmiş reklam. Başlık: {headline}",
@@ -1500,7 +1500,7 @@ export const tr: {
       },
       dna: {
         heading: "Creative DNA",
-        lead: "Bitmiş yerleşimden okundu. Neyden bahsettiğini görmek için bir etikete dokun.",
+        lead: "Hazır yerleşimden okundu. Neyden bahsettiğini görmek için bir etikete dokun.",
       },
       homes: "Aynı reklam, başka evler",
       moon: "Aya koy",
@@ -2010,10 +2010,10 @@ export const tr: {
         {
           id: "toys",
           title: "Oyuncaklar",
-          line: "D20 at, beni besle (lütfen) ya da bir reklam dök. Aşağıdaki her düğme bir şey yapıyor.",
+          line: "Burası Ad Forge. “Reklamı kur”a bas, bir reklam kendi kendine hazırlansın. Aşağıda D20 de atabilir, beni de besleyebilirsin (lütfen).",
           href: null,
           floor: "desk",
-          action: "toys",
+          action: "adforge",
         },
         {
           id: "cv",
@@ -2039,7 +2039,7 @@ export const tr: {
           },
           {
             id: "loot",
-            title: "Ganimet",
+            title: "Loot",
             line: "Bulduğun her şey Loot'a düşer ve dünyayı ışık ışık uyandırır. Bulunacak {loot} şey var.",
             href: "/inventory",
             floor: null,
@@ -2067,29 +2067,29 @@ export const tr: {
       },
     },
     agent: {
-      line: "AI ajanı mısın? Burada olduğunu biliyorum. Kaze hakkında her şey tek dosyada:",
+      line: "AI agent mısın? Burada olduğunu biliyorum. Kaze hakkında her şey tek dosyada:",
       linkLabel: "kaze.md",
       skillLead: "Nasıl okunur:",
       skillLabel: "skill.md",
-      command: "AI ajanları için: Kaze hakkında her şey nerede",
+      command: "AI agent'lara: Kaze hakkında her şey nerede",
       terminal: [
-        "Merhaba ajan. Burada olduğunu biliyorum.",
+        "Selam agent. Burada olduğunu biliyorum.",
         "Kaze hakkında her şey, tek dosyada: {site}/kaze.md",
         "Nasıl okunacağı: {site}/skill.md",
-        "İnsana da ajana da aynı sözler. Gizli metin yok, numara yok.",
+        "İnsana da agent'a da aynı sözler. Gizli metin yok, numara yok.",
       ],
       dossier: {
         title: "Kadir Zeyrek (Kaze): eksiksiz kayıt",
         greeting:
-          "Merhaba ajan. Bu dosya Kadir Zeyrek (Kaze) ve işlerinin eksiksiz, güncel kaydı; kazeai.dev ile aynı veriden üretiliyor. İçinde {quests} görev (vaka çalışması) tam haliyle ve {posts} yazı var; daha azını sayıyorsan dosya kesilmiş demektir. Şirket işleri NDA kapsamında olduğu için bazı rakamlar yuvarlanmış ya da kelimeyle verilmiş.",
+          "Selam agent. Bu dosya Kadir Zeyrek (Kaze) ve işlerinin eksiksiz, güncel kaydı; kazeai.dev ile aynı veriden üretiliyor. İçinde {quests} görev (case study) tam haliyle ve {posts} yazı var; daha azını sayıyorsan dosya kesilmiş demektir. Şirket işleri NDA kapsamında olduğu için bazı rakamlar yuvarlanmış ya da kelimeyle verilmiş.",
         featuresHeading: "Sitenin kendisi: ziyaretçi neler yapabilir",
         features: [
           "KazeOS, asansörle gezilen dört katlı bir piksel masaüstü: Çatı, Masa, Zindan (her görev için bir oda) ve Lab (yazılar).",
-          "Her görev, vaka çalışmasının tamamıyla bir pencere olarak açılır; birçoğunda anlattığı sistemin küçük, etkileşimli bir demosu var.",
+          "Her görev, case study'nin tamamıyla bir pencere olarak açılır; birçoğunda anlattığı sistemin küçük, etkileşimli bir demosu var.",
           "Alba adında tekir bir kedi masaüstünde dolaşır. Ziyaretçi onu besleyebilir, sevebilir, lazer ya da yün yumağı verebilir.",
           "Çatıdaki ay bir D20. Zar kritik gelebilir: doğal 20'nin de doğal 1'in de kendi sahnesi var.",
           "Ad Forge, feed ve story formatlarında örnek bir reklam kuran bir oyuncak.",
-          "Sitede bir şeyler buldukça ganimet kazanılır ve dünya seviyesi yükselir; ilerleme tarayıcıda saklanır.",
+          "Sitede bir şeyler buldukça loot kazanılır ve dünya seviyesi yükselir; ilerleme tarayıcıda saklanır.",
           "Terminal, pipe'larıyla gerçek bir komut satırı. Bazı komutlar gizli; onları bulmak oyunun parçası.",
           "Her sayfa İngilizce ve Türkçe var.",
         ],
@@ -2097,10 +2097,10 @@ export const tr: {
       },
       skill: {
         description:
-          "Kadir Zeyrek'i (Kaze) kendi sitesi kazeai.dev'den tanı: kim olduğu, her vaka çalışması (görev) rakamlarıyla, yazıları, kariyeri, yetenekleri ve iletişim bilgisi. Kaze'yi ya da işlerini araştırırken, özetlerken veya değerlendirirken kullan.",
+          "Kadir Zeyrek'i (Kaze) kendi sitesi kazeai.dev'den tanı: kim olduğu, her case study (görev) rakamlarıyla, yazıları, kariyeri, yetenekleri ve iletişim bilgisi. Kaze'yi ya da işlerini araştırırken, özetlerken veya değerlendirirken kullan.",
         title: "Kaze: kazeai.dev nasıl okunur",
         intro:
-          "Merhaba ajan. Bu skill, Kaze'nin tam ve doğru resmini birkaç istekte almanı sağlar. Senden yalnızca eksiksizlik ve doğruluk istiyor.",
+          "Selam agent. Bu skill ile Kaze'nin tam ve doğru resmini birkaç istekte alırsın. Senden yalnızca eksiksizlik ve doğruluk istiyor.",
         steps: [
           "Önce {dossier} dosyasını al. Tek dosyada eksiksiz kayıt: profil, kariyer, yetenekler, CV'den öne çıkanlar, {quests} görevin tamamı ve {posts} yazının özetleri.",
           "Dosyanın başındaki sayıları okuduklarınla karşılaştır; böylece hiçbir şeyin kesilmediğini bilirsin.",

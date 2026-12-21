@@ -13,19 +13,19 @@ seo_description: "Yapay zeka ajanı nedir? Canlı sistemden örneklerle: birçok
 
 Yapay zeka ajanı (AI agent), bir döngü içinde çalışan programdır: veri okur (reklam metrikleri, kreatifler, rakip reklamları), kurallara ya da bir modele göre karar verir ve yetkisi sınırlı araçlarla aksiyon alır. Pazarlamada işe yarayanlar sıkıcıdır. Belli aralıklarla izler, puanlar, raporlar. Bütçeye yine bir insan karar verir.
 
-O son cümle tevazudan değil, tasarım gereği.
+Bunu tevazu olsun diye söylemiyorum, tasarım böyle.
 
 NativeMinds en çok kitUP'la bilinen bir app stüdyosu; ben de şirket içi Marketing OS'in co-lead mühendisiyim. Meta ve TikTok'ta 20'den fazla dilde reklam çıkıyoruz. Bu yazıda o sistemden dört agent'ı ve her birinin arkasındaki freni anlatıyorum.
 
 ## Yapay zeka ajanı nedir, ne değildir
 
-Ayrımı Anthropic'in [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) yazısından alıyorum. Workflow'lar, LLM'lerin ve araçların önceden yazılmış kod yollarıyla yönetildiği sistemler. Agent'lar ise LLM'in kendi sürecini ve araç kullanımını dinamik olarak yönettiği sistemler.
+Ayrımı Anthropic'in [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) yazısından alıyorum. Workflow'larda LLM'ler ve araçlar önceden yazılmış kod yollarıyla yönetiliyor. Agent'larda ise LLM kendi sürecini ve araç kullanımını dinamik olarak kendisi yönetiyor.
 
-Pazarlamada "agent" diye anlatılanların çoğu, yanına chatbot eklenmiş workflow'lar. Bunda sorun yok. Aşağıda anlattıklarımın yarısı da workflow tarafına daha yakın; etkileyici görünmektense doğru konuşmayı tercih ederim.
+Pazarlamada "agent" diye anlatılanların çoğu, yanına chatbot eklenmiş workflow'lar. Bunda sorun yok. Aşağıda anlattıklarımın yarısı da workflow tarafına daha yakın; havalı görünmektense doğru söylemeyi tercih ederim.
 
-Onunla her gün yaşayacak bir ekip için benim tanımım üç parçalı. Biri hatırlayınca değil, bir takvime ya da tetikleyiciye göre döngüde çalışıyor. Yetkili tool'larla iş yapıyor ve yazabildiğinden fazlasını okuyabiliyor. Bir de freni var: mühendisi aramadan durdurulabiliyor.
+Her gün onunla çalışacak bir ekip için benim tanımım üç parçalı. Birincisi, hatırlayınca değil, bir takvime ya da tetikleyiciye göre döngüde çalışıyor. Yetkili tool'larla iş yapıyor ve yazabildiğinden fazlasını okuyabiliyor. Bir de freni var: mühendisi aramadan durdurulabiliyor.
 
-Biri eksikse elinde bir script ya da demo var. İkisini de hafta sonu yalnız bırakmam.
+Biri eksikse elindeki şey bir script ya da demo. Hafta sonu ikisini de başıboş bırakmam.
 
 Dördünün ne sıklıkla uyandığı:
 
@@ -47,7 +47,7 @@ Meta'nın da [Marketing API içinde bir kural motoru](https://developers.faceboo
 
 Kural dili işin sıradan kısmı. Kopyalamaya değer olan, etrafındaki emniyetler: kill-switch, shadow mode, aksiyon limiti, kazanan koruması ve döngü freni.
 
-Başka bir sisteme ilk ekleyeceğim shadow mode olurdu. Kural karar veriyor, logluyor, hiçbir şeyi değiştirmiyor; sen de bir şey durdurulmadan önce bir yığın "durdururdum" kaydını okuyorsun. Aksiyon limiti tek bir çalışmanın ne kadarına dokunabileceğini sınırlıyor. Kazanan koruması, kazanan kreatiflerin reklam setlerini hevesli bir durdurma kuralından uzak tutuyor. Döngü freni de kuralların aynı nesneyi her turda bir ileri bir geri çevirmesini engelliyor.
+Başka bir sisteme ilk shadow mode'u eklerdim. Kural karar veriyor, logluyor, hiçbir şeyi değiştirmiyor; sen de bir şey durdurulmadan önce bir yığın "durdururdum" kaydını okuyorsun. Aksiyon limiti tek bir çalışmanın ne kadarına dokunabileceğini sınırlıyor. Kazanan koruması, kazanan kreatiflerin reklam setlerini hevesli bir durdurma kuralından uzak tutuyor. Döngü freni de kuralların aynı nesneyi her turda bir ileri bir geri çevirmesini engelliyor.
 
 UA ekibi kuralları Claude ile konuşarak yazıyor ve akış her seferinde aynı: plan, onay, uygula, geri al. Sohbetle reklam yönetiminin ayrıntıları [Claude ve MCP ile Meta ve TikTok reklam yönetimi](/tr/research/claude-mcp-ile-meta-tiktok-reklam-yonetimi) yazısında, protokolün kendisi de [MCP nedir](/tr/research/mcp-nedir-model-context-protocol-rehberi) yazısında.
 
@@ -57,13 +57,13 @@ Portfolyodaki karşılığı [The Watchtower](/tr/quests/watchtower). Terminalde
 
 Bir kreatifin hükmü bir kere yazılıp bırakılan bir gerçek değil. Salı günü kazanan görünen reklam cuma günü sıradan olabilir. Bu yüzden verdict motoru her kreatifi 6 saatte bir yeniden puanlıyor.
 
-Çıktısı bir hüküm. Bütçe, bu stack'in her yerinde olduğu gibi, insanlarda. Hakem ayrıca denetlemesi en kolay agent türü: hükümlerini ekibin kanaatiyle yan yana koyup farkları tartışabiliyorsun. Kreatif analizi tarafının, yani on binlerce kreatif üzerindeki 565 etiketlik taksonominin ayrı bir yazısı var: [Creative DNA ile reklam kreatifi analizi](/tr/research/reklam-kreatif-analizi-creative-dna).
+Çıktısı bir hüküm. Bütçe, bu stack'in her yerinde olduğu gibi, insanlarda. Hakem aynı zamanda denetlemesi en kolay agent türü: hükümlerini ekibin kendi görüşüyle yan yana koyup farkları tartışabiliyorsun. Kreatif analizi tarafının, yani on binlerce kreatif üzerindeki 565 etiketlik taksonominin ayrı bir yazısı var: [Creative DNA ile reklam kreatifi analizi](/tr/research/reklam-kreatif-analizi-creative-dna).
 
-Buradaki ders her yere ucuza uygulanır. Aksiyon alan bir agent kurmadan önce hüküm veren bir agent kur ve insanların onun hükümlerine katılıp katılmadığına bak.
+Buradaki ders her yerde ucuza uygulanabilir. Aksiyon alan bir agent kurmadan önce hüküm veren bir agent kur ve insanların onun hükümlerine katılıp katılmadığına bak.
 
 ## Agent 3, gözcü: haftalık rakip taramaları
 
-Rakip reklam takibi kimsenin yapmak istemediği ama herkesin ihtiyaç duyduğu iş. Bizde zamanlanmış taramalarla çalışıyor: yüzlerce aktif rakip, dağ gibi birikmiş reklamları, Meta, Google ve TikTok'ta her hafta otomatik taramalar.
+Rakip reklam takibi kimsenin yapmak istemediği ama herkesin ihtiyaç duyduğu iş. Bizde zamanlanmış taramalarla çalışıyor: yüzlerce aktif rakip, dağ gibi birikmiş reklam; Meta, Google ve TikTok'ta her hafta otomatik taramalar.
 
 İlk versiyonu n8n üzerindeydi: Manifest V3 bir Chrome eklentisi Facebook Ad Library verisini yakalıyordu, 32 node'luk bir LangChain ve Gemini orkestratörü de her reklamın görsel DNA'sını çıkarıyor, OCR yapıyor, metni kendi markamıza uyarlıyor ve fal.ai ile reklam başına üç varyasyon stratejisi hazırlıyordu. Hikâyesi [The Scrying Pool](/tr/quests/scrying-pool) sayfasında; istersen :cmd[open scrying] yazıp suya dokun.
 
@@ -84,15 +84,15 @@ Bizim stack'te bunlara hiçbir agent karar vermiyor:
 3. Marka adına ne çıkacağı. Pipeline'lar kreatif üretiyor ve yerelleştiriyor ([yerelleştirme](/tr/research/yapay-zeka-ile-reklam-yerellestirme), [video](/tr/research/yapay-zeka-ile-reklam-videosu-uretimi)); yayından önce bir insan onaylıyor.
 4. Agent'ların kendi harcama limitleri. Üretken yapay zeka her çağrıda para harcıyor. Limitler, ledger ve kill-switch [yapay zeka maliyet kontrolü](/tr/research/yapay-zeka-maliyet-kontrolu) yazısında.
 
-AWS Well-Architected Agentic AI Lens'in [AGENTSEC04-BP02, kritik kararlarda human-in-the-loop](https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec04-bp02.html) maddesi bunu iyi anlatıyor: her aksiyonu insana yollarsan onay göstermelik bir imzaya döner, hiçbirini yollamazsan sınırsız özerklik elde edersin. Önerdikleri başlangıç noktasını ben de savunurum: okuma işlemleri kendi başına ilerler, yazma işlemleri incelenir, para en sıkı yoldan geçer.
+AWS Well-Architected Agentic AI Lens'in [AGENTSEC04-BP02, kritik kararlarda human-in-the-loop](https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec04-bp02.html) maddesi bunu iyi anlatıyor: her aksiyonu insana yollarsan onay göstermelik bir imzaya döner, hiçbirini yollamazsan sınırsız özerklik elde edersin. Önerdikleri başlangıç noktasına ben de katılıyorum: okuma işlemleri kendi başına ilerler, yazma işlemleri incelenir, para en sıkı yoldan geçer.
 
 ## Agent'ların hâlâ yetmediği yerler
 
-İnsanların yazdığı kurallar çakışabiliyor. Makul iki kural aynı reklam seti için zıt şeyler isteyebilir ve döngü freni yoksa sırayla birbirini bozarlar. Bunu görmenin en ucuz yeri shadow mode.
+İnsanların yazdığı kurallar çakışabiliyor. Makul iki kural aynı reklam seti için zıt şeyler isteyebilir ve döngü freni yoksa sırayla birbirinin yaptığını bozarlar. Bunu görmenin en ucuz yeri shadow mode.
 
 Agent kötü veriyi de düzeltmiyor. Bir metrik geç ya da yanlış gelirse kural bekçisi yanlış sayılarla gönül rahatlığıyla aksiyon alır. Bunu prompt çözmez, veri hattı çözer.
 
-Bir de benimsenme yavaş. [BCG'nin 2026 CMO anketine](https://www.bcg.com/publications/2026/making-the-agentic-marketing-transformation-a-reality) göre CMO'ların yalnızca %8'i birden fazla agent'ın özerk çalıştığı kampanyalar yürütüyor; en sık engeller de sistemler, araçlar ve yetenek. Döngüyü kurmak hızlı; ekibin güveni daha uzun sürüyor.
+Bir de benimsenme yavaş ilerliyor. [BCG'nin 2026 CMO anketine](https://www.bcg.com/publications/2026/making-the-agentic-marketing-transformation-a-reality) göre CMO'ların yalnızca %8'i birden fazla agent'ın özerk çalıştığı kampanyalar yürütüyor; en sık karşılaşılan engeller de sistemler, araçlar ve yetenek. Döngüyü kurmak hızlı; ekibin güvenini kazanmak daha uzun sürüyor.
 
 ## Bir pazarlama ekibinin kuracağı ilk agent
 

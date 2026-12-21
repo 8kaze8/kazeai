@@ -172,6 +172,11 @@ describe("stop plans", () => {
       close: false,
     });
   });
+  it("opens the Ad Forge", () => {
+    expect(
+      planStop(stop({ floor: "desk", action: "adforge" })),
+    ).toMatchObject({ floor: 1, app: "adforge", route: null, close: false });
+  });
   it("moves floors and closes the window for a floor or the toys", () => {
     expect(planStop(stop({ floor: "roof" }))).toEqual({
       floor: 0,

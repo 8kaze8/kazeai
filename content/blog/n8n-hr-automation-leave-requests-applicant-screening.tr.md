@@ -11,7 +11,7 @@ seo_title: "n8n ile İK otomasyonu: izin talebi ve aday ön eleme"
 seo_description: "n8n ile İK otomasyonu: 91 node'luk Slack izin akışı ve binlerce başvuruyu kurallarla ayıklayan ön eleme. Mimarisi ve kopyalanacak parçalarıyla."
 ---
 
-İK otomasyonu en iyi, öngörülebilir bir biçimde gelen taleplerde çalışıyor:
+İK otomasyonu en iyi, hep aynı biçimde gelen taleplerde çalışıyor:
 Slack'te bir izin talebi, bir form üzerinden gelen iş başvurusu. Workflow her
 talebi doğru kişilere götürüyor, kararı Airtable'a yazıyor ve herkese ne
 olduğunu haber veriyor. NativeMinds'ta n8n üzerinde iki tane kurdum: bir izin
@@ -19,7 +19,7 @@ talebi akışı (şirket izni sonradan kendi iç sistemine taşıdı) ve binlerc
 başvuruyu işleyen bir aday ön elemesi.
 
 Aşağıda ikisinin nasıl kurulduğu, neyi ölçmen gerektiği ve en çok
-savunacağım tasarım kararı var: ön elemeyi kurallar yapıyor, içinde LLM yok.
+arkasında duracağım tasarım kararı var: ön elemeyi kurallar yapıyor, içinde LLM yok.
 
 ## İK evrak işi neden en iyi ilk otomasyon
 
@@ -59,7 +59,7 @@ atıyorsun, sonra biri tıklayana kadar akışı durduruyorsun. n8n'in
 [Wait node'u](https://docs.n8n.io/build/flow-logic/wait/) belirli bir süre
 sonra ya da bir webhook tetiklenince devam edebiliyor; buton tıklaması o
 webhook oluyor. Her duraklamayı küçük ve isimli tut. Bir bakışta tanıyamadığın
-bekleyen bir execution, yolda olan bir destek talebidir.
+bekleyen bir execution, yolda bir destek talebi demektir.
 
 Kayıt Airtable, sohbet Slack. Slack thread'i ne derse desin İK'nın güvendiği şey
 Airtable satırı. Kararı önce oraya yaz, mesajları sonra gönder.
@@ -83,7 +83,7 @@ Küçük bir dashboard'a koyacağım üç şey:
 Onay oranı, onay adımının asıl ne işe yaradığını söylüyor. Çoğu şirkette izin
 taleplerinin neredeyse hepsi sorunsuz; kapı bekçiliği akışın işinin küçük bir
 parçası. Asıl iş hız ve temiz kayıt: kimsenin yöneticinin peşinden koşması,
-İK'nın takvimi hafızadan yeniden kurması gerekmiyor.
+İK'nın takvimi aklından yeniden kurması gerekmiyor.
 
 Benim daha çok bakacağım yer kuyruk. Hızlı bir medyan, onaylayan tatilde
 olduğu için günlerce bekleyen talepleri saklayabiliyor. Akışı genişletecek
@@ -100,14 +100,14 @@ Mimari üç araçtan oluşuyordu:
 
 - Başvuru formu Tally'de. Her gönderimde Tally yanıtı bir webhook adresine
   POST isteğiyle JSON olarak
-  [gönderiyor](https://tally.so/help/webhooks). Bir signing secret açabiliyorsun;
+  [gönderiyor](https://tally.so/help/webhooks). Bir signing secret tanımlayabiliyorsun;
   böylece her istek, payload'a güvenmeden önce kontrol edebileceğin bir SHA-256
   imzası taşıyor.
 - n8n webhook'u alıyor ve geçti/elendi kurallarını uyguluyor.
 - Airtable her adayı ve sonucu tutuyor.
 
 Kurallara uymayan adaylara otomatik ve kibar bir ret e-postası gitti. Geri
-kalan herkes bir insana gitti.
+kalan herkesin başvurusu bir insana gitti.
 
 Kurallar, form cevaplarına karşı yapılan sade kontrollerdi. Skor modeli yok,
 prompt yok, CV ile ilan arasında benzerlik ölçümü yok.
@@ -167,11 +167,11 @@ gerisini insanlar okudu. Takdir gerektiren kararlar insanda kaldı.
 İki akışa da baştan başlasam bu parçaları hemen sub-workflow'a çekerdim.
 Sub-workflow diğer workflow'lardan bir fonksiyon gibi çağrılıyor ve n8n
 [seçili node'ları tek bir sub-workflow'a çevirebiliyor](https://docs.n8n.io/build/flow-logic/convert-to-sub-workflows/).
-Kendi n8n örneklerini kuracaksan buradan başla:
+Kendi n8n akışlarını kuracaksan buradan başla:
 
 - "Birine sor ve bekle": butonlu bir Slack mesajı at, dur, kararı döndür. Bir
   izin akışındaki iki onay adımı da bu şekilde.
-- "Kaydı yaz": Airtable satırını oluştur ya da güncelle, olmazsa hatayı
+- "Kaydı yaz": Airtable satırını oluştur ya da güncelle, başaramazsa hatayı
   sessizce yutma.
 - "Kişiye haber ver": durum mesajlarını biçimlendirip gönderen tek bir yer,
   böylece dil tutarlı kalıyor.

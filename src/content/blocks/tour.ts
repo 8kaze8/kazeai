@@ -13,7 +13,7 @@ const stopSchema = z.strictObject({
   line: text(200),
   href: safeUrlSchema.nullable(),
   floor: z.enum(["roof", "desk", "dungeon", "lab"]).nullable(),
-  action: z.enum(["none", "terminal", "toys"]),
+  action: z.enum(["none", "terminal", "toys", "adforge"]),
 });
 export type TourStop = z.infer<typeof stopSchema>;
 

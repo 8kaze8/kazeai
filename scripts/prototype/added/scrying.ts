@@ -169,13 +169,13 @@ export const scrying: AddedQuest<"scrying"> = {
     summary: "Suya bak. Herkesin ne yayınladığını gör.",
     headlineMetric: "Yüzlerce rakip, her hafta",
     bodyMd:
-      "Kendi reklamlarını bilmek yetmez. Bu hafta herkesin neyi test ettiğini de bilmek istersin. The Scrying Pool rakiplerin Meta, Google ve TikTok'taki reklamlarını her hafta tarıyor; bir Gemini orkestratörü de her reklamı parçalarına ayırıp neden işleyebileceğine bakıyor.",
+      "Kendi reklamlarını bilmek yetmez. Bu hafta herkesin neyi test ettiğini de bilmek istersin. The Scrying Pool rakiplerin Meta, Google ve TikTok'taki reklamlarını her hafta tarıyor; bir Gemini orkestratörü de her reklamı parçalarına ayırıp neden tutabileceğine bakıyor.",
     facts: {
       heading: "Kayıtlarda",
       items: [
         {
           term: "Yüzlerce rakip",
-          detail: "İzlenen aktif rakipler; on binlerce reklamları toplandı.",
+          detail: "İzlenen aktif rakipler; on binlerce reklamı toplandı.",
         },
         {
           term: "Her hafta",
@@ -305,13 +305,13 @@ export const scrying: AddedQuest<"scrying"> = {
             },
             {
               name: "Geri sayım",
-              line: "Son tarihi işleyen bir saate çevir.",
+              line: "Son tarihi geri sayan bir saate çevir.",
             },
           ],
         },
       ],
       counter:
-        "Yüzlerce rakip izleniyor · on binlerce reklamları toplandı · her hafta bir tarama",
+        "Yüzlerce rakip izleniyor · on binlerce reklamı toplandı · her hafta bir tarama",
       seen: "Burada bakılan: {n}",
       note: "Markalar, reklamlar ve etiketler uydurma. Ölçek gerçek.",
     },

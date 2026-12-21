@@ -11,17 +11,17 @@ seo_title: "Yapay zeka maliyet kontrolü: hayalet maliyetler"
 seo_description: "Yapay zeka maliyet kontrolü pratikte: çağrı başına maliyet kaydı, faturayla eşleşen defter ve hayalet maliyet kayıtları düzeltilen bir video modeli."
 ---
 
-Yapay zeka maliyet kontrolü, yaptığın her üretken yapay zeka çağrısının ne kadar tuttuğunu, kimin yaptığını ve tedarikçinin faturasının seninle aynı fikirde olup olmadığını bilmek demek. Pratikte: her çağrıda maliyet bilgisi, pahalı bir şey çalışmadan önce bir tahmin ve açıklanamayan tutar sıfır olana kadar faturayla eşleştirilen bir defter.
+Yapay zeka maliyet kontrolü, yaptığın her üretken yapay zeka çağrısının ne kadar tuttuğunu, kimin yaptığını ve tedarikçinin faturasının seninle aynı fikirde olup olmadığını bilmek demek. Pratikte bu: her çağrıda maliyet kaydı, pahalı bir şey çalışmadan önce bir tahmin ve açıklanamayan tutar sıfıra inene kadar faturayla eşleştirilen bir defter.
 
-NativeMinds'ta üretken yapay zeka harcamasının FinOps tarafı bende. Marketing OS bütün gün görsel ve video reklam üretiyor. Aşağıda kurduğumuz düzeni ve bu düzenin ortaya çıkardığı iki şeyi anlatıyorum: defterimizle fatura arasındaki bir fark ve defterinde hiç faturalanmamış işler için maliyet kaydı biriken bir video modeli.
+NativeMinds'ta üretken yapay zeka harcamasının FinOps tarafı bende. Marketing OS bütün gün görsel ve video reklam üretiyor. Aşağıda kurduğumuz düzeni ve bu düzenin ortaya çıkardığı iki şeyi anlatıyorum: defterimizle fatura arasındaki bir fark ve defterde hiç faturalanmamış işler için maliyet kaydı biriktiren bir video modeli.
 
 ## FinOps nedir, yapay zeka faturası neden şaşırtır
 
 FinOps kısaca bulut ve teknoloji harcamasını mühendislik, finans ve iş tarafının birlikte takip ettiği pratik. [FinOps Foundation](https://www.finops.org/wg/finops-for-ai-overview/) yapay zeka için de aynısını öneriyor; değişen şey birimler.
 
-Normal bir SaaS faturası sıkıcıdır: koltuk sayısı çarpı fiyat. Üretken yapay zeka ise çıktı birimi başına faturalanıyor ve birim modelden modele değişiyor. [fal.ai'nin fiyat sayfasında](https://fal.ai/pricing) video modellerinin çoğu üretilen saniye başına, bazı görsel modelleri görsel başına, bazıları megapiksel başına, en az bir video modeli de bin token başına fiyatlanıyor. Beş model kullanan bir pipeline beş ayrı hesap yapıyor.
+Normal bir SaaS faturası sıkıcıdır: koltuk sayısı çarpı fiyat. Üretken yapay zeka ise çıktı birimi başına faturalanıyor ve birim modelden modele değişiyor. [fal.ai'nin fiyat sayfasında](https://fal.ai/pricing) video modellerinin çoğu üretilen saniye başına, bazı görsel modelleri görsel başına, bazıları megapiksel başına, en az bir video modeli de bin token başına fiyatlanıyor. Beş model kullanan bir pipeline beş ayrı hesap demek.
 
-Bir de videonun nasıl üretildiği var. İşi gönderiyorsun, durumunu yokluyorsun (polling). Bazen hata verip tekrar deniyorsun, bazen de asıl iş tekrar denemeden bir dakika sonra o da bitiyor. Bu anların her biri, bir maliyet satırının iki kez yazılabileceği ya da tedarikçinin hiç ücret almadığı bir şey için yazılabileceği bir yer.
+Bir de videonun nasıl üretildiği var. İşi gönderiyorsun, durumunu yokluyorsun (polling). Bazen hata alıp tekrar deniyorsun, bazen de asıl iş, tekrar denemenden bir dakika sonra bitiyor. Bu anların her birinde bir maliyet satırı iki kez yazılabilir ya da tedarikçinin hiç ücret almadığı bir iş için yazılabilir.
 
 [FinOps Foundation](https://www.finops.org/wg/finops-for-ai-overview/) metin modelleri için aynı şeyi söylüyor: kullanıcının yazdığı token'lar her zaman faturalanan token'lar değil. Videoda token yerine saniye ve deneme sayısı koy, cümle yine doğru.
 
@@ -36,7 +36,7 @@ Bu artık niş bir dert de değil. [State of FinOps 2026 anketine](https://www.l
 
 ## Çağrı başına maliyet kaydı: neyi yazmalı
 
-Bizde her üretim çağrısı kendi maliyet bilgisini taşıyor. Maliyet çağrıya ait, ay sonunda birinin topladığı bir tabloya değil. Aşağıdaki tip temsilî, bizim şemamız değil: yarın sıfırdan başlasam olmadan yayına almayacağım alanların listesi.
+Bizde her üretim çağrısı kendi maliyet bilgisini taşıyor. Maliyet çağrının kendisine ait, ay sonunda birinin derlediği bir tabloya değil. Aşağıdaki tip temsilî, bizim şemamız değil: yarın sıfırdan başlasam olmadan yayına çıkmayacağım alanların listesi.
 
 ```ts
 type CostRecord = {
@@ -68,23 +68,23 @@ Tahminin iki işi var. Butona basan kişi rakamı önceden görüyor. Bir de eli
 
 ## Defter: her saat yazılıyor, faturayla eşleşiyor
 
-Harcama defteri her saat yazılıyor, o yüzden hızla büyüyor ve kimse elle okumuyor. Sistemin kimse bakmazken çalışan kısmı olan [The Night Watch](/tr/quests/night-watch) içindeki zamanlanmış işlerden biri; :cmd[open night] bir gecenin oyuncak versiyonunu gösteriyor.
+Harcama defteri her saat yazılıyor, o yüzden hızla büyüyor ve kimse elle okumuyor. Sistemin kimse bakmazken çalışan tarafı olan [The Night Watch](/tr/quests/night-watch) içindeki zamanlanmış işlerden biri; :cmd[open night] bir gecenin oyuncak versiyonunu gösteriyor.
 
-Defter tek başına bir şey kanıtlamıyor. İşe yaraması, tedarikçi faturasıyla tedarikçi ve dönem bazında eşleştirildiğinde başlıyor:
+Defter tek başına bir şey kanıtlamıyor. Faydası, tedarikçi faturasıyla tedarikçi ve dönem bazında eşleştirildiğinde başlıyor:
 
 1. Dönemin satırlarını model bazında topla.
 2. Fatura kalemlerini yanına koy.
 3. Tedarikçi request id veriyorsa satırları onun üzerinden eşleştir.
-4. Her farkı isimli bir kovaya at: kredi, ay ortasında fiyat değişikliği, yuvarlama, tedarikçinin ücret almadığı başarısız iş.
-5. Geriye kalan "açıklanamayan". O kova sıfıra inmek zorunda.
+4. Her farkı adı olan bir kategoriye ayır: kredi, ay ortasında fiyat değişikliği, yuvarlama, tedarikçinin ücret almadığı başarısız iş.
+5. Geriye kalan "açıklanamayan". O kategori sıfıra inmek zorunda.
 
-Biz defterimizi her dönem faturalarla eşleştiriyoruz; benim gözüm hep o kovada. Yolda çıkan iki bulgu anlatmaya değer.
+Biz defterimizi her dönem faturalarla eşleştiriyoruz; benim gözüm hep o kategoride. Bu süreçte çıkan iki bulgu anlatmaya değer.
 
 ## Defterdeki fark ve hayalet kayıtlar
 
-Bir noktada defterimizle fatura arasında yuvarlamayla açıklanamayacak bir fark vardı. Farkı bulduk, kapattık. Daha ilginci tek bir video modeliydi: hayalet maliyet kayıtları, yani defterde arkasında faturalanmış bir üretim olmayan satırlar. Kaydedilmiş ama hiç faturalanmamış maliyetler. Bulundu, düzeltildi.
+Bir ara defterimizle fatura arasında yuvarlamayla açıklanamayacak bir fark çıktı. Farkı bulduk, kapattık. Daha ilginci tek bir video modeliydi: hayalet maliyet kayıtları, yani defterde arkasında faturalanmış bir üretim olmayan satırlar. Kaydedilmiş ama hiç faturalanmamış maliyetler. Bulundu, düzeltildi.
 
-Bunu bizdeki vakanın otopsisine çevirmeyeceğim. Genel olarak bir video pipeline'ında hayalet satırlar en çok şu yollarla doğuyor:
+Bunu bizdeki olayın otopsisine çevirmeyeceğim. Genel olarak bir video pipeline'ında hayalet satırlar çoğunlukla şu yollardan doğuyor:
 
 - retry yeni bir satır yazıyor, asıl iş de bitip kendi satırını yazıyor
 - polling döngüsü maliyeti bir kez değil, her "tamamlandı" kontrolünde yazıyor
@@ -93,7 +93,7 @@ Bunu bizdeki vakanın otopsisine çevirmeyeceğim. Genel olarak bir video pipeli
 
 Dördünün de çaresi aynı: faturalanan bir iş, bir satır. Anahtar tedarikçinin request id'si, yazma işlemi idempotent. Aynı id için ikinci bir yazma gelirse yeni satır eklemiyor, mevcut satırı güncelliyor.
 
-Toplamdaki fark sorunu olduğundan küçük de gösterebilir. Hayalet satırlar toplamı yukarı iter, kaydetmeyi unuttuğun çağrılar aşağı çeker, birbirlerini kısmen götürürler. Toplamdaki küçük fark satırların doğru olduğunu kanıtlamaz. 3. adımdaki eşleştirmenin 1. adımdaki toplamdan daha önemli olması bu yüzden.
+Toplamdaki fark, sorun gerçekte olduğundan küçük görünebilir. Hayalet satırlar toplamı yukarı iter, kaydetmeyi unuttuğun çağrılar aşağı çeker, birbirini kısmen dengeler. Toplamdaki küçük fark satırların doğru olduğunu kanıtlamaz. 3. adımdaki eşleştirmenin 1. adımdaki toplamdan daha önemli olması bu yüzden.
 
 En çok videoda can yakıyor, çünkü bir video işi gönderimle indirme arasında defalarca elleniyor ve her dokunuş bir yazma fırsatı. Video pipeline'ın varsa denetime oradan başla. Bizimkini [yapay zeka ile reklam videosu yazısında](/tr/research/yapay-zeka-ile-reklam-videosu-uretimi) anlattım.
 
@@ -109,7 +109,7 @@ Bunların hepsini artık kendin yazmak zorunda değilsin. [Cloudflare AI Gateway
 
 - Tahmin bir tahmin. Video süresi değişiyor, fiyatlar da. Bir teklif değil, referans olarak gör.
 - Faturalar aylık geliyor, yani bir hayalet kayıt eşleştirme yakalayana kadar haftalarca yaşayabiliyor. Saatlik defter ve alarmlar bu süreyi kısaltmak için var, aylık kontrolün yerine geçmek için değil.
-- Elle yapılan işe göre tasarruf rakamları da tahmin: varsayılan bir saatlik ücrete dayanıyorlar ve yapmadığın iş için kimse sana fatura kesmiyor. FinOps beni eşleştiremediğim her rakama karşı şüpheci yaptı, kendi rakamlarım dahil.
+- Elle yapılan işe göre tasarruf rakamları da tahmin: varsayılan bir saatlik ücrete dayanıyorlar ve yapmadığın iş için kimse sana fatura kesmiyor. FinOps beni, eşleştiremediğim her rakama karşı şüpheci biri yaptı, kendi rakamlarım dahil.
 
 Hepsi [The Treasury](/tr/quests/treasury) sayfasında. :cmd[open treasury] faturayla eşleşene kadar defterden hayalet satırları sildiğin küçük bir oyun açıyor. Sitedeki en gösterişsiz görev bu, açıkçası.
 
@@ -123,6 +123,6 @@ Pazartesi sıfırdan kursam, bu sırayla:
 4. Her faturayla aylık eşleştirme yap, "açıklanamayan"ı sıfıra indir. Sadece toplamları değil, satırları eşleştir.
 5. Denetime video modelleriyle başla. Hayaletler polling ve retry'da ürüyor.
 6. Kişilere, anahtarlara, hesaplara limit koy. Ani artış alarmını ve kill-switch'i ihtiyaç duymadan önce ekle.
-7. Verini FinOps Foundation'ın açık faturalama formatı [FOCUS](https://focus.finops.org/) ile eşlenebilir tut. Bu yazı yazılırken 1.5 sürümünde yapay zeka model faturalaması için bir bölüm var ve bir gün yapay zeka maliyetlerini bulut maliyetlerinin yanında görmek isteyeceksin.
+7. Verini FinOps Foundation'ın açık faturalama formatı [FOCUS](https://focus.finops.org/) ile eşleştirilebilir tut. Bu yazı yazılırken 1.5 sürümünde yapay zeka model faturalaması için bir bölüm var ve bir gün yapay zeka maliyetlerini bulut maliyetlerinin yanında görmek isteyeceksin.
 
 Test basit: geçen ayın faturasından rastgele bir kalem seç ve onu oluşturan kişiye ve run'a kadar izle. Yapamıyorsan 1. adımdan başla.

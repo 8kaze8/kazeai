@@ -22,13 +22,13 @@ kodu, sipariş numarası ya da madde numarası varsa ihtiyacın olan şey bu.
 süresini 12 saatten 3 saniyenin altına indirdi ve LLM-as-a-judge QA ile 5
 üzerinden 4,3 doğruluk aldı. Mimario ise yapı yönetmelikleri üzerinde RAG
 yapıyor. İkisi de Supabase pgvector ve hibrit arama kullanıyor. Aşağıda
-parçaların nasıl birleştiği ve birinin bana önceden söylemesini isteyeceğim
-uyarılar var.
+parçaların nasıl birleştiğini ve keşke biri bana baştan söyleseydi dediğim
+uyarıları anlatıyorum.
 
 ## RAG nedir, bir dakikada
 
 Bir dil modeli yalnızca eğitildiği veriyi ve prompt'a koyduğun şeyi bilir.
-Retrieval augmented generation ikinci yolu sistemli hâle getiriyor: belgelerini
+Retrieval augmented generation ikinci yolu sisteme oturtuyor: belgelerini
 parçalara (chunk) bölüyorsun, aranabilir biçimde saklıyorsun, soru geldiğinde
 en ilgili parçaları bulup soruyla birlikte modele veriyorsun. Model senin
 metninden cevap veriyor, sen de kullanıcıya cevabın nereden geldiğini
@@ -37,8 +37,8 @@ gösterebiliyorsun. Daha uzun bir giriş istersen
 iyi bir başlangıç.
 
 Parçaları saklamak için genelde bir vektör veritabanı kullanılıyor; ben ayrı bir
-servis yerine Postgres'in pgvector eklentisini kullanıyorum. RAG'deki bütün
-ilginç iş "en ilgili parçaları bul" adımında. Arama yanlış pasajı getirirse,
+servis yerine Postgres'in pgvector eklentisini kullanıyorum. RAG'in bütün
+ilginç kısmı "en ilgili parçaları bul" adımında. Arama yanlış pasajı getirirse,
 dünyanın en iyi modeli yanlış konu hakkında akıcı bir cevap yazar.
 
 ## Neden yalnızca vektör araması yetmiyor
@@ -52,7 +52,7 @@ Kendi başına anlam taşımayan dizilerde ise zayıf. Ürün kodu, sipariş num
 hanesi farklı iki kod vektör uzayında neredeyse aynı yere düşebilir. Anahtar
 kelime indeksi bunları birebir token olarak görüyor, istediğin de bu.
 
-Destek soruları iki türü sürekli karıştırıyor, "4417 numaralı siparişim nerede,
+Destek soruları çoğu zaman ikisini birden içeriyor, "4417 numaralı siparişim nerede,
 mavi olandı" gibi. Yapı yönetmelikleri de madde atıflarıyla dolu. LeanBot da
 Mimario da hibrit arama yapıyor.
 [pgvector README'si](https://github.com/pgvector/pgvector) de aynısını öneriyor:
@@ -104,7 +104,7 @@ geliyor: her belge, göründüğü her listede 1 / (k + sıra) puan alıyor ve b
 toplanıyor. Makale k = 60'ı bir pilot çalışmada sabitlemiş ve seçimin kritik
 olmadığını bulmuş. Supabase'in fonksiyonunda varsayılan 50.
 
-Sayıları hesaplayınca eğri sandığından daha düz çıkıyor:
+Sayıları hesaplayınca eğri, sandığından daha düz çıkıyor:
 
 :::chart{caption="Sıraya göre RRF puan katkısı, k = 60, × 1000"}
 | Tek listedeki sıra | Puan |
@@ -120,7 +120,7 @@ Sayıları hesaplayınca eğri sandığından daha düz çıkıyor:
 Sadece bir aramada birinci gelen bir parça 16,4 alıyor. İki aramada da onuncu
 gelen parça 28,6 alıp kazanıyor. RRF tek bir güçlü sıralamadan çok iki aramanın
 uzlaşmasını ödüllendiriyor. Destek soruları için genelde doğrusu bu; arkasından
-bir reranker gelmesinin sebebi de.
+reranker gelmesinin sebebi de bu.
 
 ## Kısa listeyi yeniden sıralamak
 
@@ -155,12 +155,12 @@ olmadığı ayrı bir soru, o da bir sonraki bölümün konusu.
 
 Çoklu agent tarafı için savunacağım bir tasarım kuralı: her soru bir arama
 sorusu değil. "İade
-politikanız ne?" belgelerde duruyor. "Siparişim nerede?" canlı bir sistemde
-duruyor ve arama değil, bir tool çağrısı istiyor. Sipariş durumlarını embedding'e
+politikanız ne?" sorusunun cevabı belgelerde. "Siparişim nerede?" ise canlı bir
+sistemde ve arama değil, tool çağrısı istiyor. Sipariş durumlarını embedding'e
 çevirdiğini fark edersen dur ve agent'a bir tool ver. RAG ile tool'lar arasındaki
 çizgi bu; MCP gibi protokoller tool tarafında ve onları
 [MCP nedir](/tr/research/mcp-nedir-model-context-protocol-rehberi) yazısında
-anlattım. Agent'ı agent yapan ne, o soru için
+anlattım. Agent'ı neyin agent yaptığını merak ediyorsan
 [pazarlamada yapay zeka ajanları](/tr/research/pazarlamada-yapay-zeka-ajanlari)
 yazısına bakabilirsin.
 
@@ -177,7 +177,7 @@ Buradaki referans makale
 buluyor. Aynı makale konum yanlılığını, uzunluk yanlılığını ve modelin kendi
 cevabını kayırmasını, ayrıca sınırlı akıl yürütme yeteneğini de belgeliyor.
 
-Bu listeyle benim yapacaklarım:
+Bu listeye bakınca ben şunları yapardım:
 
 - Hakeme bir referans cevap ya da getirilen pasajı ver; kendi zevkine göre
   değil, bir şeye karşı puanlasın.
@@ -205,7 +205,7 @@ sayfalık bir rafta gösteriyor.
 
 48 saatlik bir Google ideathon projesi olan [Medi AI](/tr/quests/medi-ai) da
 aynı ikiliyle kuruldu: model Gemini, etrafında LangChain. 48 saat, bu
-parçaları düşünmeden bağlayabiliyor musun, onu iyi test ediyor.
+parçaları düşünmeden bağlayıp bağlayamadığını iyi test ediyor.
 
 ## Bir sonraki RAG projesine kopyalayacaklarım
 
@@ -219,5 +219,5 @@ parçaları düşünmeden bağlayabiliyor musun, onu iyi test ediyor.
   elle oku.
 - Her cevapla birlikte kaynağı döndür.
 
-Orkestrasyonu LeanBot gibi n8n'de kuruyorsan araç seçimi
-[n8n, Zapier ve Make karşılaştırmasında](/tr/research/n8n-zapier-make-karsilastirma).
+Orkestrasyonu LeanBot gibi n8n'de kuruyorsan araç seçimi için
+[n8n, Zapier ve Make karşılaştırmasına](/tr/research/n8n-zapier-make-karsilastirma) bak.

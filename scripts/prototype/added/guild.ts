@@ -144,7 +144,7 @@ export const guild: AddedQuest<"guild"> = {
     summary: "Koca bir şirketin evrak işi, workflow'larla yürüyor.",
     headlineMetric: "Binlerce başvuru kuralla elendi",
     bodyMd:
-      "Her işe yarar otomasyon reklam üretmez. Guild Hall'da n8n, reklamların etrafındaki işi yürütüyor. İzin talebi Slack'te başlıyor, önce yöneticiye, sonra İK'ya gidiyor, Airtable'a, takvime ve günlük izin raporuna düşüyordu; şirket izni sonradan kendi iç sistemine taşıdı. İş başvuruları bir formdan geliyor ve kurallara göre ön elemeden geçiyor; uymayanlar, kimse akşamını harcamadan cevabını alıyor.",
+      "Her işe yarar otomasyon reklam üretmez. Guild Hall'da n8n, reklamların etrafındaki işi yürütüyor. İzin talebi Slack'te başlıyor, önce yöneticiye, sonra İK'ya gidiyor, Airtable'a, takvime ve günlük izin raporuna düşüyordu; şirket sonradan izinleri kendi iç sistemine taşıdı. İş başvuruları bir formdan geliyor ve kurallara göre ön elemeden geçiyor; uymayanlar, kimse akşamını harcamadan cevabını alıyor.",
     facts: {
       heading: "Kayıtlarda",
       items: [

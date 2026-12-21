@@ -22,10 +22,10 @@ Bu yazıyı yazdığım Aralık 2026 itibarıyla Claude, ChatGPT, VS Code ve Cur
 Sözlük cevabı bu. Benimki biraz daha uzun.
 
 NativeMinds'ta her çalışan kendi Claude'unu şirketin Knowledge Base'ine MCP
-üzerinden bağlıyor. KB'nin admini benim. Bu kanaldan Marketing OS'tan uzun bir
-tool listesi açtım: reklam yayınlamak, kural değiştirmek, kreatif yüklemek,
+üzerinden bağlıyor. KB'nin admini benim. Marketing OS'un uzun bir
+tool listesini bu kanaldan açtım: reklam yayınlamak, kural değiştirmek, kreatif yüklemek,
 rakipleri taramak. Bir grup şirket skill'inin sahibiyim, KB reposuna en çok
-katkı verenlerden biriyim. Aşağıdakiler admin koltuğundan yazıldı; spec de yan sekmede
+katkı yapanlardan biriyim. Aşağıdakiler admin koltuğundan yazıldı; spec de yan sekmede
 açık.
 
 ## Tek paragrafta MCP ve USB-C benzetmesinin kırıldığı yer
@@ -92,8 +92,8 @@ tool'u, bizim gerçek şemamız değil.
 }
 ```
 
-`description` alanını model her seferinde okuyor. Dikkatli, yeni bir ekip
-arkadaşına doküman yazar gibi yaz. Okuyan tam olarak o.
+`description` alanını model her seferinde okuyor. Yeni bir ekip
+arkadaşına doküman yazar gibi özenle yaz; okuyan tam olarak o.
 
 Aynı bölünme KB dışındaki kendi agent araçlarımda da görünüyor. Az sunucu,
 çok skill, bir avuç uzman agent:
@@ -147,7 +147,7 @@ KB'den önce tasarımcılarımız için Cloudflare Workers üzerinde TypeScript 
 MCP sunucusu yazdım: fal.ai, Gemini, ElevenLabs, MiniMax ve Pixabay. Görsel,
 video, ses ve stok medya, hepsi sohbetten erişilebilir hâle geldi.
 
-Bunu güvenle dağıtılabilir yapan şey sıkıcı altyapıydı:
+Bunu güvenle dağıtılabilir hâle getiren şey sıkıcı altyapıydı:
 
 1. AI Gateway BYOK yönlendirmesi, sağlayıcı anahtarları hiçbir laptopta
    durmasın diye.

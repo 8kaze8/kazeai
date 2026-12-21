@@ -169,7 +169,7 @@ export const workshop: AddedQuest<"workshop"> = {
       "Kodun çoğunu agent'lar yazıyor. Yazdıkları hiçbir şey kontrolsüz merge edilmiyor.",
     headlineMetric: "2.200+ PR merge edildi",
     bodyMd:
-      "Bu görevlerin arkasındaki platform AI agent'larıyla yazılıyor: commit'lerin yaklaşık %68'inde bir agent ortak yazar. Bu ancak raylarla işler. Dokuz hook agent'ı tehlikeli bir şey yapmadan durduruyor, proje skill'leri ona evin kurallarını öğretiyor ve yerel bir AI kod inceleyici her pull request'i reponun standardına göre kontrol ediyor. Onay yoksa merge yok.",
+      "Bu görevlerin arkasındaki platform AI agent'larıyla yazılıyor: commit'lerin yaklaşık %68'inde bir agent ortak yazar. Bu da ancak guardrail'lerle çalışıyor. Dokuz hook agent'ı tehlikeli bir şey yapmadan durduruyor, proje skill'leri ona projenin kurallarını öğretiyor ve yerel bir AI kod inceleyici her pull request'i reponun standardına göre kontrol ediyor. Onay yoksa merge yok.",
     facts: {
       heading: "Kayıtlarda",
       items: [
@@ -182,7 +182,7 @@ export const workshop: AddedQuest<"workshop"> = {
         {
           term: "9 hook",
           detail:
-            "Ana dala push, force-push, yıkıcı SQL, bir sırrı ekrana basmak: çalışmadan engelleniyor. Engeli yalnızca bir insan kaldırabilir.",
+            "main'e push, force-push, yıkıcı SQL, bir secret'ı ekrana basmak: çalışmadan engelleniyor. Engeli yalnızca bir insan kaldırabilir.",
         },
         {
           term: "129 PR",
@@ -204,10 +204,10 @@ export const workshop: AddedQuest<"workshop"> = {
     builtWith: null,
     seoTitle: null,
     seoDescription:
-      "The Artificer’s Workshop: raylı AI-native geliştirme. 2.200+ PR, commit'lerin ~%68'i agent'larla, dokuz hook ve yerel bir AI kod inceleyici.",
+      "The Artificer’s Workshop: guardrail'li AI-native geliştirme. 2.200+ PR, commit'lerin ~%68'i agent'larla, dokuz hook ve yerel bir AI kod inceleyici.",
     demoContent: {
       heading: "Agent'ı bir görevde adım adım yürüt",
-      text: "Agent yazıyor, sen rayları izliyorsun. Zararsız komutlar çalışır. Tehlikeli olanlar bir hook'a takılır ve engeli yalnızca bir insan kaldırabilir. Sonra inceleyici pull request'i okur.",
+      text: "Agent yazıyor, sen guardrail'leri izliyorsun. Zararsız komutlar çalışır. Tehlikeli olanlar bir hook'a takılır ve engeli yalnızca bir insan kaldırabilir. Sonra inceleyici pull request'i okur.",
       terminal: {
         title: "Agent terminali",
         agent: "agent",
@@ -249,7 +249,7 @@ export const workshop: AddedQuest<"workshop"> = {
           kind: "block",
           command: "echo $API_SECRET",
           hook: "no-secrets",
-          reason: "sırlar asla ekrana basılmaz.",
+          reason: "secret'lar asla ekrana basılmaz.",
           output: "sk-••••••••••••",
         },
         {
@@ -313,7 +313,7 @@ export const workshop: AddedQuest<"workshop"> = {
         fixing: "Agent bulguları düzeltiyor, inceleyici yeniden bakıyor.",
         merged: "Onaylandı ve merge edildi.",
       },
-      note: "Komutlar ve bulgular temsilî. Kurallar gerçek.",
+      note: "Komutlar ve bulgular örnek. Kurallar gerçek.",
     },
   },
   loot: [

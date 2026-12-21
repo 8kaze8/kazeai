@@ -130,7 +130,7 @@ export const catapult: AddedQuest<"catapult"> = {
     summary: "Önce plan, sonra yayın. Sonra reklamlar uçar.",
     headlineMetric: "On binlerce reklam yayında",
     bodyMd:
-      "Reklamı üretmek işin yarısı. Birinin onu doğru hesapta, doğru bütçeyle yayına alması da gerekiyor. Cadapult bunu Meta ve TikTok'ta yapıyor (evet, cadapult: reklam fırlatıyor). Önce plan, sonra yayın: her açılış bir plan, bir insan onay kodu ve art arda dizilmiş kapılardan geçiyor; doğrulanamayan her şey duruyor.",
+      "Reklamı üretmek işin yarısı. Birinin onu doğru hesapta, doğru bütçeyle yayına alması da gerekiyor. Cadapult bunu Meta ve TikTok'ta yapıyor (evet, cadapult: reklam fırlatıyor). Önce plan, sonra yayın: her açılış bir plan, bir insan onay kodu ve bir dizi kapıdan geçiyor; doğrulanamayan her şey duruyor.",
     facts: {
       heading: "Kayıtlarda",
       items: [
@@ -174,7 +174,7 @@ export const catapult: AddedQuest<"catapult"> = {
     },
     seoTitle: null,
     seoDescription:
-      "The Cadapult: Meta ve TikTok'ta yayın otomasyonu. On binlerce reklam; her biri plan, insan onayı ve art arda kapılardan geçiyor.",
+      "The Cadapult: Meta ve TikTok'ta yayın otomasyonu. On binlerce reklam; her biri plan, insan onayı ve bir dizi kapıdan geçiyor.",
     demoContent: {
       heading: "Kolu çek",
       intro:
@@ -192,7 +192,7 @@ export const catapult: AddedQuest<"catapult"> = {
       },
       stages: [
         { name: "Plan", hint: "Hiçbir şey açmaz. Bir insan onaylar." },
-        { name: "Kapılar", hint: "Art arda dizilmiş kontroller." },
+        { name: "Kapılar", hint: "Sıralı kontroller." },
         {
           name: "Doğrula",
           hint: "Her reklamı kontrol eder, eksik boyutu üretir.",

@@ -109,19 +109,19 @@ export const night: AddedQuest<"night"> = {
     summary: "Herkes uyurken çalışan onlarca iş.",
     headlineMetric: "Gece vardiyasında onlarca iş",
     bodyMd:
-      "Sistemin çoğu kimse bakmazken çalışıyor. Onlarca zamanlanmış iş yeni kreatifleri etiketliyor, harcama defterini tutuyor, bir fatura sıçrayınca alarm veriyor ve kazanan reklamlara alternatif üretiyor. Gece de bir triyaj agent'ı günün hatalarını okuyup düzeltmeleri pull request olarak açıyor.",
+      "Sistemin çoğu kimse bakmazken çalışıyor. Onlarca zamanlanmış iş yeni kreatifleri etiketliyor, harcama defterini tutuyor, bir fatura sıçrayınca alarm veriyor ve kazanan reklamlara alternatif üretiyor. Gece de bir triage agent'ı günün hatalarını okuyup düzeltmeleri pull request olarak açıyor.",
     facts: {
       heading: "Kayıtlarda",
       items: [
         {
-          term: "Gece triyajı",
+          term: "Gece triage'ı",
           detail:
             "Bir agent günün hatalarını okuyor, grupluyor ve düzeltmeleri pull request olarak açıyor. Hataların çoğu artık kimse uyanmadan bir düzeltme PR'ı alıyor.",
         },
         {
-          term: "Kendi hata izlememiz",
+          term: "Kendi hata takibimiz",
           detail:
-            "Her hata kendi izleme altyapımıza düşüyor ve imzasına göre gruplanıyor; tek bug tek kayıt oluyor, bin değil.",
+            "Her hata kendi takip sistemimize düşüyor ve imzasına göre gruplanıyor; tek bug tek kayıt oluyor, bin değil.",
         },
         {
           term: "Her gece",
@@ -145,7 +145,7 @@ export const night: AddedQuest<"night"> = {
     builtWith: null,
     seoTitle: null,
     seoDescription:
-      "The Night Watch: bir pazarlama sistemini gece boyunca yürüten onlarca zamanlanmış iş ve hataları düzeltme PR'ına çeviren bir triyaj agent'ı.",
+      "The Night Watch: bir pazarlama sistemini gece boyunca yürüten onlarca zamanlanmış iş ve hataları düzeltme PR'ına çeviren bir triage agent'ı.",
     demoContent: {
       heading: "Bir gecelik nöbet",
       text: "Zamanlanmış işlerden beşi, tek bir gecede. İstersen akıp gitsin, istersen saati kendin sürükle.",
@@ -157,10 +157,10 @@ export const night: AddedQuest<"night"> = {
         verdict: { name: "Karar motoru", cadence: "altı saatte bir" },
         errors: { name: "Hatalar", cadence: "geldikçe" },
       },
-      runs: "{n} koşu",
+      runs: "{n} run",
       errorCount: "şimdiye kadar {n}",
       triage: {
-        heading: "Triyaj agent'ı",
+        heading: "Triage agent'ı",
         waiting: "Henüz hata yok. Agent bekliyor.",
         signatures: ["Zaman aşımı", "Rate limit", "Boş alan"],
         errors: "{n} hata",
@@ -179,13 +179,13 @@ export const night: AddedQuest<"night"> = {
         autotag: "{time} DNA etiketlemesi günün yeni kreatiflerine başlıyor.",
         alts: "{time} Alternatif agent'ı kazananların varyasyonlarını üretiyor.",
         verdict: "{time} Karar motoru bütün kreatifleri yeniden puanlıyor.",
-        pr: "{time} Triyaj “{sig}” hatalarını topladı ve düzeltme PR'ı açtı.",
+        pr: "{time} Triage “{sig}” hatalarını topladı ve düzeltme PR'ı açtı.",
         morning: "07:00. {prs} düzeltme PR'ı review bekliyor.",
       },
       morning: {
         heading: "07:00. Günaydın.",
         tonight:
-          "Bu gece, temsilen: {errors} hata, {sigs} imza, {prs} düzeltme PR'ı.",
+          "Bu gece, örnek olarak: {errors} hata, {sigs} imza, {prs} düzeltme PR'ı.",
         recordHeading: "Kayıtlarda",
         record: [
           "Hataların çoğu artık kimse uyanmadan bir düzeltme PR'ı alıyor.",

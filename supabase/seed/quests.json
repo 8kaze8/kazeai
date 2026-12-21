@@ -208,29 +208,29 @@
         "location": "NativeMinds. Aralık 2025'ten beri aktif",
         "summary": "İçeri bir brief girer. Dışarı bitmiş reklamlar çıkar.",
         "headlineMetric": "Ayda binlerce AI kreatif",
-        "bodyMd": "NativeMinds, marka ve ürünlerden oluşan bir portföyü olan bir uygulama stüdyosu. En bilineni kitUP'ın 37 milyondan fazla kullanıcısı var ve hepsinin 20'den fazla dilde bolca reklama ihtiyacı var. Bir brief alıp günün her saati bitmiş video ve statik kreatif çıkaran şirket içi Marketing OS'in co-lead engineer'ıyım.",
+        "bodyMd": "NativeMinds, marka ve ürünlerden oluşan bir portföyü olan bir uygulama stüdyosu. En bilineni kitUP'ın 37 milyondan fazla kullanıcısı var ve hepsinin 20'den fazla dilde bolca reklama ihtiyacı var. Brief alıp gece gündüz hazır video ve statik kreatif çıkaran şirket içi Marketing OS'in co-lead engineer'ıyım.",
         "facts": {
-          "heading": "Gerçek olan",
+          "heading": "Gerçekler",
           "items": [
             {
               "term": "Kat kat",
-              "detail": "Fabrika çalışmaya başlayınca aylık kreatif üretiminin büyümesi; sıkı tanımla, yalnızca gerçekten test edilenler sayılınca da."
+              "detail": "Fabrika devreye girince aylık kreatif üretimi büyüdü; sıkı tanımla, yalnızca gerçekten test edilenler sayılınca da."
             },
             {
               "term": "Dakikalar",
-              "detail": "Brief'ten bitmiş statik reklama. Hikâyeli bir video bir saatin altında."
+              "detail": "Brief'ten hazır statik reklama. Hikâyeli video bir saatin altında."
             },
             {
               "term": "Durable pipeline'lar",
-              "detail": "Kaldığı yerden devam edebilen production pipeline filosu: düşen bir koşu baştan değil, durduğu yerden başlıyor."
+              "detail": "Kaldığı yerden devam eden production pipeline'lar: çöken run baştan değil, durduğu yerden başlıyor."
             },
             {
               "term": "Neredeyse kusursuz",
-              "detail": "Koşu başarısı: 2026 baharında aksak, Kasım'a gelindiğinde neredeyse kusursuz."
+              "detail": "Run başarısı: 2026 baharında aksak, Kasım'a gelince neredeyse kusursuz."
             },
             {
               "term": "Çağrı başına",
-              "detail": "Her üretim kendi maliyetini taşıyor; defter faturalarla denkleştiriliyor."
+              "detail": "Her üretim kendi maliyetini taşıyor; defter faturalarla tutturuluyor."
             }
           ]
         },
@@ -249,12 +249,12 @@
               },
               {
                 "name": "Üret",
-                "description": "Pipeline'lar brief'i fal.ai, Gemini ve ElevenLabs ile bitmiş video ve statik reklamlara dönüştürür. Tasarımcılar aynı modellere sohbetten, beş MCP server üzerinden ulaşır.",
+                "description": "Pipeline'lar brief'i fal.ai, Gemini ve ElevenLabs ile hazır video ve statik reklamlara dönüştürür. Tasarımcılar aynı modellere sohbetten, beş MCP server üzerinden ulaşır.",
                 "result": "kreatif render edildi"
               },
               {
                 "name": "Kontrol et",
-                "description": "Marka kuralları ve uyumluluk pipeline'ın bir parçası; reklam daha kimse görmeden çizginin içinde kalır.",
+                "description": "Marka kuralları ve uyumluluk pipeline'ın bir parçası; reklam daha kimse görmeden çizgiyi aşmaz.",
                 "result": "kurallardan geçti"
               },
               {
@@ -264,7 +264,7 @@
               },
               {
                 "name": "Yayınla",
-                "description": "Meta ve TikTok'a API'leri üzerinden yükle ve yayınla; yine aynı sohbetten.",
+                "description": "Meta ve TikTok'a API üzerinden yükler ve yayınlar; yine aynı sohbetten.",
                 "result": "iki yükleme onaylandı"
               },
               {
@@ -309,14 +309,14 @@
           },
           "beforeAfter": {
             "heading": "Önce ve sonra",
-            "text": "Önce ile sonra arasında geçmek için bir karta dokun.",
+            "text": "Önce/sonra arasında geçmek için karta dokun.",
             "before": "Önce",
             "after": "Sonra",
             "captionFormat": "{state}. {caption}.",
             "cards": [
               {
                 "key": "runs",
-                "label": "Başarısız pipeline koşuları",
+                "label": "Başarısız pipeline run'ları",
                 "before": {
                   "value": "Aksak",
                   "caption": "2026 baharı. Noktalar oyuncak, gerçek sayı değil"
@@ -369,17 +369,17 @@
           "fatigue": {
             "heading": "Reklamlar yorulur",
             "text": "İnsanlar bir reklamı görür, sonra yine görür, sonra tıklamayı bırakır. Performans agent'ları o anı kollar.",
-            "label": "Tek bir reklamın 30 günlük temsili tıklama oranı",
+            "label": "Tek bir reklamın 30 günlük örnek tıklama oranı",
             "day": "Gün {n}",
             "fresh": "Agent: taze. Dokunma.",
             "past": "Agent: en iyi günleri geride ama hâlâ yerini hak ediyor.",
             "tired": "Agent: bu yoruldu. Yeni bir kreatifin vakti.",
             "swap": "Yeni bir kreatif koy",
-            "note": "Kreatif yorgunluğunun temsili bir çizimi; kampanya verisi değil."
+            "note": "Kreatif yorgunluğunun örnek bir çizimi; kampanya verisi değil."
           },
           "platforms": {
             "heading": "Bir reklam, üç ön kapı",
-            "text": "Her platform kendi şeklini ister.",
+            "text": "Her platform kendi formatını ister.",
             "items": [
               { "name": "Meta", "format": "4:5" },
               { "name": "TikTok", "format": "9:16" },
@@ -526,7 +526,7 @@
         "location": "NativeMinds. Meta ve TikTok için yayın otomasyonu",
         "summary": "Önce plan, sonra yayın. Sonra reklamlar uçar.",
         "headlineMetric": "On binlerce reklam yayında",
-        "bodyMd": "Reklamı üretmek işin yarısı. Birinin onu doğru hesapta, doğru bütçeyle yayına alması da gerekiyor. Cadapult bunu Meta ve TikTok'ta yapıyor (evet, cadapult: reklam fırlatıyor). Önce plan, sonra yayın: her açılış bir plan, bir insan onay kodu ve art arda dizilmiş kapılardan geçiyor; doğrulanamayan her şey duruyor.",
+        "bodyMd": "Reklamı üretmek işin yarısı. Birinin onu doğru hesapta, doğru bütçeyle yayına alması da gerekiyor. Cadapult bunu Meta ve TikTok'ta yapıyor (evet, cadapult: reklam fırlatıyor). Önce plan, sonra yayın: her açılış bir plan, bir insan onay kodu ve bir dizi kapıdan geçiyor; doğrulanamayan her şey duruyor.",
         "facts": {
           "heading": "Kayıtlarda",
           "items": [
@@ -564,7 +564,7 @@
           ]
         },
         "seoTitle": null,
-        "seoDescription": "The Cadapult: Meta ve TikTok'ta yayın otomasyonu. On binlerce reklam; her biri plan, insan onayı ve art arda kapılardan geçiyor.",
+        "seoDescription": "The Cadapult: Meta ve TikTok'ta yayın otomasyonu. On binlerce reklam; her biri plan, insan onayı ve bir dizi kapıdan geçiyor.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Kolu çek",
@@ -582,7 +582,7 @@
           },
           "stages": [
             { "name": "Plan", "hint": "Hiçbir şey açmaz. Bir insan onaylar." },
-            { "name": "Kapılar", "hint": "Art arda dizilmiş kontroller." },
+            { "name": "Kapılar", "hint": "Sıralı kontroller." },
             {
               "name": "Doğrula",
               "hint": "Her reklamı kontrol eder, eksik boyutu üretir."
@@ -725,7 +725,7 @@
             },
             {
               "term": "Kombinasyonlar",
-              "detail": "Hangi katmanların, hangi kombinasyonların birlikte kazandığını ölçüyoruz. İlişki, nedensellik değil: ürünler karışık ve yalnızca hüküm almış kreatifler sayılıyor."
+              "detail": "Hangi katmanların, hangi kombinasyonların birlikte kazandığını ölçüyoruz. Korelasyon, nedensellik değil: ürünler karışık ve yalnızca sonuçlanmış kreatifler sayılıyor."
             },
             {
               "term": "Gemini",
@@ -753,10 +753,10 @@
             "squares": 565
           },
           "cost": {
-            "heading": "Bir reklam kütüphanesini okumanın maliyeti ne?",
+            "heading": "Bir reklam kütüphanesini okutmak kaça gelir?",
             "label": "Etiketlenecek video: {n}",
             "output": "≈ {cost} $",
-            "note": "Video başına 0,10 $'lık oyuncak bir fiyatla. Gerçeği defterde kalıyor.",
+            "note": "Video başına 0,10 $'lık oyuncak fiyatla. Gerçek rakam defterde.",
             "perVideoUsd": 0.1,
             "min": 500,
             "max": 50000,
@@ -936,13 +936,13 @@
         "location": "NativeMinds. Rakip istihbaratı",
         "summary": "Suya bak. Herkesin ne yayınladığını gör.",
         "headlineMetric": "Yüzlerce rakip, her hafta",
-        "bodyMd": "Kendi reklamlarını bilmek yetmez. Bu hafta herkesin neyi test ettiğini de bilmek istersin. The Scrying Pool rakiplerin Meta, Google ve TikTok'taki reklamlarını her hafta tarıyor; bir Gemini orkestratörü de her reklamı parçalarına ayırıp neden işleyebileceğine bakıyor.",
+        "bodyMd": "Kendi reklamlarını bilmek yetmez. Bu hafta herkesin neyi test ettiğini de bilmek istersin. The Scrying Pool rakiplerin Meta, Google ve TikTok'taki reklamlarını her hafta tarıyor; bir Gemini orkestratörü de her reklamı parçalarına ayırıp neden tutabileceğine bakıyor.",
         "facts": {
           "heading": "Kayıtlarda",
           "items": [
             {
               "term": "Yüzlerce rakip",
-              "detail": "İzlenen aktif rakipler; on binlerce reklamları toplandı."
+              "detail": "İzlenen aktif rakipler; on binlerce reklamı toplandı."
             },
             {
               "term": "Her hafta",
@@ -1070,12 +1070,12 @@
                 { "name": "Dertle aç", "line": "Önce sorun, fiyat sonra." },
                 {
                   "name": "Geri sayım",
-                  "line": "Son tarihi işleyen bir saate çevir."
+                  "line": "Son tarihi geri sayan bir saate çevir."
                 }
               ]
             }
           ],
-          "counter": "Yüzlerce rakip izleniyor · on binlerce reklamları toplandı · her hafta bir tarama",
+          "counter": "Yüzlerce rakip izleniyor · on binlerce reklamı toplandı · her hafta bir tarama",
           "seen": "Burada bakılan: {n}",
           "note": "Markalar, reklamlar ve etiketler uydurma. Ölçek gerçek."
         }
@@ -1247,7 +1247,7 @@
         "location": "NativeMinds. Lokalizasyon",
         "summary": "İçeri bir reklam girer. Yirmi dil konuşarak çıkar.",
         "headlineMetric": "20+ dil",
-        "bodyMd": "İngilizcede işleyen bir reklam Portekizcede de işleyebilir; biri onu düzgünce yeniden yaparsa. The Babel Gate bu işi görsel ve video için 20'den fazla dilde yapıyor; her versiyonu, bir yere gitmeden önce bir insan onaylıyor.",
+        "bodyMd": "İngilizcede tutan bir reklam Portekizcede de tutabilir; biri düzgünce yeniden yaparsa. The Babel Gate bu işi görsel ve video için 20'den fazla dilde yapıyor; her versiyonu, bir yere gitmeden önce bir insan onaylıyor.",
         "facts": {
           "heading": "Kayıtlarda",
           "items": [
@@ -1503,7 +1503,7 @@
             },
             {
               "term": "Plan → uygula",
-              "detail": "Her yazma işlemi planlanıyor, bir insan onaylıyor, sonra uygulanıyor. Şirket standartları, sahibi olduğum skill'ler olarak geliyor."
+              "detail": "Her yazma işlemi planlanıyor, bir insan onaylıyor, sonra uygulanıyor. Şirket standartları, benim sorumlu olduğum skill'lerle geliyor."
             },
             {
               "term": "7 gün",
@@ -1521,7 +1521,7 @@
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Birini çağır. Ya da beşini birden.",
-          "note": "Bir gösteri. Büyüler uydurma, server'lar değil.",
+          "note": "Bir gösteri. Büyüler uydurma, server'lar gerçek.",
           "center": "sohbet",
           "servers": [
             {
@@ -1809,7 +1809,7 @@
             },
             {
               "term": "6 saatte bir",
-              "detail": "Bir hüküm motoru kütüphanedeki her kreatifi yeniden puanlıyor."
+              "detail": "Bir karar motoru kütüphanedeki her kreatifi yeniden puanlıyor."
             },
             { "term": "9 sn → 0,7 sn", "detail": "Dashboard açılış süresi." }
           ]
@@ -2106,17 +2106,17 @@
         "location": "NativeMinds. Kendi kendine çalışan agent'lar",
         "summary": "Herkes uyurken çalışan onlarca iş.",
         "headlineMetric": "Gece vardiyasında onlarca iş",
-        "bodyMd": "Sistemin çoğu kimse bakmazken çalışıyor. Onlarca zamanlanmış iş yeni kreatifleri etiketliyor, harcama defterini tutuyor, bir fatura sıçrayınca alarm veriyor ve kazanan reklamlara alternatif üretiyor. Gece de bir triyaj agent'ı günün hatalarını okuyup düzeltmeleri pull request olarak açıyor.",
+        "bodyMd": "Sistemin çoğu kimse bakmazken çalışıyor. Onlarca zamanlanmış iş yeni kreatifleri etiketliyor, harcama defterini tutuyor, bir fatura sıçrayınca alarm veriyor ve kazanan reklamlara alternatif üretiyor. Gece de bir triage agent'ı günün hatalarını okuyup düzeltmeleri pull request olarak açıyor.",
         "facts": {
           "heading": "Kayıtlarda",
           "items": [
             {
-              "term": "Gece triyajı",
+              "term": "Gece triage'ı",
               "detail": "Bir agent günün hatalarını okuyor, grupluyor ve düzeltmeleri pull request olarak açıyor. Hataların çoğu artık kimse uyanmadan bir düzeltme PR'ı alıyor."
             },
             {
-              "term": "Kendi hata izlememiz",
-              "detail": "Her hata kendi izleme altyapımıza düşüyor ve imzasına göre gruplanıyor; tek bug tek kayıt oluyor, bin değil."
+              "term": "Kendi hata takibimiz",
+              "detail": "Her hata kendi takip sistemimize düşüyor ve imzasına göre gruplanıyor; tek bug tek kayıt oluyor, bin değil."
             },
             {
               "term": "Her gece",
@@ -2138,7 +2138,7 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "The Night Watch: bir pazarlama sistemini gece boyunca yürüten onlarca zamanlanmış iş ve hataları düzeltme PR'ına çeviren bir triyaj agent'ı.",
+        "seoDescription": "The Night Watch: bir pazarlama sistemini gece boyunca yürüten onlarca zamanlanmış iş ve hataları düzeltme PR'ına çeviren bir triage agent'ı.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Bir gecelik nöbet",
@@ -2157,10 +2157,10 @@
             "verdict": { "name": "Karar motoru", "cadence": "altı saatte bir" },
             "errors": { "name": "Hatalar", "cadence": "geldikçe" }
           },
-          "runs": "{n} koşu",
+          "runs": "{n} run",
           "errorCount": "şimdiye kadar {n}",
           "triage": {
-            "heading": "Triyaj agent'ı",
+            "heading": "Triage agent'ı",
             "waiting": "Henüz hata yok. Agent bekliyor.",
             "signatures": ["Zaman aşımı", "Rate limit", "Boş alan"],
             "errors": "{n} hata",
@@ -2179,12 +2179,12 @@
             "autotag": "{time} DNA etiketlemesi günün yeni kreatiflerine başlıyor.",
             "alts": "{time} Alternatif agent'ı kazananların varyasyonlarını üretiyor.",
             "verdict": "{time} Karar motoru bütün kreatifleri yeniden puanlıyor.",
-            "pr": "{time} Triyaj “{sig}” hatalarını topladı ve düzeltme PR'ı açtı.",
+            "pr": "{time} Triage “{sig}” hatalarını topladı ve düzeltme PR'ı açtı.",
             "morning": "07:00. {prs} düzeltme PR'ı review bekliyor."
           },
           "morning": {
             "heading": "07:00. Günaydın.",
-            "tonight": "Bu gece, temsilen: {errors} hata, {sigs} imza, {prs} düzeltme PR'ı.",
+            "tonight": "Bu gece, örnek olarak: {errors} hata, {sigs} imza, {prs} düzeltme PR'ı.",
             "recordHeading": "Kayıtlarda",
             "record": [
               "Hataların çoğu artık kimse uyanmadan bir düzeltme PR'ı alıyor.",
@@ -2674,7 +2674,7 @@
         "location": "NativeMinds. AI-native geliştirme",
         "summary": "Kodun çoğunu agent'lar yazıyor. Yazdıkları hiçbir şey kontrolsüz merge edilmiyor.",
         "headlineMetric": "2.200+ PR merge edildi",
-        "bodyMd": "Bu görevlerin arkasındaki platform AI agent'larıyla yazılıyor: commit'lerin yaklaşık %68'inde bir agent ortak yazar. Bu ancak raylarla işler. Dokuz hook agent'ı tehlikeli bir şey yapmadan durduruyor, proje skill'leri ona evin kurallarını öğretiyor ve yerel bir AI kod inceleyici her pull request'i reponun standardına göre kontrol ediyor. Onay yoksa merge yok.",
+        "bodyMd": "Bu görevlerin arkasındaki platform AI agent'larıyla yazılıyor: commit'lerin yaklaşık %68'inde bir agent ortak yazar. Bu da ancak guardrail'lerle çalışıyor. Dokuz hook agent'ı tehlikeli bir şey yapmadan durduruyor, proje skill'leri ona projenin kurallarını öğretiyor ve yerel bir AI kod inceleyici her pull request'i reponun standardına göre kontrol ediyor. Onay yoksa merge yok.",
         "facts": {
           "heading": "Kayıtlarda",
           "items": [
@@ -2685,7 +2685,7 @@
             { "term": "2.200+ PR", "detail": "Sekiz ayda merge edildi." },
             {
               "term": "9 hook",
-              "detail": "Ana dala push, force-push, yıkıcı SQL, bir sırrı ekrana basmak: çalışmadan engelleniyor. Engeli yalnızca bir insan kaldırabilir."
+              "detail": "main'e push, force-push, yıkıcı SQL, bir secret'ı ekrana basmak: çalışmadan engelleniyor. Engeli yalnızca bir insan kaldırabilir."
             },
             {
               "term": "129 PR",
@@ -2703,11 +2703,11 @@
         },
         "builtWith": null,
         "seoTitle": null,
-        "seoDescription": "The Artificer’s Workshop: raylı AI-native geliştirme. 2.200+ PR, commit'lerin ~%68'i agent'larla, dokuz hook ve yerel bir AI kod inceleyici.",
+        "seoDescription": "The Artificer’s Workshop: guardrail'li AI-native geliştirme. 2.200+ PR, commit'lerin ~%68'i agent'larla, dokuz hook ve yerel bir AI kod inceleyici.",
         "publishedAt": "2026-12-15T00:00:00Z",
         "demoContent": {
           "heading": "Agent'ı bir görevde adım adım yürüt",
-          "text": "Agent yazıyor, sen rayları izliyorsun. Zararsız komutlar çalışır. Tehlikeli olanlar bir hook'a takılır ve engeli yalnızca bir insan kaldırabilir. Sonra inceleyici pull request'i okur.",
+          "text": "Agent yazıyor, sen guardrail'leri izliyorsun. Zararsız komutlar çalışır. Tehlikeli olanlar bir hook'a takılır ve engeli yalnızca bir insan kaldırabilir. Sonra inceleyici pull request'i okur.",
           "terminal": {
             "title": "Agent terminali",
             "agent": "agent",
@@ -2753,7 +2753,7 @@
               "kind": "block",
               "command": "echo $API_SECRET",
               "hook": "no-secrets",
-              "reason": "sırlar asla ekrana basılmaz.",
+              "reason": "secret'lar asla ekrana basılmaz.",
               "output": "sk-••••••••••••"
             },
             {
@@ -2818,7 +2818,7 @@
             "fixing": "Agent bulguları düzeltiyor, inceleyici yeniden bakıyor.",
             "merged": "Onaylandı ve merge edildi."
           },
-          "note": "Komutlar ve bulgular temsilî. Kurallar gerçek."
+          "note": "Komutlar ve bulgular örnek. Kurallar gerçek."
         }
       }
     }
@@ -2964,7 +2964,7 @@
         "location": "NativeMinds. İK, pazarlama ve tasarım için n8n otomasyonu",
         "summary": "Koca bir şirketin evrak işi, workflow'larla yürüyor.",
         "headlineMetric": "Binlerce başvuru kuralla elendi",
-        "bodyMd": "Her işe yarar otomasyon reklam üretmez. Guild Hall'da n8n, reklamların etrafındaki işi yürütüyor. İzin talebi Slack'te başlıyor, önce yöneticiye, sonra İK'ya gidiyor, Airtable'a, takvime ve günlük izin raporuna düşüyordu; şirket izni sonradan kendi iç sistemine taşıdı. İş başvuruları bir formdan geliyor ve kurallara göre ön elemeden geçiyor; uymayanlar, kimse akşamını harcamadan cevabını alıyor.",
+        "bodyMd": "Her işe yarar otomasyon reklam üretmez. Guild Hall'da n8n, reklamların etrafındaki işi yürütüyor. İzin talebi Slack'te başlıyor, önce yöneticiye, sonra İK'ya gidiyor, Airtable'a, takvime ve günlük izin raporuna düşüyordu; şirket sonradan izinleri kendi iç sistemine taşıdı. İş başvuruları bir formdan geliyor ve kurallara göre ön elemeden geçiyor; uymayanlar, kimse akşamını harcamadan cevabını alıyor.",
         "facts": {
           "heading": "Kayıtlarda",
           "items": [
@@ -3163,7 +3163,7 @@
         "location": "OBK Automation, 2025",
         "summary": "Birkaç agent'lı e-ticaret desteği.",
         "headlineMetric": "12 saatten 3 saniyeye",
-        "bodyMd": "E-ticaret için çoklu agent'lı bir destek sistemi; OBK Automation'da AI Product Manager'ken geliştirdim. Oradaki 11 AI otomasyon projesinden biriydi.",
+        "bodyMd": "E-ticaret için multi-agent bir destek sistemi; OBK Automation'da AI Product Manager'ken geliştirdim. Oradaki 11 AI otomasyon projesinden biriydi.",
         "facts": {
           "heading": "Kayıtlarda",
           "items": [
@@ -3404,7 +3404,7 @@
         "name": "Social Media Agent",
         "location": "Proje",
         "summary": "Telegram'dan yönettiğin bir içerik ekibi.",
-        "headlineMetric": "Çoklu agent",
+        "headlineMetric": "Multi-agent",
         "bodyMd": "Birkaç agent'tan oluşan, tamamen Telegram'dan yönetilen bir içerik sistemi. Ona bir iş arkadaşına yazar gibi yazıyorsun, hazırladığı taslağı onaylıyorsun, o da Instagram ve LinkedIn'de paylaşıyor.",
         "facts": null,
         "builtWith": {
@@ -3517,7 +3517,7 @@
         "location": "Google ideathon",
         "summary": "Bir fikir, iki gün, sıfır uyku.",
         "headlineMetric": "48 saat",
-        "bodyMd": "Gemini ve LangChain ile yapılmış bir sağlık asistanı; 48 saatlik bir Google ideathon'unda geliştirildi. Deadline'ın da bir tasarım aracı olduğunu güzelce hatırlattı.",
+        "bodyMd": "Gemini ve LangChain ile yapılmış bir sağlık asistanı; 48 saatlik bir Google ideathon'unda geliştirildi. Deadline'ın da bir tasarım aracı olduğunu hatırlattı.",
         "facts": null,
         "builtWith": {
           "heading": "Neyle yapıldı",

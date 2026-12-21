@@ -169,7 +169,7 @@ export const babel: AddedQuest<"babel"> = {
     summary: "İçeri bir reklam girer. Yirmi dil konuşarak çıkar.",
     headlineMetric: "20+ dil",
     bodyMd:
-      "İngilizcede işleyen bir reklam Portekizcede de işleyebilir; biri onu düzgünce yeniden yaparsa. The Babel Gate bu işi görsel ve video için 20'den fazla dilde yapıyor; her versiyonu, bir yere gitmeden önce bir insan onaylıyor.",
+      "İngilizcede tutan bir reklam Portekizcede de tutabilir; biri düzgünce yeniden yaparsa. The Babel Gate bu işi görsel ve video için 20'den fazla dilde yapıyor; her versiyonu, bir yere gitmeden önce bir insan onaylıyor.",
     facts: {
       heading: "Kayıtlarda",
       items: [

@@ -18,11 +18,11 @@ araçlarınla entegre oluyor. Terminalde, IDE'de, masaüstü uygulamasında ve
 tarayıcıda çalışıyor. Ekipte güvenle kullanmak için etrafına hook'lar,
 yapay zekâ ile kod inceleme ve test kurman gerekiyor.
 
-Bu yazı o çerçevenin bizdeki hâli. NativeMinds'ta eş-lideri olduğum
+Bu yazı o çerçevenin bizdeki hâli. NativeMinds'ta co-lead'i olduğum
 Marketing OS reposunda sekiz ayda 2.200+ PR merge ettik, commit'lerin yaklaşık %68'i
 AI agent'larla birlikte yazıldı. Şirkette Claude Code ve Agent SDK'ya geçişi
 ben yürüttüm, şirket çapındaki AI araç standartlarını da ben yazdım.
-Aşağıdakiler o hikâyenin korkuluk tarafı.
+Aşağıdakiler o hikâyenin guardrail tarafı.
 
 ## İnceleme darboğazı gerçek
 
@@ -50,12 +50,12 @@ oranı ise %26.
 
 Agent'lar insanların okuyabildiğinden hızlı yazıyor. İnceleme tamamen elle
 kalırsa kuyruğa dönüyor; atlarsan kimsenin anlamadığı kodu merge
-ediyorsun. Ben taşıyabildiğim her kontrolü insan dikkati gerektirmeyen
-yerlere taşıdım, insanı da karar anına sakladım.
+ediyorsun. Otomatiğe bağlayabildiğim her kontrolü insan dikkati gerektirmeyen
+yere bağladım, insanı da karar anına sakladım.
 
 ## Döngümüz: plan, uygulama, üç inceleme, doğrulama, tek PR
 
-Her iş aynı şekilde ilerliyor:
+Her iş aynı sırayla ilerliyor:
 
 1. Plan: kod yazılmadan önce yazıya dökülüyor.
 2. Uygulama: genelde bir agent yapıyor, ayrı bir branch'te.
@@ -64,16 +64,16 @@ Her iş aynı şekilde ilerliyor:
 5. Tek PR.
 
 Son madde göründüğünden önemli. Kendi hâline bırakılan bir agent yol
-üstünde alakasız dört şeyi de memnuniyetle düzeltiyor. Dört küçük PR
-okunuyor, tek büyük PR'a göz gezdiriliyor.
+üstünde alakasız dört şeyi de keyifle düzeltiyor. Dört küçük PR
+okunur, tek büyük PR'a ise göz gezdirilir.
 
 ## Engelleyen dokuz hook, kaldıran sadece insan
 
 [Claude Code hook'ları](https://code.claude.com/docs/en/hooks), agent'ın
 yaşam döngüsünde belli noktalarda çalışan shell komutları. `PreToolUse`
-hook'u tool çağrısını çalışmadan önce görüyor ve engelleyebiliyor: 2 koduyla
-çıkarsa çağrı duruyor, stderr'e yazdığın mesaj da agent'a sebep olarak
-gösteriliyor.
+hook'u tool çağrısını çalışmadan önce görüyor ve engelleyebiliyor: exit 2 ile
+çıkarsa çağrı duruyor, stderr'e yazdığın mesaj da gerekçe olarak
+agent'a gösteriliyor.
 
 Bizde dokuz tane var. Engelledikleri:
 
@@ -123,7 +123,7 @@ Dokümandan ciddiye aldığım iki not var. Çıktısız 0 ile çıkmak hiçbir 
 *onaylamıyor*; "fikrim yok" anlamına geliyor ve normal izin akışı devam
 ediyor. Hook'lardaki
 desen filtreleri de best-effort, yani permission deny kurallarını da
-tut. Hook ikinci duvar, tek duvar değil.
+yerinde tut. Hook ikinci duvar, tek duvar değil.
 
 Aynı fikrin repo yerine reklam hesabına dokunan tool'lara uygulanmış hâli
 [MCP nedir](/tr/research/mcp-nedir-model-context-protocol-rehberi)
@@ -142,7 +142,7 @@ insan onayı olmadan hiçbir PR merge olmuyor. Reviewer öneriyor, imzayı
 insan atıyor.
 
 Üç seviyeyi her tasarım toplantısında savunurum. Her şeyi aynı ses tonuyla
-raporlayan bir reviewer'ı ekip çarşambaya kadar duymaz olur.
+raporlayan bir reviewer'ı ekip daha çarşambadan dinlemeyi bırakır.
 Nadiren "blocker" diyen bir reviewer ise dediğinde dinleniyor.
 
 Secret'lar ve harcama hem hook'larda hem reviewer'da bilerek var. Ücretli
@@ -150,7 +150,7 @@ Secret'lar ve harcama hem hook'larda hem reviewer'da bilerek var. Ücretli
 unutulan bir limit doğrudan fatura demek. Maliyet tarafının ayrı bir yazısı
 var: [yapay zekâ maliyet kontrolü](/tr/research/yapay-zeka-maliyet-kontrolu).
 
-## Korkuluk olarak testler: ~21.5K test ve 22/22 mutant
+## Guardrail olarak testler: ~21.5K test ve 22/22 mutant
 
 Agent testleri geçirir. Testlerin bir şey ifade edip etmediği ayrı bir
 soru, o yüzden testleri de test ediyoruz.
@@ -158,11 +158,11 @@ soru, o yüzden testleri de test ediyoruz.
 Repoda 1.545 dosyada ~21.5K test var. Sayı tek başına az şey kanıtlıyor,
 mutation testing'i bu yüzden çalıştırdık.
 [Stryker dokümanı](https://stryker-mutator.io/docs/) bunu net anlatıyor:
-koda küçük bug'lar ("mutant") ekliyor ve testleri koşuyor; bir test düşerse
+koda küçük bug'lar ("mutant") ekliyor ve testleri çalıştırıyor; bir test düşerse
 mutant öldürülmüş, bütün testler geçerse hayatta kalmış oluyor. Bizim
-koşumuzda test seti 22 mutantın 22'sini yakaladı.
+çalıştırmamızda test seti 22 mutantın 22'sini yakaladı.
 
-Yirmi iki küçük bir örneklem; bayrak gibi sallamak yerine bunu açıkça
+Yirmi iki küçük bir örneklem; bunu bayrak gibi sallamak yerine açıkça
 söylüyorum. Bana söylediği şu: mutasyona uğrattığımız kodu koruyan testler,
 düşmeleri gerektiğinde düşüyor. Bir agent'ın "her şey yeşil" demesine
 güvenmeden önce görmek istediğim şey bu.
@@ -174,14 +174,14 @@ unutulmuyor.
 
 35 proje [skill'imiz](https://code.claude.com/docs/en/skills) var: tekrar
 ettiğimiz işler için paketlenmiş prosedürler, örneğin migration'ı onaylı tek
-yoldan çalıştırmak. Üstünde hafızası olan 9 uzman agent duruyor.
+yoldan çalıştırmak. Bunlara ek olarak hafızası olan 9 uzman agent var.
 
 AI reviewer da skill'lerin dayandığı repo standardına göre kontrol ediyor.
 Yani kodu yazan agent ile inceleyen agent aynı yazılı kural kitabına bakıyor.
 İki kişinin hafızası zamanla birbirinden kayardı.
 
 Agent'ların kod yazdığı diğer yer gece. Bir triage agent'ı production
-hatalarını alıp inceliyor ve fix PR'ı açıyor; hataların çoğunun düzeltmesi
+hatalarını alıp inceliyor ve fix PR'ı açıyor; hataların çoğunun fix'i
 artık kimse uyanmadan hazır bekliyor. Merge için yine bir insanın onayı
 şart. O hikâye
 [durable workflow yazısında](/tr/research/yapay-zeka-pipeline-durable-workflow).

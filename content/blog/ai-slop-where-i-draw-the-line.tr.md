@@ -38,7 +38,7 @@ toplamışız.
 
 r/webdev'de bir geliştirici, müşterinin site için geri bildirim olarak
 [16 sayfa AI slop gönderdiğini](https://www.reddit.com/r/webdev/comments/1ynz9t4/client_sent_us_16_pages_of_ai_slop_as_website/)
-yazdı. Dokümanı okuyup üzerine not almak dört saatini almış.
+yazdı. Dokümanı okuyup not almak dört saatini götürmüş.
 
 LinkedIn'de ise herkes akışın ne kadarını makinelerin yazdığını tartışıyor.
 GPTZero dokuz platformda 43 milyondan fazla gönderiyi taradı ve Temmuz-Ekim
@@ -58,7 +58,7 @@ GPTZero dokuz platformda 43 milyondan fazla gönderiyi taradı ve Temmuz-Ekim
 Bu sayılara temkinli yaklaş. Sonuçta bir dedektörün tahmini, dedektörler de
 yanılır.
 
-Aklımdan çıkmayan, webdev hikâyesi. Müşteri o on altı sayfayı okudu mu,
+Aklımdan çıkmayan webdev hikâyesi oldu. Müşteri o on altı sayfayı okudu mu,
 bilmiyorum. Ama içinde ne olduğunu bulmak için dört saat harcayanın
 "gönder"e basan kişi olmadığını biliyorum.
 
@@ -69,7 +69,7 @@ Kuralın tamamı bu. Diğer dördü, aynı kuralın kılık değiştirmiş hali.
 İş yerinde kodun büyük kısmını agent'lar yazıyor, o yüzden ilk okuyucu
 yerel bir AI kod inceleyicisi. Her PR'ı repo'nun yazılı standardına göre
 okuyor: değişiklik çevresindeki kodla tutarlı mı, kod kaliteli mi, slop
-kokuyor mu. Bulguları blocker, fix ya da note olarak dönüyor. Şimdiye kadar
+kokuyor mu. Bulguları blocker, fix ya da note olarak işaretliyor. Şimdiye kadar
 129 PR inceledi.
 
 Evet, AI'ın slop'unu yine bir AI yakalıyor. İşe yaramasının sebebi, yazılı
@@ -97,7 +97,7 @@ kibarca itiraz etti: o
 Haklıydı. Detayı ben yoktan uydurmuştum.
 
 Yani kural beni de bağlıyor. Bu sitede benimle ilgili her bilgi, kendi
-tuttuğum tek bir bilgi dosyasından geliyor. Sayılar başındaki "~" işaretiyle
+tuttuğum tek bir bilgi dosyasından geliyor. Sayılar başında "~" ile
 yazılıyor, çıplak "%68" yok. Taslakta "X'i Y yüzünden seçtik" yazıyorsa ve
 dosyada böyle bir şey yoksa, o cümle siliniyor. Taslağı ben yazmış olsam
 bile.
@@ -118,22 +118,22 @@ production veritabanı arasında öneri istemiyorum.
 
 "Ya hep ya hiç" diyenlerle kısmen burada anlaşıyorum. Bazı şeyler gerçekten
 "hiç" olmalı. Ben o çemberi kısa bir işlem listesinin etrafına çiziyorum,
-araç dışarıda kalıyor.
+araç çemberin dışında kalıyor.
 
 ## Çizgi 4: AI yardım ettiyse bunu söylerim
 
 Araştırmalar bu çizgiyi kolaylaştırmıyor. 647 kişiyle yapılan ön kayıtlı
 (pre-registered) bir çalışma,
 [Blissful (A)Ignorance](https://arxiv.org/abs/2501.15678v1), bir mesajın AI
-ile yazıldığı açıklanınca göndericiye dair izlenimlerin ciddi şekilde
+ile yazıldığı açıklanınca göndericiye dair izlenimin ciddi biçimde
 kötüleştiğini buldu. AI kullanımı öne çıkarılmadığında ise okurlar hiç
 şüphelenmedi. Aynı çalışmada katılımcıların %46'sı son iki haftada mesaj
 yazmak için AI kullandığını söylüyor.
 
 Yani dürüstlüğün bir bedeli var, en azından bugün. Ben yine de ödüyorum.
 
-Benim işim AI ile bir şeyler inşa etmek. Aracı saklamak, bir marangozun
-testereyi saklamasına benzerdi. Güven de ters yönde birikiyor: sakladığın
+Benim işim AI ile bir şeyler inşa etmek. Aracı saklamak, marangozun
+testereyi saklaması gibi olurdu. Güven de ters yönde birikiyor: sakladığın şey
 ortaya çıktığı gün, önceki her işin şüpheyle yeniden okunur.
 
 ## Çizgi 5: Bir şeyin yayına çıkacağına bir insan karar verir
@@ -158,10 +158,10 @@ kabaca sıraladığım "evet" listem:
 - kodun ilk taslağı, sonra o kodun testleri
 - araştırma özetleri, kaynakları kendim açtığım sürece
 - çevirinin ilk hali, sonra bir insan onaylıyor
-- bunun gibi yazıların yapısı ve editi
+- bunun gibi yazıların yapısı ve redaksiyonu
 
-Kayda geçsin: bu yazıdaki görüşler ve çizgiler benim. Claude yapısını
-kurmama ve editlememe yardım etti, ben de yayına girmeden önce her satırını
+Kayda geçsin: bu yazıdaki görüşler ve çizgiler benim. Claude yapıyı
+kurmama ve yazıyı düzenlememe yardım etti, ben de yayına girmeden önce her satırını
 okudum.
 
 ## Pazartesi uygulayabileceğin bir slop testi

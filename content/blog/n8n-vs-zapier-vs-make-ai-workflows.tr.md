@@ -18,10 +18,10 @@ istemiyorsa Zapier. Akışın ortasında bir LLM varsa, çok dallanıyorsa, kod 
 gerekiyorsa ya da veri kendi sunucunda kalmalıysa n8n. Make ikisinin arasında
 duruyor.
 
-Benim kararım bu. Geri kalanı nedenleri, kendi kurulumumdan sayılarla.
+Benim kararım bu. Geri kalanı nedenler, kendi kurulumumdan sayılarla.
 
 NativeMinds'ta n8n üzerinde 25+ production workflow çalıştırıyorum: 450+ node,
-12 yeniden kullanılabilir sub-workflow, 16+ servis; stüdyonun birçok ürününe hizmet ediyor. Daha önce OBK
+12 yeniden kullanılabilir sub-workflow, 16+ servis; stüdyonun birçok ürününde kullanılıyor. Daha önce OBK
 Automation'da 11 yapay zeka otomasyon projesi teslim ettim, 8'i n8n ya da Zapier ile
 low-code'du. Bugün yaptığım işlerin bir kısmı ise hiçbir no-code araçta
 durmuyor. Karşılaştırma listeleri bu kısmı genelde atladığı için ona ayrı bir
@@ -36,7 +36,7 @@ dışına ne çıktığını görebiliyorsun. Açıkçası bu özellik bana herh
 yapay zeka node'undan daha çok saat kazandırdı.
 
 İki şey onu ayırıyor. Kendi sunucuna kurabiliyorsun ve yapay zeka node'ları
-LangChain'in yapı taşlarını izliyor: agent, chain, tool, memory ve vektör
+LangChain'in yapı taşlarını baz alıyor: agent, chain, tool, memory ve vektör
 veritabanı. Hepsi [n8n'in advanced AI dokümanlarında](https://docs.n8n.io/advanced-ai/)
 anlatılıyor.
 
@@ -95,7 +95,7 @@ n8n Cloud ise [fiyat sayfasındaki](https://n8n.io/pricing/) ifadeyle
 
 Yapay zeka ağırlıklı akışlar için bütün argüman bu son cümlede. Böyle bir
 pipeline doğası gereği geniş: çek, temizle, prompt'la, parse et, doğrula, dallan, tekrar
-dene, logla. Sadece izin talebi akışım 91 node. Adım başına ücret bu şekli
+dene, logla. Tek başına izin talebi akışım bile 91 node. Adım başına ücret bu şekli
 cezalandırıyor, çalıştırma başına ücret umursamıyor.
 
 Diğer farklar kısaca:
@@ -159,7 +159,7 @@ Filter ve Formatter'ın ücretsiz olması küçük Zap'leri ucuz tutuyor. Birini
 gerçekten bakımını yapabildiği bir Zap, kimsenin açmaya cesaret edemediği
 güzel bir n8n akışından iyidir.
 
-Canını acıttığı yer genişlik. Bir akışta her çalıştırmada çok sayıda yapay zeka ve
+Canını yaktığı yer akışın genişliği. Bir akışta her çalıştırmada çok sayıda yapay zeka ve
 kod adımı varsa, n8n'in bir kez saydığı iş için adım adım ödüyorsun.
 
 ## Make nereye oturuyor
@@ -187,15 +187,15 @@ Bazı workflow'lar bu listedeki her aracı aşıyor. Benim baktığım işaretle
 4. Başarısız bir çalıştırmayı, öncesindeki her şeyi tekrar ödemeden, patladığı
    adımdan devam ettirmen gerekiyor.
 
-Bu işler için kod yazıyoruz. NativeMinds Marketing OS'te bütün bir production
-pipeline filosu durable workflow olarak çalışıyor; 2026 boyunca çalıştırma
+Bu işler için kod yazıyoruz. NativeMinds Marketing OS'te bütün production
+pipeline'lar durable workflow olarak çalışıyor; 2026 boyunca çalıştırma
 başarısı sallantılı bir başlangıçtan neredeyse kusursuza çıktı. Rakip
 tarayıcısı o 32 node'luk n8n orkestratörü olarak başladı; rakip istihbaratı
 bugün Marketing OS içinde haftalık otomatik taramalar olarak çalışıyor. Durable
 tarafın nasıl işlediği
 [durable workflow yazısında](/tr/research/yapay-zeka-pipeline-durable-workflow).
 
-n8n işini kaybetmedi; İK akışları orada çalıştı. Savunacağım kural şu: prototipi n8n'de kur, başarısız bir çalıştırma
+n8n'in işi bitmedi; İK akışları orada çalıştı. Savunacağım kural şu: prototipi n8n'de kur, başarısız bir çalıştırma
 gerçek para kaybettirmeye başladığı gün akışı koda taşı.
 
 ## Yeni bir yapay zeka workflow'undan önce sorduklarım

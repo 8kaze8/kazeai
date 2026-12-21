@@ -13,19 +13,19 @@ seo_description: "On binlerce etiketli reklamdan reklam kreatifi analizi: 565 et
 
 Reklam kreatifi analizi, her reklamı içinde ne olduğuna göre tarif etmek (açılış, format, görsel, mesaj, ses) ve performansı tek tek reklamlar yerine bu tarifler üzerinden karşılaştırmak demek. İyi yapılırsa hangi öğelerin tek başına, hangilerinin birlikte kazandığını gösteriyor. Biz her kreatifi 565 etiketlik bir taksonomiden 14 katmanda etiketliyoruz; kütüphane on binlerce kreatife ulaştı.
 
-"4817 numaralı reklam kazandı" bir gerçek. Gelecek hafta 4817 yorulup bir sonrakini yapman gerektiğinde de hiçbir işe yaramayan bir gerçek.
+"4817 numaralı reklam kazandı" doğru bir bilgi. Ama gelecek hafta 4817 yorulup bir sonrakini yapman gerektiğinde hiçbir işe yaramıyor.
 
 ## Andromeda'dan sonra "hangi reklam kazandı" neden yetmiyor
 
 [Andromeda](https://engineering.fb.com/2024/12/02/production-engineering/meta-andromeda-advantage-automation-next-gen-personalized-ads-retrieval-engine/), Meta'nın reklam önerisinde retrieval için kullandığı makine öğrenmesi sistemi; Meta duyururken %6 recall artışı ve seçili segmentlerde %8 reklam kalitesi artışı raporlamıştı. Pratikte, [AdExchanger'daki bir yazının](https://www.adexchanger.com/data-driven-thinking/what-metas-andromeda-update-actually-changes-and-what-it-doesnt/) dediği gibi, kreatifler artık çok hızlı yakalanıp tüketiliyor; konsept düzeyinde çeşitlilik yoksa varyantlar performansı gerçekten değiştirmeyen küçük oynamalara dönüşüyor.
 
-Gerçekten birbirinden farklı kreatiflere ihtiyacın var, hangi farkın işe yaradığını bilmeye de. NativeMinds'ta aylık kreatif üretimi bir yılda birkaç katına çıktı, ayda binlerce kreatife ulaştı. Bu hacimde geçen ayın kazananlarında ne olduğunu kimse hatırlamıyor, kütüphane de arkada büyümeye devam ediyor. Birinin hepsini okuması lazım ve bu iş bir insana bırakılamaz.
+Gerçekten birbirinden farklı kreatiflere ihtiyacın var, hangi farkın işe yaradığını bilmeye de. NativeMinds'ta aylık kreatif üretimi bir yılda birkaç katına çıktı, ayda binlerce kreatife ulaştı. Bu hacimde geçen ayın kazananlarında ne olduğunu kimse hatırlamıyor, kütüphane de arkada büyümeye devam ediyor. Birinin hepsini okuması gerek, ama o bir insan olamaz.
 
 ## Taksonomiyi tasarlamak: 6 süper katman, 14 katman, 565 etiket
 
 Yapı üç seviyeli: 6 süper katman 14 katmanı grupluyor, katmanlar da 565 etiketlik bir taksonomiden besleniyor. Mesela açılış (hook) katmanı "bu reklam nasıl açılıyor?" sorusunu cevaplıyor; etiketler de izin verilen cevaplar.
 
-Tam listeyi paylaşmayacağım ama şeklini kopyalamak kolay. Herkese açık bir referans noktası [Segwise'ın kreatif etiket taksonomisi](https://segwise.ai/blog/creative-tag-taxonomy): etiketleri dokuz kategoride topluyor (hook, format ve yapı, CTA, görsel stil, ses, mesaj ve açı, teklif, marka, sonuç ve isimlendirme). Sıfırdan başlıyorsan buna benzer bir şeyle başlayıp büyüt.
+Tam listeyi paylaşmayacağım ama yapısını kopyalamak kolay. Herkese açık bir referans noktası [Segwise'ın kreatif etiket taksonomisi](https://segwise.ai/blog/creative-tag-taxonomy): etiketleri dokuz kategoride topluyor (hook, format ve yapı, CTA, görsel stil, ses, mesaj ve açı, teklif, marka, sonuç ve isimlendirme). Sıfırdan başlıyorsan buna benzer bir şeyle başlayıp büyüt.
 
 Katman soru, etiket cevap. Bir katmanı, reklamı izleyen birinin cevaplayabileceği bir soru olarak yazamıyorsan o henüz katman değil.
 
@@ -68,14 +68,14 @@ Pahalı girdi video. Yine de neden ucuza geldiğini Gemini'nin [video anlama dok
 
 ## On binlerce kreatifte etiketleri tutarlı tutmak
 
-Asıl iş tutarlılık. On binlerce kreatif, kreatiften daha fazla analiz demek, çünkü bazı şeyler yeniden okunuyor. Taksonomiler değişiyor ve değiştiğinde aynı adı taşıyan eski ve yeni etiket aynı şeyi anlatmaz olabiliyor.
+Asıl iş tutarlılık. On binlerce kreatif, kreatiften daha fazla analiz demek, çünkü bazı şeyler yeniden okunuyor. Taksonomiler değişiyor ve değiştiğinde aynı adı taşıyan eski ve yeni etiket artık aynı şeyi anlatmayabiliyor.
 
-Bu boyutta her etiket setinden beklediğim kurallar:
+Bu ölçekte her etiket setinden beklediğim kurallar:
 
 1. Taksonomiyi versiyonla, versiyonu her analize yaz. Yoksa bir grafik aynı etiketin iki tanımını sessizce karıştırır.
 2. Yeniden etiketlemeyi bilerek yap. Bir katman değişince ya eski kütüphaneyi yeniden çalıştır ya da sadece versiyon içinde karşılaştır. İkisi de olur; sessizce karıştırmak olmaz.
 3. Etiket bazında kontrol et. Aynı etiketi taşıyan yirmi kreatifi çekip arka arkaya izle; yanlış etiket, tek tek bakmaktan çok daha hızlı göze batıyor.
-4. Her gece çalışsın ve sıkıcı olsun. Büyük bir proje için bir kere çalışan etiketleyici bayatlıyor.
+4. Her gece çalışsın ve sıkıcı olsun. Büyük bir proje için bir kere çalıştırılan etiketleyici bayatlıyor.
 
 ## Etiketlerden hükümlere: hangi kombinasyonlar kazanıyor
 
@@ -95,7 +95,7 @@ Uyarı da bulgunun parçası: bu bir korelasyon, ürünler karışık ve sadece 
 
 Korelasyon, çünkü o açılış tipi zaten zor geçen ürünlerde ya da dönemlerde toplanmış olabilir. Ürünler karışık, çünkü bir uygulamada tutan açılış ötekinde tutmayabilir ve ortalama bunu gizler. Sadece hükmü olan kreatifler, çünkü yargılanacak kadar harcama almamış reklamlar örneklemde yok; bu da bir seçilim etkisi.
 
-Böyle bir bulgudan benim çıkardığım: o açılıştan daha fazla üretmeden önce onu düzgün bir testle denemek lazım. Reklam kreatifi analizi hipotez üretiyor, karara çeviren test.
+Böyle bir bulgudan benim çıkardığım: o açılıştan daha fazla üretmeden önce onu düzgün bir testle denemek lazım. Reklam kreatifi analizi hipotez üretiyor, karara çeviren ise test.
 
 ## DNA'yı brief'lere geri beslemek
 
