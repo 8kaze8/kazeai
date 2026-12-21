@@ -1025,8 +1025,8 @@
       "wordsValue": "Başlıkta {n} kelime",
       "talentValue": "Kedi",
       "contrastValue": "{ratio} : 1",
-      "forge": "Reklamı kur",
-      "again": "Bir tane daha kur",
+      "forge": "Reklamı oluştur",
+      "again": "Bir tane daha oluştur",
       "benchEmpty": "Tezgâh boş.",
       "canvasEmpty": "Reklamın burada belirecek",
       "canvasDone": "{product} için üretilmiş reklam. Başlık: {headline}",
@@ -2150,7 +2150,7 @@
         {
           "id": "toys",
           "title": "Oyuncaklar",
-          "line": "Burası Ad Forge. “Reklamı kur”a bas, bir reklam kendi kendine hazırlansın. Aşağıda D20 de atabilir, beni de besleyebilirsin (lütfen).",
+          "line": "Burası Ad Forge. “Reklamı oluştur” düğmesine bas, reklam kendi kendine hazırlansın. Aşağıda D20 de atabilir, beni de besleyebilirsin (lütfen).",
           "href": null,
           "floor": "desk",
           "action": "adforge"
