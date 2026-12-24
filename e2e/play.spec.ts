@@ -434,7 +434,7 @@ test.describe("the moon (P-MOON)", () => {
     expect((gone ?? 0) - (shown ?? 0)).toBeLessThan(6500);
   });
 
-  test("phones: a smaller moon at the bottom right, bigger on the Roof", async ({
+  test("phones: a small moon beside the motto, bigger on the Roof", async ({
     page,
   }) => {
     test.skip(!isMobile(page), "phone layout");
@@ -442,14 +442,89 @@ test.describe("the moon (P-MOON)", () => {
     await settled(page);
     const box = await page.locator(".moon").boundingBox();
     if (!box) throw new Error("no moon");
-    // --s: min(48vw, 25vh) = 187 px at 390×844
-    expect(Math.round(box.width)).toBe(187);
+    // half of --s: min(48vw, 25vh) = 187 px at 390×844
+    expect(Math.round(box.width)).toBe(94);
     expect(box.x + box.width / 2).toBeGreaterThan(390 * 0.6);
     await page.locator(".lift button").first().click();
     await expect
       .poll(async () => (await page.locator(".moon").boundingBox())?.width)
       .toBeGreaterThan(187 * 1.4);
   });
+
+  for (const [width, height] of [
+    [360, 740],
+    [390, 844],
+    [430, 932],
+  ] as const)
+    for (const locale of ["tr", "en"])
+      test(`phones: the resting die covers no text or link (${width}×${height} /${locale})`, async ({
+        page,
+      }) => {
+        test.skip(!isMobile(page), "phone layout");
+        await page.setViewportSize({ width, height });
+        await page.goto(`/${locale}`);
+        await settled(page);
+        const seen = await page.evaluate(() => {
+          const moon = document.querySelector(".moon");
+          if (!moon) throw new Error("no moon");
+          const die = moon.getBoundingClientRect();
+          const hits = (r: DOMRect) =>
+            r.width > 0 &&
+            r.height > 0 &&
+            r.left < die.right &&
+            die.left < r.right &&
+            r.top < die.bottom &&
+            die.top < r.bottom;
+          const covered: string[] = [];
+          let checked = 0;
+          const check = (name: string, rects: Iterable<DOMRect>) => {
+            checked++;
+            if ([...rects].some(hits)) covered.push(name);
+          };
+          for (const root of document.querySelectorAll(
+            ".topbar, .lift, .hero, .side, .strip, .botnav",
+          )) {
+            // each line of text; the motto's letters are boxes of their own
+            // (its font's line box is taller than the letters)
+            const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+              const text = n.textContent?.trim();
+              if (!text || n.parentElement?.closest(".motto")) continue;
+              const range = document.createRange();
+              range.selectNodeContents(n);
+              check(text, range.getClientRects());
+            }
+            for (const el of root.querySelectorAll("a, button, .motto .word"))
+              check(`<${el.tagName}> ${el.textContent}`, [
+                el.getBoundingClientRect(),
+              ]);
+          }
+          // the whole die is on screen and takes the tap at its centre
+          const top = document.elementFromPoint(
+            die.x + die.width / 2,
+            die.y + die.height / 2,
+          );
+          return {
+            covered,
+            checked,
+            width: die.width,
+            inside:
+              die.left >= 0 &&
+              die.top >= 0 &&
+              die.right <= innerWidth &&
+              die.bottom <= innerHeight,
+            tappable: moon.contains(top),
+          };
+        });
+        expect(seen.covered).toEqual([]);
+        expect(seen.checked).toBeGreaterThan(30);
+        expect(seen.inside).toBe(true);
+        expect(seen.width).toBeGreaterThan(80);
+        expect(seen.tappable).toBe(true);
+        // a real tap throws it
+        await page.locator(".moon").click();
+        await expect(page.locator(".moon.hop")).toHaveCount(1);
+      });
 });
 
 test("phones: the toys stack, canvas first (P-MOB-10/11/13)", async ({

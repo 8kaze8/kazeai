@@ -234,7 +234,7 @@ body {
     max-width: none;
   }
   .motto {
-    font-size: clamp(50px, min(16.6vw, 9.2vh), 80px);
+    font-size: var(--motto);
     margin-bottom: 14px;
   }
   .toys {
@@ -248,8 +248,8 @@ body {
     font-size: 16px;
   }
   /* P-DEC-04 on phones: the hero joins the flow (same place as before) so
-     the status line can sit right under it, in the sky left of the moon,
-     where neither the bowl nor Alba covers it */
+     the status line can sit right under it, where neither the bowl nor
+     Alba covers it */
   .hero {
     position: relative;
     left: auto;
@@ -265,7 +265,7 @@ body {
     text-align: left;
     font-size: var(--t-sm);
     line-height: 1.35;
-    /* legible where it crosses the moon, like the Roof sign's lead */
+    /* legible over the dithered sky, like the Roof sign's lead */
     background: var(--sky-top);
   }
   .sign {

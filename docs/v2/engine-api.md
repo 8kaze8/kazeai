@@ -496,7 +496,8 @@ sitemap, RSS, CSP: see `docs/v2/seo.md` (P9).
    (this also fixes the prototype's own nav/lift overlap at 761–792 px).
 4. Status line (P-DEC-04): bottom-right as before up to 1180 px; on phones
    it sits right under the hero (the hero joins the flow at the same spot)
-   with a sky-coloured backing where it crosses the moon.
+   with a sky-coloured backing. The Desk's die rests at half size right of
+   the motto's second and third lines there, clear of every text and link.
 5. Unknown paths under a language open the 404 window in the desktop with a
    real 404 (catch-all `[...rest]`); the friend door's "a page that is not
    here" is the URL `/404`. Paths outside the locales still get

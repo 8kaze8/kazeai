@@ -216,7 +216,7 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-MOON-07 On Dungeon/Lab the moon is moved out of view and rolls use the popup die instead. `KOS.hooks.throwDie scene>1?null` — ✓ P3: CDP: Dungeon moon transform -1080px (-120vh), roll used the popup die
 - [x] P-MOON-08 Ad projected onto the moon: the generated 1:1 ad is painted onto the die faces (centre 66%, 90% opacity, pixelated) and the face numbers are hidden while it is skinned (numbers return during a roll). `skin()`, `hide:()=>!!ad&&!die.busy` — ✓ P5: e2e adforge.spec (RM): Put it on the moon → the moon canvas pixels change (1:1 ad, centre 66 %, 90 %, pixelated); numbers hidden while skinned (`hide: ad && !busy`)
 - [x] P-MOON-09 Eclipse (nat 20, see P-DICE-12). — ✓ P3: see P-DICE-12
-- [x] P-MOON-10 Mobile: moon smaller (min(48vw,25vh)) at bottom-right above the bars; on Roof it grows ×1.45 and moves up-left; caption centred above the bottom bars. `@media(max-width:760px) .moon/.mooncap` — ✓ P5: e2e play.spec (390×844): moon 187 px (min(48vw,25vh)) bottom-right, > ×1.4 on the Roof; caption centred above the bars (dice.css)
+- [x] P-MOON-10 Mobile: moon smaller (min(48vw,25vh)) at bottom-right above the bars (since 2026-12-24 on the Desk: half that, right of the motto's lines 2–3, because it covered the world meter's text); on Roof it grows ×1.45 and moves up-left; caption centred above the bottom bars. `@media(max-width:760px) .moon/.mooncap` — ✓ P5: e2e play.spec (390×844): moon 187 px (min(48vw,25vh)) bottom-right, > ×1.4 on the Roof; caption centred above the bars (dice.css)
 
 ## 6. ALBA — the cat
 
@@ -693,7 +693,7 @@ These override a literal copy. They are part of the parity contract.
 - [x] P-MOB-02 Tool strip sits above the bottom nav as a 5-column grid with short labels: **Feed**, **Roll**, **Forge**, **Shell**, **Loot** (counter hidden). `v2.css`, `.smx` — ✓ P4: 390 strip identical (5 columns, short labels, counter hidden)
 - [x] P-MOB-03 ≤ 380px: clock hidden, lift flush right. `lab.css` — ✓ P4: measured at 375/360: clock hidden, lift flush right
 - [x] P-MOB-04 Desk: hero at the top under the bar, motto clamp(50px…80px), world meter inside the hero (wraps), status line hidden (it is hidden ≤ 1180px). — ✓ P4: 390 Desk identical except the status line, now shown under the hero (P-DEC-04)
-- [x] P-MOB-05 Moon small at bottom-right; Roof scales it ×1.45; caption centred at the bottom. (P-MOON-10) — ✓ P4: 390 screenshots: moon bottom-right, Roof ×1.45
+- [x] P-MOB-05 Moon small at bottom-right (Desk: beside the motto, see P-MOON-10); Roof scales it ×1.45; caption centred at the bottom. (P-MOON-10) — ✓ P4: 390 screenshots: moon bottom-right, Roof ×1.45
 - [x] P-MOB-06 Roof sign full width under the bar; chimney moves right (74%). — ✓ P4: 390 Roof identical
 - [x] P-MOB-07 Dungeon: rooms 2 columns ≤ 1000px (forge spans 2), 1 column ≤ 560px; floor scrolls vertically with 140px bottom padding. `dungeon.css`, `.scroll` — ✓ P4: 390 Dungeon identical (1 column), scrolls with 140 px padding
 - [x] P-MOB-08 Window: fixed under the top area (172px), full width, no drag, paw-up entrance; tab limit 4; inactive tab titles/close buttons hidden. (P-WM-18) — ✓ P4: 390 window identical; no drag; tab limit 4 (e2e)

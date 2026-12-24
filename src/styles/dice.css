@@ -284,6 +284,21 @@
   [data-scene="0"] .moon {
     transform: translate(-18vw, -14vh) scale(1.45);
   }
+  /* P-MOON-10: on the Desk the hero's text fills the phone down to the bars,
+     so the die rests in the only free spot: right of the motto's short
+     second and third lines. Half size always fits those two lines. A
+     transform, so the camera move to the Roof stays one transition.
+     x: 16px from the right edge; y: the seam between the two lines
+     (bar + the hero's 18px margin + two lines of 0.78em). */
+  [data-scene="1"] .moon {
+    transform: translate(
+        calc(32vw - 16px - var(--s) / 4),
+        calc(
+          var(--bar) + 18px + var(--motto) * 1.56 - (100vh - var(--bot) - 17vh)
+        )
+      )
+      scale(0.5);
+  }
   .mooncap {
     left: 50%;
     top: auto;

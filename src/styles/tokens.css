@@ -69,5 +69,7 @@
     --nav: 64px;
     --strip: 60px;
     --bot: 124px;
+    /* the motto's size on phones; the Desk's die is placed by it (dice.css) */
+    --motto: clamp(50px, min(16.6vw, 9.2vh), 80px);
   }
 }
