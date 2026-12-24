@@ -1,7 +1,7 @@
 /**
  * Page metadata for every public route (architecture §4): canonical self,
- * hreflang for the languages the page is actually published in, x-default →
- * the site root (which negotiates the language), and Open Graph locales.
+ * hreflang for the languages the page is actually published in, x-default
+ * (`xDefaultPath`), and Open Graph locales.
  * Every page also gets its own OG image (`ogImagePath`, a 1200×630 PNG in
  * the page's language), a large Twitter card and a link to the feed of its
  * language, and posts and quests link their plain-markdown twin
@@ -12,12 +12,16 @@ import type { Metadata } from "next";
 import type { Alternate } from "@/server/data";
 import { LOCALE_CODES, LOCALES, type Locale } from "@/i18n/locales";
 import { markdownPath } from "./twins";
-import { feedPath, localizedPath, OG_SIZE, ogImagePath } from "./urls";
+import {
+  feedPath,
+  localizedPath,
+  type LocalePaths,
+  OG_SIZE,
+  ogImagePath,
+  xDefaultPath,
+} from "./urls";
 
-export { localizedPath };
-
-/** Locale-less path of this page in each published language. */
-export type LocalePaths = Partial<Record<Locale, string>>;
+export { localizedPath, type LocalePaths };
 
 export interface PageMetaInput {
   locale: Locale;
@@ -63,7 +67,7 @@ export function pageMeta(i: PageMetaInput): Metadata {
     const p = i.paths[l];
     if (p) languages[LOCALES[l].bcp47] = localizedPath(l, p);
   }
-  languages["x-default"] = "/";
+  languages["x-default"] = xDefaultPath(i.paths);
   const title = i.absoluteTitle ? { absolute: i.absoluteTitle } : i.title;
   const fullTitle =
     i.absoluteTitle ?? (i.title ? `${i.title} · ${i.siteName}` : i.siteName);

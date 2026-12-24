@@ -4,11 +4,29 @@
  * path ("/about", "/quests/<slug>"). Nothing reads the request: callers pass
  * the locale explicitly, so sitemap, robots, OG and RSS work outside it.
  */
-import type { Locale } from "@/i18n/locales";
+import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from "@/i18n/locales";
 
 /** "/en" + "/about" → "/en/about"; the root path has no trailing slash. */
 export function localizedPath(locale: Locale, path: string): string {
   return path === "/" ? `/${locale}` : `/${locale}${path}`;
+}
+
+/** Locale-less path of one page in each language it is published in. */
+export type LocalePaths = Partial<Record<Locale, string>>;
+
+/**
+ * Where a page's x-default points, for its hreflang links and the sitemap
+ * alike. The home page: the site root, which negotiates the language. Any
+ * other page: its English version, or, when it has none, its first published
+ * language, so the target is always a real page and never a redirect.
+ */
+export function xDefaultPath(paths: LocalePaths): string {
+  const locale = paths[DEFAULT_LOCALE]
+    ? DEFAULT_LOCALE
+    : LOCALE_CODES.find((l) => paths[l]);
+  const path = locale && paths[locale];
+  if (!path) throw new Error("xDefaultPath: the page has no language");
+  return path === "/" ? "/" : localizedPath(locale, path);
 }
 
 /** Absolute URL on `site` ("https://kazeai.dev") for a site path. */

@@ -51,6 +51,12 @@ so the sitemap, robots, OG images and feeds work outside a page render.
   escaped (`escapeXml` also drops characters XML forbids).
 - **Sitemap**: every published page per language with hreflang alternates
   and x-default; no 404, admin or dev pages.
+- **x-default** comes from `xDefaultPath()` (`urls.ts`) for both the
+  `<head>` and the sitemap: the home page → the root (it negotiates the
+  language), any other page → its English version, or its first published
+  language when there is no English one.
+- **`/start` is linked from the Desk hero** (next to the name) as a plain
+  `<a href>` in the server HTML, so crawlers reach it without the sitemap.
 
 ## CSP (static, no nonces)
 

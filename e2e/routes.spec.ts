@@ -79,11 +79,23 @@ test.describe("server-rendered routes", () => {
         expect(html).toContain(
           `<link rel="canonical" href="https://kazeai.dev${path}"`,
         );
-        expect(html).toContain(
-          'hrefLang="x-default" href="https://kazeai.dev"',
-        );
+        // The home page: the root; any other page: its English version.
+        const en = /hrefLang="en" href="([^"]+)"/.exec(html)?.[1];
+        const xDefault =
+          path === `/${l}`
+            ? "https://kazeai.dev"
+            : (en ?? `https://kazeai.dev${path}`);
+        expect(html).toContain(`hrefLang="x-default" href="${xDefault}"`);
       });
     }
+
+    test(`/${l} links its own /start in the server HTML`, async ({
+      request,
+    }) => {
+      const html = await (await request.get(`/${l}`)).text();
+      expect(html).toMatch(new RegExp(`<a [^>]*href="/${l}/start"`));
+      expect((await request.get(`/${l}/start`)).status()).toBe(200);
+    });
   }
 
   test("a post links only the languages it is published in", async ({

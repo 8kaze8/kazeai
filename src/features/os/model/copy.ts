@@ -68,6 +68,8 @@ export interface ShellCopy {
     skillLabel: string;
     terminal: string[];
   };
+  /** The Desk's link to /start, in that page's own title. */
+  startLabel: string;
   /** Alba's guided tour (lines filled, the Lab stop's href resolved). */
   tour: TourCopy;
   /** The Dungeon floor's heading (an h1 on /quests). */

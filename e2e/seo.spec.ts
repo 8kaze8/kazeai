@@ -87,6 +87,9 @@ test.describe("crawlers", () => {
     expect(xml).toContain(
       `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}" />`,
     );
+    expect(xml).toContain(
+      `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${questPath("en")}" />`,
+    );
     const dates = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(
       (m) => m[1],
     );

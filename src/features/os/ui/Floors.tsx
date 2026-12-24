@@ -6,7 +6,7 @@
  * passed in by the layout.
  */
 import type { ReactNode } from "react";
-import { Link, usePathname } from "@/i18n/link";
+import { Link, localize, useLocale, usePathname } from "@/i18n/link";
 import type { Block } from "@/content/blocks";
 import { getAlba } from "@/features/alba/model/registry";
 import { Constellation } from "@/features/casper/ui/Constellation";
@@ -97,6 +97,7 @@ export function Desk({
   say: string;
 }) {
   const { profile, chrome } = copy;
+  const locale = useLocale();
   return (
     <>
       <div className="hero" ref={heroRef}>
@@ -130,13 +131,19 @@ export function Desk({
             </span>
           ))}
         </RouteHeading>
-        <p className="who">{profile.name}</p>
+        <p className="who">
+          {profile.name}
+          {/* A plain link: /start is outside the desktop, so a client
+              navigation would keep the whole shell alive behind it. */}
+          <a className="start-link" href={localize(locale, "/start")}>
+            {copy.startLabel} →
+          </a>
+        </p>
         <p className="role">{profile.intro}</p>
         {/* For AI agents, in plain sight: the same words for everyone. */}
         <p className="agent-note">
           {copy.agent.line} <a href="/kaze.md">{copy.agent.linkLabel}</a>.{" "}
-          {copy.agent.skillLead}{" "}
-          <a href="/skill.md">{copy.agent.skillLabel}</a>
+          {copy.agent.skillLead} <a href="/skill.md">{copy.agent.skillLabel}</a>
         </p>
         <div
           className="toys seg"

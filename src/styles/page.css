@@ -68,6 +68,14 @@ body {
   font-weight: 600;
   font-size: var(--t-lg);
 }
+/* a 44px target that adds no height to the line */
+.start-link {
+  display: inline-block;
+  margin: -10px 0 -10px 16px;
+  padding: 10px 0;
+  color: var(--cyan);
+  white-space: nowrap;
+}
 .role {
   max-width: 52ch;
 }

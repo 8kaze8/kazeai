@@ -166,6 +166,7 @@ export async function loadShell(locale: Locale) {
         fill(l, { site: env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "") }),
       ),
     },
+    startLabel: tour.start.title,
     tour: {
       offer: tour.offer,
       progress: tour.progress,

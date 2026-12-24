@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
+import { pageMeta } from "./pageMeta";
 import { buildSitemap, type SitemapInput } from "./sitemap";
+import { localizedPath } from "./urls";
 
 const SITE = "https://kazeai.dev";
 const at = "2026-12-15T00:00:00.000Z";
@@ -28,6 +30,13 @@ const pages: SitemapInput[] = [
     path: "/research/solo",
     lastModified: at,
   },
+  // Published in Turkish only.
+  {
+    locale: "tr",
+    group: "post:yalniz",
+    path: "/research/yalniz",
+    lastModified: at,
+  },
 ];
 
 describe("buildSitemap", () => {
@@ -43,6 +52,7 @@ describe("buildSitemap", () => {
       "https://kazeai.dev/tr",
       "https://kazeai.dev/tr/about",
       "https://kazeai.dev/tr/research/basil-ile-konusmak",
+      "https://kazeai.dev/tr/research/yalniz",
     ]);
   });
 
@@ -50,7 +60,7 @@ describe("buildSitemap", () => {
     const expected = {
       en: "https://kazeai.dev/en/research/talking-to-basil",
       tr: "https://kazeai.dev/tr/research/basil-ile-konusmak",
-      "x-default": "https://kazeai.dev",
+      "x-default": "https://kazeai.dev/en/research/talking-to-basil",
     };
     expect(row(expected.en)?.alternates?.languages).toEqual(expected);
     expect(row(expected.tr)?.alternates?.languages).toEqual(expected);
@@ -58,8 +68,46 @@ describe("buildSitemap", () => {
       row("https://kazeai.dev/en/research/solo")?.alternates?.languages,
     ).toEqual({
       en: "https://kazeai.dev/en/research/solo",
-      "x-default": "https://kazeai.dev",
+      "x-default": "https://kazeai.dev/en/research/solo",
     });
+    expect(
+      row("https://kazeai.dev/tr/research/yalniz")?.alternates?.languages,
+    ).toEqual({
+      tr: "https://kazeai.dev/tr/research/yalniz",
+      "x-default": "https://kazeai.dev/tr/research/yalniz",
+    });
+  });
+
+  it("the home page's x-default is the root, spelled without a slash", () => {
+    for (const site of [SITE, `${SITE}/`]) {
+      const home = buildSitemap(site, pages).slice(0, 1);
+      expect(home[0]?.alternates?.languages).toEqual({
+        en: "https://kazeai.dev/en",
+        tr: "https://kazeai.dev/tr",
+        "x-default": "https://kazeai.dev",
+      });
+    }
+  });
+
+  it("gives each page the x-default its own hreflang links print", () => {
+    for (const r of rows) {
+      const locale = r.url.startsWith(`${SITE}/tr`) ? "tr" : "en";
+      const page = pages.find(
+        (p) =>
+          p.locale === locale &&
+          r.url === `${SITE}${localizedPath(p.locale, p.path)}`,
+      )!;
+      const paths = Object.fromEntries(
+        pages
+          .filter((p) => p.group === page.group)
+          .map((p) => [p.locale, p.path]),
+      );
+      const meta = pageMeta({ locale, paths, description: "d", siteName: "s" });
+      const own = String(meta.alternates?.languages?.["x-default"]);
+      expect(r.alternates?.languages?.["x-default"]).toBe(
+        `${SITE}${own === "/" ? "" : own}`,
+      );
+    }
   });
 
   it("lastModified is the content's date, and absent when unknown", () => {

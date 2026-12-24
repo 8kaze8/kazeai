@@ -4,7 +4,7 @@ import { pageMeta, pathsFromAlternates, samePathEverywhere } from "./pageMeta";
 const base = { siteName: "KazeOS", description: "d" } as const;
 
 describe("pageMeta", () => {
-  it("canonical self, hreflang for every published language, x-default root", () => {
+  it("canonical self, hreflang for every published language, x-default English", () => {
     const m = pageMeta({
       ...base,
       locale: "tr",
@@ -15,7 +15,7 @@ describe("pageMeta", () => {
     expect(m.alternates?.languages).toEqual({
       en: "/en/about",
       tr: "/tr/about",
-      "x-default": "/",
+      "x-default": "/en/about",
     });
     expect(m.openGraph).toMatchObject({
       locale: "tr_TR",
@@ -36,9 +36,21 @@ describe("pageMeta", () => {
     });
     expect(m.alternates?.languages).toEqual({
       en: "/en/research/talking-to-basil",
-      "x-default": "/",
+      "x-default": "/en/research/talking-to-basil",
     });
     expect(m.openGraph).toMatchObject({ alternateLocale: [] });
+    // No English version: x-default is the page itself, not a redirect.
+    const turkish = pageMeta({
+      ...base,
+      locale: "tr",
+      paths: pathsFromAlternates("/research", [
+        { locale: "tr", slug: "basil-ile-konusmak" },
+      ]),
+    });
+    expect(turkish.alternates?.languages).toEqual({
+      tr: "/tr/research/basil-ile-konusmak",
+      "x-default": "/tr/research/basil-ile-konusmak",
+    });
   });
 
   it("uses per-language slugs and the root without a trailing slash", () => {
@@ -52,6 +64,7 @@ describe("pageMeta", () => {
     });
     expect(q.alternates?.languages).toMatchObject({
       tr: "/tr/research/basil-ile-konusmak",
+      "x-default": "/en/research/talking-to-basil",
     });
     const home = pageMeta({
       ...base,
@@ -60,6 +73,12 @@ describe("pageMeta", () => {
       absoluteTitle: "KazeOS · Kadir Zeyrek (Kaze)",
     });
     expect(home.alternates?.canonical).toBe("/en");
+    // The home page's x-default is the root, which negotiates the language.
+    expect(home.alternates?.languages).toEqual({
+      en: "/en",
+      tr: "/tr",
+      "x-default": "/",
+    });
     expect(home.title).toEqual({ absolute: "KazeOS · Kadir Zeyrek (Kaze)" });
   });
 
