@@ -215,6 +215,7 @@ export async function loadShell(locale: Locale) {
     },
   };
 
+  const privacy = await getTranslations({ locale, namespace: "privacy" });
   const views: ViewRegistry = {
     routes: {
       "/about": {
@@ -249,6 +250,12 @@ export async function loadShell(locale: Locale) {
         title: lootCopy.title,
         icon: "loot",
         accent: "amber",
+      },
+      "/privacy": {
+        id: "privacy",
+        title: privacy("title"),
+        icon: "folder",
+        accent: "cyan",
       },
     },
     apps: {

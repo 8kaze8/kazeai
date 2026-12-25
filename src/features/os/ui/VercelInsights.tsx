@@ -3,9 +3,10 @@
 import { useEffect } from "react";
 
 /**
- * Vercel Web Analytics + Speed Insights, the only third-party code on the
- * site (both are same-origin scripts on Vercel: /_vercel/…). Neither is in
- * the first-load bundle: both packages are imported when the browser is
+ * Vercel Web Analytics + Speed Insights, the only third-party code that
+ * runs without consent (PostHog needs it: features/analytics). Both are
+ * same-origin scripts on Vercel (/_vercel/…). Neither is in the first-load
+ * bundle: both packages are imported when the browser is
  * idle after load, and each injects one deferred script. Page views on
  * client navigations come from the script's own pushState tracking; Web
  * Vitals are read from buffered performance entries, so loading late

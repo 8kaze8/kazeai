@@ -760,6 +760,7 @@ export function createTerminal(host: HTMLElement, deps: TerminalDeps): Engine {
     const s0 = raw.trim();
     out([...prompt(true), ...tokens(raw)], "in");
     if (!s0) return;
+    bus.emit("command", {});
     remember(s0);
     hi = history.length;
     const s = unslash(s0);

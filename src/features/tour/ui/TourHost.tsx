@@ -13,6 +13,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { fill } from "@/content/fill";
+import { trackPlay } from "@/features/analytics/model/client";
 import { useGame } from "@/features/loot/model/game";
 import { useBusEvent } from "@/features/os/ui/hooks";
 import {
@@ -128,7 +129,11 @@ export function TourHost({
     if (!offering) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const fire = () => {
-      if (document.hidden || windowOpen() || document.querySelector(".md-boot")) {
+      if (
+        document.hidden ||
+        windowOpen() ||
+        document.querySelector(".md-boot")
+      ) {
         timer = setTimeout(fire, RETRY_MS);
         return;
       }
@@ -146,7 +151,11 @@ export function TourHost({
   useBusEvent("tour", () => begin(startTour()));
 
   const act = (a: TourAction) => {
-    if (tour) apply(tourStep(tour.state, a, sizes));
+    if (!tour) return;
+    const step = tourStep(tour.state, a, sizes);
+    // the offer was taken (a restart is counted from the bus)
+    if (tour.state.phase === "offer" && step.state) trackPlay("tour");
+    apply(step);
   };
 
   return (

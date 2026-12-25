@@ -6,6 +6,8 @@ import { locale as rootLocale } from "next/root-params";
 import { routing } from "@/i18n/routing";
 import { env } from "@/lib/env";
 import { siteVerification } from "@/lib/seo/verification";
+import { getQuests } from "@/server/data";
+import { ConsentProvider } from "@/features/analytics/ui/ConsentProvider";
 import { fontVariables } from "@/features/os/ui/fonts";
 import { VercelInsights } from "@/features/os/ui/VercelInsights";
 
@@ -36,13 +38,37 @@ export default async function LocaleLayout({
   const locale = await rootLocale();
   // `[locale]` matches any first segment; only real locales may render.
   if (!hasLocale(routing.locales, locale)) notFound();
+  const t = await getTranslations({ locale, namespace: "consent" });
+  const key = env.NEXT_PUBLIC_POSTHOG_KEY;
+  const analytics = key
+    ? { apiKey: key, test: env.NEXT_PUBLIC_POSTHOG_TEST === "1" }
+    : null;
+  const projects = analytics
+    ? Object.fromEntries((await getQuests(locale)).map((q) => [q.slug, q.key]))
+    : {};
   return (
     <html lang={locale} className={fontVariables}>
       {/* No NextIntlClientProvider: client components get their strings as
           props from the server (architecture §7), and locale-aware links
           come from @/i18n/link. */}
       <body>
-        {children}
+        <ConsentProvider
+          config={analytics}
+          copy={{
+            title: t("title"),
+            body: t("body"),
+            more: t("more"),
+            accept: t("accept"),
+            reject: t("reject"),
+            prefs: t("prefs"),
+            privacy: t("privacy"),
+            accepted: t("accepted"),
+            rejected: t("rejected"),
+          }}
+          projects={projects}
+        >
+          {children}
+        </ConsentProvider>
         {/* Only on Vercel, where /_vercel/insights and speed-insights exist. */}
         {process.env.VERCEL ? <VercelInsights /> : null}
       </body>

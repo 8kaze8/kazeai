@@ -127,7 +127,8 @@ test("printing the CV shows only the CV (P-VIEW-09)", async ({ page }) => {
   await expect(page.locator(".topbar")).toBeHidden();
   await expect(page.locator(".strip")).toBeHidden();
   await expect(page.locator(".frame .fr-top")).toBeHidden();
-  await expect(page.locator("#pane-cv .noprint")).toBeHidden();
+  for (const el of await page.locator("#pane-cv .noprint").all())
+    await expect(el).toBeHidden();
   await expect(page.locator("#pane-cv h1")).toBeVisible();
   const color = await page
     .locator("#pane-cv h1")

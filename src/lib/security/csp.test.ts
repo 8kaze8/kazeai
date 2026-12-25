@@ -27,6 +27,16 @@ describe("CSP", () => {
     expect(d["form-action"]).toEqual(["'self'"]);
   });
 
+  it("PostHog: one EU host to connect to, only with a key, never in admin", () => {
+    const EU = "https://eu.i.posthog.com";
+    const d = directives(publicCsp({ posthog: true }));
+    expect(d["connect-src"]).toContain(EU);
+    expect(d["script-src"]).toEqual(["'self'", "'unsafe-inline'"]);
+    expect(publicCsp({ posthog: true })).not.toContain("*");
+    expect(publicCsp()).not.toContain("posthog");
+    expect(adminCsp({ posthog: true })).not.toContain("posthog");
+  });
+
   it("no eval in production; eval only for next dev", () => {
     expect(publicCsp()).not.toContain("unsafe-eval");
     expect(publicCsp({ dev: true })).toContain("'unsafe-eval'");

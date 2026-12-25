@@ -182,6 +182,7 @@ export default async function PostPage({
     <Pane id={postViewId(post)}>
       <PostJsonLd locale={locale} post={post} />
       <Reader
+        slug={post.slug}
         chapters={toc}
         minutes={minutes}
         copy={{

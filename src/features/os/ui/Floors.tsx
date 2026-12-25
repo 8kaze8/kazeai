@@ -14,6 +14,7 @@ import { WordWall } from "@/features/shout/ui/WordWall";
 import type { ToyMode } from "../model/bus";
 import type { Room, ShellCopy } from "../model/copy";
 import { normalizePath } from "../model/routes";
+import { PrefsLink } from "@/features/analytics/ui/ConsentProvider";
 import { PixelIcon } from "./PixelIcon";
 
 /** An h1 on its own route, an h2 everywhere else (one h1 per page). */
@@ -164,6 +165,7 @@ export function Desk({
           ))}
         </div>
         {world}
+        <PrefsLink />
       </div>
       <p className="side" role="status">
         {say}
@@ -217,6 +219,7 @@ export function Dungeon({
           </article>
         ))}
       </div>
+      <PrefsLink />
     </div>
   );
 }

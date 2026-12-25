@@ -78,6 +78,8 @@ export interface AppEvents {
   router: Empty;
   /** `rm -rf` in the terminal (quake). */
   rmrf: Empty;
+  /** A command ran in the terminal (never its text). */
+  command: Empty;
   /** A command was sent from a post to the terminal. */
   "lab-run": { cmd: string };
   /** Clock toggled hobbit time. */

@@ -40,6 +40,18 @@ const schema = z
     /** Bing Webmaster Tools: `<meta name="msvalidate.01">`. */
     BING_SITE_VERIFICATION: optional(verification.optional()),
     YANDEX_VERIFICATION: optional(verification.optional()),
+    /**
+     * PostHog's public project key. Unset = no banner, no measuring. The
+     * secret personal keys (phx_…) are refused.
+     */
+    NEXT_PUBLIC_POSTHOG_KEY: optional(
+      z
+        .string()
+        .regex(/^phc_[A-Za-z0-9_-]+$/)
+        .optional(),
+    ),
+    /** `1` = measure on any host, not only kazeai.dev (local, e2e). */
+    NEXT_PUBLIC_POSTHOG_TEST: optional(z.enum(["0", "1"]).default("0")),
   })
   .refine(
     (e) => !(e.CONTENT_PREVIEW_DRAFTS === "1" && e.VERCEL_ENV === "production"),
@@ -73,4 +85,6 @@ export const env = schema.parse({
   GOOGLE_SITE_VERIFICATION: process.env.GOOGLE_SITE_VERIFICATION,
   BING_SITE_VERIFICATION: process.env.BING_SITE_VERIFICATION,
   YANDEX_VERIFICATION: process.env.YANDEX_VERIFICATION,
+  NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY,
+  NEXT_PUBLIC_POSTHOG_TEST: process.env.NEXT_PUBLIC_POSTHOG_TEST,
 });

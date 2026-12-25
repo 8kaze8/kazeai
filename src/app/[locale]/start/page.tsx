@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { fill } from "@/content/fill";
 import type { TourStop } from "@/content/blocks/tour";
+import { PrefsLink } from "@/features/analytics/ui/ConsentProvider";
 import { Link } from "@/i18n/link";
 import { routing } from "@/i18n/routing";
 import { samePathEverywhere } from "@/lib/seo/pageMeta";
@@ -19,7 +20,9 @@ import s from "./start.module.css";
  * JS-free readers, get the same stops as real links. One stop list (the
  * `tour` block) feeds both.
  */
-export async function generateMetadata({ params }: PageProps<"/[locale]/start">) {
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/start">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const [tour, seo] = await Promise.all([
@@ -33,7 +36,12 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/start">)
   });
 }
 
-const FLOOR_PATH = { roof: "/", desk: "/", dungeon: "/quests", lab: "/research" };
+const FLOOR_PATH = {
+  roof: "/",
+  desk: "/",
+  dungeon: "/quests",
+  lab: "/research",
+};
 
 export default async function StartPage({
   params,
@@ -99,6 +107,7 @@ export default async function StartPage({
         <ol className={s.stops}>{tour.stops.map(stop)}</ol>
         <h2 className={s.h2}>{tour.start.bonusHeading}</h2>
         <ol className={s.stops}>{tour.bonus.stops.map(stop)}</ol>
+        <PrefsLink />
       </div>
     </main>
   );

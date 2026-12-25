@@ -17,6 +17,7 @@ import { PixelIcon } from "@/features/os/ui/PixelIcon";
 import { useShell } from "@/features/os/ui/shell-context";
 import { Link } from "@/i18n/link";
 import type { RoadLabel } from "../model/reading";
+import { track } from "@/features/analytics/model/client";
 import { createReader, type Reader as ReaderEngine } from "../engine/reader";
 
 export interface ReaderCopy {
@@ -46,6 +47,7 @@ export interface Chapter {
 }
 
 export function Reader({
+  slug,
   chapters,
   minutes,
   copy,
@@ -53,6 +55,7 @@ export function Reader({
   around,
   children,
 }: {
+  slug: string;
   chapters: readonly Chapter[];
   minutes: number;
   copy: ReaderCopy;
@@ -65,6 +68,8 @@ export function Reader({
   const proseRef = useRef<HTMLDivElement>(null);
   const roadRef = useRef<MordorHandle | null>(null);
   const engineRef = useRef<ReaderEngine | null>(null);
+  /** `article_read` went out (once per opened page). */
+  const readRef = useRef(false);
   const [current, setCurrent] = useState("");
   const [seen, setSeen] = useState<readonly string[]>([]);
   const [left, setLeft] = useState({ n: minutes, end: false });
@@ -90,7 +95,11 @@ export function Reader({
       roadText,
       onCurrent: setCurrent,
       onSeen: setSeen,
-      onLeft: (n, end) => setLeft({ n, end }),
+      onLeft: (n, end) => {
+        setLeft({ n, end });
+        if (end && !readRef.current)
+          readRef.current = track("article_read", { slug });
+      },
       onDone: () => {
         roadRef.current?.set(1, copy.road.done);
         const stage = getAlba();

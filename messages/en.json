@@ -105,5 +105,47 @@
     "tour": {
       "step": "Step {n} of {total}"
     }
+  },
+  "consent": {
+    "title": "Cookies",
+    "body": "If you accept, PostHog (EU region) measures which pages are opened and what gets played with, using cookies. If you reject, it never loads. Vercel's cookieless visit and speed counts run either way.",
+    "more": "Privacy",
+    "accept": "Accept",
+    "reject": "Reject",
+    "prefs": "Cookie preferences",
+    "privacy": "Privacy",
+    "accepted": "Right now: accepted.",
+    "rejected": "Right now: rejected."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "description": "What kazeai.dev measures, who processes it, why, and how to change your mind.",
+    "lead": "This is Kadir Zeyrek's (Kaze) personal site. What it measures, and what it does not.",
+    "sections": {
+      "always": {
+        "heading": "Always on",
+        "body": "Vercel, which hosts the site, counts visits (Web Analytics) and page speed (Speed Insights). They set no cookies and run whatever you answer in the banner."
+      },
+      "posthog": {
+        "heading": "Only if you accept",
+        "body": "PostHog, in its EU region, receives: the pages you open and how long you stay, the page you came from (without search words), your browser, operating system, device type, screen size and language, and six actions: opening the CV, clicking a contact link, clicking a project link, using a project demo, reaching the end of an article, and playing with the dice, Alba, the terminal, the tour, Ad Forge or the loot. A random ID in your browser ties these together. Your IP address reaches PostHog with each request, as it does any server."
+      },
+      "never": {
+        "heading": "Never sent",
+        "body": "What you type in the terminal, your email or your name. There is no screen recording, no heatmap, no survey and no automatic click capture."
+      },
+      "why": {
+        "heading": "Why",
+        "body": "To see which pages and projects are useful, and fix the ones that are not."
+      },
+      "device": {
+        "heading": "Kept in your browser",
+        "body": "Your banner answer with its date, your language, and your game progress (loot, world level, Alba's coat). If you accept, PostHog's cookies and storage entries too."
+      },
+      "undo": {
+        "heading": "Changing your mind",
+        "body": "Open Cookie preferences at the end of any page and choose Reject. Sending stops at once, and PostHog's cookies and storage entries are deleted from this browser. For events already sent, or any question, write to hey@kazeai.dev."
+      }
+    }
   }
 }

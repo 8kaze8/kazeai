@@ -1,0 +1,77 @@
+/* The cookie banner (features/analytics): a small box, never a wall. Below
+   the tour's coach, above windows and the strip. */
+.consent {
+  position: fixed;
+  z-index: 1065;
+  right: 16px;
+  bottom: calc(var(--bot) + 16px);
+  width: min(380px, calc(100vw - 32px));
+  max-height: calc(100dvh - var(--bar) - var(--bot) - 32px);
+  overflow-y: auto;
+  padding: var(--s3) var(--s4) var(--s4);
+  background: var(--surface);
+  border: 2px solid var(--cyan);
+  box-shadow: 6px 6px 0 rgba(3, 10, 10, 0.7);
+  color: var(--ink);
+}
+.consent h2 {
+  margin: 0;
+  font: 400 var(--d-sm) / 1 var(--display);
+}
+.consent p {
+  margin: var(--s2) 0 0;
+  font-size: var(--t-sm);
+  line-height: 1.45;
+}
+.consent a {
+  color: var(--cyan);
+}
+.consent .now {
+  color: var(--amber);
+}
+/* the same size and the same look: neither answer is pushed */
+.consent-act {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+/* no strip on plain pages (/start) */
+body:not(:has(.strip)) .consent {
+  bottom: 16px;
+}
+/* the end of a page can still be scrolled clear of the banner */
+body:has(.consent) :is(.pane, main) {
+  padding-bottom: 260px;
+}
+.prefs-link {
+  display: inline-block;
+  padding: 12px 0;
+  font-size: var(--t-sm);
+  line-height: 20px;
+  color: var(--dim);
+}
+.pane > .prefs-link {
+  margin-top: var(--s5);
+}
+/* beside the toys: further right is where Alba sits */
+.hero .prefs-link {
+  margin-left: 16px;
+}
+@media (max-width: 760px) {
+  .hero .prefs-link {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+  }
+  .consent {
+    left: 0;
+    right: 0;
+    bottom: calc(var(--bot) + env(safe-area-inset-bottom));
+    width: auto;
+    border-width: 2px 0;
+    box-shadow: none;
+    padding: var(--s3) var(--s4);
+  }
+}

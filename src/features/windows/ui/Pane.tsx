@@ -4,6 +4,7 @@
  * The tab that labels it is rendered by the window manager.
  */
 import type { ReactNode } from "react";
+import { PrefsLink } from "@/features/analytics/ui/ConsentProvider";
 
 export function Pane({
   id,
@@ -26,6 +27,7 @@ export function Pane({
       tabIndex={-1}
     >
       {children}
+      <PrefsLink />
     </div>
   );
 }

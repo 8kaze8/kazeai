@@ -23,7 +23,12 @@ export interface CspOptions {
   dev?: boolean;
   /** A Vercel preview: allow the Vercel toolbar (comments, feedback). */
   preview?: boolean;
+  /** PostHog has a project key: allow its EU ingestion host (public site). */
+  posthog?: boolean;
 }
+
+/** Where PostHog events go. Its code is bundled, so no script host. */
+export const POSTHOG_HOST = "https://eu.i.posthog.com";
 
 type Policy = Record<string, string[]>;
 
@@ -86,6 +91,7 @@ export function publicCsp(o: CspOptions = {}): string {
   // (/_vercel/…) reporting to same-origin endpoints; the legacy vitals
   // host is kept for Speed Insights' fallback.
   p["connect-src"]?.push("https://vitals.vercel-insights.com");
+  if (o.posthog) p["connect-src"]?.push(POSTHOG_HOST);
   return serialize(o.preview ? withPreviewToolbar(p) : p);
 }
 

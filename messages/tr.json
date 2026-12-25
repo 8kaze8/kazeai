@@ -105,5 +105,47 @@
     "tour": {
       "step": "Adım {n}/{total}"
     }
+  },
+  "consent": {
+    "title": "Çerezler",
+    "body": "Kabul edersen PostHog (AB bölgesi) hangi sayfaların açıldığını ve nelerle oynandığını çerez kullanarak ölçer. Reddedersen hiç yüklenmez. Vercel'in çerezsiz ziyaret ve hız ölçümü her iki durumda da çalışır.",
+    "more": "Gizlilik",
+    "accept": "Kabul et",
+    "reject": "Reddet",
+    "prefs": "Çerez tercihleri",
+    "privacy": "Gizlilik",
+    "accepted": "Şu an: kabul edildi.",
+    "rejected": "Şu an: reddedildi."
+  },
+  "privacy": {
+    "title": "Gizlilik",
+    "description": "kazeai.dev neyi ölçüyor, kim işliyor, neden ve fikrini nasıl değiştirirsin.",
+    "lead": "Burası Kadir Zeyrek'in (Kaze) kişisel sitesi. Neyi ölçtüğü ve neyi ölçmediği aşağıda.",
+    "sections": {
+      "always": {
+        "heading": "Her zaman açık",
+        "body": "Siteyi barındıran Vercel, ziyaretleri (Web Analytics) ve sayfa hızını (Speed Insights) sayar. Çerez kullanmazlar ve bantta ne seçersen seç çalışırlar."
+      },
+      "posthog": {
+        "heading": "Yalnızca kabul edersen",
+        "body": "PostHog, AB bölgesinde şunları alır: açtığın sayfalar ve ne kadar kaldığın, geldiğin sayfa (arama kelimelerin olmadan), tarayıcın, işletim sistemin, cihaz türün, ekran boyutun ve dilin; bir de altı hareket: CV'yi açman, bir iletişim linkine tıklaman, bir proje linkine tıklaman, bir proje demosunu kullanman, bir yazının sonuna gelmen ve zar, Alba, terminal, tur, Ad Forge ya da loot ile oynaman. Bunları tarayıcındaki rastgele bir kimlik birbirine bağlar. Her istekte IP adresin de PostHog'a ulaşır; bu her sunucuda böyledir."
+      },
+      "never": {
+        "heading": "Hiç gönderilmeyenler",
+        "body": "Terminale yazdıkların, e-postan, adın. Ekran kaydı, ısı haritası, anket ve otomatik tıklama takibi yok."
+      },
+      "why": {
+        "heading": "Neden",
+        "body": "Hangi sayfaların ve projelerin işe yaradığını görmek, yaramayanı düzeltmek için."
+      },
+      "device": {
+        "heading": "Tarayıcında duranlar",
+        "body": "Banttaki cevabın ve tarihi, dilin, bir de oyun ilerlemen (loot, dünya seviyesi, Alba'nın tüy rengi). Kabul edersen PostHog'un çerezleri ve depo kayıtları da."
+      },
+      "undo": {
+        "heading": "Fikrini değiştirirsen",
+        "body": "Herhangi bir sayfanın sonundaki Çerez tercihleri'ni aç, Reddet'i seç. Gönderim hemen durur, PostHog'un çerezleri ve depo kayıtları bu tarayıcıdan silinir. Daha önce gönderilenler ve soruların için hey@kazeai.dev adresine yaz."
+      }
+    }
   }
 }

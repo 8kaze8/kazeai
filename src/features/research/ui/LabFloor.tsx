@@ -9,6 +9,7 @@ import { fill } from "@/content/fill";
 import type { Block } from "@/content/blocks";
 import { Link } from "@/i18n/link";
 import type { Locale } from "@/i18n/locales";
+import { PrefsLink } from "@/features/analytics/ui/ConsentProvider";
 import { RouteHeading } from "@/features/os/ui/Floors";
 import { categories, tagsOf, type PileEntry } from "../model/pile";
 import { LabLive } from "./LabLive";
@@ -147,6 +148,7 @@ export function LabFloor({
               {copy.reset}
             </button>
           </p>
+          <PrefsLink />
         </div>
       </div>
     </>

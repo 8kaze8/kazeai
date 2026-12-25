@@ -10,6 +10,7 @@ const cspOptions = {
   supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
   dev: process.env.NODE_ENV === "development",
   preview: process.env.VERCEL_ENV === "preview",
+  posthog: Boolean(process.env.NEXT_PUBLIC_POSTHOG_KEY),
 };
 const csp = (value: string) => [{ key: "Content-Security-Policy", value }];
 const adminHost = process.env.ADMIN_HOST?.toLowerCase();

@@ -68,6 +68,7 @@ test.describe("crawlers", () => {
       "/archives",
       "/inventory",
       "/start",
+      "/privacy",
     ];
     const expected = (["en", "tr"] as const).flatMap((l) => [
       ...sections.map((s) => `${SITE}/${l}${s}`),
