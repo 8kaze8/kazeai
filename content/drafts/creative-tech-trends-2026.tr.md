@@ -2,18 +2,18 @@
 key: creative-tech-trends-2026
 slug: creative-technology-trendleri-2026
 title: "Creative technology'de ne yayılıyor, ne eskiyor?"
-subtitle: "29 Aralık 2026'da okunan izlenme ve beğeni sayılarından birkaç gözlem."
+subtitle: "İzlenme, beğeni ve indirme sayılarından birkaç gözlem."
 date: 2026-12-29
 category: Kreatif Teknoloji
 tags: ["#CREATIVE", "#AI", "#VIDEO", "#DESIGN"]
 read_time: 5 min
 seo_title: "Creative technology trendleri: ne yayılıyor?"
-seo_description: "Creative technology işlerinde ne yayılıyor, ne eskiyor? 29 Aralık 2026 sayıları, kaynak linkleri ve kendi fikrini sınaman için tek bir soru."
+seo_description: "Creative technology işlerinde ne yayılıyor, ne eskiyor? Sayılar, kaynak linkleri ve kendi fikrini sınaman için tek bir soru."
 ---
 
 - Tek cümlelik fikirler yayılıyor.
 - "Şu kadar saatte yaptım" eskiyor.
-- Araç, fikrin yerini tutmuyor.
+- Blender yaygınlaşıyor, ama araç fikrin yerini tutmuyor.
 
 ## Önce bir tahmin
 
@@ -87,9 +87,40 @@ Ama aynı yolu artık çok kişi kullanıyor.
 899 bin kez izlenmiş. Dersi bu kadar yaygın olan bir yöntemle öne çıkmak için
 yöntemin kendisi yetmeyebilir.
 
+## Blender neden bu kadar sık karşımıza çıkıyor?
+
+Bir nedeni, giderek daha çok indirilmesi olabilir.
+[Blender Foundation'ın 2025 raporundaki](https://download.blender.org/foundation/Blender-Foundation-Annual-Report-2025.pdf)
+grafiğe göre yıllık indirme 2023'te yaklaşık 18 milyondu. 2024'te 21, 2025'te
+22 milyona çıktı.
+
+Raporun başka bir sayfası 2025 için 20 milyon diyor. İndirme, kullanıcı sayısı
+da değil: güncelleyen ya da yeniden kuran kişi tekrar sayılabilir.
+[Aynı rapora göre](https://download.blender.org/foundation/Blender-Foundation-Annual-Report-2025.pdf)
+Steam'deki günlük kullanıcı da 2023'ten 2025'e yaklaşık 47 binden 76 bine çıktı.
+
+Bu kaynaklar artışın nedenini göstermiyor. "Yapay zekâ büyüttü" demek için
+elimizde kanıt yok.
+
+## Blender ne kazandırıyor?
+
+- **Ücretsiz.** [Lisansı](https://www.blender.org/about/license/) her amaçla kullanmana
+  izin veriyor. [2026 anketinde](https://survey.blender.org/feedback/2026/) en
+  sık söylenen kullanma nedeni de bu. Anket, 6.421 katılımcısının daha bağlı
+  kullanıcılara kaydığını kendisi belirtiyor.
+- **Yaptığın iş senin.** [Ticari kullanım da serbest](https://www.blender.org/about/license/).
+- **Render çiftliği şart değil.** Oscar kazanan Flow
+  [tamamen Blender'da yapıldı](https://www.blender.org/user-stories/making-flow-an-interview-with-director-gints-zilbalodis/).
+  4K'da kare başına render yaklaşık 0,5-10 saniye sürdü, son render yönetmenin
+  kendi bilgisayarında alındı. Bu bir yapay zekâ örneği değil, Blender örneği.
+- **Kodla yönetilebiliyor.** [Python API'si](https://www.blender.org/about/license/)
+  yazılımın ayrılmaz parçası ve araç geliştirmeye yarıyor. Ajanların Blender'ı
+  kullanabilmesini biz buna bağlıyoruz. Bu bir yorum.
+
 ## Zor istek, sıradan sonuca dönüyor
 
-İşlerin birbirine benzemesinin bir nedeni de ajanların alışkanlığı olabilir.
+Araca kolay ulaşmak, farklı bir iş çıkarmaya yetmiyor. İşlerin birbirine
+benzemesinin bir nedeni ajanların alışkanlığı olabilir.
 [VibePrevisBench](https://arxiv.org/html/2611.15789v2), 11 kodlama ajanına
 Blender'da sahne kurdurup kamerayı ölçtü.
 
@@ -157,7 +188,8 @@ yapacak?" diye bekliyor.
 Bu yazı için **videolar izlenmedi**. Açıklamalar, kapak kareleri ve yapım
 yazıları okundu. O yüzden burada görüntünün kalitesi hakkında bir yargı yok.
 
-Sayılar 29 Aralık 2026'da okundu ve değişmeye devam ediyor. Örnekler az,
+İzlenme ve beğeniler 29 Aralık 2026'da okundu, değişmeye devam ediyor.
+Blender'ın neden daha çok indirildiğini de bilmiyoruz. Örnekler az,
 aramada öne çıkanlardan seçildi. Çok izlenmeyen iyi işler bu listede
 görünmüyor.
 

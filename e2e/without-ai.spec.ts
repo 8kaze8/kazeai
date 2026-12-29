@@ -189,7 +189,7 @@ test.describe("without JavaScript", () => {
   }) => {
     const res = await page.goto(POST);
     test.skip(res?.status() === 404, "built without drafts");
-    await expect(page.locator(".prose h2")).toHaveCount(10);
+    await expect(page.locator(".prose h2")).toHaveCount(12);
     await expect(page.locator("[data-work]")).toHaveCount(10);
     await expect(page.locator("[data-work]:enabled")).toHaveCount(0);
     await expect(page.locator(".prose")).toContainText(
