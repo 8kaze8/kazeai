@@ -1157,3 +1157,11 @@ article.read header,
     transform-origin: 0 0;
   }
 }
+/* A phone on its side: the road and the contents scroll away with the text. */
+@media (min-width: 761px) and (max-height: 480px) {
+  .rl-road,
+  .toc {
+    position: relative;
+    top: 0;
+  }
+}

@@ -24,7 +24,7 @@ import { fill } from "@/content/fill";
 import { reducedMotion, viewport } from "@/engine/signals";
 import { useSignal } from "@/features/os/ui/hooks";
 import { PixelIcon } from "@/features/os/ui/PixelIcon";
-import { clampDrag, clampResize, MOBILE_RISE } from "../model/frame";
+import { clampDrag, clampResize, LOW_MAX, MOBILE_RISE } from "../model/frame";
 import { activeTab, cycleTab, type Tab } from "../model/tabs";
 import { isAppId, viewForHref, type ViewMeta } from "../model/views";
 import { useWindows, useWindowsApi } from "./context";
@@ -132,7 +132,9 @@ export function WindowHost({
         ? Math.max(0, Math.min(MOBILE_RISE, p.scrollTop))
         : 0;
     frameRef.current?.style.setProperty("--up", `${up}px`);
-    onRise(up);
+    // no room above a post on a phone on its side: Alba leaves at once
+    const low = !!meta?.read && !vp.small && vp.h <= LOW_MAX;
+    onRise(low ? MOBILE_RISE : up);
     if (!p) return;
     const m = p.scrollHeight - p.clientHeight;
     setPaws(m < 8 ? PAWS : Math.round((p.scrollTop / m) * PAWS));

@@ -19,10 +19,16 @@ const MOBILE_NAV = 64;
  *  bar (`--rise` in shell.css: MOBILE_TOP − `--bar`). */
 export const MOBILE_RISE = 124;
 
+/** A phone on its side (and any window this short): a post's window starts
+ *  right under the top bar, so the text gets the height (shell.css). */
+export const LOW_MAX = 480;
+const BAR = 48;
+
 /** Share of the free horizontal space left of the window (`KOS.winSide`). */
 export const WIN_SIDE = 0.4;
 
 export function frameTop(vh: number, read: boolean): number {
+  if (read && vh <= LOW_MAX) return BAR;
   if (read) return vh > 820 ? 152 : vh > 700 ? 132 : 100;
   return vh > 820 ? 200 : vh > 700 ? 150 : 110;
 }
@@ -48,7 +54,10 @@ export function frameRect(
     left: Math.round((vw - width) * WIN_SIDE),
     top,
     width,
-    height: Math.min(read ? 980 : 760, vh - top - 16 - BOT_DESKTOP),
+    height: Math.min(
+      read ? 980 : 760,
+      vh - top - (top === BAR ? 0 : 16) - BOT_DESKTOP,
+    ),
   };
 }
 

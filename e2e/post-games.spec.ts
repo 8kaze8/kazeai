@@ -111,7 +111,8 @@ const reading = (page: Page) =>
       document.querySelector(s)?.getBoundingClientRect();
     const body = rect(".fr-body");
     const toc = rect(".toc-b");
-    return body ? body.bottom - (toc?.height ? toc.bottom : body.top) : 0;
+    // the contents bar counts only while it is in view
+    return body ? body.bottom - Math.max(body.top, toc?.bottom ?? 0) : 0;
   });
 
 const SIZES = {
@@ -229,6 +230,10 @@ for (const { id, en, tr } of toys) {
     await page.setViewportSize({ width: 844, height: 390 });
     await expect(toy(page)).toBeHidden();
     expect(await faults(page)).toEqual([]);
+    await page
+      .locator(".pane:has(article.read)")
+      .evaluate((e) => (e.scrollTop = 1600));
+    await expect.poll(() => reading(page)).toBeGreaterThanOrEqual(220);
     await page.mouse.up();
     await page.setViewportSize({ width: 320, height: 568 });
     await expect(toy(page)).toBeVisible();
