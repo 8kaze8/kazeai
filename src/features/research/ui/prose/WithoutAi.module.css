@@ -1,0 +1,161 @@
+/* "Yapay zekâyı çıkar" (WithoutAi.tsx). Drawings stand above their paragraph;
+   from 1100 px they move to a margin of their own beside the text. */
+.box {
+  outline: none;
+}
+:global(.prose) :is(p, ul, figure) + .box,
+.box + :is(p, ul),
+.box + .box {
+  margin-top: 1.15em;
+}
+.note {
+  width: min(100%, 264px);
+  margin: 28px 0 20px;
+}
+.art {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: grab;
+  /* sideways pulls the part, up and down still scrolls the page */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.art:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.art:active {
+  cursor: grabbing;
+}
+.art[aria-pressed="true"] {
+  cursor: pointer;
+}
+.art:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 4px;
+}
+.art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ai,
+.on,
+.bare {
+  transition:
+    transform var(--mid) var(--out),
+    opacity var(--mid);
+}
+.ai[data-held] {
+  transition: none;
+}
+.bare {
+  opacity: 0;
+}
+.art[aria-pressed="true"] .ai {
+  opacity: 0;
+  transform: translate(36px, -8px);
+}
+.art[aria-pressed="true"] .on {
+  opacity: 0;
+}
+.art[aria-pressed="true"] .bare {
+  opacity: 1;
+}
+.tab {
+  fill: var(--lilac);
+}
+.grip {
+  fill: var(--deep);
+}
+.slot {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+.box p.name {
+  margin: 10px 0 0;
+  font: 400 22px/1 var(--display);
+  color: var(--ink);
+}
+.box p.line {
+  margin: 4px 0 0;
+  min-height: 2.8em;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--dim);
+}
+.toggle {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font: 500 14px/1.3 var(--body);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.box ul.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin: 24px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.box .row li {
+  margin: 0;
+  padding: 0;
+}
+.box .row li::before {
+  content: none;
+}
+@media (hover: hover) {
+  .toggle:hover {
+    color: var(--ink);
+  }
+}
+@media (min-width: 761px) {
+  .box ul.row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  :global(article.read):has(.box) {
+    grid-template-columns: 184px minmax(0, 1fr) 168px;
+    column-gap: 28px;
+    max-width: 944px;
+  }
+  :global(article.read):has(.box) > :is(header, footer) {
+    grid-column: 2 / -1;
+  }
+  .note {
+    float: right;
+    clear: right;
+    width: 168px;
+    margin: 4px -196px 28px 0;
+  }
+  .end {
+    margin-right: -196px;
+    clear: right;
+  }
+  .box ul.row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai,
+  .on,
+  .bare {
+    transition: none;
+  }
+}

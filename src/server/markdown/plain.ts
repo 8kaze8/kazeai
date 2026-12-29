@@ -7,6 +7,7 @@
  *   :alba[a black cat]{coat=… say=…}   → a black cat
  *   :::chart{caption="…"} <table> :::  → the caption as a line, then the table
  *   :::pick <list> :::                 → the list, answers included
+ *   :::without-ai{work=…} <text> :::   → the text; `::without-ai` → nothing
  *
  * and site-relative links (`/en/quests/…`) become absolute. Everything else
  * is the author's markdown byte for byte: the text is parsed with the same
@@ -25,6 +26,7 @@ import {
   KOS_CHART,
   KOS_CMD,
   KOS_PICK,
+  KOS_WITHOUT_AI,
   remarkKazeDirectives,
 } from "./directives";
 
@@ -104,12 +106,18 @@ export function plainMarkdown(source: string, o: { site: string }): string {
         text: caption ? `${caption}\n\n` : "",
       });
       edits.push({ start: t.end, end: s.end, text: "" });
-    } else if (name === KOS_PICK) {
-      const list = node.children[0];
-      const l = list ? span(list) : null;
-      if (!l) return;
-      edits.push({ start: s.start, end: l.start, text: "" });
-      edits.push({ start: l.end, end: s.end, text: "" });
+    } else if (name === KOS_PICK || name === KOS_WITHOUT_AI) {
+      const first = node.children[0];
+      const last = node.children.at(-1);
+      const a = first ? span(first) : null;
+      const b = last ? span(last) : null;
+      if (!a || !b) {
+        const gap = /^\n*/.exec(source.slice(s.end))?.[0].length ?? 0;
+        edits.push({ start: s.start, end: s.end + gap, text: "" });
+        return;
+      }
+      edits.push({ start: s.start, end: a.start, text: "" });
+      edits.push({ start: b.end, end: s.end, text: "" });
     }
   });
   // A link inside a directive's label goes with the directive.

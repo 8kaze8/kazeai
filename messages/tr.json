@@ -140,7 +140,7 @@
       },
       "device": {
         "heading": "Tarayıcında duranlar",
-        "body": "Banttaki cevabın ve tarihi, dilin, bir de oyun ilerlemen (loot, dünya seviyesi, Alba'nın tüy rengi). Kabul edersen PostHog'un çerezleri ve depo kayıtları da."
+        "body": "Banttaki cevabın ve tarihi, dilin, oyun ilerlemen (loot, dünya seviyesi, Alba'nın tüy rengi), bir de bir yazıdaki çizimleri gizlediysen o tercih. Kabul edersen PostHog'un çerezleri ve depo kayıtları da."
       },
       "undo": {
         "heading": "Fikrini değiştirirsen",

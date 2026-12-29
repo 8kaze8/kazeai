@@ -38,6 +38,9 @@ const probe: DirectiveComponents = {
   "kos-alba": (p: P) => (
     <span data-probe={`alba ${attrs(p)}`}>{p.children}</span>
   ),
+  "kos-without-ai": (p: P) => (
+    <div data-probe={`without-ai ${String(p.work ?? "all")}`}>{p.children}</div>
+  ),
   "kos-chart": (p: P) => (
     <figure data-probe={`chart ${attrs(p)}`}>{p.children}</figure>
   ),
@@ -80,6 +83,15 @@ describe("directives", () => {
     const { html: out } = await html(":::pick\n- One\n- Two\n:::");
     expect(out).not.toContain("<details");
     expect(out).toContain("One");
+  });
+
+  it(":::without-ai wraps its text, ::without-ai stands alone", async () => {
+    const { html: out } = await html(
+      ":::without-ai{work=film}\nThe film.\n:::\n\n::without-ai\n\n:::without-ai{work=nope}\nPlain.\n:::",
+    );
+    expect(out).toContain('data-probe="without-ai film"><p>The film.</p>');
+    expect(out).toContain('data-probe="without-ai all"');
+    expect(out).toContain(":::without-ai{work=nope}");
   });
 
   it(":alba carries the coat and the optional last word", async () => {

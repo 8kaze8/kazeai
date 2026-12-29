@@ -140,7 +140,7 @@
       },
       "device": {
         "heading": "Kept in your browser",
-        "body": "Your banner answer with its date, your language, and your game progress (loot, world level, Alba's coat). If you accept, PostHog's cookies and storage entries too."
+        "body": "Your banner answer with its date, your language, your game progress (loot, world level, Alba's coat) and, if you hid the drawings in a post, that choice. If you accept, PostHog's cookies and storage entries too."
       },
       "undo": {
         "heading": "Changing your mind",

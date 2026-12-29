@@ -33,8 +33,18 @@ function Chart({ label, children }: Props) {
   );
 }
 
+function WithoutAi({ work, children }: Props) {
+  return (
+    <div>
+      <p>[{str(work) || "all"}: drawing]</p>
+      {children}
+    </div>
+  );
+}
+
 export const previewComponents = {
   "kos-cmd": Cmd,
   "kos-alba": Alba,
   "kos-chart": Chart,
+  "kos-without-ai": WithoutAi,
 };

@@ -55,6 +55,14 @@ describe("plainMarkdown", () => {
     );
   });
 
+  it("keeps a drawing's text and drops the drawings", () => {
+    expect(
+      plain(
+        "A.\n\n:::without-ai{work=film}\nB [x](/tr/quests).\n\nC.\n:::\n\n::without-ai\n\nD.",
+      ),
+    ).toBe("A.\n\nB [x](https://kazeai.dev/tr/quests).\n\nC.\n\nD.");
+  });
+
   it("converts a command inside a chart's table too", () => {
     const md = [
       ':::chart{caption="c"}',

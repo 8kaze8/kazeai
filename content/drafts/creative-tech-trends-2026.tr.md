@@ -2,7 +2,7 @@
 key: creative-tech-trends-2026
 slug: creative-technology-trendleri-2026
 title: "Creative technology'de ne yayılıyor, ne eskiyor?"
-subtitle: "29 Aralık 2026'da okunan izlenme ve beğeni sayılarından birkaç gözlem. Okurken dokunabileceğin üç küçük yer var."
+subtitle: "29 Aralık 2026'da okunan izlenme ve beğeni sayılarından birkaç gözlem."
 date: 2026-12-29
 category: Kreatif Teknoloji
 tags: ["#CREATIVE", "#AI", "#VIDEO", "#DESIGN"]
@@ -19,13 +19,17 @@ seo_description: "Creative technology işlerinde ne yayılıyor, ne eskiyor? 29 
 
 İki paylaşım var, ikisi de X'te.
 
+:::without-ai{work=film}
 [An'ın 3B filmi](https://x.com/anxuanng/status/2120088745139638375),
-parmaklarının neden hiçbir şeye tam değmediğini anlatıyor. 24,3 milyon kez
-izlendi.
+parmaklarının neden hiçbir şeye tam değmediğini anlatıyor. Filmi Fable 5.2
+üretti. 24,3 milyon kez izlendi.
+:::
 
+:::without-ai{work=phone}
 [Karen X. Cheng](https://x.com/karenxcheng/status/2074889981475369028),
 1920'lerden kalma bir telefonu yapay zekâya bağladı. Cevap mekanik bir panoda
 beliriyor. 778 bin kez izlendi.
+:::
 
 **Hangisi daha çok beğeni aldı?** Birini seç, cevap açılsın.
 
@@ -70,11 +74,13 @@ paylaşıldığını söylemiyor.
 
 ## Araç artık tek başına haber değil
 
+:::without-ai{work=site}
 Yapay zekâya Blender ya da three.js kullandırmak hâlâ izleniyor.
-[Claude ile yapılan bir 3B web sitesi](https://www.tiktok.com/@webloved/video/7712937739099835670)
-3,5 milyona,
+[Claude ile yapılan bir 3B web sitesi](https://www.tiktok.com/@webloved/video/7712937739099835670),
+logodaki harfi bir nesneye dönüştürüyor. Bu site 3,5 milyona,
 [Opus 5.6 ile yapılan tüylü bir kuş](https://www.tiktok.com/@egorkuzminxr/video/7723584121418648839)
 3 milyona ulaştı.
+:::
 
 Ama aynı yolu artık çok kişi kullanıyor.
 [Claude ve Blender kursu](https://www.youtube.com/watch?v=OO6J2w_FBnE) bile
@@ -118,8 +124,13 @@ bilgiye dönüşüyor.
 ## Gerçek nesne merak uyandırıyor
 
 Karen'in telefonu yalnız değil.
+
+:::without-ai{work=robot}
 [thijs](https://x.com/thijs/status/2097339677128982873) yapay zekâya bir robot,
-bir fırça ve bir kamera verip Golden Gate Köprüsü'nün resmini yaptırdı. 5,1 milyon izlenme, 20.811 beğeni.
+bir fırça ve bir kamera verip Golden Gate Köprüsü'nün resmini yaptırdı.
+Anlattığına göre yapay zekâ robotu nasıl kullanacağını kendisi buldu.
+5,1 milyon izlenme, 20.811 beğeni.
+:::
 
 [Bren Poly](https://www.youtube.com/watch?v=l5ggH-YhuAw) ise Adventure Time'daki
 BMO'yu konuşan gerçek bir nesneye çevirdi. 4,6 milyon izlenme.
@@ -130,15 +141,16 @@ bundan fazlası söylenemez.
 
 ## Yapay zekâ karar verince soru değişiyor
 
+:::without-ai{work=seek}
 Bazı işlerde yapay zekâ, ne olacağına kendisi karar veriyor.
 [Beş yapay zekâyı birlikte çalışmaya zorlayan video](https://www.youtube.com/watch?v=1qJN9OqaXxU)
 yedi ayda 3,9 milyon,
 [OpenAI'ın saklambaç oynayan ajanları](https://www.youtube.com/watch?v=kopoLzvh5jY)
 yedi yılda 11,4 milyon izlenme topladı.
+:::
 
-Konu tek başına yetmiyor. Son haftalarda saklambaç videosu yayımlayan küçük
-kanallar 2 ile 66 izlenme arasında kaldı. Fark, belki de izleyenin "şimdi ne
-yapacak?" diye beklemesinde.
+Sayılar bu videoların neden izlendiğini söylemiyor. Belki de izleyen, "şimdi ne
+yapacak?" diye bekliyor.
 
 ## Bu yazı neyi bilmiyor
 
@@ -151,6 +163,11 @@ görünmüyor.
 
 ## Yapay zekâyı çıkarınca geriye ne kalıyor?
 
+Yazıdaki beş iş, yapay zekâ parçası çıkınca aynı yere varmıyor. Bu ayrım
+bizim yorumumuz, işleri yapanların sözü değil.
+
+::without-ai
+
 Şimdi kendi fikrini düşün. Onu bir cümleyle söyle, sonra içinden yapay zekâyı
 çıkar. Hangisi sana daha yakın?
 
@@ -161,7 +178,7 @@ görünmüyor.
   veriyor, onsuz olay yok. Ya da elinde yalnızca aracın adı vardır. Ayırmak
   için cümleni araç adı kullanmadan yeniden kur.
 
-- Aynı iş kalıyor, yalnızca daha yavaş yapılıyor
+- Aynı iş kalıyor, yalnızca daha yavaş
 
   O zaman yapay zekâ bir üretim aracı. Bunda sorun yok, ama anlatacağın şey o
   değil. Cümleni hızla değil, işin kendisiyle başlat.

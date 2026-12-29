@@ -619,6 +619,13 @@ Directives (the prototype's post-specific DOM hacks, now in the text):
 `<details>` (first paragraph = the choice, the rest = its answer), so it works
 by keyboard, with a screen reader and without JavaScript.
 
+`:::without-ai{work=film}` + text + `:::` and `::without-ai` are the game of one
+post (creative-tech trends): a drawing of the work beside its paragraph whose
+AI part the reader pulls off, and all five side by side in the last chapter.
+Data in `model/withoutAi.ts`, state in `model/withoutAiStore.ts` (hidden or not:
+`localStorage` `kazeos.drawings`), drawings in `ui/prose/WithoutAiArt.tsx`. It is
+not an engine: another post's game is its own component.
+
 Unknown, malformed or wrong-kind directives (`::cmd[x]`, `{coat=purple}`),
 and GFM footnotes, render as the plain text they were written as. A `#`
 heading becomes `##` (the page title is the only h1). The admin preview

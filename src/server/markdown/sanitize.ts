@@ -10,7 +10,14 @@
  * becomes `id="s-heading"`, the anchor the contents list scrolls to.
  */
 import type { Options } from "rehype-sanitize";
-import { COATS, KOS_ALBA, KOS_CHART, KOS_CMD } from "./directives";
+import { WORK_IDS } from "@/features/research/model/withoutAi";
+import {
+  COATS,
+  KOS_ALBA,
+  KOS_CHART,
+  KOS_CMD,
+  KOS_WITHOUT_AI,
+} from "./directives";
 
 export const ID_PREFIX = "s-";
 
@@ -50,6 +57,7 @@ export const sanitizeSchema: Options = {
     KOS_CMD,
     KOS_ALBA,
     KOS_CHART,
+    KOS_WITHOUT_AI,
   ],
   attributes: {
     a: ["href", "title"],
@@ -69,6 +77,7 @@ export const sanitizeSchema: Options = {
     [KOS_CMD]: ["cmd"],
     [KOS_ALBA]: [["coat", ...COATS], "say"],
     [KOS_CHART]: ["caption"],
+    [KOS_WITHOUT_AI]: [["work", ...WORK_IDS]],
   },
   required: { input: { type: "checkbox", disabled: true } },
   protocols: {

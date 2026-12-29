@@ -13,6 +13,9 @@
  *   :::pick <list> :::                   each list item is a choice that opens
  *                                        its answer: native <details>, so it
  *                                        works by keyboard and without JS
+ *   :::without-ai{work=film} <text> :::  a drawing of the work beside the text
+ *   ::without-ai                         all of them, side by side (one post's
+ *                                        own game: research/model/withoutAi)
  *
  * Each becomes a `kos-*` element for the sanitizer allowlist and the
  * component map. A directive that is unknown, of the wrong kind (`::cmd`)
@@ -36,12 +39,14 @@ import type {
 import { toString } from "mdast-util-to-string";
 import type { Plugin } from "unified";
 import { SKIP, visit } from "unist-util-visit";
+import { isWorkId } from "@/features/research/model/withoutAi";
 
 export const KOS_CMD = "kos-cmd";
 export const KOS_ALBA = "kos-alba";
 export const KOS_CHART = "kos-chart";
 /** Only marks the range; the sanitizer unwraps it, leaving the list. */
 export const KOS_PICK = "kos-pick";
+export const KOS_WITHOUT_AI = "kos-without-ai";
 
 export const CMD_MAX = 80;
 export const ALBA_TEXT_MAX = 160;
@@ -152,11 +157,24 @@ function pick(d: Directive): boolean {
   return true;
 }
 
+/** `:::without-ai{work=…}` around text, or `::without-ai` alone. */
+function withoutAi(d: Directive): boolean {
+  const a = attrs(d);
+  const one = d.type === "containerDirective";
+  if (d.type === "textDirective" || !only(a, one ? ["work"] : [])) return false;
+  if (one ? !isWorkId(a.work) || !d.children.length : d.children.length) {
+    return false;
+  }
+  d.data = { hName: KOS_WITHOUT_AI, hProperties: one ? { work: a.work } : {} };
+  return true;
+}
+
 const KNOWN = new Map<string, (d: Directive) => boolean>([
   ["cmd", cmd],
   ["alba", alba],
   ["chart", chart],
   ["pick", pick],
+  ["without-ai", withoutAi],
 ]);
 
 /** The markdown exactly as written (`position` offsets into the file). */
