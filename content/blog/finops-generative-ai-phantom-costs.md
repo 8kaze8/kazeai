@@ -11,15 +11,27 @@ seo_title: "FinOps for Generative AI: Finding Phantom Costs"
 seo_description: "FinOps for AI in practice: per-call cost metadata, a ledger reconciled to the invoice, and how one video model's phantom cost records were found and fixed."
 ---
 
-FinOps for AI means knowing what every generative AI call cost, who made it, and whether the vendor's invoice agrees with you. In practice: cost metadata on every call, an estimate before anything expensive runs, and a ledger you reconcile against the bill until the unexplained amount is zero.
+- Write the cost on every call, with the vendor's request id.
+- Show the price before the generation runs.
+- Match rows with the invoice, not totals. A row nobody billed is a ghost.
 
-I own FinOps for generative-AI spend at NativeMinds, where our Marketing OS makes image and video ads all day. Below is the setup, and two things it turned up: a gap between our ledger and the invoice, and one video model whose ledger held cost records for work that was never billed.
+FinOps for AI means knowing what every generative AI call cost, who made it, and whether the vendor's invoice agrees with you.
+
+I own FinOps for generative-AI spend at NativeMinds, where our Marketing OS makes image and video ads all day.
+
+Below is the setup, and two things it turned up: a gap between our ledger and the invoice, and one video model whose ledger held cost records for work that was never billed.
 
 ## Why gen-AI bills surprise you
 
-A normal SaaS bill is boring. Seats times price. Generative AI is billed per unit of output, and the unit changes from model to model. On [fal.ai's pricing page](https://fal.ai/pricing) most video models are priced per second of output, some image models per image, others per megapixel, and at least one video model per thousand tokens. A pipeline that touches five models is doing five kinds of arithmetic.
+A normal SaaS bill is boring. Seats times price. Generative AI is billed per unit of output, and the unit changes from model to model.
 
-Then there's how video actually gets made. You submit a job. You poll it. Sometimes it fails and you retry, and sometimes the original finishes a minute after the retry did. Every one of those moments is a place where a cost row can be written twice, or written for something the vendor never charged.
+On [fal.ai's pricing page](https://fal.ai/pricing) most video models are priced per second of output, some image models per image, others per megapixel, and at least one video model per thousand tokens.
+
+A pipeline that touches five models is doing five kinds of arithmetic.
+
+Then there's how video actually gets made. You submit a job. You poll it. Sometimes it fails and you retry, and sometimes the original finishes a minute after the retry did.
+
+Every one of those moments is a place where a cost row can be written twice, or written for something the vendor never charged.
 
 The [FinOps Foundation's AI overview](https://www.finops.org/wg/finops-for-ai-overview/) makes the same point about text models: "The tokens a user types are not always the tokens billed." For video, swap tokens for seconds and attempts.
 
@@ -34,7 +46,9 @@ Nor is this a niche worry. The [State of FinOps 2026 survey](https://www.linuxfo
 
 ## Per-call cost metadata: what to record
 
-In our system every generation call carries its own cost metadata. The cost belongs to the call, not to a spreadsheet someone assembles at the end of the month. The type below is illustrative, not our schema: it's the list of fields I'd refuse to ship without if I started from zero tomorrow.
+In our system every generation call carries its own cost metadata. The cost belongs to the call, not to a spreadsheet someone assembles at the end of the month.
+
+The type below is illustrative, not our schema: it's the list of fields I'd refuse to ship without if I started from zero tomorrow.
 
 ```ts
 type CostRecord = {
@@ -54,19 +68,31 @@ type CostRecord = {
 };
 ```
 
-The last few fields look like bookkeeping. On reconciliation day they're the ones you need. Without the vendor's request id you can't match your rows to their invoice lines. Without the attempt number, a retry looks exactly like a second ad.
+The last few fields look like bookkeeping. On reconciliation day they're the ones you need. Without the vendor's request id you can't match your rows to their invoice lines.
 
-The FinOps Foundation recommends mapping each API key to one team, application and cost centre. I'd go further and attribute to a person where you can. The five MCP servers I built earlier for the design team had per-person endpoints and daily budget caps. "The design team spent a lot" is not a sentence anyone can act on.
+Without the attempt number, a retry looks exactly like a second ad.
+
+The FinOps Foundation [recommends mapping each API key](https://www.finops.org/wg/finops-for-ai-overview/) to one team, application and cost centre. I'd go further and attribute to a person where you can.
+
+The five MCP servers I built earlier for the design team had per-person endpoints and daily budget caps. "The design team spent a lot" is not a sentence anyone can act on.
 
 ## Estimate before you generate
 
-We have a tool that prices a generation before it runs. A tool like that doesn't need to be clever. The arithmetic is duration or image count, times the per-unit price, times variants, times languages. What matters is when it runs: before the button gets pressed.
+We have a tool that prices a generation before it runs. A tool like that doesn't need to be clever. The arithmetic is duration or image count, times the per-unit price, times variants, times languages.
 
-An estimate does two jobs. The person pressing the button sees the number first. And you get a baseline. If the actual cost for one model keeps drifting away from its estimate, either the vendor changed the price or your records are wrong. Both are worth knowing that week, not at invoice time.
+What matters is when it runs: before the button gets pressed.
+
+An estimate does two jobs. The person pressing the button sees the number first. And you get a baseline.
+
+If the actual cost for one model keeps drifting away from its estimate, either the vendor changed the price or your records are wrong.
+
+Both are worth knowing that week, not at invoice time.
 
 ## The ledger: written hourly, reconciled to the invoice
 
-The spend ledger is written every hour, so it grows fast and nobody reads it by hand. It's one of the scheduled jobs in [The Night Watch](/en/quests/night-watch), the part of the system that runs while nobody is looking; :cmd[open night] shows a toy version of one night.
+The spend ledger is written every hour, so it grows fast and nobody reads it by hand.
+
+It's one of the scheduled jobs in [The Night Watch](/en/quests/night-watch), the part of the system that runs while nobody is looking; :cmd[open night] shows a toy version of one night.
 
 A ledger on its own proves nothing. It becomes useful when you reconcile it against the vendor invoice, per vendor, per period:
 
@@ -80,7 +106,9 @@ We reconcile ours against the invoices every period, and that bucket is the one 
 
 ## The ledger gap and the phantom records
 
-At one point our ledger and the invoice disagreed by more than rounding could explain. We found the gap and closed it. The more interesting one was a single video model with phantom cost records: rows in our ledger with no billed generation behind them. Costs that were recorded but never billed. Found, fixed.
+At one point our ledger and the invoice disagreed by more than rounding could explain. We found the gap and closed it.
+
+The more interesting one was a single video model with phantom cost records: rows in our ledger with no billed generation behind them. Costs that were recorded but never billed. Found, fixed.
 
 I won't turn this into a post-mortem of our case. In general, these are the common ways a video pipeline grows phantom rows:
 
@@ -91,17 +119,40 @@ I won't turn this into a post-mortem of our case. In general, these are the comm
 
 The cure for all four is the same: one billed job, one row, keyed by the vendor's request id, written idempotently. If a second write arrives for the same id, it updates the row instead of adding one.
 
-A total gap can also understate the problem. Phantom rows push your number up, and calls you forgot to record push it down. They partly cancel. A small total gap is not proof that the rows are right, which is why the matching in step 3 matters more than the totals in step 1.
+:::play{kind=spot ask="The invoice bills jobs A1, B7 and C3 at $0.60 each. Which ledger row is the ghost?"}
+- [ ] A1 · video, 6 s · succeeded · $0.60
 
-Video is where this bites hardest, because one video job gets touched many times between submit and download and each touch is a chance to write. If you run a video pipeline, start the audit there; I wrote about ours in [the storyboard-to-video post](/en/research/ai-video-ad-pipeline-storyboard-to-video).
+  A1 is on the invoice: one billed job, one row.
+- [ ] B7 · video, 6 s · second attempt · $0.60
+
+  A retry looks suspicious, but the vendor billed B7. The row is right.
+- [x] D4 · video, 6 s · failed · $0.60
+
+  The invoice has no D4. The job failed, nobody billed it, and the ledger still wrote the full price.
+- [ ] C3 · video, 6 s · succeeded · $0.60
+
+  C3 is on the invoice: one billed job, one row.
+:::
+
+A total gap can also understate the problem. Phantom rows push your number up, and calls you forgot to record push it down. They partly cancel.
+
+A small total gap is not proof that the rows are right, which is why the matching in step 3 matters more than the totals in step 1.
+
+Video is where this bites hardest, because one video job gets touched many times between submit and download and each touch is a chance to write.
+
+If you run a video pipeline, start the audit there; I wrote about ours in [the storyboard-to-video post](/en/research/ai-video-ad-pipeline-storyboard-to-video).
 
 ## Caps, spike alarms and a kill-switch
 
 Reconciliation is backwards-looking. It tells you what went wrong last month. For this month you need limits that act on their own.
 
-We cap spend per person, per key and per account. Spike alarms run every 5 and 15 minutes. There is a kill-switch for when an alarm turns out to be real. The designer MCP servers had their own daily caps, and today every employee's Claude can reach company tools over MCP; [the MCP explainer](/en/research/what-is-mcp-model-context-protocol) covers why a tool that anyone can call needs a budget.
+We cap spend per person, per key and per account. Spike alarms run every 5 and 15 minutes. There is a kill-switch for when an alarm turns out to be real.
 
-You don't have to build all of this yourself anymore. [Cloudflare's AI Gateway added spend limits](https://blog.cloudflare.com/ai-gateway-spend-limits/) in June 2026: dollar budgets per model, provider or custom attribute such as user or team, over daily, weekly or monthly windows. When a limit is hit, requests are blocked by default or routed to a fallback model. At the time of writing (December 2026) it's in open beta, so check the [AI Gateway docs](https://developers.cloudflare.com/ai-gateway/) for the current state.
+The designer MCP servers had their own daily caps, and today every employee's Claude can reach company tools over MCP; [the MCP explainer](/en/research/what-is-mcp-model-context-protocol) covers why a tool that anyone can call needs a budget.
+
+You don't have to build all of this yourself anymore. [Cloudflare's AI Gateway added spend limits](https://blog.cloudflare.com/ai-gateway-spend-limits/) in June 2026: dollar budgets per model, provider, user or team.
+
+They have since been [deprecated in favour of Policies](https://developers.cloudflare.com/ai-gateway/features/policies/), in beta as I write this (December 2026). A policy caps spend per hour, day, week or month and rejects the request once the cap is reached.
 
 ## What didn't work, and the limits
 
