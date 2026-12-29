@@ -327,11 +327,11 @@ test.describe("commands", () => {
     await expect(lastLine(page).locator("button").first()).toHaveText("forge");
     await run(page, "lab");
     const posts = logP(page).nth(-2);
-    await expect(posts.locator("a, button")).toHaveCount(14);
+    await expect(posts.locator("a, button")).toHaveCount(15);
     await expect(posts).toContainText(
       "Translating the ad is the easy part: notes from a production localization line  7 min",
     );
-    // the newest article first (the AI slop post, 5 min)
+    // the newest article first (the creative technology trends, 5 min)
     await expect(posts.locator(".dim").first()).toHaveText("5 min");
     await expect(posts).not.toContainText("draft");
     await expect(lastLine(page)).toHaveText("Go down to the lab");
