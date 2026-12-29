@@ -70,6 +70,7 @@ export function Reader({
   const engineRef = useRef<ReaderEngine | null>(null);
   /** `article_read` went out (once per opened page). */
   const readRef = useRef(false);
+  const tocRef = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState("");
   const [seen, setSeen] = useState<readonly string[]>([]);
   const [left, setLeft] = useState({ n: minutes, end: false });
@@ -100,6 +101,8 @@ export function Reader({
         if (end && !readRef.current)
           readRef.current = track("article_read", { slug });
       },
+      onProgress: (d) =>
+        tocRef.current?.style.setProperty("--done", d.toFixed(3)),
       onDone: () => {
         roadRef.current?.set(1, copy.road.done);
         const stage = getAlba();
@@ -178,7 +181,11 @@ export function Reader({
       </div>
       <article className="read" ref={articleRef}>
         {header}
-        <nav className={open ? "toc open" : "toc"} aria-label={copy.contents}>
+        <nav
+          ref={tocRef}
+          className={open ? "toc open" : "toc"}
+          aria-label={copy.contents}
+        >
           <button
             type="button"
             className="toc-b"

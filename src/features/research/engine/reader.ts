@@ -34,9 +34,11 @@ export interface ReaderOptions {
   onSeen(ids: string[]): void;
   /** Minutes left; `end` once the bottom of the text is in view. */
   onLeft(minutes: number, end: boolean): void;
+  /** How far down the text the reader is, 0 to 1. */
+  onProgress?(d: number): void;
   /** Every chapter seen and the end reached: the ring drops. */
   onDone(): void;
-  /** Header offset when jumping to a chapter (lab.js: 56, 100 ≤ 1000px). */
+  /** Header offset when jumping to a chapter (lab.js: 56, 100 ≤ 1000px; 64 on phones). */
   offset?: () => number;
 }
 
@@ -106,6 +108,7 @@ export function createReader(pane: HTMLElement, o: ReaderOptions): Reader {
       proseTop: o.prose.getBoundingClientRect().top - top + pane.scrollTop,
       proseHeight: o.prose.offsetHeight,
     });
+    o.onProgress?.(d);
     const m = minutesLeft(o.minutes, d);
     if (m !== left || d >= 1 !== atEnd) {
       left = m;
@@ -142,7 +145,9 @@ export function createReader(pane: HTMLElement, o: ReaderOptions): Reader {
     goTo(id) {
       const s = sections.find((x) => idOf(x) === id);
       if (!s) return;
-      const off = o.offset?.() ?? (innerWidth <= 1000 ? 100 : 56);
+      const off =
+        o.offset?.() ??
+        (innerWidth <= 760 ? 64 : innerWidth <= 1000 ? 100 : 56);
       pane.scrollTop +=
         s.getBoundingClientRect().top - pane.getBoundingClientRect().top - off;
       s.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });

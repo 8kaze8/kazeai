@@ -198,3 +198,47 @@ test.describe("without JavaScript", () => {
     await expect(page.locator(".prose")).not.toContainText(GAME_COPY.cueShort);
   });
 });
+
+for (const [width, height, least] of [
+  [320, 568, 330],
+  [390, 844, 560],
+] as const) {
+  test(`${width}×${height}: a drawing, its name and what is left fit under the chapter line`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await open(page);
+    for (const id of WORK_IDS) {
+      const art = beside(page, id);
+      await expect(art).toBeEnabled();
+      const note = page.locator(`figure:has([data-work=${id}])`);
+      await note.evaluate((e) => e.scrollIntoView({ block: "start" }));
+      await art.click();
+      await expect(note.getByText(WORKS[id].left)).toBeVisible();
+      // A click may scroll by itself (a retry): measure from the same place.
+      await note.evaluate((e) => e.scrollIntoView({ block: "start" }));
+      const room = await note.evaluate((e) => {
+        const pane = e.closest(".pane")!.getBoundingClientRect();
+        const line = document.querySelector(".toc")!.getBoundingClientRect();
+        const [name, left] = e.querySelectorAll("p");
+        return {
+          area: pane.bottom - line.bottom,
+          above:
+            e.querySelector("button")!.getBoundingClientRect().top -
+            line.bottom,
+          named: !!name?.textContent,
+          below: pane.bottom - left!.getBoundingClientRect().bottom,
+        };
+      });
+      expect(room.area).toBeGreaterThanOrEqual(least);
+      expect(room.above).toBeGreaterThanOrEqual(0);
+      expect(room.named).toBe(true);
+      expect(room.below).toBeGreaterThanOrEqual(0);
+    }
+    // One column at the end: no drawing is left over in a row.
+    const lefts = await page
+      .locator("li [data-work]")
+      .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().left));
+    expect(new Set(lefts.map(Math.round)).size).toBe(1);
+  });
+}

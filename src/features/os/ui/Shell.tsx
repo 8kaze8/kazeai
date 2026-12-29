@@ -898,6 +898,13 @@ export function Shell({
 
   const { chrome } = copy;
   const meterFn = () => meterRef.current;
+  /* phones: Alba leaves with the head of a post's window */
+  const riseRef = useRef(0);
+  const onRise = useCallback((px: number) => {
+    riseRef.current = px;
+    stageRef.current?.rise(px);
+  }, []);
+  useEffect(() => stage?.rise(riseRef.current), [stage]);
   const windowOpen = useCallback(() => {
     const s = store.getState();
     return s.tabs.length > 0 && !s.closing;
@@ -932,6 +939,7 @@ export function Shell({
           <main className="os-main">
             <WindowHost
               frameRef={frameRef}
+              onRise={onRise}
               labels={{
                 tabs: chrome.window.tabsLabel,
                 close: chrome.window.close,

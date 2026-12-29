@@ -196,6 +196,9 @@ It appends `#fx` (the laser/yarn overlay, half resolution) and `#alba-layer`
 - Floors and toys: `enter(down)`, `mode(m)`, `lure(x, y, ms, extra?)`,
   `demo()`.
 - Actions: `pet()`, `trick()`, `recoat(c)`, `destroy()`.
+- `rise(px)`: on phones a post's window rises with the first 124 px of reading
+  (`--up` on `.frame.read`, set by `WindowHost`); she leaves with it. `recoat`
+  shows her for 2.6 s, for the coat joke in a post.
 
 **Surfaces.** These are for the window manager and the shell; Alba never
 measures windows.

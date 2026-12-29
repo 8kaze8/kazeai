@@ -1098,10 +1098,40 @@ article.read header,
   }
 }
 @media (max-width: 760px) {
+  /* room for the sign above the window; it scrolls away with the text
+     (.frame.read in shell.css) */
+  .frame.read .pane:has(article.read)::before {
+    content: "";
+    display: block;
+    height: 124px;
+  }
+  .pane:has(article.read) {
+    scroll-padding-top: 60px;
+  }
+  /* the road scrolls away too: one thin line stays, with the chapter, the
+     minutes left and how far you are */
   .rl-road {
+    position: relative;
+    top: 0;
+    z-index: 0;
     margin-left: -18px;
     margin-right: -18px;
     padding-left: 18px;
     padding-right: 18px;
+  }
+  .toc {
+    top: -20px;
+  }
+  .toc-b {
+    min-height: 44px;
+  }
+  .toc::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -2px;
+    height: 2px;
+    background: var(--amber);
+    transform: scaleX(var(--done, 0));
+    transform-origin: 0 0;
   }
 }

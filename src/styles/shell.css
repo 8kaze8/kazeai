@@ -1110,6 +1110,37 @@ body {
     width: 42px;
     height: 24px;
   }
+  /* A post: the sign, the ears and Alba leave with the first --rise px of
+     reading (WindowHost sets --up from the scroll). The window's box never
+     changes: its head and the visible part of its body move over a pane that
+     already has its full height, so the text scrolls as on any page. */
+  .frame.read {
+    --rise: 124px;
+    --drop: calc(var(--rise) - var(--up, 0px));
+    top: var(--bar) !important;
+    height: calc(
+      100dvh - var(--bar) - 64px - env(safe-area-inset-bottom)
+    ) !important;
+    pointer-events: none;
+  }
+  .frame.read > :is(.fr-top, .fr-body) {
+    pointer-events: auto;
+  }
+  .frame.read > :is(.fr-top, .ear) {
+    transform: translateY(var(--drop));
+  }
+  .frame.read > .fr-top {
+    z-index: 1;
+  }
+  .frame.read > .ear {
+    clip-path: inset(max(0px, 22px - var(--drop)) 0 0);
+  }
+  .frame.read > .ear.r {
+    transform: translateY(var(--drop)) scaleX(-1);
+  }
+  .frame.read > .fr-body {
+    clip-path: inset(var(--drop) 0 0);
+  }
   .fr-top {
     cursor: default;
   }

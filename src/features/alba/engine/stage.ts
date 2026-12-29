@@ -133,6 +133,12 @@ export interface AlbaStage extends Engine {
   pet(): boolean;
   trick(): void;
   recoat(c: CoatName): void;
+  /**
+   * The window she sits on went up by `px` (phones, while reading): she goes
+   * with it and is soon gone, so she never sits on the text. `recoat`
+   * (the coat joke in a post) shows her for a moment.
+   */
+  rise(px: number): void;
 }
 
 interface Lure {
@@ -160,6 +166,9 @@ interface Prop {
   moved: boolean;
 }
 
+/** Risen this far she is out of sight; a new coat shows her this long. */
+const GONE_PX = 64;
+const PEEK_MS = 2600;
 const QUIET = ".win,.topbar,.botnav,[data-quiet]";
 const YARN_R = 20;
 /** Reduced motion: how fast a clicked-for ball rolls, px/s. */
@@ -468,9 +477,31 @@ export function createAlbaStage(
   let suppressClickUntil = 0;
   let curiousAt = -1e9;
   let stopAura: (() => void) | null = null;
+  let up = 0;
+  let stopPeek: (() => void) | null = null;
+  const seen = () => (stopPeek ? 1 : clamp(1 - up / GONE_PX, 0, 1));
+  const place = () => {
+    const a = seen();
+    layerEl.style.transform =
+      up && !stopPeek ? `translateY(${-Math.min(up, GONE_PX)}px)` : "";
+    layerEl.style.opacity = a === 1 ? "" : String(a);
+    layerEl.style.visibility = a ? "" : "hidden";
+  };
+  const peek = () => {
+    if (up < GONE_PX) return;
+    stopPeek?.();
+    stopPeek = scope.timeout(() => {
+      stopPeek = null;
+      place();
+    }, PEEK_MS);
+    place();
+  };
   const inBox = (x: number, y: number) => {
+    // Taps go to the text while she is away or only peeking.
+    if (stopPeek || seen() < 0.5) return false;
     const b = cat.box();
-    return x > b.x1 && x < b.x2 && y > b.y1 && y < b.y2;
+    const y0 = y + up;
+    return x > b.x1 && x < b.x2 && y0 > b.y1 && y0 < b.y2;
   };
   const aura = (ms: number) => {
     stopAura?.();
@@ -1088,8 +1119,18 @@ export function createAlbaStage(
     pet: () => cat.pet(),
     trick: () => cat.trick(),
     recoat(c) {
+      peek();
       cat.recoat(c);
       o.bus?.emit("coat", { coat: c });
+    },
+    rise(px) {
+      if (px === up) return;
+      up = px;
+      if (up < GONE_PX) {
+        stopPeek?.();
+        stopPeek = null;
+      }
+      place();
     },
     destroy: () => scope.destroy(),
   };

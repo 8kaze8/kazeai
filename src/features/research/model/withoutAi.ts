@@ -56,8 +56,8 @@ export const WORKS: Record<WorkId, Work> = {
 };
 
 export const GAME_COPY = {
-  cue: "Mor parça yapay zekâ. Çek, çıksın.",
-  cueShort: "Moru çek",
+  cue: "Mor parça yapay zekâ. Dokun, çıksın.",
+  cueShort: "Mora dokun",
   /** The button's name; it is a toggle, so the state is `aria-pressed`. */
   pull: "Yapay zekâyı çıkar",
   hide: "Çizimleri gizle",

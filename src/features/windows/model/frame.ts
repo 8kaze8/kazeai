@@ -15,6 +15,9 @@ export interface FrameRect {
 const BOT_DESKTOP = 56;
 const MOBILE_TOP = 172;
 const MOBILE_NAV = 64;
+/** On phones a post's window rises by this much as you read, up to the top
+ *  bar (`--rise` in shell.css: MOBILE_TOP − `--bar`). */
+export const MOBILE_RISE = 124;
 
 /** Share of the free horizontal space left of the window (`KOS.winSide`). */
 export const WIN_SIDE = 0.4;

@@ -437,3 +437,65 @@ test.describe("the reading view", () => {
       .toContain("Ben uyanığım. Her şeyi gördüm.");
   });
 });
+
+for (const [width, height, least] of [
+  [320, 568, 330],
+  [390, 844, 560],
+] as const) {
+  test(`phone ${width}×${height}: the head of the window makes room for the text`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/en/research/what-is-mcp-model-context-protocol");
+    const pane = page.locator(".pane:has(article.read)");
+    const alba = page.locator("#alba-layer");
+    await expect(alba).toBeVisible();
+    const h2 = pane.locator(".prose h2").first();
+    const topOf = () => h2.evaluate((e) => e.getBoundingClientRect().top);
+    const before = await topOf();
+    // The text moves exactly as far as the finger, also while the head leaves.
+    await pane.evaluate((e) => (e.scrollTop = 90));
+    await expect
+      .poll(async () => Math.round(before - (await topOf())))
+      .toBe(90);
+
+    await pane.evaluate((e) => (e.scrollTop = 1500));
+    await expect(alba).toBeHidden();
+    const area = () =>
+      pane.evaluate(
+        (e) =>
+          e.getBoundingClientRect().bottom -
+          e.querySelector(".toc")!.getBoundingClientRect().bottom,
+      );
+    await expect.poll(area).toBeGreaterThanOrEqual(least);
+
+    // Focus never lands under the chapter line.
+    const link = pane.locator(".prose a").first();
+    await link.focus();
+    await expect(link).toBeInViewport();
+
+    // Back at the top everything is as it was.
+    await pane.evaluate((e) => (e.scrollTop = 0));
+    await expect(alba).toBeVisible();
+    expect(Math.round(await topOf())).toBe(Math.round(before));
+
+    // Another tab has its head; back in the post it is as she left it.
+    await pane.evaluate((e) => (e.scrollTop = 1500));
+    await expect(alba).toBeHidden();
+    await pane
+      .locator(".prose button.cmd")
+      .first()
+      .evaluate((e: HTMLElement) => e.click());
+    // The command opens the terminal, and then the quest it names.
+    await expect(page).toHaveURL(/\/quests\//);
+    await expect(alba).toBeVisible();
+    await page.locator(".frame [role=tab]").first().click();
+    await expect(alba).toBeHidden();
+    await expect.poll(area).toBeGreaterThanOrEqual(least);
+
+    // Closed from the middle of the text: she is back on the floor.
+    await page.locator(".frame .fr-top > button").last().click();
+    await expect(page.locator(".frame.read")).toHaveCount(0);
+    await expect(alba).toBeVisible();
+  });
+}

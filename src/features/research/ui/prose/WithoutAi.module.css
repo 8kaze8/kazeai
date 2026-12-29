@@ -118,6 +118,36 @@
 .box .row li::before {
   content: none;
 }
+/* Phones: a centred figure, small enough on a short screen that the drawing,
+   its name and what is left are seen together. The last chapter is a list,
+   the words beside each drawing, so no drawing is left over in a row. */
+@media (max-width: 760px) {
+  .note {
+    width: 100%;
+    text-align: center;
+  }
+  .note .art {
+    width: min(100%, 42svh);
+    margin: 0 auto;
+  }
+  .box ul.row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .box .row li {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 12fr);
+    grid-template-rows: 1fr auto;
+    column-gap: 18px;
+  }
+  .row .art {
+    grid-row: 1 / 3;
+  }
+  .box .row p.name {
+    align-self: end;
+    margin: 0;
+  }
+}
 @media (hover: hover) {
   .toggle:hover {
     color: var(--ink);

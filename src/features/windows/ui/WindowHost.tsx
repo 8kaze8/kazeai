@@ -24,7 +24,7 @@ import { fill } from "@/content/fill";
 import { reducedMotion, viewport } from "@/engine/signals";
 import { useSignal } from "@/features/os/ui/hooks";
 import { PixelIcon } from "@/features/os/ui/PixelIcon";
-import { clampDrag, clampResize } from "../model/frame";
+import { clampDrag, clampResize, MOBILE_RISE } from "../model/frame";
 import { activeTab, cycleTab, type Tab } from "../model/tabs";
 import { isAppId, viewForHref, type ViewMeta } from "../model/views";
 import { useWindows, useWindowsApi } from "./context";
@@ -90,6 +90,8 @@ export interface WindowHostProps {
   labels: { tabs: string; close: string; closeTab: string };
   /** Ref to the frame element (Alba bonks into it). */
   frameRef: React.RefObject<HTMLElement | null>;
+  /** Phones: how far (px) a post's window has risen with the reading. */
+  onRise: (px: number) => void;
 }
 
 export function WindowHost({
@@ -97,6 +99,7 @@ export function WindowHost({
   renderApp,
   labels,
   frameRef,
+  onRise,
 }: WindowHostProps) {
   const api = useWindowsApi();
   const { views } = api;
@@ -120,10 +123,16 @@ export function WindowHost({
   const meta = current ? metaOf(current) : null;
   const open = tabs.length > 0;
 
-  /* the paw-print meter follows the active pane's scroll */
+  /* the paw-print meter follows the active pane's scroll; on phones a post's
+     window rises with it (.frame.read in shell.css) */
   const measurePaws = () => {
-    if (!activeId) return;
-    const p = findPane(activeId);
+    const p = activeId ? findPane(activeId) : null;
+    const up =
+      p && meta?.read && vp.small
+        ? Math.max(0, Math.min(MOBILE_RISE, p.scrollTop))
+        : 0;
+    frameRef.current?.style.setProperty("--up", `${up}px`);
+    onRise(up);
     if (!p) return;
     const m = p.scrollHeight - p.clientHeight;
     setPaws(m < 8 ? PAWS : Math.round((p.scrollTop / m) * PAWS));
@@ -138,7 +147,18 @@ export function WindowHost({
     const onScroll = () => measurePaws();
     f.addEventListener("scroll", onScroll, { capture: true, passive: true });
     addEventListener("resize", onScroll);
+    /* a pane shown again keeps its scroll without a scroll event */
+    const body = f.querySelector(".fr-body");
+    const shown = new ResizeObserver(onScroll);
+    const watch = () => {
+      for (const el of body?.children ?? []) shown.observe(el);
+    };
+    const added = new MutationObserver(watch);
+    if (body) added.observe(body, { childList: true });
+    watch();
     return () => {
+      added.disconnect();
+      shown.disconnect();
       f.removeEventListener("scroll", onScroll, { capture: true });
       removeEventListener("resize", onScroll);
     };
