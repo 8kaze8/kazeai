@@ -25,9 +25,9 @@ async function games(md: string, locale: "en" | "tr" = "en") {
     "kos-alba": none,
     "kos-chart": none,
     "kos-without-ai": ({ children }: { children?: ReactNode }) => (
-    <div>{children}</div>
-  ),
-  "kos-play": ({ game, children }: { game: string; children: ReactNode }) => {
+      <div>{children}</div>
+    ),
+    "kos-play": ({ game, children }: { game: string; children: ReactNode }) => {
       found.push(JSON.parse(game) as PlayGame);
       return <figure>{children}</figure>;
     },

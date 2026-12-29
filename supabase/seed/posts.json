@@ -1,9 +1,43 @@
 [
   {
-    "key": "ai-slop-where-i-draw-the-line",
+    "key": "creative-tech-trends-2026",
     "kind": "article",
     "status": "published",
     "sortOrder": 10,
+    "dated": "2026-12-29",
+    "coverPath": null,
+    "translations": {
+      "en": {
+        "slug": "creative-tech-trends-2026",
+        "title": "What's spreading in creative technology, and what's wearing off?",
+        "subtitle": "A few observations from view, like and download counts.",
+        "category": "Creative Technology",
+        "tags": ["#CREATIVE", "#AI", "#VIDEO", "#DESIGN"],
+        "bodyMd": "- Ideas that fit in one sentence are spreading.\n- \"I made this in X hours\" is wearing off.\n- Blender is reaching more people, but a tool doesn't stand in for an idea.\n\n## Take a guess first\n\nHere are two posts, both on X.\n\n:::without-ai{work=film}\n[An's 3D film](https://x.com/anxuanng/status/2120088745139638375) explains why\nyour fingers never quite touch anything. Fable 5.2 built it. It has been viewed\n24.3 million times.\n:::\n\n:::without-ai{work=phone}\n[Karen X. Cheng](https://x.com/karenxcheng/status/2074889981475369028) hooked up\na telephone from the 1920s to an AI. The answer appears on a mechanical board.\nIt has been viewed 778,000 times.\n:::\n\n**Which one got more likes?** Pick one to open the answer.\n\n:::pick\n- An's film\n\n  Yes, but only just. The film got 9,851 likes and the phone got 9,618. That's\n  a gap of 233.\n\n- Karen's phone\n\n  Very close. The phone got 9,618 likes and the film got 9,851. That's a gap\n  of 233.\n:::\n\n## A view is not a like\n\nThe film was viewed about 31 times as often, yet the likes are almost level.\nFor every thousand views, the film got 0.4 likes and the phone got 12.4.\n\nThat doesn't make the phone the better piece. Like rates usually fall as views\ngrow, and these are only two examples. It's still a good reason not to judge\nanything by a single number.\n\n## The ideas that spread fit in one sentence\n\nGoing by their descriptions, some of the most-viewed pieces can be told in a\nsentence each:\n\n- You hear a maths function while you watch it.\n  [@indent126](https://www.tiktok.com/@indent126/video/7690280024573840671),\n  32.4 million views.\n- The picture is made of text characters.\n  [@mundane.mp4](https://www.tiktok.com/@mundane.mp4/video/7679880151173238038),\n  6.8 million views.\n- A rose is built from \"I love you\" in 143 languages.\n  [@asksadman](https://www.instagram.com/reel/DhC0HfgBemG/),\n  1.7 million views.\n\nNone of those sentences names a tool. Perhaps people are quicker to send\nsomething they can easily describe to a friend. That's an interpretation: the\nnumbers don't say why anyone shared it.\n\nThe second idea also works in this site's terminal. :cmd[donut] draws a spinning\n3D donut out of nothing but text characters.\n\n## The tool is no longer news on its own\n\n:::without-ai{work=site}\nGetting an AI to drive Blender or three.js still draws a crowd.\n[A 3D website made with Claude](https://www.tiktok.com/@webloved/video/7712937739099835670)\nturns a letter in the logo into an object. It reached 3.5 million views, and\n[a feathered bird made with Opus 5.6](https://www.tiktok.com/@egorkuzminxr/video/7723584121418648839)\nreached 3 million.\n:::\n\nBut plenty of people now take the same route. Even\n[a Claude and Blender course](https://www.youtube.com/watch?v=OO6J2w_FBnE) has\n899,000 views. When the lesson is that widely watched, the method alone may not\nbe enough to stand out.\n\n## Why does Blender keep turning up?\n\nOne reason may be that more people are downloading it. According to a chart in the\n[Blender Foundation's 2025 report](https://download.blender.org/foundation/Blender-Foundation-Annual-Report-2025.pdf),\nthere were about 18 million downloads in 2023. That rose to 21 million in 2024\nand 22 million in 2025.\n\nAnother page of the report says 20 million for 2025. Downloads aren't users,\neither: someone who updates or reinstalls can be counted again.\n[The same report](https://download.blender.org/foundation/Blender-Foundation-Annual-Report-2025.pdf)\nputs daily users on Steam at about 47,000 in 2023 and 76,000 in 2025.\n\nThese sources don't show what caused the growth. There's no evidence here for\nsaying \"AI did it\".\n\n## What does Blender give you?\n\n- **It's free.** [The licence](https://www.blender.org/about/license/) lets you\n  use it for any purpose. That's also the most common reason people give for\n  using it in the [2026 survey](https://survey.blender.org/feedback/2026/). The\n  survey itself says its 6,421 respondents lean towards more committed users.\n- **What you make is yours.**\n  [Commercial use is allowed too](https://www.blender.org/about/license/).\n- **You don't have to have a render farm.** Flow, which won an Oscar, was\n  [made entirely in Blender](https://www.blender.org/user-stories/making-flow-an-interview-with-director-gints-zilbalodis/).\n  Frames took about 0.5 to 10 seconds each to render in 4K, and the final render\n  ran on the director's own computer. This is a Blender example, not an AI one.\n- **You can drive it with code.**\n  [The Python API](https://www.blender.org/about/license/) is an integral part\n  of the software, and you can build tools with it. We think that's why agents\n  can use Blender. That's an interpretation.\n\nTo see what an agent calling a tool looks like, :cmd[open mcp] opens a small demo\non this site. It has five tool servers to call, and Blender isn't one of them.\n\n## A difficult request comes back ordinary\n\nEasy access to a tool isn't enough to make something different. One reason so\nmuch of this work looks alike may be the agents' own habits.\n[VibePrevisBench](https://arxiv.org/html/2611.15789v2) had 11 coding agents build\nscenes in Blender, then measured the camera.\n\nOf the shots that were meant to orbit a subject, only 4% stayed orbits. 47%\nturned into a plain sideways move. The researchers say agents turn difficult\nrequests into the common choice.\n\nIf you asked for something different, check that the difference is really there in\nwhat came back.\n\n## \"I made this in X hours\" wears off quickly\n\nTwo people each posted twice with the time it took up front. The second posts\nwere viewed far less.\n\n:::chart{caption=\"Views, thousands. Read on 29 December 2026\"}\n| Post | Thousand views |\n| --- | --- |\n| [Shikhar, 12 hours](https://x.com/xikhar/status/2131710174582960467) | 13700 |\n| [Shikhar, 5 hours](https://x.com/xikhar/status/2135468954890199178) | 120 |\n| [Kevin Ngo, 18 hours](https://x.com/kevin_t_ngo/status/2132139799821820360) | 4400 |\n| [Kevin Ngo, 1 day](https://x.com/kevin_t_ngo/status/2132349886591013282) | 141 |\n:::\n\nShikhar's posts are 10 days apart, Kevin Ngo's one day. The pieces aren't the\nsame, and the first posts had more time to collect views. Four posts aren't\nenough to make a rule.\n\nA plausible explanation: the time is a surprise once, and by the second post it's\nwhat people expect.\n\n## Real objects make people curious\n\nKaren's phone isn't the only one.\n\n:::without-ai{work=robot}\n[thijs](https://x.com/thijs/status/2097339677128982873) gave an AI a robot, a\nbrush and a camera, and had it paint the Golden Gate Bridge. By his account, the\nAI figured out how to control the robot by itself. 5.1 million views, 20,811\nlikes.\n:::\n\n[Bren Poly](https://www.youtube.com/watch?v=l5ggH-YhuAw) turned BMO from Adventure\nTime into a real object that talks. 4.6 million views.\n\nIn all three, what the AI does leaves the screen and moves into a thing. Maybe\nthat's the draw: you find yourself asking \"how does this work?\" Three examples\ncan't tell us more than that.\n\n## When the AI decides, the question changes\n\n:::without-ai{work=seek}\nIn some pieces, the AI decides for itself what happens.\n[A video that forces five AIs to work together](https://www.youtube.com/watch?v=1qJN9OqaXxU)\ncollected 3.9 million views in seven months.\n[OpenAI's agents playing hide and seek](https://www.youtube.com/watch?v=kopoLzvh5jY)\ncollected 11.4 million in seven years.\n:::\n\nThe numbers don't say why people watched. Perhaps they were waiting to see what\nit would do next.\n\n## What this post doesn't know\n\n**The videos were not watched** for this post. Their descriptions, cover frames\nand making-of write-ups were read instead. That's why nothing here judges how good\nany of it looks.\n\nViews and likes were read on 29 December 2026 and keep changing. We also don't\nknow why Blender is being downloaded more. The examples are few, and they were\npicked from what search brought up. Good work that few people watched doesn't show\nup in this list.\n\n## Take the AI out, and what's left?\n\nTake the AI part out of five of the pieces in this post, and they don't all end up\nin the same place. The sorting is our interpretation. The people who made them\ndidn't say it.\n\n::without-ai\n\nNow think of your own idea. Say it in one sentence, then take the AI out of it.\nWhich of these is closest?\n\n:::pick\n- Nothing is left\n\n  There are two possibilities. The AI may be the work itself: it decides, it\n  answers, and without it nothing happens. Or all you have is the name of a\n  tool. To tell which, rewrite your sentence without naming the tool.\n\n- The same work is left, only slower\n\n  Then the AI is a production tool. Nothing wrong with that, but it isn't the\n  story. Start your sentence with the work itself, not with how fast it was.\n\n- The idea stays, but its most interesting part goes\n\n  That's a strong sign. Name the part that went: what was it deciding, what was\n  it answering? In your first try, show only that part.\n:::\n\nThere's no single right answer. But if you have yours ready, the tool you used can\nwait until the second sentence.",
+        "readingMinutes": 5,
+        "seoTitle": "Creative technology trends: what's spreading?",
+        "seoDescription": "What's spreading in creative technology, and what's wearing off? The numbers, links to the sources, and one question to test your own idea with.",
+        "publishedAt": "2026-12-29T09:00:00Z"
+      },
+      "tr": {
+        "slug": "creative-technology-trendleri-2026",
+        "title": "Creative technology'de ne yayılıyor, ne eskiyor?",
+        "subtitle": "İzlenme, beğeni ve indirme sayılarından birkaç gözlem.",
+        "category": "Kreatif Teknoloji",
+        "tags": ["#CREATIVE", "#AI", "#VIDEO", "#DESIGN"],
+        "bodyMd": "- Tek cümlelik fikirler yayılıyor.\n- \"Şu kadar saatte yaptım\" eskiyor.\n- Blender yaygınlaşıyor, ama araç fikrin yerini tutmuyor.\n\n## Önce bir tahmin\n\nİki paylaşım var, ikisi de X'te.\n\n:::without-ai{work=film}\n[An'ın 3B filmi](https://x.com/anxuanng/status/2120088745139638375),\nparmaklarının neden hiçbir şeye tam değmediğini anlatıyor. Filmi Fable 5.2\nüretti. 24,3 milyon kez izlendi.\n:::\n\n:::without-ai{work=phone}\n[Karen X. Cheng](https://x.com/karenxcheng/status/2074889981475369028),\n1920'lerden kalma bir telefonu yapay zekâya bağladı. Cevap mekanik bir panoda\nbeliriyor. 778 bin kez izlendi.\n:::\n\n**Hangisi daha çok beğeni aldı?** Birini seç, cevap açılsın.\n\n:::pick\n- An'ın filmi\n\n  Evet, ama kıl payı. Film 9.851 beğeni aldı, telefon 9.618. Aradaki fark\n  yalnızca 233.\n\n- Karen'in telefonu\n\n  Çok yaklaştın. Telefon 9.618 beğeni aldı, film 9.851. Aradaki fark\n  yalnızca 233.\n:::\n\n## İzlenme, beğeni demek değil\n\nFilm yaklaşık 31 kat fazla izlendi, ama beğeniler neredeyse eşit. Her bin\nizlenmeye filmde 0,4, telefonda 12,4 beğeni düşüyor.\n\nBuradan \"telefon daha iyi\" sonucu çıkmaz. İzlenme büyüdükçe beğeni oranı\ngenelde düşer, elimizde de yalnızca iki örnek var. Yine de tek bir sayıya\nbakıp karar vermemek için iyi bir neden.\n\n## Yayılan fikir tek cümleye sığıyor\n\nÇok izlenen birkaç işi, açıklamalarına bakarak birer cümleyle anlatmak mümkün:\n\n- Matematik fonksiyonunu görürken duyuyorsun.\n  [@indent126](https://www.tiktok.com/@indent126/video/7690280024573840671),\n  32,4 milyon izlenme.\n- Görüntü, yazı karakterlerinden oluşuyor.\n  [@mundane.mp4](https://www.tiktok.com/@mundane.mp4/video/7679880151173238038),\n  6,8 milyon izlenme.\n- Gül, 143 dilde \"seni seviyorum\" yazısından yapılmış.\n  [@asksadman](https://www.instagram.com/reel/DhC0HfgBemG/),\n  1,7 milyon izlenme.\n\nBu cümlelerin hiçbirinde araç adı yok. Belki de insan, bir arkadaşına kolayca\nanlatabildiği şeyi daha rahat gönderiyor. Bu bir yorum. Sayılar neden\npaylaşıldığını söylemiyor.\n\nİkinci fikir bu sitenin terminalinde de çalışıyor. :cmd[donut] yalnızca yazı\nkarakterleriyle dönen bir 3B donut çiziyor.\n\n## Araç artık tek başına haber değil\n\n:::without-ai{work=site}\nYapay zekâya Blender ya da three.js kullandırmak hâlâ izleniyor.\n[Claude ile yapılan bir 3B web sitesi](https://www.tiktok.com/@webloved/video/7712937739099835670),\nlogodaki harfi bir nesneye dönüştürüyor. Bu site 3,5 milyona,\n[Opus 5.6 ile yapılan tüylü bir kuş](https://www.tiktok.com/@egorkuzminxr/video/7723584121418648839)\n3 milyona ulaştı.\n:::\n\nAma aynı yolu artık çok kişi kullanıyor.\n[Claude ve Blender kursu](https://www.youtube.com/watch?v=OO6J2w_FBnE) bile\n899 bin kez izlenmiş. Dersi bu kadar çok izlenen bir yöntemle öne çıkmak için\nyöntemin kendisi yetmeyebilir.\n\n## Blender neden bu kadar sık karşımıza çıkıyor?\n\nBir nedeni, giderek daha çok indirilmesi olabilir.\n[Blender Foundation'ın 2025 raporundaki](https://download.blender.org/foundation/Blender-Foundation-Annual-Report-2025.pdf)\ngrafiğe göre yıllık indirme 2023'te yaklaşık 18 milyondu. 2024'te 21, 2025'te\n22 milyona çıktı.\n\nRaporun başka bir sayfası 2025 için 20 milyon diyor. İndirme, kullanıcı sayısı\nda değil: güncelleyen ya da yeniden kuran kişi tekrar sayılabilir.\n[Aynı rapora göre](https://download.blender.org/foundation/Blender-Foundation-Annual-Report-2025.pdf)\nSteam'deki günlük kullanıcı da 2023'ten 2025'e yaklaşık 47 binden 76 bine çıktı.\n\nBu kaynaklar artışın nedenini göstermiyor. \"Yapay zekâ büyüttü\" demek için\nelimizde kanıt yok.\n\n## Blender ne kazandırıyor?\n\n- **Ücretsiz.** [Lisansı](https://www.blender.org/about/license/) her amaçla kullanmana\n  izin veriyor. [2026 anketinde](https://survey.blender.org/feedback/2026/) en\n  sık söylenen kullanma nedeni de bu. Anket, 6.421 katılımcısının daha bağlı\n  kullanıcılara kaydığını kendisi belirtiyor.\n- **Yaptığın iş senin.** [Ticari kullanım da serbest](https://www.blender.org/about/license/).\n- **Render çiftliği şart değil.** Oscar kazanan Flow\n  [tamamen Blender'da yapıldı](https://www.blender.org/user-stories/making-flow-an-interview-with-director-gints-zilbalodis/).\n  4K'da kare başına render yaklaşık 0,5-10 saniye sürdü, son render yönetmenin\n  kendi bilgisayarında alındı. Bu bir yapay zekâ örneği değil, Blender örneği.\n- **Kodla yönetilebiliyor.** [Python API'si](https://www.blender.org/about/license/)\n  yazılımın ayrılmaz parçası ve araç geliştirmeye yarıyor. Ajanların Blender'ı\n  kullanabilmesini biz buna bağlıyoruz. Bu bir yorum.\n\nBir ajanın araç çağırmasının neye benzediğini görmek istersen :cmd[open mcp] bu\nsitedeki küçük bir demoyu açıyor. Çağırabileceğin beş server var, Blender\naralarında değil.\n\n## Zor istek, sıradan sonuca dönüyor\n\nAraca kolay ulaşmak, farklı bir iş çıkarmaya yetmiyor. İşlerin birbirine\nbenzemesinin bir nedeni ajanların alışkanlığı olabilir.\n[VibePrevisBench](https://arxiv.org/html/2611.15789v2), 11 kodlama ajanına\nBlender'da sahne kurdurup kamerayı ölçtü.\n\nBir öznenin etrafında dönmesi gereken planların yalnızca %4'ü dönüş olarak\nkaldı. %47'si düz bir yana kaymaya dönüştü. Araştırmacılara göre ajanlar zor\nistekleri yaygın olan seçeneğe çeviriyor.\n\nFarklı bir şey istiyorsan, çıkan işte gerçekten o farkın olup olmadığına\nbakman gerekiyor.\n\n## \"Şu kadar saatte yaptım\" çabuk eskiyor\n\nİki kişi, süreyi öne çıkaran ikişer paylaşım yaptı. İkinciler çok daha az\nizlendi.\n\n:::chart{caption=\"İzlenme, bin. 29 Aralık 2026'da okundu\"}\n| Paylaşım | Bin izlenme |\n| --- | --- |\n| [Shikhar, 12 saat](https://x.com/xikhar/status/2131710174582960467) | 13700 |\n| [Shikhar, 5 saat](https://x.com/xikhar/status/2135468954890199178) | 120 |\n| [Kevin Ngo, 18 saat](https://x.com/kevin_t_ngo/status/2132139799821820360) | 4400 |\n| [Kevin Ngo, 1 gün](https://x.com/kevin_t_ngo/status/2132349886591013282) | 141 |\n:::\n\nShikhar'ın paylaşımları arasında 10 gün, Kevin Ngo'nunkiler arasında bir gün\nvar. İşler aynı değil, ilk paylaşımların izlenme toplamak için daha çok zamanı\noldu. Dört paylaşım bir kural kurmaya yetmez.\n\nAkla yatkın açıklama şu: süre ilk seferde şaşırtıyor, ikincisinde beklenen bir\nbilgiye dönüşüyor.\n\n## Gerçek nesne merak uyandırıyor\n\nKaren'in telefonu yalnız değil.\n\n:::without-ai{work=robot}\n[thijs](https://x.com/thijs/status/2097339677128982873) yapay zekâya bir robot,\nbir fırça ve bir kamera verip Golden Gate Köprüsü'nün resmini yaptırdı.\nAnlattığına göre yapay zekâ robotu nasıl kullanacağını kendisi buldu.\n5,1 milyon izlenme, 20.811 beğeni.\n:::\n\n[Bren Poly](https://www.youtube.com/watch?v=l5ggH-YhuAw) ise Adventure Time'daki\nBMO'yu konuşan gerçek bir nesneye çevirdi. 4,6 milyon izlenme.\n\nÜçünde de yapay zekânın yaptığı şey ekrandan çıkıp bir eşyaya geçiyor. Belki\nilgi çeken de bu: \"Bu nasıl çalışıyor?\" sorusu kendiliğinden geliyor. Üç örnekle\nbundan fazlası söylenemez.\n\n## Yapay zekâ karar verince soru değişiyor\n\n:::without-ai{work=seek}\nBazı işlerde yapay zekâ, ne olacağına kendisi karar veriyor.\n[Beş yapay zekâyı birlikte çalışmaya zorlayan video](https://www.youtube.com/watch?v=1qJN9OqaXxU)\nyedi ayda 3,9 milyon,\n[OpenAI'ın saklambaç oynayan ajanları](https://www.youtube.com/watch?v=kopoLzvh5jY)\nyedi yılda 11,4 milyon izlenme topladı.\n:::\n\nSayılar bu videoların neden izlendiğini söylemiyor. Belki de izleyen, \"şimdi ne\nyapacak?\" diye bekliyor.\n\n## Bu yazı neyi bilmiyor\n\nBu yazı için **videolar izlenmedi**. Açıklamalar, kapak kareleri ve yapım\nyazıları okundu. O yüzden burada görüntünün kalitesi hakkında bir yargı yok.\n\nİzlenme ve beğeniler 29 Aralık 2026'da okundu, değişmeye devam ediyor.\nBlender'ın neden daha çok indirildiğini de bilmiyoruz. Örnekler az,\naramada öne çıkanlardan seçildi. Çok izlenmeyen iyi işler bu listede\ngörünmüyor.\n\n## Yapay zekâyı çıkarınca geriye ne kalıyor?\n\nYazıdaki beş iş, yapay zekâ parçası çıkınca aynı yere varmıyor. Bu ayrım\nbizim yorumumuz, işleri yapanların sözü değil.\n\n::without-ai\n\nŞimdi kendi fikrini düşün. Onu bir cümleyle söyle, sonra içinden yapay zekâyı\nçıkar. Hangisi sana daha yakın?\n\n:::pick\n- Geriye bir şey kalmıyor\n\n  İki ihtimal var. Yapay zekâ işin kendisi olabilir: karar veriyor, cevap\n  veriyor, onsuz olay yok. Ya da elinde yalnızca aracın adı vardır. Ayırmak\n  için cümleni araç adı kullanmadan yeniden kur.\n\n- Aynı iş kalıyor, yalnızca daha yavaş\n\n  O zaman yapay zekâ bir üretim aracı. Bunda sorun yok, ama anlatacağın şey o\n  değil. Cümleni hızla değil, işin kendisiyle başlat.\n\n- Fikir kalıyor, ama en ilginç yanı gidiyor\n\n  Güçlü bir işaret. Giden parçayı adıyla yaz: neye karar veriyordu, neye cevap\n  veriyordu? İlk denemende yalnızca o parçayı göster.\n:::\n\nTek bir doğru cevap yok. Ama bu soruya cevabın hazırsa, hangi aracı\nkullandığın ikinci cümleye kalabilir.",
+        "readingMinutes": 5,
+        "seoTitle": "Creative technology trendleri: ne yayılıyor?",
+        "seoDescription": "Creative technology işlerinde ne yayılıyor, ne eskiyor? Sayılar, kaynak linkleri ve kendi fikrini sınaman için tek bir soru.",
+        "publishedAt": "2026-12-29T09:00:00Z"
+      }
+    }
+  },
+  {
+    "key": "ai-slop-where-i-draw-the-line",
+    "kind": "article",
+    "status": "published",
+    "sortOrder": 11,
     "dated": "2026-12-19",
     "coverPath": null,
     "translations": {
@@ -37,7 +71,7 @@
     "key": "ai-ad-localization-pipeline",
     "kind": "article",
     "status": "published",
-    "sortOrder": 11,
+    "sortOrder": 12,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -71,7 +105,7 @@
     "key": "ai-agents-for-marketing",
     "kind": "article",
     "status": "published",
-    "sortOrder": 12,
+    "sortOrder": 13,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -105,7 +139,7 @@
     "key": "ai-coding-agent-guardrails-hooks-code-review",
     "kind": "article",
     "status": "published",
-    "sortOrder": 13,
+    "sortOrder": 14,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -139,7 +173,7 @@
     "key": "ai-video-ad-pipeline-storyboard-to-video",
     "kind": "article",
     "status": "published",
-    "sortOrder": 14,
+    "sortOrder": 15,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -173,7 +207,7 @@
     "key": "automated-ad-launch-human-approval",
     "kind": "article",
     "status": "published",
-    "sortOrder": 15,
+    "sortOrder": 16,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -207,7 +241,7 @@
     "key": "creative-analytics-ad-creative-taxonomy",
     "kind": "article",
     "status": "published",
-    "sortOrder": 16,
+    "sortOrder": 17,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -241,7 +275,7 @@
     "key": "durable-workflows-ai-pipelines",
     "kind": "article",
     "status": "published",
-    "sortOrder": 17,
+    "sortOrder": 18,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -275,7 +309,7 @@
     "key": "finops-generative-ai-phantom-costs",
     "kind": "article",
     "status": "published",
-    "sortOrder": 18,
+    "sortOrder": 19,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -309,7 +343,7 @@
     "key": "hybrid-search-rag-production-lessons",
     "kind": "article",
     "status": "published",
-    "sortOrder": 19,
+    "sortOrder": 20,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -343,7 +377,7 @@
     "key": "meta-tiktok-ads-claude-mcp",
     "kind": "article",
     "status": "published",
-    "sortOrder": 20,
+    "sortOrder": 21,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -377,7 +411,7 @@
     "key": "n8n-hr-automation-leave-requests-applicant-screening",
     "kind": "article",
     "status": "published",
-    "sortOrder": 21,
+    "sortOrder": 22,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -411,7 +445,7 @@
     "key": "n8n-vs-zapier-vs-make-ai-workflows",
     "kind": "article",
     "status": "published",
-    "sortOrder": 22,
+    "sortOrder": 23,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {
@@ -445,7 +479,7 @@
     "key": "what-is-mcp-model-context-protocol",
     "kind": "article",
     "status": "published",
-    "sortOrder": 23,
+    "sortOrder": 24,
     "dated": "2026-12-16",
     "coverPath": null,
     "translations": {

@@ -13,7 +13,7 @@ vi.mock("@/lib/supabase/public", () => ({
 const { newest, seedFreshness } = await import("./freshness");
 const { loadSeedBundle } = await import("./seed-bundle");
 
-const NOW = Date.parse("2026-12-20T12:00:00Z");
+const NOW = Date.parse("2026-12-30T12:00:00Z");
 let bundle: SeedBundle;
 beforeAll(async () => {
   bundle = await loadSeedBundle();

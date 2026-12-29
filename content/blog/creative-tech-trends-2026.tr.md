@@ -72,6 +72,9 @@ Bu cümlelerin hiçbirinde araç adı yok. Belki de insan, bir arkadaşına kola
 anlatabildiği şeyi daha rahat gönderiyor. Bu bir yorum. Sayılar neden
 paylaşıldığını söylemiyor.
 
+İkinci fikir bu sitenin terminalinde de çalışıyor. :cmd[donut] yalnızca yazı
+karakterleriyle dönen bir 3B donut çiziyor.
+
 ## Araç artık tek başına haber değil
 
 :::without-ai{work=site}
@@ -84,7 +87,7 @@ logodaki harfi bir nesneye dönüştürüyor. Bu site 3,5 milyona,
 
 Ama aynı yolu artık çok kişi kullanıyor.
 [Claude ve Blender kursu](https://www.youtube.com/watch?v=OO6J2w_FBnE) bile
-899 bin kez izlenmiş. Dersi bu kadar yaygın olan bir yöntemle öne çıkmak için
+899 bin kez izlenmiş. Dersi bu kadar çok izlenen bir yöntemle öne çıkmak için
 yöntemin kendisi yetmeyebilir.
 
 ## Blender neden bu kadar sık karşımıza çıkıyor?
@@ -116,6 +119,10 @@ elimizde kanıt yok.
 - **Kodla yönetilebiliyor.** [Python API'si](https://www.blender.org/about/license/)
   yazılımın ayrılmaz parçası ve araç geliştirmeye yarıyor. Ajanların Blender'ı
   kullanabilmesini biz buna bağlıyoruz. Bu bir yorum.
+
+Bir ajanın araç çağırmasının neye benzediğini görmek istersen :cmd[open mcp] bu
+sitedeki küçük bir demoyu açıyor. Çağırabileceğin beş server var, Blender
+aralarında değil.
 
 ## Zor istek, sıradan sonuca dönüyor
 

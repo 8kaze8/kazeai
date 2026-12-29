@@ -14,7 +14,7 @@ import {
   mapQuest,
 } from "./supabase-source";
 
-const NOW = Date.parse("2026-12-20T12:00:00Z");
+const NOW = Date.parse("2026-12-30T12:00:00Z");
 let bundle: SeedBundle;
 beforeAll(async () => {
   bundle = await loadSeedBundle();

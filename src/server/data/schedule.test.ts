@@ -11,7 +11,7 @@ import {
 import { loadSeedBundle } from "./seed-bundle";
 import { createSeedSource } from "./seed-source";
 
-const NOW = Date.parse("2026-12-20T12:00:00Z");
+const NOW = Date.parse("2026-12-30T12:00:00Z");
 const at = (ms: number) => new Date(NOW + ms).toISOString();
 
 let bundle: SeedBundle;

@@ -7,8 +7,7 @@ import {
 } from "../src/features/research/model/withoutAi";
 import { expect, test } from "./helpers";
 
-/** The drawings in the creative-tech trends post. A draft: needs a build
- *  with CONTENT_PREVIEW_DRAFTS=1, skipped without it. */
+/** The drawings in the creative-tech trends post, and its two commands. */
 const POST = "/tr/research/creative-technology-trendleri-2026";
 
 async function open(page: Page) {
@@ -24,7 +23,7 @@ async function open(page: Page) {
     ),
   );
   const res = await page.goto(POST);
-  test.skip(res?.status() === 404, "built without drafts");
+  expect(res?.status()).toBe(200);
 }
 const beside = (page: Page, id: string) =>
   page.locator(`figure [data-work=${id}]`);
@@ -182,13 +181,29 @@ test("nothing moves until touched, nor under reduced motion", async ({
   expect(await running()).toBe(0);
 });
 
+test("donut spins in the terminal", async ({ page }) => {
+  await open(page);
+  await page.locator('button.cmd[data-run="donut"]').click();
+  await expect(page.locator(".show-stop").first()).toBeVisible({
+    timeout: 20_000,
+  });
+});
+
+test("open mcp opens the quest with the five servers", async ({ page }) => {
+  await open(page);
+  await page.locator('button.cmd[data-run="open mcp"]').click();
+  await expect(page).toHaveURL(/\/tr\/quests\/summoning-circle$/, {
+    timeout: 20_000,
+  });
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("the post is whole and the drawings are plain pictures", async ({
     page,
   }) => {
     const res = await page.goto(POST);
-    test.skip(res?.status() === 404, "built without drafts");
+    expect(res?.status()).toBe(200);
     await expect(page.locator(".prose h2")).toHaveCount(12);
     await expect(page.locator("[data-work]")).toHaveCount(10);
     await expect(page.locator("[data-work]:enabled")).toHaveCount(0);

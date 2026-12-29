@@ -20,7 +20,7 @@ vi.mock("@/lib/supabase/public", () => ({
 const data = await import("./index");
 const { MAX_LIFE } = await import("./schedule");
 
-vi.setSystemTime(new Date("2026-12-20T12:00:00Z"));
+vi.setSystemTime(new Date("2026-12-30T12:00:00Z"));
 
 beforeEach(() => {
   cache.tags.length = 0;
@@ -53,7 +53,7 @@ describe("cached content reads", () => {
       await data.getBlock("en", "roof.sign");
       expect(cache.lives).toEqual(["max"]);
     } finally {
-      vi.setSystemTime(new Date("2026-12-20T12:00:00Z"));
+      vi.setSystemTime(new Date("2026-12-30T12:00:00Z"));
     }
   });
 

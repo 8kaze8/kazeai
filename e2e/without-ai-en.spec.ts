@@ -3,8 +3,7 @@ import { gameText } from "../src/features/research/model/withoutAiText";
 import { expect, test } from "./helpers";
 
 /** The English twin of the creative-tech trends post: the game speaks
- *  English and the two commands run. The game itself: without-ai.spec.ts.
- *  A draft: needs a build with CONTENT_PREVIEW_DRAFTS=1. */
+ *  English and the two commands run. The game itself: without-ai.spec.ts. */
 const POST = "/en/research/creative-tech-trends-2026";
 const { copy, outcomes, works } = gameText("en");
 
@@ -20,7 +19,7 @@ test.beforeEach(async ({ page }) => {
     ),
   );
   const res = await page.goto(POST);
-  test.skip(res?.status() === 404, "built without drafts");
+  expect(res?.status()).toBe(200);
 });
 
 test("the game is in English, beside the text and in the last chapter", async ({
