@@ -54,11 +54,27 @@ export function parseDraft(file: string, source: string): PostSeed {
 export async function loadLocalDrafts(): Promise<PostSeed[]> {
   const dir = path.join(process.cwd(), "content/drafts");
   const files = await readdir(dir).catch(() => []);
-  return Promise.all(
+  const drafts = await Promise.all(
     files
       .filter((f) => FILE.test(f))
       .map(async (f) =>
         parseDraft(f, await readFile(path.join(dir, f), "utf8")),
       ),
   );
+  return mergeDrafts(drafts);
+}
+
+/** One post per key: a draft's two languages are two files. */
+export function mergeDrafts(drafts: PostSeed[]): PostSeed[] {
+  const byKey = new Map<string, PostSeed>();
+  for (const d of drafts) {
+    const same = byKey.get(d.key);
+    byKey.set(
+      d.key,
+      same
+        ? { ...same, translations: { ...same.translations, ...d.translations } }
+        : d,
+    );
+  }
+  return [...byKey.values()];
 }

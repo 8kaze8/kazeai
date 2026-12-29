@@ -1,7 +1,7 @@
 /**
  * "Yapay zekâyı çıkar": the works in the creative-tech trends post, and what
- * is left of each without its AI part. Made for that one post (Turkish only,
- * like the post); the next post's game comes from its own subject.
+ * is left of each without its AI part. Made for that one post (its English
+ * words: ./withoutAiText); the next post's game comes from its own subject.
  *
  * Only works whose source states what the AI did. `left` is our reading, the
  * post says so; the outcomes are the three answers of its last chapter.
