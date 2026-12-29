@@ -7,7 +7,7 @@
 import { clamp } from "@/engine/math";
 import { createRng } from "@/engine/rng";
 import { magnetArt, type MagnetArt, type Note } from "./magnetArt";
-import { block, stamp } from "./pen";
+import { block, nook, stamp } from "./pen";
 import type { Box, Point, ToyModule } from "./types";
 
 const GRAVITY = 950;
@@ -70,7 +70,7 @@ export const toy: ToyModule = {
     let turns = 0;
     let sinceTurn = 0;
 
-    const cell = () => (box.side && box.right - box.left > 220 ? 3 : 2);
+    const cell = () => (box.side ? 4 : 2);
     const r = () => cell() * 4.25;
     const hw = () => (box.low ? 15 : 17) * 0.5 * cell();
     const hh = () => (box.low ? 12 : 15) * 0.5 * cell();
@@ -78,7 +78,7 @@ export const toy: ToyModule = {
     const fit = (v: number, a: number, b: number) =>
       clamp(v, a, Math.max(a, b));
     const home = (i: number): Point => {
-      const x0 = box.left + hw() * 2 + 14;
+      const x0 = box.left + (box.side ? 0 : hw() * 2 + 14);
       const n = notes.length;
       const room = box.right - x0;
       const each = Math.max(r() * 2 + 1, room / n);
@@ -93,7 +93,11 @@ export const toy: ToyModule = {
         y: floor() - r() - row * r() * 1.75,
       };
     };
-    const shoeHome = () => ({ x: box.left + hw() + 4, y: floor() - hh() });
+    /** On the desk it hangs from a peg, over the notes. */
+    const shoeHome = () =>
+      box.side
+        ? { x: (box.left + box.right) / 2, y: floor() - hh() - 66 }
+        : { x: box.left + hw() + 4, y: floor() - hh() };
     const wake = () => {
       live = true;
       homing = false;
@@ -241,7 +245,10 @@ export const toy: ToyModule = {
           if (far >= d) continue;
           const nx = dx / far;
           const ny = dy / far;
-          const gap = Math.min((d - far) * 0.4, strange ? 0.4 : d);
+          const gap = Math.min(
+            (d - far) * 0.4,
+            strange ? (box.side ? 2 : 0.4) : d,
+          );
           a.x -= nx * gap;
           a.y -= ny * gap;
           b.x += nx * gap;
@@ -335,7 +342,8 @@ export const toy: ToyModule = {
         const had = notes.length;
         box = b;
         art = null;
-        const many = b.right - b.left > 220 ? 8 : 5;
+        const wide = b.right - b.left;
+        const many = wide > 290 ? 8 : wide > 220 ? 6 : 4;
         notes = all.slice(0, b.side ? many : b.low ? 5 : 6);
         held = false;
         if (!placed || !touched || old.side !== b.side) lay();
@@ -436,6 +444,14 @@ export const toy: ToyModule = {
       draw(g) {
         art ??= magnetArt(ink, cell(), box.low);
         const pics = art;
+        if (box.side) {
+          nook(g, box, 176, ink);
+          const peg = shoeHome();
+          const y = peg.y - hh() + 5 * cell();
+          block(g, peg.x - 6, y - 2, 12, 12, ink.night);
+          block(g, peg.x - 4, y, 8, 8, ink["tile-c"]);
+          block(g, peg.x - 4, y, 8, 2, ink.amber);
+        }
         block(g, box.left, floor(), box.right - box.left, 2, ink.line);
         for (const n of notes) {
           const set = pics.notes[n.kind];

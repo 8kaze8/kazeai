@@ -13,7 +13,7 @@ export type EdgeText = ToyText & Readonly<Record<string, string>>;
 
 export function EdgeToy({ id, text }: { id: KitToyId; text: EdgeText }) {
   return (
-    <ToyDock text={text} className={css.upright}>
+    <ToyDock text={text}>
       {(docked) => <Loaded id={id} text={text} docked={docked} />}
     </ToyDock>
   );
@@ -71,7 +71,6 @@ function Stage({
       docked={docked}
       dirty={dirty}
       onReset={() => runRef.current?.reset()}
-      className={css.upright}
     >
       {() => (
         <>

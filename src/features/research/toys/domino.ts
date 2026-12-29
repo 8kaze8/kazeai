@@ -6,7 +6,15 @@
  */
 import { clamp } from "@/engine/math";
 import { createRng } from "@/engine/rng";
-import { block, rope, sprite, stamp, type InkName, type Sprite } from "./pen";
+import {
+  block,
+  nook,
+  rope,
+  sprite,
+  stamp,
+  type InkName,
+  type Sprite,
+} from "./pen";
 import type { Box, Point, ToyModule } from "./types";
 
 const COLOURS = [
@@ -36,6 +44,8 @@ interface Domino {
   /** Saved: it lies where it lies and pushes nothing any more. */
   soft: boolean;
   was: number;
+  /** The most it can lean to the left and to the right: flat, or a wall. */
+  far: [number, number];
 }
 
 /** The physics of the row, apart from hands and drawing. */
@@ -47,6 +57,7 @@ export function makeRow(land: (d: Domino, hard: number) => void) {
     rise: -1,
     soft: false,
     was: 0,
+    far: [FLAT, FLAT],
   }));
   const row = {
     all,
@@ -133,7 +144,7 @@ export function makeRow(land: (d: Domino, hard: number) => void) {
       if (Math.abs(d.a) < tip) d.soft = false;
     }
     for (let n = 0; n < 6; n++)
-      for (let i = 1; i < COUNT; i++) {
+      for (let i = 1; i < all.length; i++) {
         const l = all[i - 1];
         const r = all[i];
         if (!l || !r) continue;
@@ -141,10 +152,11 @@ export function makeRow(land: (d: Domino, hard: number) => void) {
         else meet(r, l, -1);
       }
     for (const d of all) {
-      if (Math.abs(d.a) < FLAT) continue;
-      d.a = Math.sign(d.a) * FLAT;
+      const most = d.far[d.a < 0 ? 0 : 1];
+      if (Math.abs(d.a) < most) continue;
+      d.a = Math.sign(d.a) * most;
       if (d.v * d.a <= 0) continue;
-      if (Math.abs(d.v) > 3) land(d, Math.abs(d.v));
+      if (Math.abs(d.v) > 3 && most === FLAT) land(d, Math.abs(d.v));
       d.v = Math.abs(d.v) > 2 ? d.v * -0.24 : 0;
     }
     row.quiet += h;
@@ -192,6 +204,8 @@ export const toy: ToyModule = {
         });
     });
     const { all } = row;
+    /** All there are; a narrow desk has room for fewer. */
+    const spares = [...all];
     let art: Sprite[] = [];
     /** The way the run goes, and how the hand is on it. */
     let way: 1 | -1 = 1;
@@ -209,7 +223,7 @@ export const toy: ToyModule = {
     const mark = () => {
       const line = order();
       const n = line.findIndex((d) => !fallen(d));
-      const last = line[COUNT - 1]?.x ?? 0;
+      const last = line.at(-1)?.x ?? 0;
       const x = n < 0 ? last + way * gap() : (line[n]?.x ?? 0);
       return x - (way * gap()) / 2;
     };
@@ -273,19 +287,24 @@ export const toy: ToyModule = {
       resize(b) {
         box = b;
         const w = b.right - b.left;
-        const [tall, thick] =
-          w < 170
-            ? [22, 6]
-            : w < 230
-              ? [28, 8]
-              : w < 300
-                ? [b.side ? 42 : 38, 10]
-                : [b.side ? 56 : 44, 12];
+        const [tall, thick] = b.side
+          ? [w < 200 ? 64 : 76, w < 150 ? 10 : w < 200 ? 12 : 14]
+          : w < 230
+            ? [28, 8]
+            : w < 300
+              ? [38, 10]
+              : [44, 12];
         row.tall = b.low ? Math.min(28, tall) : tall;
         row.thick = thick;
-        const edge = row.tall + thick / 2 + 1;
+        const n = !b.side || w > 290 ? COUNT : w < 200 ? 5 : 6;
+        all.splice(0, all.length, ...spares.slice(0, n));
+        // In the strip the last one falls flat, in the nook against the wall.
+        const edge = b.side ? tall * 0.44 : row.tall + thick / 2 + 1;
         all.forEach((d, i) => {
-          d.x = b.left + edge + ((w - edge * 2) * i) / (COUNT - 1);
+          d.x = b.left + edge + ((w - edge * 2) * i) / (n - 1);
+          const most = (room: number) =>
+            Math.asin(Math.min(1, (room - thick / 2) / row.tall));
+          d.far = [most(d.x - b.left), most(b.right - d.x)];
         });
         row.held = null;
         sweeping = false;
@@ -352,7 +371,7 @@ export const toy: ToyModule = {
         row.wake();
         row.aim = clamp(from.a + (at.x - from.x) / (row.tall * 0.8), -1.3, 1.3);
         handX = at.x;
-        if (Math.abs(row.aim) < 1.2) return;
+        if (Math.abs(row.aim) < (box.side ? 0.5 : 1.2)) return;
         // Laid right down: the hand slides off it and on along the row.
         way = row.aim > 0 ? 1 : -1;
         row.held = null;
@@ -394,7 +413,9 @@ export const toy: ToyModule = {
           const n = thick / u;
           const rows = Array.from({ length: tall / u }, (_, y) => {
             if (y === 0 || y === tall / u - 1) return "n".repeat(n);
-            const pip = y % 5 === 3 && n > 4;
+            const pip = box.side
+              ? y === tall / u / 2 || y === 8 || y === tall / u - 8
+              : y % 5 === 3 && n > 4;
             const mid = (pip ? "n" : "c").repeat(Math.max(0, n - 4));
             return n > 3 ? `n${y < 3 ? "i" : "l"}${mid}dn` : "ncn";
           });
@@ -413,6 +434,7 @@ export const toy: ToyModule = {
           );
         }
         const y = floor();
+        if (box.side) nook(g, box, tall + 46, ink);
         // the shelf, with a place marked for each
         const w = box.right - box.left;
         block(g, box.left, y, w, 2, ink["tile-c"]);
@@ -437,7 +459,7 @@ export const toy: ToyModule = {
 
         // Each lies on the next, so the run's end is drawn first.
         const line = order();
-        for (let i = COUNT - 1; i >= 0; i--) {
+        for (let i = line.length - 1; i >= 0; i--) {
           const d = line[i];
           const s = d && art[all.indexOf(d)];
           if (!d || !s) continue;

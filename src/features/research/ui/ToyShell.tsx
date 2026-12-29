@@ -55,11 +55,9 @@ export interface Docked {
 /** Loaded in the browser only (`ssr: false`), so storage is readable. */
 export function ToyDock({
   text,
-  className = "",
   children,
 }: {
   text: ToyText;
-  className?: string;
   children: (docked: Docked) => ReactNode;
 }) {
   const [hidden, setHidden] = useState(readHidden);
@@ -73,7 +71,7 @@ export function ToyDock({
     setHidden(next);
   };
   return (
-    <div ref={setHere} className={`${className} noprint`}>
+    <div ref={setHere} className={`${css.dock} noprint`}>
       {hidden ? (
         <button
           type="button"

@@ -11,6 +11,7 @@ const SIZES = [
   [256, 300, true],
   [340, 300, true],
   [150, 300, true],
+  [168, 300, true],
 ] as const;
 const make = () =>
   toy.make({ ink: {} as Inks, calm: () => false, wake: () => {} });

@@ -113,7 +113,8 @@
 }
 /* a phone on its side: every line of it is for the text */
 @media (max-height: 480px) {
-  .upright {
+  .dock,
+  .toy {
     display: none;
   }
 }

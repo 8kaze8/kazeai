@@ -99,6 +99,27 @@ export function block(
   g.fillRect(a, b, snap(g, x + w) - a, snap(g, y + h) - b);
 }
 
+/**
+ * The dark nook a toy stands in on the desk, `high` px up from the box's
+ * bottom, so that it stands out from the orange shelf and the brown desk.
+ * Its inner walls are the box's sides.
+ */
+export function nook(
+  g: CanvasRenderingContext2D,
+  box: { left: number; right: number; bottom: number },
+  high: number,
+  ink: Inks,
+) {
+  const w = box.right - box.left;
+  const y = box.bottom - high;
+  block(g, box.left - 6, y, w + 12, high, ink.night);
+  block(g, box.left - 4, y + 2, w + 8, high - 2, ink["tile-c"]);
+  block(g, box.left - 2, y + 4, w + 4, high - 4, ink.night);
+  block(g, box.left, y + 6, w, high - 6, ink.line);
+  // the shade under its top
+  block(g, box.left, y + 6, w, 4, ink.raised);
+}
+
 /** A line of square pixels through the points: string, cable, spring. */
 export function rope(
   g: CanvasRenderingContext2D,

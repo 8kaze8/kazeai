@@ -638,7 +638,8 @@ hidden or not for all posts (`localStorage` `kazeos.toys`). A toy is a
 `ToyModule` (`toys/types.ts`): its physics, drawing and handles. `toys/kit.ts`
 runs it: pointer, keyboard, size, reduced motion, and frames only while
 something moves. `toys/pen.ts` draws pixels. Copy: `messages` `research.toys`.
-On a phone held sideways these toys are hidden.
+On a phone held sideways every toy is hidden, the paper pile too. On the desk
+a toy can stand in a `nook` (`toys/pen.ts`), which sets it off from the shelf.
 
 The paper pile beside the AI slop post came first and keeps its own engine
 (`ui/PaperToss`, `engine/paperToss.ts`, `engine/paperArt.ts`, physics in

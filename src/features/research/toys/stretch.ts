@@ -5,7 +5,7 @@
  * springs to the size of the word it holds.
  */
 import { clamp } from "@/engine/math";
-import { block } from "./pen";
+import { block, nook } from "./pen";
 import type { Box, Point, ToyModule } from "./types";
 
 /** "Buy" as five shops say it, shortest first. */
@@ -14,6 +14,8 @@ const WORDS = ["Buy", "Satın al", "Jetzt kaufen", "Comprar ahora"] as const;
 const NEED = [76, 104, 136, 156] as const;
 const FONT = '400 24px "Jersey 10", monospace';
 const TALL = 40;
+/** On a narrow desk the words break in two lines, so all of them fit. */
+const NARROW = [72, 84, 98, 110] as const;
 /** A word is squeezed to this share of its width before it gives up. */
 const GIVE = 0.74;
 
@@ -54,12 +56,14 @@ export const toy: ToyModule = {
       right: { x: 0, y: 0, vx: 0, vy: 0 },
     };
     const cx = () => (box.left + box.right) / 2;
-    const cy = () => (box.side ? box.bottom - 96 : (box.top + box.bottom) / 2);
-    const tall = () => (box.low ? 30 : TALL);
-    const need = () => NEED[word] ?? NEED[0];
+    const cy = () => (box.side ? box.bottom - 86 : (box.top + box.bottom) / 2);
+    const narrow = () => box.side && box.right - box.left < 200;
+    const tall = () => (box.side ? 56 : box.low ? 30 : TALL);
+    const needs = () => (narrow() ? NARROW : NEED);
+    const need = () => needs()[word] ?? NEED[0];
     const width = () => edge.right.x - edge.left.x;
     /** How far an edge may go up or down. */
-    const sway = () => (box.side ? 70 : Math.max(0, cy() - box.top - 18));
+    const sway = () => (box.side ? 48 : Math.max(0, cy() - box.top - 18));
     const keep = (e: Edge) => {
       e.x = clamp(e.x, box.left + 2, box.right - 2);
       e.y = clamp(e.y, cy() - sway(), cy() + sway());
@@ -100,7 +104,7 @@ export const toy: ToyModule = {
         if (held !== "left") free(left, right, -1, h);
         if (held !== "right") free(right, left, 1, h);
         if (held) {
-          const longer = NEED[word + 1];
+          const longer = needs()[word + 1];
           if (longer && width() >= longer) say(word + 1);
           else if (width() < need() * GIVE) say(word - 1);
         }
@@ -160,6 +164,7 @@ export const toy: ToyModule = {
       arrow: (id, dx) => dx !== 0 && say(word + (id === "left" ? -dx : dx)),
       draw(g) {
         const { left, right } = edge;
+        if (box.side) nook(g, box, 176, ink);
         const w = width();
         const h = tall() * clamp((need() / w) ** 0.45, 0.72, 1.3);
         const sink = press * 3;
@@ -192,6 +197,8 @@ export const toy: ToyModule = {
         slices(1, n - 1, -h / 2 + sink, h / 2 - 2 + sink, ink.night);
         slices(1, n - 1, -h / 2 + 2 + sink, h / 2 - 4 + sink, ink.amber);
         slices(1, n - 1, h / 2 - 8 + sink, h / 2 - 4 + sink, ink.coral);
+        if (box.side)
+          slices(1, n - 1, -h / 2 + 2 + sink, -h / 2 + 5 + sink, ink.ink);
         // the grips
         for (const x of [left.x + 8, right.x - 10])
           for (const dy of [-6, 0, 6])
@@ -204,6 +211,7 @@ export const toy: ToyModule = {
               ink.night,
             );
         const text = WORDS[word] ?? WORDS[0];
+        const lines = narrow() ? text.split(" ") : [text];
         g.font = FONT;
         g.textAlign = "center";
         g.textBaseline = "middle";
@@ -213,9 +221,11 @@ export const toy: ToyModule = {
           at(n / 2) - 2 + sink - Math.sin(hop * Math.PI) * 5,
         );
         g.rotate(Math.atan2(right.y - left.y, w) * 1.2);
-        const wide = g.measureText(text).width;
+        const wide = Math.max(...lines.map((s) => g.measureText(s).width));
         g.scale(Math.min(1.15, (w - 34) / wide), clamp(h / tall(), 0.8, 1.2));
-        g.fillText(text, 0, 0);
+        lines.forEach((s, i) =>
+          g.fillText(s, 0, (i - (lines.length - 1) / 2) * 20),
+        );
       },
     };
   },

@@ -11,6 +11,7 @@ const SIZES = [
   [256, 300, true],
   [340, 300, true],
   [150, 300, true],
+  [168, 300, true],
 ] as const;
 const ids = toy.handles.map((q) => q.id);
 const make = () =>

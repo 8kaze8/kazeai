@@ -5,7 +5,7 @@
  */
 import { clamp } from "@/engine/math";
 import { createRng } from "@/engine/rng";
-import { block, rope, stamp } from "./pen";
+import { block, nook, rope, stamp } from "./pen";
 import type { Box, Point, ToyModule } from "./types";
 import { drawParts } from "./windupArt";
 
@@ -88,12 +88,14 @@ export const toy: ToyModule = {
     const floor = () => box.bottom - 5;
     /** Too narrow for a lever on the floor: it stands on a pole. */
     const pole = () => box.right - box.left < 200;
-    const lo = () => box.left + 14 * u;
-    const hi = () => box.right - 14 * u - (pole() ? 0 : 34);
+    /** Half its length, key and all; in the nook it may touch the wall. */
+    const half = () => (box.side ? 11.5 : 14) * u;
+    const lo = () => box.left + half();
+    const hi = () => box.right - half() - (pole() ? 0 : 34);
     const home = () => lo() + (hi() - lo()) * (box.side ? 0.3 : 0.12);
     const root = () => ({
       x: box.right - 18,
-      y: floor() - (pole() ? 100 : 6),
+      y: floor() - (pole() ? 112 : 6),
     });
     const highest = () =>
       box.side ? floor() - box.top - 19 * u : box.low ? 26 : 34;
@@ -199,7 +201,7 @@ export const toy: ToyModule = {
       resize(b) {
         const share = sized ? (x - lo()) / Math.max(1, hi() - lo()) : 0;
         box = b;
-        const next = b.low || b.right - b.left < 200 ? 2 : 3;
+        const next = b.side ? 4 : b.low ? 2 : 3;
         if (next !== u) art = null;
         u = next;
         x = sized ? lo() + clamp(share, 0, 1) * (hi() - lo()) : home();
@@ -359,7 +361,7 @@ export const toy: ToyModule = {
           for (let i = 0; i < 4; i++) click();
           return;
         }
-        vy = 270;
+        vy = box.side ? 380 : 270;
         up = Math.max(up, 0.5);
         leanV += (rng() < 0.5 ? -1 : 1) * 3;
       },
@@ -375,6 +377,7 @@ export const toy: ToyModule = {
       draw(g) {
         art ??= drawParts(ink, u);
         const ground = floor();
+        if (box.side) nook(g, box, 176, ink);
         // the floor: a rail with sleepers
         block(g, box.left, ground, box.right - box.left, 2, ink.line);
         for (let i = box.left + 4; i < box.right - 6; i += 16)

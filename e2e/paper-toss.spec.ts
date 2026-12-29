@@ -203,6 +203,38 @@ test("beside the text at every size, never on it", async ({ page }) => {
     }
 });
 
+test("a phone held sideways: the text has all of it", async ({ page }) => {
+  const was = page.viewportSize()!;
+  await open(page);
+  const read = async (url: string) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.goto(url);
+    await expect(page.locator("[data-toy]")).toBeAttached({ timeout: 15_000 });
+    await expect(page.locator("[data-toy]")).toBeHidden();
+    await page
+      .locator(".pane:has(article.read)")
+      .evaluate((e) => (e.scrollTop = 1600));
+    // What is in view of the text, without the contents bar.
+    return page.evaluate(() => {
+      const rect = (s: string) =>
+        document.querySelector(s)?.getBoundingClientRect();
+      const body = rect(".fr-body");
+      return body
+        ? body.bottom - Math.max(body.top, rect(".toc-b")?.bottom ?? 0)
+        : 0;
+    });
+  };
+  const other = await read("/en/research/ai-agents-for-marketing");
+  expect(other).toBeGreaterThanOrEqual(220);
+  for (const url of [EN, TR])
+    expect(Math.abs((await read(url)) - other)).toBeLessThanOrEqual(2);
+  // Upright again, the pile is back and can be used.
+  await page.setViewportSize(was);
+  await expect(toy(page)).toBeVisible();
+  await page.locator("[data-pile]").press("Enter");
+  await expect(at(page, "pile")).toHaveCount(15);
+});
+
 test("makes way for the cookie banner", async ({ page }) => {
   await open(page);
   await page.evaluate(() => {
