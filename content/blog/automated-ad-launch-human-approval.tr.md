@@ -90,26 +90,6 @@ async function runGates(plan: Plan, gates: Gate[]) {
 
 `false` döndüren o `catch`, bütün felsefenin tek satırlık hâli. Geçmen gerektiğini kanıtlayamıyorsan, you shall not pass.
 
-:::play{kind=sort ask="Kapı bu lansmanı geçirir mi, durdurur mu?"}
-- Geçer
-  - Onaylayan kişinin bu hesapta lansman yetkisi var
-
-    Yetki kapısının cevabı net bir evet, sıradaki kapı çalışıyor.
-  - Plan, onaylanan planla birebir aynı
-
-    İmza planla eşleşiyor, onay hâlâ geçerli.
-- Durur
-  - Yetki kontrolü zaman aşımına uğradı
-
-    Kapı karar veremiyor. Karar veremiyorsa cevap hayır.
-  - Onaydan sonra bir bütçe değişti
-
-    İmza eski plana ait. Yeni planın kendi onayı gerekiyor.
-  - Tek kullanımlık kod daha önce kullanıldı
-
-    Kod bir kez çalışıyor. İkinci lansman yeni kod istiyor.
-:::
-
 ## Doğrulama: eksik reklam boyutlarını otomatik üretmek
 
 Doğrulama, bir şey açılmadan önce kreatiflere bakıyor. Tipik sorun sıkıcı: diyelim kreatifin 1:1 hâli var, yerleşim 9:16 istiyor. İnsan fark eder, iç çeker, gidip yeniden boyutlandırır.

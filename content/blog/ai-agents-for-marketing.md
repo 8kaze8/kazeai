@@ -138,22 +138,4 @@ If your team has no agents yet, don't start with one that spends money. Start wi
 4. Add a kill-switch and an action cap, then let it notify.
 5. Only then let it act, and keep budget decisions human.
 
-:::play{kind=order ask="Your first agent will pause ad sets: in what order does it earn that right?"}
-1. Write one decision your team repeats as a rule
-
-   Without a written rule there is nothing to run, and nothing to check.
-2. Run the rule in shadow mode, logging only
-
-   It says what it would have paused. No ad set changes.
-3. Compare two weeks of that log with what people did
-
-   You need the log first. The gaps show where the rule and the team disagree.
-4. The log holds up: add a kill-switch and an action cap, then let it notify
-
-   The brake goes in before the agent can touch anything.
-5. Let it pause ad sets on its own
-
-   Last, because the rule is checked and the brake is in place. The budget stays with people.
-:::
-
 Build the brake first. The loop is the easy part.

@@ -55,26 +55,6 @@ Destek soruları çoğu zaman ikisini birden içeriyor, "4417 numaralı sipariş
 
 LeanBot da Mimario da hibrit arama yapıyor. [pgvector README'si](https://github.com/pgvector/pgvector) de aynısını öneriyor: Postgres full-text aramasıyla birlikte kullan, sonuçları reciprocal rank fusion ya da bir cross-encoder ile birleştir.
 
-:::play{kind=sort ask="Bu soru için hangi arama daha güvenli?"}
-- Kelime araması
-  - KX2041 parçasının kılavuzu nerede?
-
-    Kodun karşılaştırılacak bir anlamı yok. Birebir eşleşmesi gerekiyor.
-  - Madde 14, fıkra 3 ne diyor?
-
-    Madde 15 bir embedding'e neredeyse aynı görünür. Belirleyici olan sayı.
-  - E17 hatası ne demek?
-
-    E17 ile E71 ayrı arızalar. İkisini yalnızca birebir eşleşme ayırır.
-- Vektör araması
-  - Lamba parça parça geldi, ne yapacağım?
-
-    Yardım sayfasında "hasarlı ürün" yazıyor. Kelimeler farklı, anlam aynı.
-  - Aldıktan sonra fikrimi değiştirebilir miyim?
-
-    Politikada "iade" yazıyor. Soruda o kelime yok.
-:::
-
 ## Postgres'te hibrit arama: pgvector, full-text ve RRF
 
 Postgres iki aramayı tek sorguda yapabiliyor. Her chunk satırında bir embedding kolonu (pgvector) ve bir `tsvector` kolonu (full-text) oluyor.

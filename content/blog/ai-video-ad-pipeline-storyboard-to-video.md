@@ -90,27 +90,6 @@ In the İzmir workshop, the chain was GPT Image for the frames, then Seedance fo
 
 With only a first frame, the model decides where the scene ends. With both, you decide, and consecutive scenes can share a frame, so the cuts line up.
 
-:::play{kind=order ask="Tap the steps in order, so no video is generated before a person has approved its frames."}
-1. Write the storyboard, scene by scene
-
-   Every later step reads from it: frames, motion, voiceover, durations.
-2. Check that the durations add up
-
-   A wrong plan costs nothing to reject while nothing has been generated.
-3. Generate the first and last frames
-
-   Stills are cheap, so mistakes should show up here.
-4. A person approves the frames
-
-   This is the last cheap place to say no.
-5. Animate the frames into clips
-
-   The expensive step starts only from frames someone said yes to.
-6. Merge the clips with FFmpeg
-
-   Merging needs every clip, so it waits for all the scenes.
-:::
-
 ## Async generation done right: polling loops and state machines
 
 This is the part most tutorials skip. A video request doesn't return a video. On fal, you submit to a queue and get a request id back.

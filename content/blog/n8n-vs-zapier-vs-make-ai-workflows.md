@@ -126,17 +126,6 @@ Per-execution billing doesn't care.
 A task, a credit and an execution don't cost the same, so watch how each
 counter grows rather than comparing the numbers.
 
-:::play{kind=tally ask="One form answer comes in: add the steps and see which counter stops growing."}
-| Step | Zapier tasks | Make credits | n8n runs |
-|---|---|---|---|
-| A form answer starts the flow | 0 | 1 | 1 |
-| Filter out empty answers | 0 | 0 | 0 |
-| AI summary, your own API key | 1 | 1 | 0 |
-| AI category, your own API key | 1 | 1 | 0 |
-| Add a row to Google Sheets | 1 | 1 | 0 |
-| Send a Slack message | 1 | 1 | 0 |
-:::
-
 The other differences, briefly:
 
 - Self-hosting: n8n, yes, under the licence above. Zapier and Make are hosted

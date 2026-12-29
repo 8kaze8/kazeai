@@ -83,21 +83,6 @@ async function submitVideo(plan: ScenePlan) {
 
 If the deploy lands at loop iteration 17, the run resumes at 17. `planScenes` doesn't run again, and nobody pays for it twice.
 
-:::play{kind=spot ask="The server crashes in the middle of step 3. Which step executes next?"}
-- [ ] Step 1 · Plan the scenes · result saved
-
-  The workflow code replays from the top, but this step hands back its saved result.
-- [ ] Step 2 · Make the frames · result saved
-
-  The frames are recorded. Making them again would mean paying again.
-- [x] Step 3 · Render the video · no result saved
-
-  This is the first step without a saved result, so the work picks up here.
-- [ ] Step 4 · Merge video and voice · not started
-
-  It needs the video from step 3, and that doesn't exist yet.
-:::
-
 One warning from the docs that I'd put in bold if I used bold: retried steps with side effects must be [idempotent](https://workflow-sdk.dev/docs/foundations/idempotency). Durability gives you "at least once". Exactly once is your job.
 
 ## Picking an engine: Vercel Workflow, Temporal, Inngest, Cloudflare, n8n

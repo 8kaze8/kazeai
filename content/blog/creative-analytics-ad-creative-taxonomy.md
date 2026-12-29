@@ -131,21 +131,6 @@ Tags pay off when they go back into the next brief.
 
 A brief like "test a demo hook against our current statement hook for this product, both in 9:16" (an illustrative example) is one you can learn from, because the difference between the two creatives is the thing you're measuring.
 
-:::play{kind=spot ask="Does a demo hook beat a statement hook? Pick the pair of ads that can tell you."}
-- [ ] Demo hook with a discount · statement hook without one
-
-  Two things changed. If the demo ad wins, it may be the discount.
-- [ ] Demo hook in 9:16 · statement hook in 1:1
-
-  The format changed too, so you can't say which one made the difference.
-- [x] Demo hook · statement hook, same product, offer and format
-
-  Only the hook differs, so a gap between the two points at the hook.
-- [ ] Demo hook for a recipe app · statement hook for a running app
-
-  The products differ. One of them may simply be easier to sell.
-:::
-
 The pieces sit next to each other in our system.
 
 Briefs become creatives in the [video pipeline](/en/research/ai-video-ad-pipeline-storyboard-to-video), creatives go out through [automated ad launches with human approval](/en/research/automated-ad-launch-human-approval), the verdict engine scores them, and the nightly tagger reads what was made.

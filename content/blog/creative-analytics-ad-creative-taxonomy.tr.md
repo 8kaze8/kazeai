@@ -133,21 +133,6 @@ Etiketler bir sonraki brief'e döndüğünde kendini ödüyor.
 
 "Bu ürün için demo açılışı mevcut statement açılışımıza karşı test et, ikisi de 9:16" gibi bir brief'ten (temsilî bir örnek) bir şey öğrenebilirsin, çünkü iki kreatif arasındaki fark tam da ölçtüğün şey.
 
-:::play{kind=spot ask="Demo açılışı statement açılışını geçiyor mu? Bunu gösterebilecek reklam çiftini seç."}
-- [ ] İndirimli demo açılışı · indirimsiz statement açılışı
-
-  İki şey değişti. Demo reklamı kazanırsa sebep indirim olabilir.
-- [ ] 9:16 demo açılışı · 1:1 statement açılışı
-
-  Format da değişti, farkı hangisinin yarattığını söyleyemezsin.
-- [x] Demo açılışı · statement açılışı, ürün, teklif ve format aynı
-
-  Sadece açılış farklı, yani aradaki fark açılışı işaret ediyor.
-- [ ] Tarif uygulaması için demo açılışı · koşu uygulaması için statement açılışı
-
-  Ürünler farklı. Biri zaten daha kolay satılıyor olabilir.
-:::
-
 Bizim sistemde parçalar yan yana duruyor.
 
 Brief'ler [video pipeline'ında](/tr/research/yapay-zeka-ile-reklam-videosu-uretimi) kreatife dönüşüyor, kreatifler [insan onaylı reklam otomasyonu](/tr/research/insan-onayli-reklam-otomasyonu) ile yayına çıkıyor, verdict motoru onları puanlıyor, gece çalışan etiketleyici de üretileni okuyor.

@@ -92,26 +92,6 @@ async function runGates(plan: Plan, gates: Gate[]) {
 
 The `catch` that returns `false` is the whole philosophy in one line. You shall not pass, unless you can prove you should.
 
-:::play{kind=sort ask="Does the gate let this launch through, or stop it?"}
-- Goes through
-  - The approver may launch into this account
-
-    A clear yes, so the next gate runs.
-  - The plan is identical to the approved one
-
-    The signature matches the plan, so the approval still counts.
-- Stops
-  - The permission check timed out
-
-    The gate can't decide, so the answer is no.
-  - One budget changed after the approval
-
-    The signature belongs to the old plan. The new one needs approval.
-  - The one-time code was already used
-
-    It works once. Ask for a new one.
-:::
-
 ## Verify: generating missing ad sizes automatically
 
 Verify checks the creatives before anything opens. The typical problem is boring: say a creative exists in 1:1 and the placement wants 9:16. A human would notice, sigh, and go resize it.

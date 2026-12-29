@@ -125,27 +125,6 @@ Reviewer ne derse desin, insan onayı olmadan hiçbir PR merge olmuyor. Reviewer
 
 Üç seviyeyi her tasarım toplantısında savunurum. Her şeyi aynı ses tonuyla raporlayan bir reviewer'ı ekip daha çarşambadan dinlemeyi bırakır. Nadiren "blocker" diyen bir reviewer ise dediğinde dinleniyor.
 
-:::play{kind=sort ask="Bulguları ayır: hangisi merge'i durdurur, hangisi bu PR'da düzelir, hangisi insanın kararı?"}
-- Blocker
-  - Config dosyasına canlı bir API anahtarı commit edilmiş
-
-    Repoyu okuyabilen herkes anahtarı kullanabilir. Merge durur, anahtar yenilenir.
-  - Bir endpoint, kimin sorduğuna bakmadan her müşterinin faturasını döndürüyor
-
-    Değişiklik özel veriyi dışarıya açıyor. Merge durur.
-- Fix
-  - Bir hata mesajı yanlış form alanını söylüyor
-
-    Açıkça yanlış, ama para, veri ya da erişim riski yok. Bu PR'da düzelt.
-  - Yeni bir fonksiyon reponun yazılı isimlendirme kuralına uymuyor
-
-    Standart açık, değişiklik küçük. Yeri bu PR.
-- Note
-  - Çalışan bu fonksiyon ikiye bölünse daha rahat okunabilir
-
-    Bozuk bir şey yok, çiğnenen bir kural da yok. Bir insan tartar.
-:::
-
 Secret'lar ve harcama hem hook'larda hem reviewer'da bilerek var. Ücretli üretken AI API'leri çağıran bir kod tabanında sızan bir anahtar ya da unutulan bir limit doğrudan fatura demek.
 
 Maliyet tarafının ayrı bir yazısı var: [yapay zekâ maliyet kontrolü](/tr/research/yapay-zeka-maliyet-kontrolu).

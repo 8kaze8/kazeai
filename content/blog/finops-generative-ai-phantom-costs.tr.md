@@ -119,21 +119,6 @@ Bunu bizdeki olayın otopsisine çevirmeyeceğim. Genel olarak bir video pipelin
 
 Dördünün de çaresi aynı: faturalanan bir iş, bir satır. Anahtar tedarikçinin request id'si, yazma işlemi idempotent. Aynı id için ikinci bir yazma gelirse yeni satır eklemiyor, mevcut satırı güncelliyor.
 
-:::play{kind=spot ask="Faturada A1, B7 ve C3 işleri var, her biri 0,60 $. Defterdeki hayalet satır hangisi?"}
-- [ ] A1 · video, 6 sn · başarılı · 0,60 $
-
-  A1 faturada var: faturalanan bir iş, bir satır.
-- [ ] B7 · video, 6 sn · ikinci deneme · 0,60 $
-
-  Tekrar deneme şüpheli duruyor ama tedarikçi B7'yi faturalamış. Satır doğru.
-- [x] D4 · video, 6 sn · başarısız · 0,60 $
-
-  Faturada D4 yok. İş başarısız oldu, kimse ücret almadı, defter yine de tam fiyat yazdı.
-- [ ] C3 · video, 6 sn · başarılı · 0,60 $
-
-  C3 faturada var: faturalanan bir iş, bir satır.
-:::
-
 Toplamdaki fark, sorunu gerçekte olduğundan küçük gösterebilir. Hayalet satırlar toplamı yukarı iter, kaydetmeyi unuttuğun çağrılar aşağı çeker, birbirini kısmen dengeler.
 
 Toplamdaki küçük fark satırların doğru olduğunu kanıtlamaz. 3. adımdaki eşleştirmenin 1. adımdaki toplamdan daha önemli olması bu yüzden.

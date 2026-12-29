@@ -55,6 +55,62 @@
         "name": "Lastik düğme",
         "right": "Düğmenin sağ kenarı",
         "left": "Düğmenin sol kenarı"
+      },
+      "windup": {
+        "name": "Kurmalı robot",
+        "robot": "Robot",
+        "key": "Kurma anahtarı",
+        "brake": "Fren kolu"
+      },
+      "wall": {
+        "name": "Tuğla duvar",
+        "commit": "Zararsız commit {n}",
+        "risky": "Tehlikeli commit {n}"
+      },
+      "flipbook": {
+        "name": "Çevirmeli kitapçık",
+        "book": "Sayfaları çevir"
+      },
+      "stamp": {
+        "name": "Lastik damga",
+        "stamp": "Lastik damga",
+        "sheet": "Plan kağıdı"
+      },
+      "tags": {
+        "name": "Etiketler ve küçük bir reklam",
+        "tag": "Etiket {n}"
+      },
+      "domino": {
+        "name": "Domino dizisi",
+        "row": "Domino dizisi"
+      },
+      "ghosts": {
+        "name": "Hayaletli defter",
+        "ledger": "Defter",
+        "ghost": "Hayalet satır {n}"
+      },
+      "magnet": {
+        "name": "Mıknatıs ve notlar",
+        "magnet": "At nalı mıknatıs"
+      },
+      "dial": {
+        "name": "Bütçe düğmesi",
+        "knob": "Bütçe düğmesi",
+        "tube": "Jeton tüpü"
+      },
+      "pigeon": {
+        "name": "Zarflar ve posta gözleri",
+        "envelope": "Zarf {n}"
+      },
+      "cables": {
+        "name": "Bağlantı kabloları",
+        "cable": "Kablo {n}",
+        "plug": "Fiş {n}"
+      },
+      "plug": {
+        "name": "Tek fiş, birçok cihaz",
+        "device": "Cihaz {n}",
+        "plug": "Ağır fiş"
       }
     }
   },

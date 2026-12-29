@@ -118,21 +118,6 @@ One line we don't cross: humans decide budget. Claude can apply a budget change 
 
 Sentinel can scale within rules a person wrote, under an action cap. Nobody hands an agent a blank cheque and a target ROAS and hopes for the best.
 
-:::play{kind=spot ask="Four messages to an ad agent. Which one hands it the budget decision?"}
-- [ ] "Set the recipe app campaign to $80 a day."
-
-  A person picked the campaign and the number. The agent only applies them.
-- [ ] "Show me yesterday's spend by campaign, highest first."
-
-  This only reads. No money moves.
-- [x] "Move more money to whatever looks best today."
-
-  How much, and to which campaign? The agent has to choose both.
-- [ ] "Cut this campaign's budget from $50 to $30."
-
-  It changes money, but the person already made the decision.
-:::
-
 Meta's design points the same way.
 
 Its [agent rules](https://developers.facebook.com/blog/post/2026/07/16/meta-ads-mcp-server/) "define the actions an AI agent can and cannot take on a given ad account or catalog", for example reading performance data without changing budgets, campaigns or creative.

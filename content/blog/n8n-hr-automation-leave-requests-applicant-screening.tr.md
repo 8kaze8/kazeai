@@ -160,23 +160,6 @@ Bir kural tek cümleyle açıklanabiliyor. "Formda X yazdığı için elendin",
 adayın anlayabileceği ve itiraz edebileceği bir cevap. "Model sana 0,41 verdi"
 değil.
 
-:::play{kind=sort ask="Kurallar: portfolyo linki ve pozisyonda en az 2 yıl. Hangi başvuru nereye gider?"}
-- Bir insan okur
-  - Portfolyo linki var, pozisyonda tam 2 yıl
-
-    "En az 2" 2'yi de kapsıyor. İki kural da tamam, sıra insanda.
-  - Portfolyo linki var, 6 yıl, ön yazıda yazım hataları
-
-    Hiçbir kural yazım hatasından söz etmiyor. Önemli olup olmadığına insan karar verir.
-- Otomatik cevap
-  - Portfolyo linki yok, pozisyonda 9 yıl
-
-    Sebep tek cümleye sığıyor: formda portfolyo linki yok. Dokuz yıl bir kuralı silmiyor.
-  - Portfolyo linki var, pozisyonda 1 yıl
-
-    Kural en az 2 diyor, formda 1 yazıyor. Aday bunu kontrol edip itiraz edebilir.
-:::
-
 Çekincem şu: kurallar da otomatik. Kural tabanlı bir filtre de insanlar hakkında
 otomatik karar veriyor; o yüzden kriterler yazılı olmalı, işe alım yöneticisiyle
 üzerinde anlaşılmalı ve gözden geçirilebilmeli.

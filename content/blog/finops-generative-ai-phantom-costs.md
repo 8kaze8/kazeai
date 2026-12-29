@@ -119,21 +119,6 @@ I won't turn this into a post-mortem of our case. In general, these are the comm
 
 The cure for all four is the same: one billed job, one row, keyed by the vendor's request id, written idempotently. If a second write arrives for the same id, it updates the row instead of adding one.
 
-:::play{kind=spot ask="The invoice bills jobs A1, B7 and C3 at $0.60 each. Which ledger row is the ghost?"}
-- [ ] A1 · video, 6 s · succeeded · $0.60
-
-  A1 is on the invoice: one billed job, one row.
-- [ ] B7 · video, 6 s · second attempt · $0.60
-
-  A retry looks suspicious, but the vendor billed B7. The row is right.
-- [x] D4 · video, 6 s · failed · $0.60
-
-  The invoice has no D4. The job failed, nobody billed it, and the ledger still wrote the full price.
-- [ ] C3 · video, 6 s · succeeded · $0.60
-
-  C3 is on the invoice: one billed job, one row.
-:::
-
 A total gap can also understate the problem. Phantom rows push your number up, and calls you forgot to record push it down. They partly cancel.
 
 A small total gap is not proof that the rows are right, which is why the matching in step 3 matters more than the totals in step 1.

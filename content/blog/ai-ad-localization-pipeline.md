@@ -120,14 +120,6 @@ Multiply that by a headline, a caption and a voiceover script, and you see why t
 
 The language that needs the most room also changes from phrase to phrase. Above, it was Portuguese. On the next button it's another one, so budget every text on its own.
 
-:::play{kind=fit ask="Widen the button until all five languages fit. How many characters does it need?"}
-- EN: Learn more
-- TR: Daha fazla bilgi
-- DE: Mehr erfahren
-- FR: En savoir plus
-- PT: Saiba mais
-:::
-
 The win I care about isn't the number of versions. It's whether a creative that already works gets a fair chance in a market it wasn't made for.
 
 More languages give a good creative more chances, and we measure how localized versions perform like any other creative.

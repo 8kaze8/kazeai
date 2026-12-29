@@ -55,6 +55,62 @@
         "name": "A rubber button",
         "right": "The button's right edge",
         "left": "The button's left edge"
+      },
+      "windup": {
+        "name": "A wind-up robot",
+        "robot": "Robot",
+        "key": "Wind-up key",
+        "brake": "Brake lever"
+      },
+      "wall": {
+        "name": "A brick wall",
+        "commit": "Harmless commit {n}",
+        "risky": "Dangerous commit {n}"
+      },
+      "flipbook": {
+        "name": "A flipbook",
+        "book": "Turn the pages"
+      },
+      "stamp": {
+        "name": "A rubber stamp",
+        "stamp": "Rubber stamp",
+        "sheet": "Plan sheet"
+      },
+      "tags": {
+        "name": "Tags and a small ad",
+        "tag": "Tag {n}"
+      },
+      "domino": {
+        "name": "A row of dominoes",
+        "row": "Row of dominoes"
+      },
+      "ghosts": {
+        "name": "A haunted ledger",
+        "ledger": "Ledger",
+        "ghost": "Ghost row {n}"
+      },
+      "magnet": {
+        "name": "A magnet and notes",
+        "magnet": "Horseshoe magnet"
+      },
+      "dial": {
+        "name": "A budget knob",
+        "knob": "Budget knob",
+        "tube": "Coin tube"
+      },
+      "pigeon": {
+        "name": "Envelopes and pigeonholes",
+        "envelope": "Envelope {n}"
+      },
+      "cables": {
+        "name": "Patch cables",
+        "cable": "Cable {n}",
+        "plug": "Plug {n}"
+      },
+      "plug": {
+        "name": "One plug, many devices",
+        "device": "Device {n}",
+        "plug": "Heavy plug"
       }
     }
   },

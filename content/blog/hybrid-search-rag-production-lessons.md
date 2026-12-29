@@ -47,26 +47,6 @@ Support questions mix both kinds, as in "where's order 4417, it was the blue one
 
 The [pgvector README](https://github.com/pgvector/pgvector) recommends the same thing: use it together with Postgres full-text search, then combine the results with reciprocal rank fusion or a cross-encoder.
 
-:::play{kind=sort ask="Which search is the safer bet for this question?"}
-- Keyword search
-  - Where is the manual for part KX2041?
-
-    The code has no meaning to compare. It must match exactly.
-  - What does Article 14, paragraph 3 say?
-
-    Article 15 looks almost the same to an embedding. The number decides.
-  - What does error E17 mean?
-
-    E17 and E71 are different faults. Only an exact match separates them.
-- Vector search
-  - The lamp arrived in pieces, what now?
-
-    The help page says "damaged items". Different words, same meaning.
-  - Can I change my mind after buying?
-
-    The policy says "returns". The question never does.
-:::
-
 ## Hybrid search in Postgres: pgvector, full-text and RRF
 
 Postgres can do both searches in one query. Each chunk row gets an embedding column (pgvector) and a `tsvector` column (full-text).

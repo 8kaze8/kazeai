@@ -113,21 +113,6 @@ Aşmadığımız bir çizgi var: bütçeye insan karar verir. Claude bütçe de�
 
 Sentinel de ancak bir insanın yazdığı kurallar içinde, aksiyon limitinin içinde kalarak ölçekleyebiliyor. Kimse agent'a açık çek ve hedef ROAS verip gerisini şansa bırakmıyor.
 
-:::play{kind=spot ask="Reklam agent'ına dört mesaj. Hangisi bütçe kararını ona bırakıyor?"}
-- [ ] "Tarif uygulaması kampanyasını günde 80 dolara ayarla."
-
-  Kampanyayı da rakamı da insan seçti. Agent sadece uyguluyor.
-- [ ] "Dünkü harcamayı kampanya kampanya göster, en yüksek üstte."
-
-  Bu sadece okuma. Para yer değiştirmiyor.
-- [x] "Bugün hangisi iyi görünüyorsa ona daha çok para kaydır."
-
-  Ne kadar ve hangi kampanyaya? İkisini de agent seçmek zorunda.
-- [ ] "Bu kampanyanın bütçesini 50 dolardan 30 dolara indir."
-
-  Paraya dokunuyor ama kararı insan zaten vermiş.
-:::
-
 Meta'nın tasarımı da aynı yönü gösteriyor.
 
 Duyurudaki [agent kuralları](https://developers.facebook.com/blog/post/2026/07/16/meta-ads-mcp-server/), bir AI agent'ın belirli bir reklam hesabında ya da katalogda neyi yapıp neyi yapamayacağını tanımlıyor; örneğin bütçeye, kampanyaya ya da kreatife dokunmadan performans verisini okumak.

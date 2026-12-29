@@ -5,6 +5,18 @@
 export const POST_TOYS = {
   "ai-slop-where-i-draw-the-line": "paper",
   "ai-ad-localization-pipeline": "stretch",
+  "ai-agents-for-marketing": "windup",
+  "ai-coding-agent-guardrails-hooks-code-review": "wall",
+  "ai-video-ad-pipeline-storyboard-to-video": "flipbook",
+  "automated-ad-launch-human-approval": "stamp",
+  "creative-analytics-ad-creative-taxonomy": "tags",
+  "durable-workflows-ai-pipelines": "domino",
+  "finops-generative-ai-phantom-costs": "ghosts",
+  "hybrid-search-rag-production-lessons": "magnet",
+  "meta-tiktok-ads-claude-mcp": "dial",
+  "n8n-hr-automation-leave-requests-applicant-screening": "pigeon",
+  "n8n-vs-zapier-vs-make-ai-workflows": "cables",
+  "what-is-mcp-model-context-protocol": "plug",
 } as const satisfies Record<string, string>;
 
 export type ToyId = (typeof POST_TOYS)[keyof typeof POST_TOYS];

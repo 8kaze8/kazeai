@@ -125,27 +125,6 @@ No PR merges without a human approval, whatever the reviewer says. The reviewer 
 
 I'd defend the three levels in any design review. A reviewer that reports everything at the same volume trains people to ignore it by Wednesday. One that rarely says "blocker" gets listened to when it does.
 
-:::play{kind=sort ask="Sort the findings: what stops the merge, what gets fixed in this PR, what is a person's call?"}
-- Blocker
-  - A live API key is committed in a config file
-
-    Anyone who can read the repo can use the key. The merge stops and the key gets replaced.
-  - An endpoint returns any customer's invoices without checking who asks
-
-    The change opens private data to the outside. The merge stops.
-- Fix
-  - An error message names the wrong form field
-
-    It's plainly wrong, but no money, data or access is at risk. Correct it in this PR.
-  - A new function breaks the repo's written naming rule
-
-    The standard is clear and the change is small, so it belongs in this PR.
-- Note
-  - This working function might read better as two
-
-    Nothing is broken and no rule is broken. A person weighs it.
-:::
-
 Secrets and spend show up in both the hooks and the reviewer on purpose. In a codebase that calls paid generative APIs, a leaked key or a missing cap is a bill. The cost side has its own post: [FinOps for generative AI](/en/research/finops-generative-ai-phantom-costs).
 
 ## Tests as a guardrail: ~21.5K tests and 22/22 mutants

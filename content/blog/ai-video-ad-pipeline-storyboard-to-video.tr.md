@@ -90,27 +90,6 @@ O sayfa artık 1080p de sunuyor; Nisan 2026 tarihli karşılaştırmada hâlâ 7
 
 İkisini de verirsen sen karar veriyorsun, art arda gelen sahneler bir kareyi paylaşabiliyor, kesmeler de oturuyor.
 
-:::play{kind=order ask="Adımlara sırayla dokun: kareleri bir insan onaylamadan hiçbir video üretilmesin."}
-1. Storyboard'u sahne sahne yaz
-
-   Sonraki her adım buradan okuyor: kareler, hareket, seslendirme, süreler.
-2. Sürelerin toplamını kontrol et
-
-   Henüz hiçbir şey üretilmemişken yanlış planı reddetmek bedava.
-3. İlk ve son kareleri üret
-
-   Durağan kare ucuz, hata burada ortaya çıksın.
-4. Kareleri bir insan onaylasın
-
-   Hayır demenin ucuz olduğu son yer burası.
-5. Karelerden klipleri üret
-
-   Pahalı adım ancak birinin evet dediği karelerden başlıyor.
-6. Klipleri FFmpeg ile birleştir
-
-   Birleştirme bütün klipleri istiyor, o yüzden tüm sahneleri bekliyor.
-:::
-
 ## Asenkron üretimi doğru yapmak: polling döngüleri ve state machine'ler
 
 Tutorial'ların çoğunun atladığı kısım bu. Video isteği sana video döndürmüyor. fal'da kuyruğa bir istek atıyorsun, karşılığında bir request id alıyorsun.

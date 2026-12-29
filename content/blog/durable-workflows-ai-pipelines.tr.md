@@ -85,21 +85,6 @@ async function submitVideo(plan: ScenePlan) {
 
 Deploy döngünün 17. turuna denk gelirse run 17'den devam ediyor. `planScenes` yeniden çalışmıyor, kimse onun parasını iki kez ödemiyor.
 
-:::play{kind=spot ask="Sunucu 3. step'in ortasında çöküyor. Sırada hangi step çalışır?"}
-- [ ] Step 1 · Sahneleri planla · sonuç kayıtlı
-
-  Workflow kodu baştan oynatılıyor ama bu step kayıtlı sonucunu geri veriyor.
-- [ ] Step 2 · Kareleri üret · sonuç kayıtlı
-
-  Kareler kayıtlı. Yeniden üretmek yeniden ödemek olurdu.
-- [x] Step 3 · Videoyu render et · kayıtlı sonuç yok
-
-  Kayıtlı sonucu olmayan ilk step bu, iş buradan devam ediyor.
-- [ ] Step 4 · Videoyla sesi birleştir · başlamadı
-
-  Step 3'ün videosuna ihtiyacı var, o da henüz yok.
-:::
-
 Dokümantasyondaki bir uyarıyı aynen aktarıyorum: tekrar denenen step'in yan etkisi varsa [idempotent](https://workflow-sdk.dev/docs/foundations/idempotency) olmak zorunda. Durability "en az bir kez" garantisi veriyor. "Tam bir kez" kısmı sana kalmış.
 
 ## Motor seçimi: Vercel Workflow, Temporal, Inngest, Cloudflare, n8n

@@ -159,23 +159,6 @@ A rule can be explained in one sentence. "You were filtered because the form
 says X" is a reply a candidate can understand and contest. "The model scored
 you 0.41" is not.
 
-:::play{kind=sort ask="The rules: a portfolio link and at least 2 years in the role. Where does each application go?"}
-- A person reads it
-  - Portfolio link, exactly 2 years in the role
-
-    "At least 2" includes 2. Both rules pass, so a person takes over.
-  - Portfolio link, 6 years, typos in the cover letter
-
-    No rule mentions typos. Whether they matter is a person's call.
-- Automatic reply
-  - No portfolio link, 9 years in the role
-
-    The reason fits in one sentence: the form has no portfolio link. Nine years don't cancel a rule.
-  - Portfolio link, 1 year in the role
-
-    The rule says at least 2, the form says 1. The candidate can check that and contest it.
-:::
-
 The caveat: rules are automated too. A rule-based filter still makes automated
 decisions about people, so the criteria should be written down, agreed with the
 hiring manager, and reviewable.

@@ -136,17 +136,6 @@ cezalandırıyor, çalıştırma başına ücret umursamıyor.
 Bir task, bir kredi ve bir çalıştırma aynı fiyatta değil. O yüzden sayıları
 birbiriyle kıyaslama, her sayacın nasıl büyüdüğüne bak.
 
-:::play{kind=tally ask="Bir form yanıtı geldi: adımları ekle, hangi sayacın büyümeyi bıraktığını gör."}
-| Adım | Zapier task | Make kredi | n8n çalıştırma |
-|---|---|---|---|
-| Form yanıtı akışı başlatıyor | 0 | 1 | 1 |
-| Boş yanıtları filtrele | 0 | 0 | 0 |
-| Yapay zeka özeti, kendi API anahtarınla | 1 | 1 | 0 |
-| Yapay zeka kategorisi, kendi API anahtarınla | 1 | 1 | 0 |
-| Google Sheets'e satır ekle | 1 | 1 | 0 |
-| Slack mesajı gönder | 1 | 1 | 0 |
-:::
-
 Diğer farklar kısaca:
 
 - Self-host: n8n'de var, yukarıdaki lisansla. Zapier ve Make barındırılan

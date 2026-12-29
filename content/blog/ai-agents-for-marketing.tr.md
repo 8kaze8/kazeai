@@ -142,22 +142,4 @@ Ekibinde henüz hiç agent yoksa para harcayan bir agent'la başlama. Shadow mod
 4. Bir kill-switch ve aksiyon limiti ekle, sonra bildirim göndermesine izin ver.
 5. Ancak bundan sonra aksiyon almasına izin ver ve bütçe kararlarını insanda tut.
 
-:::play{kind=order ask="İlk agent'ın reklam setlerini durduracak: bu yetkiyi hangi sırayla kazanır?"}
-1. Ekibinin tekrar tekrar verdiği bir kararı kural olarak yaz
-
-   Yazılı kural yoksa çalıştıracak da kontrol edecek de bir şey yok.
-2. Kuralı shadow mode'da, sadece loglayarak çalıştır
-
-   Neyi durduracağını söylüyor. Hiçbir reklam seti değişmiyor.
-3. İki haftalık logu insanların yaptıklarıyla karşılaştır
-
-   Önce log lazım. Farklar, kuralla ekibin nerede ayrıştığını gösterir.
-4. Log tutuyor: kill-switch ve aksiyon limiti ekle, sonra bildirim göndermesine izin ver
-
-   Agent bir şeye dokunabilmeden önce fren yerinde olmalı.
-5. Reklam setlerini kendi başına durdurmasına izin ver
-
-   En son, çünkü kural kontrol edildi ve fren yerinde. Bütçe yine insanlarda.
-:::
-
 Önce freni kur. Döngü işin kolay kısmı.

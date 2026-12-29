@@ -116,14 +116,6 @@ Bunu bir başlık, bir altyazı ve bir seslendirme scriptiyle çarp; karakter b�
 
 En çok yer isteyen dil de metinden metne değişiyor. Yukarıda Portekizceydi. Sıradaki butonda başka bir dil, o yüzden her metni ayrı bütçele.
 
-:::play{kind=fit ask="Beş dil de sığana kadar butonu genişlet. Kaç karakter gerekiyor?"}
-- EN: Learn more
-- TR: Daha fazla bilgi
-- DE: Mehr erfahren
-- FR: En savoir plus
-- PT: Saiba mais
-:::
-
 Benim baktığım kazanç versiyon sayısı değil. Zaten çalışan bir kreatifin, kendisi için yapılmamış bir pazarda adil bir şans bulup bulmadığı.
 
 Daha fazla dil, iyi bir kreatife kazanmak için daha fazla şans veriyor; yerelleştirilmiş versiyonların performansını da diğer her kreatif gibi ölçüyoruz.
