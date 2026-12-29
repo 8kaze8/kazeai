@@ -35,7 +35,12 @@
       "left": "{n} dk kaldı",
       "end": "Bitti"
     },
-    "byline": "Yazan: <author>{name}</author>"
+    "byline": "Yazan: <author>{name}</author>",
+    "yarn": {
+      "play": "Yumakla oyna",
+      "hide": "Yumağı gizle",
+      "show": "Yumağı göster"
+    }
   },
   "twin": {
     "author": "Yazar",
@@ -140,7 +145,7 @@
       },
       "device": {
         "heading": "Tarayıcında duranlar",
-        "body": "Banttaki cevabın ve tarihi, dilin, bir de oyun ilerlemen (loot, dünya seviyesi, Alba'nın tüy rengi). Kabul edersen PostHog'un çerezleri ve depo kayıtları da."
+        "body": "Banttaki cevabın ve tarihi, dilin, bir de oyun ilerlemen (loot, dünya seviyesi, Alba'nın tüy rengi) ve bir yazıda yumağı gizlediysen o tercih. Kabul edersen PostHog'un çerezleri ve depo kayıtları da."
       },
       "undo": {
         "heading": "Fikrini değiştirirsen",

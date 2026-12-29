@@ -25,7 +25,13 @@ import type {
 } from "@/features/os/model/bus";
 import { Cat } from "./cat";
 import type { CatEnv, CatState, Surface, Toy } from "./types";
-import { makeRope, stepRope, type Drape } from "./yarn";
+import {
+  drawYarnBall,
+  makeRope,
+  stepRope,
+  YARN_THREAD,
+  type Drape,
+} from "./yarn";
 
 /** How long the triple-click hiss (and its red aura) lasts, s. */
 export const HISS_S = 2.5;
@@ -818,38 +824,13 @@ export function createAlbaStage(
     g.setTransform(0.5, 0, 0, 0.5, 0, 0);
     const R = YARN_R;
     if (mode === "yarn") {
-      g.strokeStyle = "#bda0ff";
+      g.strokeStyle = YARN_THREAD;
       g.lineWidth = 3;
       g.lineJoin = "round";
       g.beginPath();
       rope.forEach((r, i) => (i ? g.lineTo(r.x, r.y) : g.moveTo(r.x, r.y)));
       g.stroke();
-      g.save();
-      g.translate(ball.x, ball.y);
-      g.rotate(ball.a);
-      g.fillStyle = "#05090a";
-      g.beginPath();
-      g.arc(0, 0, R + 2, 0, 7);
-      g.fill();
-      g.fillStyle = "#bda0ff";
-      g.beginPath();
-      g.arc(0, 0, R, 0, 7);
-      g.fill();
-      g.clip();
-      g.strokeStyle = "#6f4fc0";
-      g.lineWidth = 3;
-      for (let i = -2; i < 3; i++) {
-        g.beginPath();
-        g.arc(i * 9 - 30, 0, 30, -0.8, 0.8);
-        g.stroke();
-      }
-      g.strokeStyle = "#e4d8ff";
-      for (let i = -1; i < 2; i++) {
-        g.beginPath();
-        g.arc(0, i * 10 + 26, 26, -2.3, -0.8);
-        g.stroke();
-      }
-      g.restore();
+      drawYarnBall(g, ball.x, ball.y, ball.a, R);
     }
     const l = lure ?? (mode === "laser" && P.seen && !P.quiet ? P : null);
     if (l && !("hide" in l && l.hide)) {

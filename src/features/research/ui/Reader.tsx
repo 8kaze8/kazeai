@@ -6,6 +6,7 @@
  * The header, the text and the neighbours are server-rendered and passed
  * in; this component only watches the reading (engine/reader.ts).
  */
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { fill } from "@/content/fill";
 import { reducedMotion } from "@/engine/signals";
@@ -19,6 +20,12 @@ import { Link } from "@/i18n/link";
 import type { RoadLabel } from "../model/reading";
 import { track } from "@/features/analytics/model/client";
 import { createReader, type Reader as ReaderEngine } from "../engine/reader";
+import { finishedChapters } from "../model/edgeYarn";
+import type { EdgeYarnCopy } from "./EdgeYarn";
+
+const EdgeYarn = dynamic(() => import("./EdgeYarn").then((m) => m.EdgeYarn), {
+  ssr: false,
+});
 
 export interface ReaderCopy {
   contents: string;
@@ -39,6 +46,8 @@ export interface ReaderCopy {
   share: { copy: string; copied: string; back: string };
   /** P-DEC-07: "{n} min left", and the line once the end is in view. */
   toc: { left: string; end: string };
+  /** Only for posts that have the yarn. */
+  yarn?: EdgeYarnCopy;
 }
 
 export interface Chapter {
@@ -258,6 +267,19 @@ export function Reader({
           </div>
           {around}
         </footer>
+        {copy.yarn ? (
+          <EdgeYarn
+            copy={copy.yarn}
+            finished={finishedChapters(
+              chapters.map((c) => c.id),
+              seen,
+              current,
+              left.end,
+            )}
+            total={chapters.length}
+            prose={proseRef}
+          />
+        ) : null}
       </article>
     </>
   );

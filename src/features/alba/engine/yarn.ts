@@ -97,3 +97,43 @@ export function stepRope(
     }
   }
 }
+
+export const YARN_THREAD = "#bda0ff";
+
+/** The ball of yarn, turned by `a`. The strands are drawn for a radius of 20. */
+export function drawYarnBall(
+  g: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  a: number,
+  radius: number,
+): void {
+  const R = 20;
+  g.save();
+  g.translate(x, y);
+  g.scale(radius / R, radius / R);
+  g.rotate(a);
+  g.fillStyle = "#05090a";
+  g.beginPath();
+  g.arc(0, 0, R + 2, 0, 7);
+  g.fill();
+  g.fillStyle = YARN_THREAD;
+  g.beginPath();
+  g.arc(0, 0, R, 0, 7);
+  g.fill();
+  g.clip();
+  g.strokeStyle = "#6f4fc0";
+  g.lineWidth = 3;
+  for (let i = -2; i < 3; i++) {
+    g.beginPath();
+    g.arc(i * 9 - 30, 0, 30, -0.8, 0.8);
+    g.stroke();
+  }
+  g.strokeStyle = "#e4d8ff";
+  for (let i = -1; i < 2; i++) {
+    g.beginPath();
+    g.arc(0, i * 10 + 26, 26, -2.3, -0.8);
+    g.stroke();
+  }
+  g.restore();
+}
