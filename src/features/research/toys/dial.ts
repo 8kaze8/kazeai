@@ -337,14 +337,18 @@ export const toy: ToyModule = {
       move(at) {
         if (shake) shake.at = at;
         if (!hand || hand.auto) return;
-        // Only the way round the knob turns it, not the way to its middle.
+        // The way round the knob turns it. Near its middle there is no way
+        // round, so there a pull to the right or up turns it up.
         const x = hand.last.x - knob.x;
         const y = hand.last.y - knob.y;
         const far = Math.hypot(x, y) || 1;
         const round =
           (x * (at.y - hand.last.y) - y * (at.x - hand.last.x)) / far;
+        const rim = clamp(far / knob.r - 0.3, 0, 0.4) / 0.4;
+        const pull = at.x - hand.last.x - (at.y - hand.last.y);
+        const way = round * rim + pull * (1 - rim);
         hand.want = clamp(
-          hand.want + round / Math.max(far, knob.r * 0.7),
+          hand.want + way / Math.max(far, knob.r * 0.7),
           -PAST,
           SWEEP + PAST,
         );

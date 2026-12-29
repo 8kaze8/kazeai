@@ -285,6 +285,8 @@ export const toy: ToyModule = {
         far(b) < far(a) ? b : a,
       );
       l.goal = holes.indexOf(to);
+      // On its way out it turns round: it can't be sent both ways at once.
+      l.out = false;
       const d = far(to) || 1;
       const v = Math.min(FASTEST, Math.sqrt(2 * RUB * d) + 170);
       l.vx = ((to.tuck.x - l.x) / d) * v;

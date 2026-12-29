@@ -1,87 +1,339 @@
 /**
- * The small games inside posts (`:::play`): every published post that has
- * one is played by keyboard on the desktop and by touch on the phone, and
- * reads as text without JavaScript. Runs against supabase/seed/posts.json.
+ * The toys at the edge of the posts (features/research/toys): each can be
+ * handled by mouse, finger and keyboard, comes to rest by itself, and never
+ * gets in the way of reading, at every size and in both languages. The paper
+ * pile has its own spec (paper-toss). Runs against supabase/seed/posts.json.
  */
+import type { Page } from "@playwright/test";
 import posts from "../supabase/seed/posts.json" with { type: "json" };
-import { expect, isMobile, ready, test } from "./helpers";
+import { POST_TOYS } from "../src/features/research/toys/registry";
+import { expect, isMobile, test } from "./helpers";
 
-const played = posts
-  .filter((p) => p.translations.en.bodyMd.includes(":::play{"))
-  .flatMap((p) => [
-    `/en/research/${p.translations.en.slug}`,
-    `/tr/research/${p.translations.tr.slug}`,
-  ]);
+const toys = posts.flatMap((p) => {
+  const id = (POST_TOYS as Record<string, string>)[p.translations.en.slug];
+  if (!id || id === "paper") return [];
+  return [
+    {
+      id,
+      en: `/en/research/${p.translations.en.slug}`,
+      tr: `/tr/research/${p.translations.tr.slug}`,
+    },
+  ];
+});
 
-for (const url of played) {
-  test(`${url}: the game plays to its end`, async ({ page }) => {
-    const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(String(e)));
-    await page.goto(url);
-    await ready(page);
-    const game = page.locator("article.read .play");
-    await expect(game).toHaveCount(1);
-    const mobile = isMobile(page);
-    const press = async (b: ReturnType<typeof game.locator>) => {
-      if (mobile) return b.tap();
-      await b.focus();
-      await page.keyboard.press("Enter");
-    };
+const toy = (page: Page) => page.locator("[data-toy]");
+const still = (page: Page) =>
+  expect(toy(page)).not.toHaveAttribute("data-moving", { timeout: 14_000 });
 
-    const range = game.locator("input[type=range]");
-    const list = game.locator(".play-list button");
-    const bin = game.locator(".play-bins button").first();
-    const n = await list.count();
-    if (await range.count()) {
-      await range.focus();
-      await page.keyboard.press("End");
-      await expect(game.locator('[data-mark="wrong"]')).toHaveCount(0);
-    } else if (n > 0) {
-      for (let round = 0; round < n; round++) {
-        for (const b of await list.all()) {
-          if ((await b.getAttribute("aria-disabled")) !== "true") {
-            await press(b);
-          }
-        }
-      }
-      await expect(game.locator('[data-mark="right"]')).not.toHaveCount(0);
-      await expect(game.locator(".play-say")).not.toBeEmpty();
-    } else {
-      for (let i = 0; i < 12; i++) {
-        if ((await bin.getAttribute("aria-disabled")) === "true") break;
-        await press(bin);
-      }
-      await expect(bin).toHaveAttribute("aria-disabled", "true");
-    }
-
-    const again = game.locator(".play-foot button").first();
-    await press(again);
-    await expect(again).toBeFocused();
-    const text = game.locator(".play-text");
-    await expect(text).toBeHidden();
-    await press(game.locator(".play-foot button").last());
-    await expect(text).toBeVisible();
-
-    for (const b of await game.locator("button, input").all()) {
-      expect((await b.boundingBox())?.height).toBeGreaterThanOrEqual(44);
-    }
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth - innerWidth,
-      ),
-    ).toBe(0);
-    expect(errors).toEqual([]);
+async function open(page: Page, url: string) {
+  await page.goto(url);
+  await expect(page.locator("[data-toy][data-ready]")).toBeVisible({
+    timeout: 15_000,
   });
 }
 
-test.describe("without JavaScript", () => {
-  test.use({ javaScriptEnabled: false });
-  test("the answers are there as text, the buttons are not", async ({
+/** The handles that can be used now, by id. */
+const usable = (page: Page) =>
+  page
+    .locator("[data-handle]")
+    .evaluateAll((els) =>
+      (els as HTMLElement[])
+        .filter((e) => !e.inert)
+        .map((e) => e.dataset.handle ?? ""),
+    );
+
+async function centre(page: Page, id: string) {
+  const b = await page.locator(`[data-handle="${id}"]`).boundingBox();
+  if (!b) throw new Error(`${id} is not on the page`);
+  return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+}
+
+const look = (page: Page) =>
+  page
+    .locator("[data-stage]")
+    .evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+
+/** Everything that could be wrong with the toy's place, or the page's. */
+const faults = (page: Page) =>
+  page.evaluate(() => {
+    const rect = (s: string) =>
+      document.querySelector(s)?.getBoundingClientRect();
+    const meet = (a: DOMRect, b: DOMRect) =>
+      Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+      Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+    const out: string[] = [];
+    const t = rect("[data-toy]");
+    const body = rect(".fr-body");
+    const nav = rect(".botnav");
+    if (!t || !body) return ["nothing there"];
+    if (document.documentElement.scrollWidth > innerWidth)
+      out.push("the page scrolls sideways");
+    if (t.height) {
+      if (meet(t, body)) out.push("toy over text");
+      if (nav?.height && t.bottom > nav.top + 1) out.push("toy over menu");
+      if (t.bottom > innerHeight + 1 || t.right > innerWidth + 1 || t.left < 0)
+        out.push("toy off screen");
+      const tools = ["[data-hide]", "[data-reset]"].map(rect);
+      for (const el of document.querySelectorAll<HTMLElement>(
+        "[data-toy] button",
+      )) {
+        const r = el.getBoundingClientRect();
+        const id = el.dataset.handle;
+        if (r.width < 43.99 || r.height < 43.99)
+          out.push(`${id ?? "tool"} is ${r.width}x${r.height}`);
+        if (!el.getAttribute("aria-label")) out.push(`${id} has no name`);
+        if (!id || el.inert) continue;
+        if (r.left < t.left - 1 || r.right > t.right + 1)
+          out.push(`${id} outside the toy`);
+        if (tools.some((b) => b && meet(r, b))) out.push(`${id} over a tool`);
+      }
+    }
+    // The text around it: nothing wider than its column.
+    const column = rect("article.read");
+    for (const el of document.querySelectorAll("article.read *")) {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !column || r.right <= body.right + 1) continue;
+      let up = el.parentElement;
+      while (up && !up.matches("article.read")) {
+        if (/auto|scroll|hidden|clip/.test(getComputedStyle(up).overflowX))
+          break;
+        up = up.parentElement;
+      }
+      if (up?.matches("article.read"))
+        out.push(`${el.tagName}.${el.className} is cut off`);
+    }
+    return [...new Set(out)];
+  });
+
+const reading = (page: Page) =>
+  page.evaluate(() => {
+    const rect = (s: string) =>
+      document.querySelector(s)?.getBoundingClientRect();
+    const body = rect(".fr-body");
+    const toc = rect(".toc-b");
+    return body ? body.bottom - (toc?.height ? toc.bottom : body.top) : 0;
+  });
+
+const SIZES = {
+  mobile: [
+    [320, 568, 330],
+    [360, 740, 440],
+    [390, 844, 560],
+    [430, 932, 600],
+  ],
+  desktop: [
+    [768, 1024, 500],
+    [1280, 800, 500],
+    [1440, 900, 500],
+  ],
+} as const;
+
+for (const { id, en, tr } of toys) {
+  test(`${id}: beside the text at every size, never on it`, async ({
     page,
   }) => {
-    await page.goto(played[0] ?? "");
-    const game = page.locator("article.read .play").first();
-    await expect(game.locator(".play-text")).toBeVisible();
-    await expect(game.locator(".play-ui")).toBeHidden();
+    test.setTimeout(90_000);
+    for (const url of [en, tr]) {
+      for (const [width, height, least] of SIZES[
+        isMobile(page) ? "mobile" : "desktop"
+      ]) {
+        await page.setViewportSize({ width, height });
+        await open(page, url);
+        await expect
+          .poll(() => faults(page), { message: `${url} ${width}x${height}` })
+          .toEqual([]);
+        // Further down the contents bar stays at the top of the text.
+        await page
+          .locator(".pane:has(article.read)")
+          .evaluate((e) => (e.scrollTop = 1600));
+        await expect
+          .poll(() => faults(page), { message: `${url} ${width} below` })
+          .toEqual([]);
+        expect(await reading(page)).toBeGreaterThanOrEqual(least);
+      }
+    }
+  });
+
+  test(`${id}: every part answers the hand, rests, and goes back`, async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await open(page, isMobile(page) ? tr : en);
+    await still(page);
+    const start = await look(page);
+    // At rest nothing moves by itself.
+    await page.waitForTimeout(700);
+    expect(await look(page)).toBe(start);
+
+    for (const part of await usable(page)) {
+      if (!(await usable(page)).includes(part)) continue;
+      const { x, y } = await centre(page, part);
+      const before = await look(page);
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      const to = x > page.viewportSize()!.width / 2 ? -50 : 50;
+      for (let i = 1; i <= 6; i++) {
+        await page.mouse.move(x + (to * i) / 6, y - 4 * i);
+        await page.waitForTimeout(16);
+      }
+      await expect(toy(page), part).toHaveAttribute("data-held", "");
+      expect(await look(page), part).not.toBe(before);
+      await page.mouse.up();
+      await expect(toy(page)).not.toHaveAttribute("data-held");
+      await still(page);
+      expect(await faults(page), `after ${part}`).toEqual([]);
+    }
+    const back = page.locator("[data-reset]");
+    if (await back.isVisible()) await back.click();
+    await still(page);
+    await expect(back).toBeHidden();
+    expect(await faults(page)).toEqual([]);
+  });
+
+  test(`${id}: by keyboard`, async ({ page }) => {
+    test.setTimeout(90_000);
+    await open(page, en);
+    const before = await look(page);
+    const parts = await usable(page);
+    for (const part of parts) {
+      const b = page.locator(`[data-handle="${part}"]`);
+      if (await b.evaluate((e) => (e as HTMLElement).inert)) continue;
+      await b.focus();
+      await page.keyboard.press("ArrowRight");
+      await page.keyboard.press("Enter");
+    }
+    await expect.poll(() => look(page)).not.toBe(before);
+    await still(page);
+    // The focus is still inside, and seen.
+    const ring = await page.evaluate(() => {
+      const a = document.activeElement as HTMLElement;
+      const s = getComputedStyle(a);
+      return {
+        inside: !!a.closest("[data-toy]"),
+        ring: s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0,
+      };
+    });
+    expect(ring).toEqual({ inside: true, ring: true });
+  });
+
+  test(`${id}: turned and resized in the hand`, async ({ page }) => {
+    test.setTimeout(90_000);
+    await open(page, en);
+    const [part = ""] = await usable(page);
+    const { x, y } = await centre(page, part);
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 20, y - 8, { steps: 4 });
+    const was = page.viewportSize()!;
+    // On its side a phone has no room: the text takes all of it.
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(toy(page)).toBeHidden();
+    expect(await faults(page)).toEqual([]);
+    await page.mouse.up();
+    await page.setViewportSize({ width: 320, height: 568 });
+    await expect(toy(page)).toBeVisible();
+    await still(page);
+    await expect.poll(() => faults(page)).toEqual([]);
+    await page.setViewportSize(was);
+    await still(page);
+    await expect.poll(() => faults(page)).toEqual([]);
+    expect((await usable(page)).length).toBeGreaterThan(0);
+  });
+
+  test(`${id}: a finger plays, the page stays`, async ({ page }) => {
+    test.skip(!isMobile(page), "touch");
+    await open(page, tr);
+    const cdp = await page.context().newCDPSession(page);
+    const swipe = async (x: number, y: number, dx: number, dy: number) => {
+      const send = (type: "touchStart" | "touchMove" | "touchEnd", k: number) =>
+        cdp.send("Input.dispatchTouchEvent", {
+          type,
+          touchPoints:
+            type === "touchEnd" ? [] : [{ x: x + dx * k, y: y + dy * k }],
+        });
+      await send("touchStart", 0);
+      for (let i = 1; i <= 8; i++) {
+        await send("touchMove", i / 8);
+        await page.waitForTimeout(16);
+      }
+      await send("touchEnd", 1);
+    };
+    const pane = page.locator(".pane:has(article.read)");
+    const top = () => pane.evaluate((e) => e.scrollTop);
+    await swipe(180, 600, 0, -260);
+    await expect.poll(top).toBeGreaterThan(100);
+    await page.waitForTimeout(800);
+    const before = await top();
+    const seen = await look(page);
+    const [part = ""] = await usable(page);
+    const { x, y } = await centre(page, part);
+    await swipe(x, y, 10, -60);
+    await expect.poll(() => look(page)).not.toBe(seen);
+    await still(page);
+    expect(await top()).toBe(before);
+  });
+}
+
+test("hidden once, hidden beside every post, and shown again", async ({
+  page,
+}) => {
+  const [a, b] = toys;
+  await open(page, a?.tr ?? "");
+  await page.locator("[data-hide]").click();
+  await expect(toy(page)).toHaveCount(0);
+  await page.goto(b?.tr ?? "");
+  const show = page.locator("article.read").getByRole("button", {
+    name: "göster",
+  });
+  await expect(show.last()).toBeAttached({ timeout: 15_000 });
+  await expect(toy(page)).toHaveCount(0);
+  await show.last().click();
+  await expect(toy(page)).toBeVisible();
+});
+
+test("makes way for the cookie banner", async ({ page }) => {
+  await open(page, toys[0]?.en ?? "");
+  await page.evaluate(() => {
+    const s = document.createElement("section");
+    s.className = "consent";
+    document.body.append(s);
+  });
+  await expect(toy(page)).toBeHidden();
+  await page.evaluate(() => document.querySelector(".consent")?.remove());
+  await expect(toy(page)).toBeVisible();
+});
+
+test.describe("reduced motion", () => {
+  test.use({ contextOptions: { reducedMotion: "reduce" } });
+  test("an act shows how it ended, without the way there", async ({ page }) => {
+    test.setTimeout(120_000);
+    for (const { en } of toys) {
+      await open(page, en);
+      const before = await look(page);
+      for (const part of await usable(page)) {
+        const b = page.locator(`[data-handle="${part}"]`);
+        if (await b.evaluate((e) => (e as HTMLElement).inert)) continue;
+        await b.press("ArrowRight");
+        await b.press("Enter");
+        await expect(toy(page)).not.toHaveAttribute("data-moving");
+        if ((await look(page)) !== before) break;
+      }
+      expect(await faults(page), en).toEqual([]);
+    }
+  });
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("the posts read to their last line", async ({ page }) => {
+    for (const { en, tr } of toys)
+      for (const url of [en, tr]) {
+        await page.goto(url);
+        await expect(page.locator("article.read h1")).toBeVisible();
+        await expect(
+          page.locator("article.read p:not(:empty)").last(),
+        ).toBeVisible();
+        await expect(page.locator("article.read .play")).toHaveCount(0);
+      }
   });
 });

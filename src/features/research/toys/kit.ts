@@ -80,6 +80,8 @@ export function runToy(
   /* ── what is seen ── */
   const place = () => {
     let lost = false;
+    // In the strip no handle lies over the hide and reset buttons.
+    const from = root.dataset.place === "side" ? 0 : TOOLS;
     for (const [el, id] of buttons) {
       const s = toy.spot(id);
       const off = !s;
@@ -89,9 +91,9 @@ export function runToy(
         el.style.visibility = off ? "hidden" : "";
       }
       if (!s) continue;
-      const bw = Math.min(w, Math.max(HIT, Math.round(s.w ?? 0)));
+      const bw = Math.min(w - from, Math.max(HIT, Math.round(s.w ?? 0)));
       const bh = Math.min(h, Math.max(HIT, Math.round(s.h ?? 0)));
-      const x = clamp(s.x - bw / 2, 0, w - bw).toFixed(1);
+      const x = clamp(s.x - bw / 2, from, w - bw).toFixed(1);
       const y = clamp(s.y - bh / 2, 0, h - bh).toFixed(1);
       const at = `translate(${x}px,${y}px)`;
       if (el.style.transform !== at) el.style.transform = at;

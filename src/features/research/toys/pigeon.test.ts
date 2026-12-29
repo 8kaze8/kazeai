@@ -66,6 +66,22 @@ describe("the pigeon toy", () => {
     expect(t.dirty()).toBe(false);
   });
 
+  it.each(SIZES)(
+    "takes a tap on one still coming out at %i x %i",
+    (w, h, side) => {
+      const t = make();
+      t.resize(boxOf(w, h, side));
+      t.tap("a");
+      rest(t);
+      for (const wait of [0, 5, 20, 60]) {
+        t.tap("a");
+        for (let k = 0; k < wait; k++) t.step(STEP);
+        t.tap("a");
+        expect(rest(t)).toBeLessThan(4.5);
+      }
+    },
+  );
+
   it("files an envelope on a tap and gives it back on the next", () => {
     const t = make();
     t.resize(boxOf(390, 66, false));
