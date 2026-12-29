@@ -13,6 +13,7 @@
  *   :::pick <list> :::                   each list item is a choice that opens
  *                                        its answer: native <details>, so it
  *                                        works by keyboard and without JS
+ *   :::play{kind=spot ask="…"} … :::     a small game (./play.ts)
  *
  * Each becomes a `kos-*` element for the sanitizer allowlist and the
  * component map. A directive that is unknown, of the wrong kind (`::cmd`)
@@ -36,6 +37,7 @@ import type {
 import { toString } from "mdast-util-to-string";
 import type { Plugin } from "unified";
 import { SKIP, visit } from "unist-util-visit";
+import { play } from "./play";
 
 export const KOS_CMD = "kos-cmd";
 export const KOS_ALBA = "kos-alba";
@@ -157,6 +159,7 @@ const KNOWN = new Map<string, (d: Directive) => boolean>([
   ["alba", alba],
   ["chart", chart],
   ["pick", pick],
+  ["play", play],
 ]);
 
 /** The markdown exactly as written (`position` offsets into the file). */

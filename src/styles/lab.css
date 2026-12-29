@@ -447,7 +447,8 @@ article.read header,
 .prose .tbl + p {
   margin-top: 1.15em;
 }
-.prose section:first-child p:first-child::first-letter {
+.prose section:first-child p:first-child::first-letter,
+.prose section:first-child > ul:first-child + p::first-letter {
   font: 400 116px/0.5 var(--display);
   float: left;
   padding: 7px 12px 0 0;
@@ -623,6 +624,11 @@ article.read header,
   text-align: right;
   white-space: nowrap;
   padding-right: 26px;
+}
+@media (max-width: 480px) {
+  .prose thead th:nth-child(2) {
+    white-space: normal;
+  }
 }
 .prose td:nth-child(2) {
   font: 500 16px/1.45 var(--mono);

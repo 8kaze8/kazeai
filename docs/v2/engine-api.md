@@ -619,6 +619,11 @@ Directives (the prototype's post-specific DOM hacks, now in the text):
 `<details>` (first paragraph = the choice, the rest = its answer), so it works
 by keyboard, with a screen reader and without JavaScript.
 
+`:::play{kind=… ask="…"}` + one list or table + `:::` is a small game about
+its section (`kos-play` → `Play`; kinds and their markdown shapes:
+`server/markdown/play.ts`). The markdown holds the answers, so it is also the
+version without JavaScript.
+
 Unknown, malformed or wrong-kind directives (`::cmd[x]`, `{coat=purple}`),
 and GFM footnotes, render as the plain text they were written as. A `#`
 heading becomes `##` (the page title is the only h1). The admin preview

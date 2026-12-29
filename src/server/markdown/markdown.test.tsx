@@ -38,6 +38,9 @@ const probe: DirectiveComponents = {
   "kos-alba": (p: P) => (
     <span data-probe={`alba ${attrs(p)}`}>{p.children}</span>
   ),
+  "kos-play": (p: P) => (
+    <figure data-probe={`play ${attrs(p)}`}>{p.children}</figure>
+  ),
   "kos-chart": (p: P) => (
     <figure data-probe={`chart ${attrs(p)}`}>{p.children}</figure>
   ),

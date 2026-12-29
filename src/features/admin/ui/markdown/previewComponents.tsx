@@ -33,8 +33,18 @@ function Chart({ label, children }: Props) {
   );
 }
 
+function Play({ ask, children }: Props) {
+  return (
+    <figure className="kos-play" aria-label={str(ask)}>
+      <figcaption>{str(ask)}</figcaption>
+      {children}
+    </figure>
+  );
+}
+
 export const previewComponents = {
   "kos-cmd": Cmd,
   "kos-alba": Alba,
   "kos-chart": Chart,
+  "kos-play": Play,
 };

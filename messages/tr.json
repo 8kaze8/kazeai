@@ -147,5 +147,20 @@
         "body": "Herhangi bir sayfanın sonundaki Çerez tercihleri'ni aç, Reddet'i seç. Gönderim hemen durur, PostHog'un çerezleri ve depo kayıtları bu tarayıcıdan silinir. Daha önce gönderilenler ve soruların için hey@kazeai.dev adresine yaz."
       }
     }
+  },
+  "play": {
+    "tag": "Dene · uydurma örnek",
+    "right": "Evet.",
+    "wrong": "Bu değil.",
+    "notYet": "Henüz değil. Bundan önce gelmesi gereken bir adım var.",
+    "belongs": "yeri",
+    "fits": "sığıyor",
+    "over": "karakter fazla",
+    "width": "Kutunun genişliği (karakter)",
+    "allFit": "Artık bütün diller aynı kutuya sığıyor.",
+    "add": "Adım ekle",
+    "again": "Baştan başla",
+    "show": "Cevapları metin olarak göster",
+    "hide": "Cevapları gizle"
   }
 }

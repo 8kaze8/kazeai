@@ -18,6 +18,7 @@ import { toString } from "hast-util-to-string";
 import { SKIP, visit } from "unist-util-visit";
 import type { ContentLocale } from "@/content/common";
 import { KOS_ALBA, KOS_CHART, KOS_CMD } from "./directives";
+import { KOS_PLAY, playElement } from "./play";
 import { ID_PREFIX } from "./sanitize";
 
 export interface TocEntry {
@@ -277,6 +278,9 @@ export function enhance(
           node.properties.href = o.origin.href;
           node.properties.origin = o.origin.title;
         }
+        return;
+      case KOS_PLAY:
+        playElement(node, o.locale);
         return;
       case KOS_ALBA:
         node.properties.title = o.labels.coat;

@@ -1,0 +1,155 @@
+/* :::play, the small games inside posts (features/research/ui/prose/play).
+   Nothing moves by itself; marks are a sign and a colour. */
+.play {
+  margin: 24px 0 28px;
+  padding: 16px;
+  border: 2px solid var(--line);
+  background: var(--deep);
+}
+.play-tag {
+  font-size: var(--t-sm);
+  color: var(--dim);
+}
+.play-ask {
+  margin: 4px 0 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.play button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--line);
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  cursor: pointer;
+}
+.play button[aria-disabled="true"] {
+  cursor: default;
+}
+.play-list {
+  display: grid;
+  gap: 8px;
+}
+.play [data-mark="right"] {
+  border-color: var(--mint);
+}
+.play [data-mark="wrong"] {
+  border-color: var(--coral);
+}
+.play-list [data-mark]::before {
+  content: "✓ ";
+  color: var(--mint);
+}
+.play-list [data-mark="wrong"]::before {
+  content: "✗ ";
+  color: var(--coral);
+}
+.play-list [data-n]::before {
+  content: attr(data-n) ". ";
+}
+.play-say:not(:empty) {
+  margin-top: 12px;
+}
+.play-card {
+  min-height: 3.2em;
+  color: var(--ink);
+}
+.play-card span {
+  color: var(--dim);
+}
+.play-bins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.play .play-bins button {
+  flex: 1 1 120px;
+  border-color: var(--cyan);
+  text-align: center;
+}
+.play .play-bins [aria-disabled="true"] {
+  border-color: var(--line);
+  color: var(--dim);
+}
+.play-done > div {
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 4px solid var(--line);
+}
+.play-range {
+  display: block;
+}
+.play-range input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  accent-color: var(--cyan);
+}
+.play-fit > div {
+  display: grid;
+  grid-template-columns: 2.5em 1fr;
+  align-items: center;
+  margin-top: 8px;
+}
+.play-fit b {
+  box-sizing: content-box;
+  max-width: 100%;
+  padding: 6px 0;
+  border: 2px solid;
+  border-color: inherit;
+  overflow: hidden;
+  font: 14px/1.4 var(--mono);
+  white-space: nowrap;
+  color: var(--ink);
+}
+.play-fit em {
+  grid-column: 2;
+  font-size: var(--t-sm);
+  font-style: normal;
+  color: var(--dim);
+}
+.play-sum {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.play-sum b {
+  display: block;
+  font: 32px/1 var(--display);
+  color: var(--cyan);
+}
+.play-sum span {
+  font-size: var(--t-sm);
+}
+.play-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-top: 8px;
+}
+.play .play-foot button {
+  padding: 8px 0;
+  border: 0;
+  color: var(--dim);
+  text-decoration: underline;
+}
+@media (hover: hover) {
+  .play button:not([aria-disabled="true"]):hover {
+    background: var(--raised);
+  }
+}
+.play-text:not([data-open]) {
+  display: none;
+}
+@media (scripting: none) {
+  .play-ui {
+    display: none;
+  }
+  .play .play-text {
+    display: block;
+  }
+}

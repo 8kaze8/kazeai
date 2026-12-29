@@ -11,6 +11,7 @@
  */
 import type { Options } from "rehype-sanitize";
 import { COATS, KOS_ALBA, KOS_CHART, KOS_CMD } from "./directives";
+import { KOS_PLAY } from "./play";
 
 export const ID_PREFIX = "s-";
 
@@ -50,6 +51,7 @@ export const sanitizeSchema: Options = {
     KOS_CMD,
     KOS_ALBA,
     KOS_CHART,
+    KOS_PLAY,
   ],
   attributes: {
     a: ["href", "title"],
@@ -69,6 +71,7 @@ export const sanitizeSchema: Options = {
     [KOS_CMD]: ["cmd"],
     [KOS_ALBA]: [["coat", ...COATS], "say"],
     [KOS_CHART]: ["caption"],
+    [KOS_PLAY]: ["kind", "ask"],
   },
   required: { input: { type: "checkbox", disabled: true } },
   protocols: {
