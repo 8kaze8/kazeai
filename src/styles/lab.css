@@ -1027,6 +1027,13 @@ article.read header,
   .prose td:nth-child(2) {
     font-size: 14px;
   }
+  /* a middle column holds words, not a figure: let it wrap */
+  .prose td:nth-child(2):not(:last-child) {
+    white-space: normal;
+  }
+  .prose :is(td, thead th):nth-child(3) {
+    padding-right: 0;
+  }
   .bars > div {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 2px 12px;
@@ -1047,6 +1054,15 @@ article.read header,
   }
   .around .nx {
     text-align: left;
+  }
+}
+/* the smallest phones: three columns of words need smaller type to fit */
+@media (max-width: 359px) {
+  .prose table:has(td:nth-child(3)) :is(tbody th, td) {
+    font-size: 13px;
+  }
+  .prose table:has(td:nth-child(3)) :is(th, td):not(:last-child) {
+    padding-right: 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
