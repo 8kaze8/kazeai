@@ -147,5 +147,20 @@
         "body": "Open Cookie preferences at the end of any page and choose Reject. Sending stops at once, and PostHog's cookies and storage entries are deleted from this browser. For events already sent, or any question, write to hey@kazeai.dev."
       }
     }
+  },
+  "play": {
+    "tag": "Try it · invented example",
+    "right": "Yes.",
+    "wrong": "Not this one.",
+    "notYet": "Not yet. Something has to come before this.",
+    "belongs": "belongs in",
+    "fits": "fits",
+    "over": "characters over",
+    "width": "Box width in characters",
+    "allFit": "Now every language fits the same box.",
+    "add": "Add a step",
+    "again": "Start over",
+    "show": "Show the answers as text",
+    "hide": "Hide the answers"
   }
 }

@@ -41,6 +41,9 @@ const probe: DirectiveComponents = {
   "kos-without-ai": (p: P) => (
     <div data-probe={`without-ai ${String(p.work ?? "all")}`}>{p.children}</div>
   ),
+  "kos-play": (p: P) => (
+    <figure data-probe={`play ${attrs(p)}`}>{p.children}</figure>
+  ),
   "kos-chart": (p: P) => (
     <figure data-probe={`chart ${attrs(p)}`}>{p.children}</figure>
   ),

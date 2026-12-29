@@ -16,6 +16,7 @@
  *   :::without-ai{work=film} <text> :::  a drawing of the work beside the text
  *   ::without-ai                         all of them, side by side (one post's
  *                                        own game: research/model/withoutAi)
+ *   :::play{kind=spot ask="…"} … :::     a small game (./play.ts)
  *
  * Each becomes a `kos-*` element for the sanitizer allowlist and the
  * component map. A directive that is unknown, of the wrong kind (`::cmd`)
@@ -40,6 +41,7 @@ import { toString } from "mdast-util-to-string";
 import type { Plugin } from "unified";
 import { SKIP, visit } from "unist-util-visit";
 import { isWorkId } from "@/features/research/model/withoutAi";
+import { play } from "./play";
 
 export const KOS_CMD = "kos-cmd";
 export const KOS_ALBA = "kos-alba";
@@ -175,6 +177,7 @@ const KNOWN = new Map<string, (d: Directive) => boolean>([
   ["chart", chart],
   ["pick", pick],
   ["without-ai", withoutAi],
+  ["play", play],
 ]);
 
 /** The markdown exactly as written (`position` offsets into the file). */

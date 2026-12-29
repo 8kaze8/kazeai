@@ -629,6 +629,11 @@ Data in `model/withoutAi.ts`, state in `model/withoutAiStore.ts` (hidden or not:
 `localStorage` `kazeos.drawings`), drawings in `ui/prose/WithoutAiArt.tsx`. It is
 not an engine: another post's game is its own component.
 
+`:::play{kind=… ask="…"}` + one list or table + `:::` is a small game about
+its section (`kos-play` → `Play`; kinds and their markdown shapes:
+`server/markdown/play.ts`). The markdown holds the answers, so it is also the
+version without JavaScript.
+
 Unknown, malformed or wrong-kind directives (`::cmd[x]`, `{coat=purple}`),
 and GFM footnotes, render as the plain text they were written as. A `#`
 heading becomes `##` (the page title is the only h1). The admin preview

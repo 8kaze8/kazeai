@@ -12,10 +12,15 @@ import type {
   KOS_CMD,
   KOS_WITHOUT_AI,
 } from "./directives";
+import type { KOS_PLAY } from "./play";
 
 /** What each directive element is rendered with (site or admin preview). */
 export type DirectiveComponents = Record<
-  typeof KOS_CMD | typeof KOS_ALBA | typeof KOS_CHART | typeof KOS_WITHOUT_AI,
+  | typeof KOS_CMD
+  | typeof KOS_ALBA
+  | typeof KOS_CHART
+  | typeof KOS_WITHOUT_AI
+  | typeof KOS_PLAY,
   ElementType
 >;
 

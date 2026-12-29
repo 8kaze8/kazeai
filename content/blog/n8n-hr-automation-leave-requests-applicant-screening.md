@@ -11,26 +11,35 @@ seo_title: "n8n HR automation: leave requests and screening"
 seo_description: "n8n HR automation from production: a 91-node Slack leave flow and rule-based screening of thousands of applications. Architecture inside."
 ---
 
+- Start with leave requests: known process, low risk.
+- Let written rules screen applications, not an LLM.
+- A person reads every application that passes.
+
 n8n HR automation works best on requests that already arrive in a predictable
-shape: a leave request in Slack, a job application through a form. The
-workflow routes each one through the right people, records the decision in
-Airtable and tells everyone what happened. I built two of these at
-NativeMinds: a leave-request flow (the company has since moved leave to its
-own in-house system) and applicant pre-screening, which handled thousands of
-applications.
+shape: a leave request in Slack, a job application through a form.
+
+The workflow routes each one through the right people, records the decision in
+Airtable and tells everyone what happened.
+
+I built two of these at NativeMinds: a leave-request flow (the company has since
+moved leave to its own in-house system) and applicant pre-screening, which
+handled thousands of applications.
 
 Below: how both were built, what I'd measure, and the design choice
 I'd defend hardest. The screen runs on rules. There's no LLM in it.
 
 ## Why HR paperwork is the best first automation
 
-If you're new to n8n and want a first production workflow, HR is a good
-place to start. The process already exists on paper and the rules are
-written down somewhere. Nobody enjoys the waiting either. A leave request that sits in a
-manager's DMs for days annoys two people at once.
+If you're new to n8n and want a first production workflow, HR is a good place to
+start. The process already exists on paper and the rules are written down
+somewhere.
+
+Nobody enjoys the waiting either. A leave request that sits in a manager's DMs
+for days annoys two people at once.
 
 It's also forgiving. A bug in an ad launch can spend money. A bug in a leave
 flow sends a Slack message to the wrong person, and you fix it before lunch.
+
 You learn webhooks, waits, approvals and error branches on something where the
 worst case is mildly embarrassing.
 
@@ -48,29 +57,35 @@ The path was short to describe:
 4. The approved leave landed in Airtable and the calendar, and appeared in a
    daily leave report.
 
-It took 91 nodes because each of those arrows hid real work: looking up who
-the manager was, handling a rejection at either step, telling the employee at
-every stage, writing to two systems, and building the daily report on a
-schedule. The request travelled manager → HR → Airtable, calendar and report
-without anyone chasing it.
+It took 91 nodes because each of those arrows hid real work: looking up who the
+manager was, handling a rejection at either step, telling the employee at every
+stage, writing to two systems, and building the daily report on a schedule.
+
+The request travelled manager → HR → Airtable, calendar and report without
+anyone chasing it.
 
 A few mechanics matter more than the rest if you build one yourself.
 
-Approvals are pauses. In n8n you send the approver a message with approve and
-reject buttons, then stop until someone clicks. n8n's
+Approvals are pauses. In n8n you send the approver
+[a Slack message they can approve or decline](https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.slack/approvals),
+then stop until someone clicks.
+
+If you build the pause yourself, n8n's
 [Wait node](https://docs.n8n.io/build/flow-logic/wait/) can resume after a set
-time or when a webhook fires, so the button click is the webhook. Keep each
-pause small and named, because a paused execution you can't identify at a
-glance is a support ticket waiting to happen.
+time or when a webhook fires, so the button click is the webhook.
+
+Keep each pause small and named, because a paused execution you can't identify
+at a glance is a support ticket waiting to happen.
 
 Airtable is the record, Slack is the conversation. Whatever the Slack thread
 says, the Airtable row is what HR trusts. Write the decision there first, then
 send the messages.
 
 Make the daily report its own scheduled workflow, not a branch of the request
-flow. Request handling reacts to events; reporting runs on a clock. Mixing the
-two makes both harder to debug. (Scheduled jobs at a much larger scale have
-their own problems, covered in
+flow. Request handling reacts to events; reporting runs on a clock.
+
+Mixing the two makes both harder to debug. (Scheduled jobs at a much larger
+scale have their own problems, covered in
 [durable workflows for AI pipelines](/en/research/durable-workflows-ai-pipelines).)
 
 ## What to measure once it runs
@@ -83,14 +98,17 @@ for free. The three I'd put on a small dashboard:
 - Requests per month, so you see the flow being adopted.
 
 The approval rate tells you what the approval step is really for. In most
-companies nearly every leave request is fine, so gatekeeping is a small part
-of the flow's job. Most of it is speed and a clean record: nobody has to chase
-a manager, and HR doesn't have to rebuild the calendar from memory.
+companies nearly every leave request is fine, so gatekeeping is a small part of
+the flow's job.
+
+Most of it is speed and a clean record: nobody has to chase a manager, and HR
+doesn't have to rebuild the calendar from memory.
 
 The tail is the number I'd look at more. A fast median can hide the requests
-that sit for days because one approver is on holiday. If I were extending the
-flow, a reminder to the approver after a few hours would be first on the list,
-with a fallback approver after that.
+that sit for days because one approver is on holiday.
+
+If I were extending the flow, a reminder to the approver after a few hours would
+be first on the list, with a fallback approver after that.
 
 None of this involves luck, for the record. No step in this flow does a
 :cmd[roll d20].
@@ -118,25 +136,51 @@ prompt, no CV-to-job-description similarity.
 I build LLM workflows all day, and this screen has no model in it. I'd defend
 that for two reasons, with one caveat.
 
-The law treats AI in hiring as a serious matter. The EU AI Act's
-[Annex III](https://artificialintelligenceact.eu/annex/3/) lists, as
-high-risk, AI systems intended for recruitment or selection, "in particular to
-place targeted job advertisements, to analyse and filter job applications, and
-to evaluate candidates". In Türkiye, Article 11 of the personal data protection
-law [KVKK, No. 6698](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5)
-gives people the right to object when a result against them comes from
-analysis done solely by automated systems. I'm not a lawyer, and this isn't
-legal advice. That alone is a reason to pick the design that's easiest to
-explain.
+The law treats AI in hiring as a serious matter.
+
+The EU AI Act's [Annex III](https://artificialintelligenceact.eu/annex/3/)
+lists, as high-risk, AI systems intended for recruitment or selection, "in
+particular to place targeted job advertisements, to analyse and filter job
+applications, and to evaluate candidates".
+
+The rules for those systems
+[apply from 2 December 2027](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai),
+later than first planned.
+
+In Türkiye, Article 11 of the personal data protection law
+[KVKK, No. 6698](https://www.kvkk.gov.tr/Icerik/6649/Personal-Data-Protection-Law)
+gives people the right to object when a result against them comes from analysis
+done solely by automated systems.
+
+I'm not a lawyer, and this isn't legal advice. But the law alone is a reason to
+pick the design that's easiest to explain.
 
 A rule can be explained in one sentence. "You were filtered because the form
 says X" is a reply a candidate can understand and contest. "The model scored
 you 0.41" is not.
 
+:::play{kind=sort ask="The rules: a portfolio link and at least 2 years in the role. Where does each application go?"}
+- A person reads it
+  - Portfolio link, exactly 2 years in the role
+
+    "At least 2" includes 2. Both rules pass, so a person takes over.
+  - Portfolio link, 6 years, typos in the cover letter
+
+    No rule mentions typos. Whether they matter is a person's call.
+- Automatic reply
+  - No portfolio link, 9 years in the role
+
+    The reason fits in one sentence: the form has no portfolio link. Nine years don't cancel a rule.
+  - Portfolio link, 1 year in the role
+
+    The rule says at least 2, the form says 1. The candidate can check that and contest it.
+:::
+
 The caveat: rules are automated too. A rule-based filter still makes automated
-decisions about people, so the criteria should be written down, agreed with the hiring
-manager, and reviewable. Keeping the model out removes a black box; it doesn't
-remove responsibility.
+decisions about people, so the criteria should be written down, agreed with the
+hiring manager, and reviewable.
+
+Keeping the model out removes a black box; it doesn't remove responsibility.
 
 ## Thousands of applications later: what a human still reads
 
@@ -158,6 +202,7 @@ is the cost. Here is the arithmetic for a round, made-up batch:
 
 That only counts reading time, not the emails nobody had to write, and it
 assumes the rules filter out applications a person would also have set aside.
+
 Check that assumption by reading a sample of the filtered pile now and then.
 
 The part I like: the screen only took out the applications that failed the

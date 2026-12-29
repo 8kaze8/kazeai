@@ -18,6 +18,7 @@ import {
   KOS_CMD,
   KOS_WITHOUT_AI,
 } from "./directives";
+import { KOS_PLAY } from "./play";
 
 export const ID_PREFIX = "s-";
 
@@ -58,6 +59,7 @@ export const sanitizeSchema: Options = {
     KOS_ALBA,
     KOS_CHART,
     KOS_WITHOUT_AI,
+    KOS_PLAY,
   ],
   attributes: {
     a: ["href", "title"],
@@ -78,6 +80,7 @@ export const sanitizeSchema: Options = {
     [KOS_ALBA]: [["coat", ...COATS], "say"],
     [KOS_CHART]: ["caption"],
     [KOS_WITHOUT_AI]: [["work", ...WORK_IDS]],
+    [KOS_PLAY]: ["kind", "ask"],
   },
   required: { input: { type: "checkbox", disabled: true } },
   protocols: {

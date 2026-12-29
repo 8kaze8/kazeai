@@ -8,6 +8,7 @@
  *   :::chart{caption="…"} <table> :::  → the caption as a line, then the table
  *   :::pick <list> :::                 → the list, answers included
  *   :::without-ai{work=…} <text> :::   → the text; `::without-ai` → nothing
+ *   :::play{ask="…"} … :::            → the question, then its body
  *
  * and site-relative links (`/en/quests/…`) become absolute. Everything else
  * is the author's markdown byte for byte: the text is parsed with the same
@@ -29,6 +30,7 @@ import {
   KOS_WITHOUT_AI,
   remarkKazeDirectives,
 } from "./directives";
+import { KOS_PLAY } from "./play";
 
 type Edit = { start: number; end: number; text: string };
 
@@ -117,6 +119,11 @@ export function plainMarkdown(source: string, o: { site: string }): string {
         return;
       }
       edits.push({ start: s.start, end: a.start, text: "" });
+      edits.push({ start: b.end, end: s.end, text: "" });
+    } else if (name === KOS_PLAY) {
+      const b = node.children[0] ? span(node.children[0]) : null;
+      if (!b) return;
+      edits.push({ start: s.start, end: b.start, text: `${props?.ask}\n\n` });
       edits.push({ start: b.end, end: s.end, text: "" });
     }
   });
