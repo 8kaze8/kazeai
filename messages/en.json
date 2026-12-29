@@ -35,12 +35,7 @@
       "left": "{n} min left",
       "end": "The end"
     },
-    "byline": "By <author>{name}</author>",
-    "yarn": {
-      "play": "Play with the yarn",
-      "hide": "Hide the yarn",
-      "show": "Show the yarn"
-    }
+    "byline": "By <author>{name}</author>"
   },
   "twin": {
     "author": "Author",
@@ -145,7 +140,7 @@
       },
       "device": {
         "heading": "Kept in your browser",
-        "body": "Your banner answer with its date, your language, and your game progress (loot, world level, Alba's coat), and, if you hid the yarn beside a post, that choice. If you accept, PostHog's cookies and storage entries too."
+        "body": "Your banner answer with its date, your language, and your game progress (loot, world level, Alba's coat). If you accept, PostHog's cookies and storage entries too."
       },
       "undo": {
         "heading": "Changing your mind",

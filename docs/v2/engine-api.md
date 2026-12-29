@@ -662,18 +662,6 @@ seen on two 450 ms checks, progress); the rules are pure functions in
 for real grants `scholar` (Scholar's Bookmark) and Alba says "You can
 read!".
 
-### The yarn beside a post
-
-Posts whose key is in `YARN_POSTS` (`features/research/model/edgeYarn.ts`)
-get a ball of yarn to fiddle with while reading. Reading moves it on, not
-playing: each chapter read to its end lets out more thread and opens the next
-reaction, and Alba (`renderAlbaStill`) catches the ball at the end. It sits in
-the margin from 1100 px, otherwise in the existing gap between two chapters,
-and only changes gaps while out of view. It is still until touched, draws no
-frames at rest, has no text, score, timer or sound, and one tap hides it
-(`localStorage["kazeos.yarn"]`). The post never depends on it. It loads on
-its own (`EdgeYarn.tsx`, `ssr: false`), only on those posts.
-
 ### Drafts locally
 
 `CONTENT_PREVIEW_DRAFTS=1` makes the seed source serve unpublished

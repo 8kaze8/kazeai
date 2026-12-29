@@ -8,7 +8,6 @@ import { personName } from "@/lib/seo/jsonld";
 import { getAlternates, getBlock, getPost, getProfile } from "@/server/data";
 import { proseLabels, renderPostBody } from "@/server/markdown";
 import { PostJsonLd } from "@/server/seo/PageJsonLd";
-import { YARN_POSTS } from "@/features/research/model/edgeYarn";
 import { NotFoundWindow } from "@/features/windows/ui/NotFoundWindow";
 import { Pane } from "@/features/windows/ui/Pane";
 import { around } from "@/features/research/model/pile";
@@ -192,13 +191,6 @@ export default async function PostPage({
           scholar: lab.scholar,
           share: lab.share,
           toc: { left: String(t.raw("toc.left")), end: t("toc.end") },
-          yarn: YARN_POSTS.has(post.key)
-            ? {
-                play: t("yarn.play"),
-                hide: t("yarn.hide"),
-                show: t("yarn.show"),
-              }
-            : undefined,
         }}
         header={
           <header>

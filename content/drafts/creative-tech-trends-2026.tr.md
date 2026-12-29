@@ -2,7 +2,7 @@
 key: creative-tech-trends-2026
 slug: creative-technology-trendleri-2026
 title: "Creative technology'de ne yayılıyor, ne eskiyor?"
-subtitle: "29 Aralık 2026'da okunan izlenme ve beğeni sayılarından birkaç gözlem. İçinde küçük bir tahmin var."
+subtitle: "29 Aralık 2026'da okunan izlenme ve beğeni sayılarından birkaç gözlem. Okurken dokunabileceğin üç küçük yer var."
 date: 2026-12-29
 category: Kreatif Teknoloji
 tags: ["#CREATIVE", "#AI", "#VIDEO", "#DESIGN"]
@@ -154,21 +154,23 @@ görünmüyor.
 Şimdi kendi fikrini düşün. Onu bir cümleyle söyle, sonra içinden yapay zekâyı
 çıkar. Hangisi sana daha yakın?
 
-- **Geriye bir şey kalmıyor**
+:::pick
+- Geriye bir şey kalmıyor
 
   İki ihtimal var. Yapay zekâ işin kendisi olabilir: karar veriyor, cevap
   veriyor, onsuz olay yok. Ya da elinde yalnızca aracın adı vardır. Ayırmak
   için cümleni araç adı kullanmadan yeniden kur.
 
-- **Aynı iş kalıyor, yalnızca daha yavaş yapılıyor**
+- Aynı iş kalıyor, yalnızca daha yavaş yapılıyor
 
   O zaman yapay zekâ bir üretim aracı. Bunda sorun yok, ama anlatacağın şey o
   değil. Cümleni hızla değil, işin kendisiyle başlat.
 
-- **Fikir kalıyor, ama en ilginç yanı gidiyor**
+- Fikir kalıyor, ama en ilginç yanı gidiyor
 
   Güçlü bir işaret. Giden parçayı adıyla yaz: neye karar veriyordu, neye cevap
   veriyordu? İlk denemende yalnızca o parçayı göster.
+:::
 
 Tek bir doğru cevap yok. Ama bu soruya cevabın hazırsa, hangi aracı
 kullandığın ikinci cümleye kalabilir.
