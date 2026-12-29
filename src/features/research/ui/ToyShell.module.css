@@ -1,0 +1,143 @@
+/* The place of an edge toy beside a post. Its box takes no pointer, only its
+   buttons do. A toy can move the tools (--tools-y) and ask for the whole
+   desk (--widest). */
+.toy {
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.toy button {
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.toy canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* on the desk, between the window and the edge of the screen */
+.side {
+  position: absolute;
+  left: 100%;
+  bottom: var(--down);
+  width: min(var(--room), var(--widest, 340px));
+  height: 300px;
+}
+/* under the text, in the window: the text ends where it begins */
+.strip {
+  position: relative;
+  order: 1;
+  flex: none;
+  height: 66px;
+  background: var(--deep);
+  border: solid var(--acc);
+  border-width: 0 4px 4px;
+}
+.strip::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--line);
+}
+
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.handle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  cursor: grab;
+  touch-action: none;
+}
+.toy[data-held],
+.toy[data-held] button {
+  cursor: grabbing;
+}
+
+.tools {
+  position: absolute;
+  display: flex;
+}
+.side .tools {
+  right: 0;
+  bottom: var(--tools-y, 256px);
+}
+.strip .tools {
+  left: 0;
+  bottom: 0;
+  top: 0;
+  align-items: center;
+}
+.tools button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--dim);
+}
+.tools :global(.od-icon) {
+  --od-icon-size: 12px;
+}
+.side .tools button {
+  background: var(--deep);
+}
+.tools .idle {
+  visibility: hidden;
+}
+.show {
+  min-height: 44px;
+  font-size: var(--t-sm);
+  color: var(--dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (hover: hover) {
+  .tools button:hover,
+  .show:hover {
+    color: var(--ink);
+  }
+}
+/* the cookie banner asks first, in the same corner */
+:global(body):has(:global(.consent)) .toy {
+  display: none;
+}
+/* a phone on its side: every line of it is for the text */
+@media (max-height: 480px) {
+  .upright {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .strip {
+    border-width: 0;
+  }
+  /* the window's empty last line: the text has it */
+  :global(.frame):has(.strip) :global(.fr-paws) {
+    display: none;
+  }
+}
+/* a short phone: a lower strip, and the menu gives back a little room */
+@media (max-width: 760px) and (max-height: 620px) {
+  .strip {
+    height: 44px;
+  }
+  :global(body):not(:has(:global(.consent))):has(.strip) {
+    & :global(.botnav) {
+      height: calc(52px + env(safe-area-inset-bottom));
+    }
+    & :global(.frame.read) {
+      height: calc(
+        100dvh - var(--bar) - 52px - env(safe-area-inset-bottom)
+      ) !important;
+    }
+  }
+}

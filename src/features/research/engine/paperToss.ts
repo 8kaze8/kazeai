@@ -63,7 +63,7 @@ const PAW = 0.3;
 function layout(root: HTMLElement) {
   const w = root.clientWidth;
   const h = root.clientHeight;
-  if (root.dataset.paper === "side") {
+  if (root.dataset.place === "side") {
     const x = w > 420 ? 320 : w - 40;
     return {
       world: {
@@ -223,7 +223,7 @@ export function createPaperToss(
 
   /* ── Alba ── */
   const callAlba = (now: number) => {
-    const alba = root.dataset.paper === "side" ? getAlba() : null;
+    const alba = root.dataset.place === "side" ? getAlba() : null;
     if (!alba || calm()) return;
     if (mayPaw && !paw && !alba.cat.busy) {
       const p = pages.find(

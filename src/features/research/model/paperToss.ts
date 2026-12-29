@@ -5,10 +5,7 @@
  */
 import { clamp, lerp } from "@/engine/math";
 
-/** Posts with the pile, by key. The pages are the 16 the post tells about. */
-export const PAPER_POSTS: ReadonlySet<string> = new Set([
-  "ai-slop-where-i-draw-the-line",
-]);
+/** The 16 the post tells about. */
 export const PAGES = 16;
 
 export interface Bin {

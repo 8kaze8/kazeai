@@ -36,14 +36,26 @@
       "end": "The end"
     },
     "byline": "By <author>{name}</author>",
-    "paper": {
-      "name": "16 pages and a bin",
-      "pile": "Throw a page ({n} left)",
-      "again": "Throw this page again",
-      "bin": "Take a page out of the bin ({n} inside)",
-      "back": "Put the pages back on the pile",
-      "hide": "Hide the paper pile",
-      "show": "Show the paper pile"
+    "toys": {
+      "shared": {
+        "back": "Put it back as it was",
+        "hide": "Hide the toy",
+        "show": "Show the toy"
+      },
+      "paper": {
+        "name": "16 pages and a bin",
+        "pile": "Throw a page ({n} left)",
+        "again": "Throw this page again",
+        "bin": "Take a page out of the bin ({n} inside)",
+        "back": "Put the pages back on the pile",
+        "hide": "Hide the paper pile",
+        "show": "Show the paper pile"
+      },
+      "stretch": {
+        "name": "A rubber button",
+        "right": "The button's right edge",
+        "left": "The button's left edge"
+      }
     }
   },
   "twin": {
@@ -149,7 +161,7 @@
       },
       "device": {
         "heading": "Kept in your browser",
-        "body": "Your banner answer with its date, your language, your game progress (loot, world level, Alba's coat) and, if you hid the drawings or the paper pile in a post, that choice. If you accept, PostHog's cookies and storage entries too."
+        "body": "Your banner answer with its date, your language, your game progress (loot, world level, Alba's coat) and, if you hid the drawings or the toy beside a post, that choice. If you accept, PostHog's cookies and storage entries too."
       },
       "undo": {
         "heading": "Changing your mind",

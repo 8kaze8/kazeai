@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { fill } from "@/content/common";
 import type { Post } from "@/content/post";
 import { Link } from "@/i18n/link";
@@ -10,11 +10,11 @@ import { proseLabels, renderPostBody } from "@/server/markdown";
 import { PostJsonLd } from "@/server/seo/PageJsonLd";
 import { NotFoundWindow } from "@/features/windows/ui/NotFoundWindow";
 import { Pane } from "@/features/windows/ui/Pane";
-import { PAPER_POSTS } from "@/features/research/model/paperToss";
 import { around } from "@/features/research/model/pile";
 import { LabTagLink } from "@/features/research/ui/LabTagLink";
 import { postDate } from "@/features/research/ui/LabFloor";
-import { Reader } from "@/features/research/ui/Reader";
+import { toyOf } from "@/features/research/toys/registry";
+import { Reader, type ToyCopy } from "@/features/research/ui/Reader";
 import { loadPile } from "../../lab-data";
 import { pageLocale } from "../../locale";
 import { routeMeta } from "../../meta";
@@ -106,11 +106,12 @@ export default async function PostPage({
 }: PageProps<"/[locale]/research/[slug]">) {
   const { locale, post } = await load(params);
   if (!post) return <NotFoundWindow locale={locale} />;
-  const [lab, pile, t, profile] = await Promise.all([
+  const [lab, pile, t, profile, messages] = await Promise.all([
     getBlock(locale, "lab.copy"),
     loadPile(locale),
     getTranslations({ locale, namespace: "research" }),
     getProfile(locale),
+    getMessages({ locale }),
   ]);
 
   if (post.kind === "sample") {
@@ -144,6 +145,7 @@ export default async function PostPage({
   }
 
   const minutes = post.readingMinutes ?? 1;
+  const toy = toyOf(post.key);
   const { body, toc } = await renderPostBody(
     locale,
     post.slug,
@@ -192,16 +194,14 @@ export default async function PostPage({
           scholar: lab.scholar,
           share: lab.share,
           toc: { left: String(t.raw("toc.left")), end: t("toc.end") },
-          paper: PAPER_POSTS.has(post.key)
-            ? {
-                name: t("paper.name"),
-                pile: String(t.raw("paper.pile")),
-                again: t("paper.again"),
-                bin: String(t.raw("paper.bin")),
-                back: t("paper.back"),
-                hide: t("paper.hide"),
-                show: t("paper.show"),
-              }
+          toy: toy
+            ? ({
+                id: toy,
+                text: {
+                  ...messages.research.toys.shared,
+                  ...messages.research.toys[toy],
+                },
+              } as ToyCopy)
             : undefined,
         }}
         header={

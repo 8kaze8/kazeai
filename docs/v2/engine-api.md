@@ -629,12 +629,20 @@ Data in `model/withoutAi.ts`, state in `model/withoutAiStore.ts` (hidden or not:
 `localStorage` `kazeos.drawings`), drawings in `ui/prose/WithoutAiArt.tsx`. It is
 not an engine: another post's game is its own component.
 
-The paper pile beside the AI slop post is not in its markdown: `Reader` shows
-`ui/PaperToss` for the keys in `PAPER_POSTS` (`model/paperToss.ts`, which also
-holds the physics; hands and frames in `engine/paperToss.ts`, pixels in
-`engine/paperArt.ts`). It sits on the desk beside the window when 150 px are
-free there, else in a strip of its own under the text. Its frame loop runs only
-while a page moves. Hidden or not: `localStorage` `kazeos.papers`.
+Edge toys (a small thing to play with beside a post) are not in the markdown:
+`toys/registry.ts` says which post has which, `Reader` shows it, `toys/load.ts`
+fetches only that one. `ui/ToyShell` places it: on the desk beside the window
+when 150 px are free there, else in a strip of its own under the text; it also
+holds the reset and hide buttons, gives way to the cookie banner and remembers
+hidden or not for all posts (`localStorage` `kazeos.toys`). A toy is a
+`ToyModule` (`toys/types.ts`): its physics, drawing and handles. `toys/kit.ts`
+runs it: pointer, keyboard, size, reduced motion, and frames only while
+something moves. `toys/pen.ts` draws pixels. Copy: `messages` `research.toys`.
+On a phone held sideways these toys are hidden.
+
+The paper pile beside the AI slop post came first and keeps its own engine
+(`ui/PaperToss`, `engine/paperToss.ts`, `engine/paperArt.ts`, physics in
+`model/paperToss.ts`); it shares only the shell.
 
 `:::play{kind=… ask="…"}` + one list or table + `:::` is a small game about
 its section (`kos-play` → `Play`; kinds and their markdown shapes:

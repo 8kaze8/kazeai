@@ -20,12 +20,21 @@ import { Link } from "@/i18n/link";
 import type { RoadLabel } from "../model/reading";
 import { track } from "@/features/analytics/model/client";
 import { createReader, type Reader as ReaderEngine } from "../engine/reader";
+import type { KitToyId } from "../toys/registry";
+import type { EdgeText } from "./EdgeToy";
 import type { PaperCopy } from "./PaperToss";
 
 const PaperToss = dynamic(
   () => import("./PaperToss").then((m) => m.PaperToss),
   { ssr: false },
 );
+const EdgeToy = dynamic(() => import("./EdgeToy").then((m) => m.EdgeToy), {
+  ssr: false,
+});
+
+/** The toy beside a post, with its words (`messages` `research.toys`). */
+export type ToyCopy =
+  { id: "paper"; text: PaperCopy } | { id: KitToyId; text: EdgeText };
 
 export interface ReaderCopy {
   contents: string;
@@ -46,8 +55,8 @@ export interface ReaderCopy {
   share: { copy: string; copied: string; back: string };
   /** P-DEC-07: "{n} min left", and the line once the end is in view. */
   toc: { left: string; end: string };
-  /** Only for the posts that have the paper pile beside them. */
-  paper?: PaperCopy;
+  /** Only for the posts that have a toy beside them. */
+  toy?: ToyCopy;
 }
 
 export interface Chapter {
@@ -273,7 +282,11 @@ export function Reader({
             <p role="status">{shared}</p>
           </div>
           {around}
-          {copy.paper ? <PaperToss copy={copy.paper} /> : null}
+          {!copy.toy ? null : copy.toy.id === "paper" ? (
+            <PaperToss copy={copy.toy.text} />
+          ) : (
+            <EdgeToy id={copy.toy.id} text={copy.toy.text} />
+          )}
         </footer>
       </article>
     </>
