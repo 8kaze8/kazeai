@@ -1,0 +1,182 @@
+/* The paper pile beside a post. Its box takes no pointer, only its buttons
+   do; the engine moves them with transforms. */
+.toy {
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.toy button {
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.toy canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* on the desk, between the window and the edge of the screen */
+.side {
+  position: absolute;
+  left: 100%;
+  bottom: var(--down);
+  width: var(--room);
+  height: 300px;
+}
+/* under the text, in the window: the text ends where it begins */
+.strip {
+  position: relative;
+  order: 1;
+  flex: none;
+  height: 66px;
+  background: var(--deep);
+  border: solid var(--acc);
+  border-width: 0 4px 4px;
+}
+.strip::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--line);
+}
+
+.back,
+.bin,
+.pile,
+.page {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.bin,
+.back {
+  transform-origin: 50% 100%;
+}
+.pile,
+.page,
+.bin {
+  cursor: grab;
+  touch-action: none;
+}
+.bin {
+  display: flex;
+  align-items: flex-end;
+  z-index: 2;
+}
+.bin[aria-disabled="true"] {
+  cursor: default;
+}
+.pile {
+  display: flex;
+  align-items: flex-end;
+  z-index: 1;
+}
+.page {
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+}
+.page > span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+}
+.page[data-at="pile"] {
+  opacity: 0;
+}
+.page:is([data-at="held"], [data-at="air"]) {
+  z-index: 1;
+  will-change: transform;
+}
+.toy[data-held],
+.toy[data-held] button {
+  cursor: grabbing;
+}
+
+.shelf {
+  position: absolute;
+  left: 0;
+  bottom: 208px;
+  width: 82px;
+  height: 6px;
+  background: var(--tile-c);
+  box-shadow:
+    0 -2px 0 var(--night),
+    0 2px 0 var(--night),
+    2px 0 0 var(--night);
+}
+.tools {
+  position: absolute;
+  display: flex;
+}
+.side .tools {
+  right: 0;
+  bottom: 208px;
+}
+.strip .tools {
+  left: 0;
+  bottom: 0;
+  top: 0;
+  align-items: center;
+}
+.tools button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--dim);
+}
+.tools :global(.od-icon) {
+  --od-icon-size: 12px;
+}
+.side .tools button {
+  background: var(--deep);
+}
+.tools .idle {
+  visibility: hidden;
+}
+.show {
+  min-height: 44px;
+  font-size: var(--t-sm);
+  color: var(--dim);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (hover: hover) {
+  .tools button:hover,
+  .show:hover {
+    color: var(--ink);
+  }
+}
+/* the cookie banner asks first, in the same corner */
+:global(body):has(:global(.consent)) .toy {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .strip {
+    border-width: 0;
+  }
+  /* the window's empty last line: the text has it */
+  :global(.frame):has(.strip) :global(.fr-paws) {
+    display: none;
+  }
+}
+/* a short phone: a lower strip, and the menu gives back a little room */
+@media (max-width: 760px) and (max-height: 620px) {
+  .strip {
+    height: 44px;
+  }
+  :global(body):not(:has(:global(.consent))):has(.strip) {
+    & :global(.botnav) {
+      height: calc(52px + env(safe-area-inset-bottom));
+    }
+    & :global(.frame.read) {
+      height: calc(
+        100dvh - var(--bar) - 52px - env(safe-area-inset-bottom)
+      ) !important;
+    }
+  }
+}

@@ -10,6 +10,7 @@ import { proseLabels, renderPostBody } from "@/server/markdown";
 import { PostJsonLd } from "@/server/seo/PageJsonLd";
 import { NotFoundWindow } from "@/features/windows/ui/NotFoundWindow";
 import { Pane } from "@/features/windows/ui/Pane";
+import { PAPER_POSTS } from "@/features/research/model/paperToss";
 import { around } from "@/features/research/model/pile";
 import { LabTagLink } from "@/features/research/ui/LabTagLink";
 import { postDate } from "@/features/research/ui/LabFloor";
@@ -191,6 +192,17 @@ export default async function PostPage({
           scholar: lab.scholar,
           share: lab.share,
           toc: { left: String(t.raw("toc.left")), end: t("toc.end") },
+          paper: PAPER_POSTS.has(post.key)
+            ? {
+                name: t("paper.name"),
+                pile: String(t.raw("paper.pile")),
+                again: t("paper.again"),
+                bin: String(t.raw("paper.bin")),
+                back: t("paper.back"),
+                hide: t("paper.hide"),
+                show: t("paper.show"),
+              }
+            : undefined,
         }}
         header={
           <header>

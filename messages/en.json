@@ -35,7 +35,16 @@
       "left": "{n} min left",
       "end": "The end"
     },
-    "byline": "By <author>{name}</author>"
+    "byline": "By <author>{name}</author>",
+    "paper": {
+      "name": "16 pages and a bin",
+      "pile": "Throw a page ({n} left)",
+      "again": "Throw this page again",
+      "bin": "Take a page out of the bin ({n} inside)",
+      "back": "Put the pages back on the pile",
+      "hide": "Hide the paper pile",
+      "show": "Show the paper pile"
+    }
   },
   "twin": {
     "author": "Author",
@@ -140,7 +149,7 @@
       },
       "device": {
         "heading": "Kept in your browser",
-        "body": "Your banner answer with its date, your language, your game progress (loot, world level, Alba's coat) and, if you hid the drawings in a post, that choice. If you accept, PostHog's cookies and storage entries too."
+        "body": "Your banner answer with its date, your language, your game progress (loot, world level, Alba's coat) and, if you hid the drawings or the paper pile in a post, that choice. If you accept, PostHog's cookies and storage entries too."
       },
       "undo": {
         "heading": "Changing your mind",

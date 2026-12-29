@@ -85,21 +85,6 @@ If a draft says "we chose X because Y" and the file doesn't say it, the sentence
 
 A model filling a gap with something plausible is the cheapest kind of slop, because it reads fine. You only notice when it's about you.
 
-:::play{kind=spot ask="Fact file: Mira's bakery, opened 2021, ~40 loaves a day, closed Mondays. Which sentence has to go?"}
-- [ ] Mira's bakery opened in 2021.
-
-  The file gives the year. It stays.
-- [ ] It bakes ~40 loaves a day.
-
-  The number is in the file, and it kept its "~".
-- [x] Mira closes on Mondays because the market is quiet.
-
-  The file has the day but no reason. The "because" was filled in, and it reads fine.
-- [ ] You can't buy bread there on a Monday.
-
-  Different words, same fact: the file says closed Mondays.
-:::
-
 ## Line 3: dangerous actions hit a wall, not a guideline
 
 Some actions are expensive to get wrong. Pushing to main, force-pushing and destructive SQL are the usual examples.

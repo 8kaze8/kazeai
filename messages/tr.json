@@ -35,7 +35,16 @@
       "left": "{n} dk kaldı",
       "end": "Bitti"
     },
-    "byline": "Yazan: <author>{name}</author>"
+    "byline": "Yazan: <author>{name}</author>",
+    "paper": {
+      "name": "16 sayfa ve bir çöp sepeti",
+      "pile": "Bir sayfa fırlat ({n} kaldı)",
+      "again": "Bu sayfayı yeniden fırlat",
+      "bin": "Sepetten bir sayfa çıkar (içinde {n} var)",
+      "back": "Sayfaları desteye geri koy",
+      "hide": "Kağıt destesini gizle",
+      "show": "Kağıt destesini göster"
+    }
   },
   "twin": {
     "author": "Yazar",
@@ -140,7 +149,7 @@
       },
       "device": {
         "heading": "Tarayıcında duranlar",
-        "body": "Banttaki cevabın ve tarihi, dilin, oyun ilerlemen (loot, dünya seviyesi, Alba'nın tüy rengi), bir de bir yazıdaki çizimleri gizlediysen o tercih. Kabul edersen PostHog'un çerezleri ve depo kayıtları da."
+        "body": "Banttaki cevabın ve tarihi, dilin, oyun ilerlemen (loot, dünya seviyesi, Alba'nın tüy rengi), bir de bir yazıdaki çizimleri ya da kağıt destesini gizlediysen o tercih. Kabul edersen PostHog'un çerezleri ve depo kayıtları da."
       },
       "undo": {
         "heading": "Fikrini değiştirirsen",

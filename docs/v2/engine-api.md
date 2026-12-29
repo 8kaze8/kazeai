@@ -629,6 +629,13 @@ Data in `model/withoutAi.ts`, state in `model/withoutAiStore.ts` (hidden or not:
 `localStorage` `kazeos.drawings`), drawings in `ui/prose/WithoutAiArt.tsx`. It is
 not an engine: another post's game is its own component.
 
+The paper pile beside the AI slop post is not in its markdown: `Reader` shows
+`ui/PaperToss` for the keys in `PAPER_POSTS` (`model/paperToss.ts`, which also
+holds the physics; hands and frames in `engine/paperToss.ts`, pixels in
+`engine/paperArt.ts`). It sits on the desk beside the window when 150 px are
+free there, else in a strip of its own under the text. Its frame loop runs only
+while a page moves. Hidden or not: `localStorage` `kazeos.papers`.
+
 `:::play{kind=… ask="…"}` + one list or table + `:::` is a small game about
 its section (`kos-play` → `Play`; kinds and their markdown shapes:
 `server/markdown/play.ts`). The markdown holds the answers, so it is also the

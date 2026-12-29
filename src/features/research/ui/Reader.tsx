@@ -6,6 +6,7 @@
  * The header, the text and the neighbours are server-rendered and passed
  * in; this component only watches the reading (engine/reader.ts).
  */
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { fill } from "@/content/fill";
 import { reducedMotion } from "@/engine/signals";
@@ -19,6 +20,12 @@ import { Link } from "@/i18n/link";
 import type { RoadLabel } from "../model/reading";
 import { track } from "@/features/analytics/model/client";
 import { createReader, type Reader as ReaderEngine } from "../engine/reader";
+import type { PaperCopy } from "./PaperToss";
+
+const PaperToss = dynamic(
+  () => import("./PaperToss").then((m) => m.PaperToss),
+  { ssr: false },
+);
 
 export interface ReaderCopy {
   contents: string;
@@ -39,6 +46,8 @@ export interface ReaderCopy {
   share: { copy: string; copied: string; back: string };
   /** P-DEC-07: "{n} min left", and the line once the end is in view. */
   toc: { left: string; end: string };
+  /** Only for the posts that have the paper pile beside them. */
+  paper?: PaperCopy;
 }
 
 export interface Chapter {
@@ -264,6 +273,7 @@ export function Reader({
             <p role="status">{shared}</p>
           </div>
           {around}
+          {copy.paper ? <PaperToss copy={copy.paper} /> : null}
         </footer>
       </article>
     </>

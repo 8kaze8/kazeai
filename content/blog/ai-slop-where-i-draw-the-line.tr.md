@@ -83,21 +83,6 @@ Taslakta "X'i Y yüzünden seçtik" yazıyorsa ve dosyada böyle bir şey yoksa,
 
 Bir modelin boşluğu makul görünen bir şeyle doldurması, slop'un en ucuz türü. Çünkü okurken gayet doğal duruyor. Ancak konu sen olunca fark ediyorsun.
 
-:::play{kind=spot ask="Bilgi dosyası: Mira'nın fırını, açılış 2021, günde ~40 ekmek, pazartesi kapalı. Hangi cümle silinmeli?"}
-- [ ] Mira'nın fırını 2021'de açıldı.
-
-  Yıl dosyada yazıyor. Kalıyor.
-- [ ] Günde ~40 ekmek pişiriyor.
-
-  Sayı dosyada var, "~" işareti de yerinde duruyor.
-- [x] Mira pazartesileri çarşı sakin olduğu için kapatıyor.
-
-  Dosyada gün var, sebep yok. "Olduğu için" kısmı sonradan doldurulmuş ve okurken doğal duruyor.
-- [ ] Pazartesi günü oradan ekmek alamazsın.
-
-  Kelimeler farklı, bilgi aynı: dosyada pazartesi kapalı yazıyor.
-:::
-
 ## Çizgi 3: Tehlikeli işlemler bir tavsiyeye değil, bir duvara çarpar
 
 Bazı işlemlerde hata pahalıya patlıyor. Main'e push, force-push ve yıkıcı SQL bunun bilinen örnekleri.
