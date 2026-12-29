@@ -1,6 +1,6 @@
 /**
  * The sanitizer allowlist (rehype-sanitize). Strict on purpose: only what
- * markdown + GFM + the three directives produce survives. No `class`, no
+ * markdown + GFM + the site's directives produce survives. No `class`, no
  * `style`, no event handlers, no raw HTML (remark-rehype already drops it;
  * this is the second line), and links/images only to safe protocols.
  * Images are then narrowed to the hosts the CSP loads (`allowedImage` in
@@ -37,6 +37,8 @@ export const sanitizeSchema: Options = {
     "li",
     "input",
     "blockquote",
+    "details",
+    "summary",
     "hr",
     "br",
     "table",
@@ -75,6 +77,7 @@ export const sanitizeSchema: Options = {
   },
   ancestors: {
     li: ["ol", "ul"],
+    summary: ["details"],
     tbody: ["table"],
     thead: ["table"],
     tr: ["table"],

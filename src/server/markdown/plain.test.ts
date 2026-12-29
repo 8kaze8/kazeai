@@ -49,6 +49,12 @@ describe("plainMarkdown", () => {
     );
   });
 
+  it("unwraps a pick into its list, answers included", () => {
+    expect(plain("Before.\n\n:::pick\n- One\n\n  Answer.\n:::\n\nAfter.")).toBe(
+      "Before.\n\n- One\n\n  Answer.\n\nAfter.",
+    );
+  });
+
   it("converts a command inside a chart's table too", () => {
     const md = [
       ':::chart{caption="c"}',

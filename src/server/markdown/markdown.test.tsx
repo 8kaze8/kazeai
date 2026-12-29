@@ -66,6 +66,22 @@ describe("directives", () => {
     expect(out).toContain('data-probe="cmd cmd=/ ');
   });
 
+  it(":::pick turns each list item into a native disclosure", async () => {
+    const { html: out } = await html(
+      ":::pick\n- One\n\n  First answer.\n- Two\n\n  Second answer.\n:::",
+    );
+    expect(out.replace(/\n/g, "")).toContain(
+      "<ul><li><details><summary>One</summary><p>First answer.</p></details></li><li><details><summary>Two</summary><p>Second answer.</p></details></li></ul>",
+    );
+    expect(out).not.toMatch(/kos-pick|:::/);
+  });
+
+  it(":::pick without answers stays the text it was written as", async () => {
+    const { html: out } = await html(":::pick\n- One\n- Two\n:::");
+    expect(out).not.toContain("<details");
+    expect(out).toContain("One");
+  });
+
   it(":alba carries the coat and the optional last word", async () => {
     const { html: out } = await html(
       'She is :alba["a black cat."]{coat=black say="No."} and **:alba[a tabby]{coat=tabby}**.',

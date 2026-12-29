@@ -615,6 +615,10 @@ Directives (the prototype's post-specific DOM hacks, now in the text):
 | `:::chart{caption="…"}` + one table + `:::` | `kos-chart` | `TableChartToggle` (P-POST-13)                |
 | `:alba[a black cat]{coat=black say="No."}`  | `kos-alba`  | `AlbaTrigger` (P-ALBA-34/35, P-POST-14)       |
 
+`:::pick` + one list + `:::` needs no component: each item becomes a native
+`<details>` (first paragraph = the choice, the rest = its answer), so it works
+by keyboard, with a screen reader and without JavaScript.
+
 Unknown, malformed or wrong-kind directives (`::cmd[x]`, `{coat=purple}`),
 and GFM footnotes, render as the plain text they were written as. A `#`
 heading becomes `##` (the page title is the only h1). The admin preview
@@ -665,7 +669,10 @@ translations too (ignored by the Supabase source, refused when
 `VERCEL_ENV=production`). Use it to read a draft in the real reading view
 (`CONTENT_PREVIEW_DRAFTS=1 npm run dev`) and for `e2e/research.spec.ts`
 (`CONTENT_PREVIEW_DRAFTS=1 npm run build`; without it the reading-view
-tests are skipped).
+tests are skipped). It also serves unfinished posts from
+`content/drafts/<key>.<locale>.md`, in one language if need be; they never
+reach `supabase/seed`. To publish, move the post to `content/blog/` with both
+languages.
 
 ### Deviations (P7, deliberate)
 

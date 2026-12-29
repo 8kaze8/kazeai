@@ -6,6 +6,7 @@
  *   :cmd[neofetch]                     → `neofetch`
  *   :alba[a black cat]{coat=… say=…}   → a black cat
  *   :::chart{caption="…"} <table> :::  → the caption as a line, then the table
+ *   :::pick <list> :::                 → the list, answers included
  *
  * and site-relative links (`/en/quests/…`) become absolute. Everything else
  * is the author's markdown byte for byte: the text is parsed with the same
@@ -23,6 +24,7 @@ import {
   KOS_ALBA,
   KOS_CHART,
   KOS_CMD,
+  KOS_PICK,
   remarkKazeDirectives,
 } from "./directives";
 
@@ -102,6 +104,12 @@ export function plainMarkdown(source: string, o: { site: string }): string {
         text: caption ? `${caption}\n\n` : "",
       });
       edits.push({ start: t.end, end: s.end, text: "" });
+    } else if (name === KOS_PICK) {
+      const list = node.children[0];
+      const l = list ? span(list) : null;
+      if (!l) return;
+      edits.push({ start: s.start, end: l.start, text: "" });
+      edits.push({ start: l.end, end: s.end, text: "" });
     }
   });
   // A link inside a directive's label goes with the directive.

@@ -10,6 +10,9 @@
  *                                        a phrase that recolours Alba
  *                                        (P-ALBA-34/35, P-POST-14); `say`
  *                                        overrides her last word
+ *   :::pick <list> :::                   each list item is a choice that opens
+ *                                        its answer: native <details>, so it
+ *                                        works by keyboard and without JS
  *
  * Each becomes a `kos-*` element for the sanitizer allowlist and the
  * component map. A directive that is unknown, of the wrong kind (`::cmd`)
@@ -37,6 +40,8 @@ import { SKIP, visit } from "unist-util-visit";
 export const KOS_CMD = "kos-cmd";
 export const KOS_ALBA = "kos-alba";
 export const KOS_CHART = "kos-chart";
+/** Only marks the range; the sanitizer unwraps it, leaving the list. */
+export const KOS_PICK = "kos-pick";
 
 export const CMD_MAX = 80;
 export const ALBA_TEXT_MAX = 160;
@@ -120,10 +125,38 @@ function chart(d: Directive): boolean {
   return true;
 }
 
+/** `:::pick` around one list: an item's first paragraph opens the rest. */
+function pick(d: Directive): boolean {
+  if (d.type !== "containerDirective" || !only(attrs(d), [])) return false;
+  const list = d.children[0];
+  if (d.children.length !== 1 || list?.type !== "list") return false;
+  const ok = list.children.every(
+    (i) => i.children.length > 1 && i.children[0]?.type === "paragraph",
+  );
+  if (!ok) return false;
+  list.spread = true;
+  for (const item of list.children) {
+    const [choice, ...answer] = item.children;
+    if (choice?.type !== "paragraph") continue;
+    choice.data = { hName: "summary" };
+    item.spread = true;
+    item.children = [
+      {
+        type: "blockquote",
+        data: { hName: "details" },
+        children: [choice, ...answer],
+      },
+    ];
+  }
+  d.data = { hName: KOS_PICK };
+  return true;
+}
+
 const KNOWN = new Map<string, (d: Directive) => boolean>([
   ["cmd", cmd],
   ["alba", alba],
   ["chart", chart],
+  ["pick", pick],
 ]);
 
 /** The markdown exactly as written (`position` offsets into the file). */

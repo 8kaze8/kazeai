@@ -10,3 +10,4 @@ docs/v2/blog
 
 # Blog posts: markdown directives (:::chart, :cmd) must stay as written
 content/blog/
+content/drafts/

@@ -51,11 +51,16 @@ function origin(): Origin {
 }
 
 async function open(from: Origin): Promise<ContentSource> {
-  return from === "seed" || from === "seed+drafts"
-    ? createSeedSource(await loadSeedBundle(), {
-        drafts: from === "seed+drafts",
-      })
-    : createSupabaseSource(createPublicClient());
+  if (from === "seed") return createSeedSource(await loadSeedBundle());
+  if (from === "seed+drafts") {
+    const bundle = await loadSeedBundle();
+    const { loadLocalDrafts } = await import("./local-drafts");
+    return createSeedSource(
+      { ...bundle, posts: [...(await loadLocalDrafts()), ...bundle.posts] },
+      { drafts: true },
+    );
+  }
+  return createSupabaseSource(createPublicClient());
 }
 
 /**
