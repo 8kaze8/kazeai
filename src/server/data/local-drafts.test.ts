@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loadLocalDrafts, parseDraft } from "./local-drafts";
+import { loadLocalDrafts, mergeDrafts, parseDraft } from "./local-drafts";
 
 const source = `---
 key: a-draft
@@ -28,6 +28,17 @@ describe("local drafts", () => {
       bodyMd: "Metin.",
       publishedAt: null,
     });
+  });
+
+  it("joins the two languages of a draft into one post", () => {
+    const posts = mergeDrafts([
+      parseDraft("a-draft.en.md", source.replace("bir-taslak", "a-draft")),
+      parseDraft("a-draft.tr.md", source),
+      parseDraft("b-draft.tr.md", source),
+    ]);
+    expect(posts.map((p) => p.key)).toEqual(["a-draft", "b-draft"]);
+    expect(posts[0]?.translations.en?.slug).toBe("a-draft");
+    expect(posts[0]?.translations.tr?.slug).toBe("bir-taslak");
   });
 
   it("refuses a file without front matter", () => {

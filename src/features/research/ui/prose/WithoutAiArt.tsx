@@ -8,7 +8,9 @@
  *   bare   only without it
  */
 import type { ReactNode } from "react";
+import { useLocale } from "@/i18n/link";
 import type { WorkId } from "../../model/withoutAi";
+import { gameText } from "../../model/withoutAiText";
 
 interface Art {
   kept?: ReactNode;
@@ -73,6 +75,15 @@ const pencil = (x: number, y: number) => (
 );
 
 const letter = "M52 88L68 40H82L98 88H84L81 77H69L66 88Z M72 66H78L75 55Z";
+
+/** What the phone's board says, one letter per flap. */
+function BoardWord() {
+  return [...gameText(useLocale()).board].map((c, i) => (
+    <text key={i} x={58.5 + i * 19} y="30">
+      {c}
+    </text>
+  ));
+}
 
 export const ART: Record<WorkId, Art> = {
   film: {
@@ -159,11 +170,7 @@ export const ART: Record<WorkId, Art> = {
           fontSize="18"
           textAnchor="middle"
         >
-          {[..."SELAM"].map((c, i) => (
-            <text key={c} x={58.5 + i * 19} y="30">
-              {c}
-            </text>
-          ))}
+          <BoardWord />
         </g>
       </>
     ),

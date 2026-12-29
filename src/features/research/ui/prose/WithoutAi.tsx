@@ -11,15 +11,10 @@
  */
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import type { ReactNode } from "react";
-import {
-  GAME_COPY,
-  isWorkId,
-  OUTCOMES,
-  WORK_IDS,
-  WORKS,
-  type WorkId,
-} from "../../model/withoutAi";
+import { useLocale } from "@/i18n/link";
+import { isWorkId, WORK_IDS, WORKS, type WorkId } from "../../model/withoutAi";
 import { useWithoutAi } from "../../model/withoutAiStore";
+import { gameText } from "../../model/withoutAiText";
 import css from "./WithoutAi.module.css";
 import { ART } from "./WithoutAiArt";
 
@@ -38,7 +33,8 @@ function Drawing({ id, line }: { id: WorkId; line: "left" | "outcome" }) {
   const dragged = useRef(false);
   /** Only the drawing in use speaks: the same work is on the page twice. */
   const [live, setLive] = useState(false);
-  const work = WORKS[id];
+  const { copy, outcomes, works } = gameText(useLocale());
+  const work = works[id];
   const art = ART[id];
 
   const move = (e: PointerEvent<HTMLButtonElement>) => {
@@ -62,11 +58,11 @@ function Drawing({ id, line }: { id: WorkId; line: "left" | "outcome" }) {
 
   const text = !off
     ? line === "left"
-      ? GAME_COPY.cue
-      : GAME_COPY.cueShort
+      ? copy.cue
+      : copy.cueShort
     : line === "left"
       ? work.left
-      : OUTCOMES[work.outcome];
+      : outcomes[WORKS[id].outcome];
 
   return (
     <>
@@ -75,7 +71,7 @@ function Drawing({ id, line }: { id: WorkId; line: "left" | "outcome" }) {
         className={css.art}
         data-work={id}
         aria-pressed={off}
-        aria-label={`${GAME_COPY.pull}: ${work.name}`}
+        aria-label={`${copy.pull}: ${work.name}`}
         disabled={!ready}
         onFocus={() => setLive(true)}
         onBlur={() => setLive(false)}
@@ -132,6 +128,7 @@ function Drawing({ id, line }: { id: WorkId; line: "left" | "outcome" }) {
 /** Hide or show every drawing; the text under the button stays in place. */
 function Toggle({ hidden }: { hidden: boolean }) {
   const setHidden = useWithoutAi((s) => s.setHidden);
+  const { copy } = gameText(useLocale());
   return (
     <button
       type="button"
@@ -153,7 +150,7 @@ function Toggle({ hidden }: { hidden: boolean }) {
         });
       }}
     >
-      {hidden ? GAME_COPY.show : GAME_COPY.hide}
+      {hidden ? copy.show : copy.hide}
     </button>
   );
 }
@@ -168,13 +165,14 @@ export function WithoutAi({
   const ready = useWithoutAi((s) => s.ready);
   const hidden = useWithoutAi((s) => s.hidden);
   const init = useWithoutAi((s) => s.init);
+  const { works } = gameText(useLocale());
   useEffect(init, [init]);
 
   if (isWorkId(work)) {
     return (
       <div className={css.box} tabIndex={-1}>
         {hidden ? null : (
-          <figure className={css.note} aria-label={WORKS[work].name}>
+          <figure className={css.note} aria-label={works[work].name}>
             <Drawing id={work} line="left" />
             {ready ? <Toggle hidden={false} /> : null}
           </figure>
