@@ -6,7 +6,15 @@
  * numbered results (B-16) and the talks heading (B-11).
  */
 import type { Page } from "@playwright/test";
-import { expect, isMobile, ready, settled, test } from "./helpers";
+import {
+  expect,
+  isMobile,
+  ready,
+  settled,
+  test,
+  tool,
+  worldMeter,
+} from "./helpers";
 
 const input = (page: Page) => page.locator("#term-cmd");
 const lastLine = (page: Page) => page.locator(".term-log > p").last();
@@ -14,7 +22,7 @@ const lastLine = (page: Page) => page.locator(".term-log > p").last();
 async function openTerminal(page: Page, path = "/en") {
   await page.goto(path);
   await ready(page);
-  await page.locator(".strip .tools button").nth(3).click();
+  await tool(page, 3);
   await expect(input(page)).toBeVisible({ timeout: 20_000 });
   await expect(page.locator(".term-log")).toContainText("KazeOS 2.0");
 }
@@ -69,7 +77,7 @@ test.describe("D-01: one frame loop", () => {
   test("Ad Forge: Forge it leaves ~60 frames a second", async ({ page }) => {
     await page.goto("/en");
     await settled(page);
-    await page.locator(".strip .tools button").nth(2).click();
+    await tool(page, 2);
     const pane = page.locator("#pane-adforge");
     await pane.locator(".forge .btn.main").click();
     await expect(pane.locator(".steplog")).toContainText("check:", {
@@ -143,7 +151,7 @@ test.describe("A-03 / A-10: the page's own words and numbers", () => {
   }) => {
     await page.goto("/tr");
     await settled(page);
-    await page.locator(".strip .tools button").nth(2).click();
+    await tool(page, 2);
     const pane = page.locator("#pane-adforge");
     await pane.locator(".forge .btn.main").click();
     await expect(pane.locator(".steplog")).toHaveText(
@@ -201,6 +209,7 @@ test.describe("focus and tap targets (D-07, D-09)", () => {
   });
 
   test("the tab's close button takes a 44 px tap", async ({ page }) => {
+    test.skip(isMobile(page), "phones have the window's own close only");
     await page.goto("/en/about");
     await ready(page);
     const x = page.locator(".frame .tab.on .tx");
@@ -221,12 +230,27 @@ test.describe("focus and tap targets (D-07, D-09)", () => {
   });
 });
 
+test("a phone window has one close, 44 px, with its word on it", async ({
+  page,
+}) => {
+  test.skip(!isMobile(page), "phones");
+  await page.goto("/en/about");
+  await ready(page);
+  await expect(page.locator(".frame .tx:visible")).toHaveCount(0);
+  const x = page.locator(".fr-x");
+  await expect(x).toHaveText("Close");
+  const b = await x.boundingBox();
+  expect(Math.min(b?.width ?? 0, b?.height ?? 0)).toBeGreaterThanOrEqual(44);
+  await x.click();
+  await expect(page.locator(".frame")).toBeHidden();
+});
+
 test("the world meter says what it is and what its buttons do (E-04)", async ({
   page,
 }) => {
   await page.goto("/en");
   await ready(page);
-  const w = page.locator(isMobile(page) ? ".w-hero" : ".w-strip");
+  const w = await worldMeter(page);
   await expect(w.locator(".w-label")).toHaveText("World:");
   await expect(
     w.getByRole("button", { name: "Wake the whole world" }),

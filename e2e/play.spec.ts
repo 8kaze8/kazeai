@@ -10,10 +10,16 @@ import type { Page } from "@playwright/test";
 import {
   expect,
   isMobile,
+  openMore,
   record,
   recordToasts,
   settled,
   test,
+  tool,
+  toFloor,
+  worldMeter,
+  closeMore,
+  albaToys,
 } from "./helpers";
 
 /** Clicks `sel` with `Math.random` returning `r` for that click only. */
@@ -63,12 +69,16 @@ const after = (said: string[], from: number) => said.slice(from);
  * and its tip would replace the cat's line at once (as in the prototype).
  */
 async function quietWorld(page: Page) {
-  const world = page.locator(isMobile(page) ? ".hero .world" : ".strip .world");
+  const world = await worldMeter(page);
   await world.locator("button[aria-pressed]").click();
   await expect(world.locator("button[aria-pressed]")).toHaveAttribute(
     "aria-pressed",
     "true",
   );
+  if (isMobile(page)) {
+    await closeMore(page);
+    await albaToys(page);
+  }
   await page.getByRole("button", { name: "Laser" }).click();
 }
 
@@ -83,7 +93,7 @@ test.describe("feeding (P-FEED)", () => {
     const toasts = await recordToasts(page);
     const bowl = page.locator(".bowl");
     await expect(bowl).toBeVisible();
-    await page.locator(".strip .tools button").first().click();
+    await tool(page, 0);
     await expect(bowl).toHaveAttribute("data-fill", "4");
     await expect
       .poll(said, { timeout: 20_000 })
@@ -117,10 +127,16 @@ test.describe("feeding (P-FEED)", () => {
     const frame = page.locator(".frame");
     await expect(frame).toBeVisible();
     await page.waitForTimeout(1000); // the paw-in
-    // on phones the window covers the strip (P-WM-18), so press it directly
-    await page.locator(".strip .tools button").first().dispatchEvent("click");
+    await tool(page, 0);
     const bowl = page.locator(".bowl");
     await expect(bowl).toHaveAttribute("data-fill", "4");
+    // a phone's window is the whole screen: it closes, and she eats at home
+    if (isMobile(page)) {
+      await expect(frame).toBeHidden();
+      await expect(page).toHaveURL(/\/en$/);
+      await expect(bowl).toBeInViewport();
+      return;
+    }
     await expect
       .poll(async () => {
         const b = await bowl.boundingBox();
@@ -131,7 +147,7 @@ test.describe("feeding (P-FEED)", () => {
           at: Math.round(((b.x + b.width / 2 - f.x) / f.width) * 100),
         };
       })
-      .toEqual({ edge: true, at: isMobile(page) ? 30 : 68 });
+      .toEqual({ edge: true, at: 68 });
   });
 
   test("the bowl stays on the Desk floor", async ({ page }) => {
@@ -139,7 +155,7 @@ test.describe("feeding (P-FEED)", () => {
     await settled(page);
     const bowl = page.locator(".bowl");
     await expect(bowl).toBeVisible();
-    await page.locator(".lift button").nth(2).click();
+    await toFloor(page, 2);
     await expect(page.locator(".os")).toHaveAttribute("data-scene", "2");
     await expect(bowl).toBeHidden();
   });
@@ -172,8 +188,12 @@ test.describe("the D20 (P-DICE)", () => {
     await page.goto("/en");
     await settled(page);
     const toasts = await recordToasts(page);
-    const roll = page.locator(ROLL);
-    await roll.focus();
+    // on phones it is in "More", and focus comes back to that button
+    const phone = isMobile(page);
+    if (phone) await openMore(page);
+    const sel = phone ? ".more-tools button:nth-child(2)" : ROLL;
+    const roll = page.locator(phone ? ".more-btn" : ROLL);
+    await page.locator(sel).focus();
     // the "Oh no." caption lives 600 ms: record what the page shows
     await page.evaluate(() => {
       const seen: string[] = [];
@@ -193,7 +213,7 @@ test.describe("the D20 (P-DICE)", () => {
         attributeFilter: ["class"],
       });
     });
-    await rigged(page, NAT1, ROLL);
+    await rigged(page, NAT1, sel);
     await expect
       .poll(() =>
         page.evaluate(() => (window as unknown as { __one: string[] }).__one),
@@ -304,6 +324,13 @@ test.describe("toys (P-ALBA-18…25)", () => {
     await settled(page);
     const group = page.getByRole("group", { name: "Alba’s toy" });
     const btn = (n: string) => group.getByRole("button", { name: n });
+    // on phones she naps until a toy is asked for
+    if (isMobile(page)) {
+      await expect(group).toBeHidden();
+      await albaToys(page);
+      await expect(btn("Nap")).toHaveAttribute("aria-pressed", "true");
+      await btn("Laser").click();
+    }
     await expect(btn("Laser")).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator(".os")).toHaveClass(/laser/);
     // the pointer over the open sky is a laser dot on the overlay
@@ -332,6 +359,12 @@ test.describe("toys (P-ALBA-18…25)", () => {
     await expect(btn("Laser")).toHaveAttribute("aria-pressed", "false");
     await expect(page.locator(".os")).not.toHaveClass(/laser/);
     await btn("Nap").click();
+    // on phones the toys go away with her nap, and come back on a tap
+    if (isMobile(page)) {
+      await expect(group).toBeHidden();
+      await expect(page.locator("button.alba-toys")).toBeFocused();
+      await albaToys(page);
+    }
     await expect(btn("Nap")).toHaveAttribute("aria-pressed", "true");
     await btn("Laser").click();
     await expect(page.locator(".os")).toHaveClass(/laser/);
@@ -383,11 +416,24 @@ test.describe("toys (P-ALBA-18…25)", () => {
       .toBe(true);
     // grab it, carry it, let go: it flies on with the hand's speed
     await page.waitForTimeout(2500);
-    const b0 = await ball();
-    if (!b0) throw new Error("no ball");
-    await page.mouse.move(b0.x, b0.y);
-    await page.mouse.down();
-    const dir = b0.x < vp.width / 2 ? 1 : -1;
+    // (it may still roll, or Alba may bat it away: press until it is in hand)
+    let b0 = { x: 0, y: 0 };
+    let dir = 1;
+    await expect(async () => {
+      await page.mouse.up();
+      const b = await ball();
+      if (!b) throw new Error("no ball");
+      b0 = b;
+      dir = b.x < vp.width / 2 ? 1 : -1;
+      await page.mouse.move(b.x, b.y);
+      await page.mouse.down();
+      await page.mouse.move(b.x + dir * 60, b.y - 60);
+      await page.waitForTimeout(100);
+      const held = await ball();
+      expect(
+        held && Math.hypot(held.x - b.x - dir * 60, held.y - b.y + 60),
+      ).toBeLessThan(20);
+    }).toPass({ timeout: 15_000, intervals: [700] });
     for (let k = 1; k <= 8; k++)
       await page.mouse.move(b0.x + dir * k * 25, b0.y - k * 20);
     await page.mouse.up();
@@ -445,7 +491,7 @@ test.describe("the moon (P-MOON)", () => {
     // half of --s: min(48vw, 25vh) = 187 px at 390×844
     expect(Math.round(box.width)).toBe(94);
     expect(box.x + box.width / 2).toBeGreaterThan(390 * 0.6);
-    await page.locator(".lift button").first().click();
+    await toFloor(page, 0);
     await expect
       .poll(async () => (await page.locator(".moon").boundingBox())?.width)
       .toBeGreaterThan(187 * 1.4);
@@ -559,7 +605,7 @@ test("phones: the toys stack, canvas first (P-MOB-10/11/13)", async ({
 
   await page.goto("/en");
   await settled(page);
-  await page.locator(".strip .tools button").nth(2).click();
+  await tool(page, 2);
   const forge = page.locator("#pane-adforge");
   await forge.locator(".forge .btn.main").click();
   await expect(forge.locator(".tags button")).toHaveCount(10, {

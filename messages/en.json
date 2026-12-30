@@ -23,7 +23,18 @@
       "cancel": "Keep it",
       "done": "Progress reset. The world is asleep again."
     },
-    "soon": "This tool is still on the workbench. It arrives with the next update."
+    "soon": "This tool is still on the workbench. It arrives with the next update.",
+    "phone": {
+      "more": "More",
+      "close": "Close",
+      "floors": "Floors",
+      "tools": "Things to play with",
+      "settings": "Settings",
+      "blog": "Blog posts",
+      "intro": "Creative Technologist & MarTech AI Engineer. I build AI pipelines from ad creative to campaign launch.",
+      "tapAlba": "Tap Alba.",
+      "albaToys": "Alba's toys"
+    }
   },
   "research": {
     "found": "{total, plural, one {One on the bench} other {# on the bench}}, {state, select, none {{total, plural, one {not finished yet} other {none of them finished}}} all {{total, plural, one {and it is finished} other {all of them finished}}} other {{finished, plural, one {one of them finished} other {# of them finished}}}}.",
@@ -49,70 +60,85 @@
         "bin": "Take a page out of the bin ({n} inside)",
         "back": "Put the pages back on the pile",
         "hide": "Hide the paper pile",
-        "show": "Show the paper pile"
+        "show": "Show the paper pile",
+        "hint": "Toss a page in the bin"
       },
       "stretch": {
         "name": "A rubber button",
         "right": "The button's right edge",
-        "left": "The button's left edge"
+        "left": "The button's left edge",
+        "hint": "Stretch the button"
       },
       "windup": {
         "name": "A wind-up robot",
         "robot": "Robot",
         "key": "Wind-up key",
-        "brake": "Brake lever"
+        "brake": "Brake lever",
+        "hint": "Wind the key, let go"
       },
       "wall": {
         "name": "A brick wall",
         "commit": "Harmless commit {n}",
-        "risky": "Dangerous commit {n}"
+        "risky": "Dangerous commit {n}",
+        "hint": "Throw a commit at the wall"
       },
       "flipbook": {
         "name": "A flipbook",
-        "book": "Turn the pages"
+        "book": "Turn the pages",
+        "hint": "Flip the pages"
       },
       "stamp": {
         "name": "A rubber stamp",
         "stamp": "Rubber stamp",
-        "sheet": "Plan sheet"
+        "sheet": "Plan sheet",
+        "hint": "Stamp the plan"
       },
       "tags": {
         "name": "Tags and a small ad",
-        "tag": "Tag {n}"
+        "tag": "Tag {n}",
+        "hint": "Stick a tag on the ad"
       },
       "domino": {
         "name": "A row of dominoes",
-        "row": "Row of dominoes"
+        "row": "Row of dominoes",
+        "hint": "Push the first domino"
       },
       "ghosts": {
         "name": "A haunted ledger",
         "ledger": "Ledger",
-        "ghost": "Ghost row {n}"
+        "ghost": "Ghost row {n}",
+        "hint": "Shake the ledger"
       },
       "magnet": {
         "name": "A magnet and notes",
-        "magnet": "Horseshoe magnet"
+        "magnet": "Horseshoe magnet",
+        "hint": "Move the magnet"
       },
       "dial": {
         "name": "A budget knob",
         "knob": "Budget knob",
-        "tube": "Coin tube"
+        "tube": "Coin tube",
+        "hint": "Turn the budget knob"
       },
       "pigeon": {
         "name": "Envelopes and pigeonholes",
-        "envelope": "Envelope {n}"
+        "envelope": "Envelope {n}",
+        "hint": "Flick an envelope in"
       },
       "cables": {
         "name": "Patch cables",
         "cable": "Cable {n}",
-        "plug": "Plug {n}"
+        "plug": "Plug {n}",
+        "hint": "Move a plug"
       },
       "plug": {
         "name": "One plug, many devices",
         "device": "Device {n}",
-        "plug": "Heavy plug"
+        "plug": "Heavy plug",
+        "hint": "Plug in a device"
       }
-    }
+    },
+    "filter": "Filter"
   },
   "twin": {
     "author": "Author",

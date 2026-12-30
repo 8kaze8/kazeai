@@ -29,6 +29,7 @@ interface Dust extends Point {
 }
 
 export const toy: ToyModule = {
+  nudge: "key",
   handles: [
     { id: "robot", label: "robot" },
     { id: "key", label: "key" },

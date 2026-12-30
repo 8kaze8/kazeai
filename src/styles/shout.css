@@ -191,7 +191,7 @@
     animation: none;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 480px) {
   .wordwall {
     left: 16px;
   }

@@ -21,6 +21,9 @@ const SLOP = 5;
 const SETTLE_S = 12;
 /** The hide and reset buttons at the left of the strip. */
 const TOOLS = 92;
+/** The hop on open: when (ms) and how long (s). */
+const HOP_AT = 900;
+const HOP_S = 0.55;
 /** A strip can be 1000 px wide; a toy is not. */
 const WIDEST = 460;
 
@@ -74,6 +77,8 @@ export function runToy(
     trail: { x: number; y: number; t: number }[];
   } | null = null;
   let dragged = false;
+  /** On open the piece to take hops once: seconds into it, or null. */
+  let hop: number | null = null;
 
   const toy = mod.make({ ink: readInks(root), calm, wake: () => go() });
 
@@ -108,12 +113,30 @@ export function runToy(
           break;
         }
   };
+  const piece = mod.nudge ?? mod.handles[0]?.id ?? "";
+  /** The piece again, a few pixels up, over its own place. */
+  const lift = (t: number) => {
+    const s = toy.spot(piece);
+    const up = Math.round(Math.sin(Math.min(1, t / HOP_S) * Math.PI) * 5);
+    if (!s || !up) return;
+    const bw = Math.max(26, s.w ?? 0) + 8;
+    const bh = Math.max(26, s.h ?? 0) + 8;
+    g.save();
+    g.beginPath();
+    g.rect(s.x - bw / 2, s.y - bh / 2 - up, bw, bh + up);
+    g.clip();
+    g.clearRect(0, -air, w, h + air);
+    g.translate(0, -up);
+    toy.draw(g);
+    g.restore();
+  };
   const show = () => {
     if (!w) return;
     g.clearRect(0, -air, w, h + air);
     g.save();
     toy.draw(g);
     g.restore();
+    if (hop !== null) lift(hop);
     place();
     const dirty = toy.dirty();
     if (dirty !== wasDirty) onDirty((wasDirty = dirty));
@@ -147,6 +170,29 @@ export function runToy(
     stop = onFrame(frame, { element: root });
   };
 
+  /* ── the nudge ── */
+  let stopHop: (() => void) | null = null;
+  const settle = () => {
+    stopHop?.();
+    stopHop = null;
+    hop = null;
+    delete root.dataset.nudge;
+  };
+  if (!calm()) root.dataset.nudge = "";
+  scope.timeout(() => {
+    if (calm() || hand || wasDirty || stop) return settle();
+    hop = 0;
+    stopHop = onFrame(
+      (dt) => {
+        hop = (hop ?? 0) + dt;
+        if (hop >= HOP_S) settle();
+        show();
+      },
+      { element: root },
+    );
+  }, HOP_AT);
+  scope.add(settle);
+
   /* ── the hand ── */
   const here = (e: PointerEvent) => {
     const b = root.getBoundingClientRect();
@@ -175,6 +221,7 @@ export function runToy(
     scope.listen(el, "pointerdown", (e) => {
       if (e.button || hand) return;
       dragged = false;
+      settle();
       hand = {
         id: e.pointerId,
         from: el,

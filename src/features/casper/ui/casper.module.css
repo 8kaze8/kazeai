@@ -132,7 +132,7 @@
     animation: none;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 480px) {
   /* the die's canvas top on phones (dice.css: top 100vh − bot − 17vh,
      moved up 14vh and scaled 1.45 about its middle): the stars end 40 px
      below it, left of the die's top corner */

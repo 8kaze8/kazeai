@@ -63,12 +63,12 @@
   --casper-amber: #d0b44a;
   --casper-pink: #f0a3b4;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 480px) {
   :root {
     --d-lg: 38px;
     --nav: 64px;
-    --strip: 60px;
-    --bot: 124px;
+    --strip: 0px;
+    --bot: 64px;
     /* the motto's size on phones; the Desk's die is placed by it (dice.css) */
     --motto: clamp(50px, min(16.6vw, 9.2vh), 80px);
   }

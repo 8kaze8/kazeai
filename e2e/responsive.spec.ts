@@ -1,5 +1,5 @@
 /** No horizontal overflow anywhere, and the shell has no console errors. */
-import { expect, ready, test } from "./helpers";
+import { expect, ready, test, toFloor } from "./helpers";
 
 const PAGES = [
   "/en",
@@ -33,7 +33,7 @@ test("roof, dungeon and lab fit too", async ({ page }) => {
   await page.goto("/en");
   await ready(page);
   for (const i of [0, 2, 3]) {
-    await page.locator(".lift button").nth(i).click();
+    await toFloor(page, i);
     await page.waitForTimeout(900);
     const [vw, sw] = await page.evaluate(() => [
       innerWidth,

@@ -323,7 +323,7 @@
 .md-full .md-t b {
   font: 400 32px/1 var(--display);
 }
-@media (min-width: 761px) {
+@media (min-width: 761px) and (min-height: 481px) {
   .md-full {
     --px: 5px;
   }

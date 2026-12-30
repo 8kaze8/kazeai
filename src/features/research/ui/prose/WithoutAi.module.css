@@ -121,7 +121,7 @@
 /* Phones: a centred figure, small enough on a short screen that the drawing,
    its name and what is left are seen together. The last chapter is a list,
    the words beside each drawing, so no drawing is left over in a row. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 480px) {
   .note {
     width: 100%;
     text-align: center;
@@ -153,7 +153,7 @@
     color: var(--ink);
   }
 }
-@media (min-width: 761px) {
+@media (min-width: 761px) and (min-height: 481px) {
   .box ul.row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

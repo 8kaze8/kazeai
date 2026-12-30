@@ -8,9 +8,12 @@
 .inner {
   max-width: 720px;
   margin: 0 auto;
-  padding: 40px 16px 64px;
+  padding: 24px 16px 64px;
 }
 .home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font: 400 var(--d-sm) / 1 var(--display);
   color: var(--cyan);
   text-decoration: none;
@@ -22,17 +25,14 @@
 .lead {
   color: var(--dim);
   max-width: 56ch;
+  margin-bottom: 32px;
 }
-.agent {
-  margin: 20px 0 32px;
-  padding: 12px 14px;
-  border: 1px dashed var(--line);
-  font: 400 var(--t-sm) / 1.5 var(--mono);
-  color: var(--dim);
-}
-.agent a,
 .stop a,
 .list a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
   color: var(--cyan);
 }
 .h2 {

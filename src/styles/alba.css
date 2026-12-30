@@ -15,7 +15,8 @@
   image-rendering: pixelated;
 }
 #alba-layer {
-  z-index: 1050;
+  /* --z: the engine, when she goes behind something */
+  z-index: var(--z, 1050);
   overflow: hidden;
 }
 #alba-layer canvas {
@@ -66,6 +67,12 @@
   will-change: transform;
   touch-action: manipulation;
 }
+/* a 44px target on phones too, where the drawing is 39 */
+.bowl::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0 0;
+}
 .bowl svg {
   display: block;
   width: 100%;
@@ -85,9 +92,28 @@
     fill: var(--cyan);
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 480px) {
   .bowl {
     width: 68px;
     height: 39px;
+  }
+}
+/* phones: behind the words and the buttons. She rests under them, and a jump
+   after the laser never hides a line. */
+@media (max-width: 760px), (max-height: 480px) {
+  #alba-layer,
+  #fx {
+    z-index: 0;
+  }
+  .tower {
+    z-index: 1;
+  }
+}
+
+/* a narrow window: no empty stretch in the top bar for her head,
+   so she sits behind it (Shell `barGap`) */
+@media (min-width: 761px) and (max-width: 1100px) {
+  body:has(.frame:not([hidden])) #alba-layer {
+    z-index: min(var(--z, 1050), 990);
   }
 }

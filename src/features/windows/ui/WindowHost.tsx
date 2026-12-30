@@ -24,7 +24,7 @@ import { fill } from "@/content/fill";
 import { reducedMotion, viewport } from "@/engine/signals";
 import { useSignal } from "@/features/os/ui/hooks";
 import { PixelIcon } from "@/features/os/ui/PixelIcon";
-import { clampDrag, clampResize, LOW_MAX, MOBILE_RISE } from "../model/frame";
+import { clampDrag, clampResize } from "../model/frame";
 import { activeTab, cycleTab, type Tab } from "../model/tabs";
 import { isAppId, viewForHref, type ViewMeta } from "../model/views";
 import { useWindows, useWindowsApi } from "./context";
@@ -87,11 +87,9 @@ export interface WindowHostProps {
   children: ReactNode;
   /** Panes of the app tabs, by app id. */
   renderApp: (id: string) => ReactNode;
-  labels: { tabs: string; close: string; closeTab: string };
+  labels: { tabs: string; close: string; closeTab: string; short: string };
   /** Ref to the frame element (Alba bonks into it). */
   frameRef: React.RefObject<HTMLElement | null>;
-  /** Phones: how far (px) a post's window has risen with the reading. */
-  onRise: (px: number) => void;
 }
 
 export function WindowHost({
@@ -99,7 +97,6 @@ export function WindowHost({
   renderApp,
   labels,
   frameRef,
-  onRise,
 }: WindowHostProps) {
   const api = useWindowsApi();
   const { views } = api;
@@ -122,19 +119,13 @@ export function WindowHost({
   const current = tabs.find((t) => t.id === activeId) ?? null;
   const meta = current ? metaOf(current) : null;
   const open = tabs.length > 0;
+  /* phones have one close: it takes the tab in front, the last one goes
+     back to the floor */
+  const many = vp.small && tabs.length > 1 && current && meta;
 
-  /* the paw-print meter follows the active pane's scroll; on phones a post's
-     window rises with it (.frame.read in shell.css) */
+  /* the paw-print meter follows the active pane's scroll */
   const measurePaws = () => {
     const p = activeId ? findPane(activeId) : null;
-    const up =
-      p && meta?.read && vp.small
-        ? Math.max(0, Math.min(MOBILE_RISE, p.scrollTop))
-        : 0;
-    frameRef.current?.style.setProperty("--up", `${up}px`);
-    // no room above a post on a phone on its side: Alba leaves at once
-    const low = !!meta?.read && !vp.small && vp.h <= LOW_MAX;
-    onRise(low ? MOBILE_RISE : up);
     if (!p) return;
     const m = p.scrollHeight - p.clientHeight;
     setPaws(m < 8 ? PAWS : Math.round((p.scrollTop / m) * PAWS));
@@ -280,6 +271,7 @@ export function WindowHost({
       aria-label={meta?.title}
       data-id={current?.id}
       data-app={current?.kind === "app" ? "" : undefined}
+      data-tabs={tabs.length}
       hidden={!open}
       style={style}
     >
@@ -316,6 +308,7 @@ export function WindowHost({
                   <PixelIcon name={m.icon} />
                   <span className="tl-n">{m.title}</span>
                 </button>
+                {/* phones: the one close is .fr-x */}
                 <button
                   type="button"
                   className="tx"
@@ -336,9 +329,14 @@ export function WindowHost({
         <button
           type="button"
           className="fr-x"
-          aria-label={labels.close}
-          onClick={() => api.closeAll()}
+          aria-label={
+            many ? fill(labels.closeTab, { title: meta.title }) : labels.close
+          }
+          onClick={() => (many ? api.closeTab(current.id) : api.closeAll())}
         >
+          <span className="smx" aria-hidden="true">
+            {labels.short}
+          </span>
           <PixelIcon name="x" />
         </button>
       </div>

@@ -3,14 +3,22 @@
  * window's drag/eyes/paw meter, the quest bonus die, the CV print view, the
  * Lab deep link skipping the boot walk and the hidden-tab title.
  */
-import { expect, isMobile, ready, test } from "./helpers";
+import {
+  expect,
+  isMobile,
+  openMore,
+  ready,
+  test,
+  worldMeter,
+  closeMore,
+} from "./helpers";
 
 test("Wake the whole world / Keep the world asleep (P-WORLD-05/06)", async ({
   page,
 }) => {
   await page.goto("/en");
   await ready(page);
-  const world = page.locator(isMobile(page) ? ".hero .world" : ".strip .world");
+  const world = await worldMeter(page);
   await world.locator("button", { hasText: "Wake the whole world" }).click();
   await expect(world.locator(".st")).toHaveText("Wide awake");
   await expect(world.locator(".pips i.on")).toHaveCount(5);
@@ -19,7 +27,7 @@ test("Wake the whole world / Keep the world asleep (P-WORLD-05/06)", async ({
   ).toBeHidden();
   const calm = world.locator("button[aria-pressed]");
   await expect(calm).toBeFocused();
-  await expect(page.locator(".side")).toHaveText(
+  await expect(page.locator(".f1 .side")).toHaveText(
     "Wide awake. Every torch is lit.",
   );
   await expect(page.locator(".f2 .room.lit")).toHaveCount(16);
@@ -34,15 +42,17 @@ test("Wake the whole world / Keep the world asleep (P-WORLD-05/06)", async ({
   await calm.click();
   await expect(calm).toHaveText("Keep the world asleep");
   await expect(page.locator(".toys button[aria-pressed=true]")).toHaveText(
-    "Laser",
+    // a phone leaves her asleep until she is tapped
+    isMobile(page) ? "Nap" : "Laser",
   );
 });
 
 test("the clock shows HH:MM and switches to hobbit time", async ({ page }) => {
-  test.skip(page.viewportSize()!.width <= 380, "no clock ≤ 380px");
   await page.goto("/en");
   await ready(page);
-  const clock = page.locator(".topbar .clock");
+  const clock = isMobile(page)
+    ? (await openMore(page)).locator(".clock")
+    : page.locator(".topbar .clock");
   await expect(clock).toHaveAttribute(
     "aria-label",
     "Clock. Switch to hobbit time",

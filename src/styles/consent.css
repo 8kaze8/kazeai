@@ -46,7 +46,7 @@ body:has(.consent) :is(.pane, main) {
 }
 /* beside a post the right corner is the toy's: the banner takes the left one,
    over the contents, and stands above a toy that lies under the text */
-@media (min-width: 761px) {
+@media (min-width: 761px) and (min-height: 481px) {
   body:has(article.read) .consent {
     right: auto;
     left: 16px;
@@ -73,13 +73,7 @@ body:has(.consent) :is(.pane, main) {
 .hero .prefs-link {
   margin-left: 16px;
 }
-@media (max-width: 760px) {
-  .hero .prefs-link {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    margin: 0;
-  }
+@media (max-width: 760px), (max-height: 480px) {
   .consent {
     left: 0;
     right: 0;

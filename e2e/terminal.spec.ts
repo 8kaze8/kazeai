@@ -5,12 +5,12 @@
  * mobile (390×844).
  */
 import type { Page } from "@playwright/test";
-import { expect, isMobile, ready, test } from "./helpers";
+import { expect, isMobile, ready, test, tool, lootCount } from "./helpers";
 
 const input = (page: Page) => page.locator("#term-cmd");
 const logP = (page: Page) => page.locator(".term-log > p");
 const lastLine = (page: Page) => logP(page).last();
-const counter = (page: Page) => page.locator(".strip .tools b");
+const counter = (page: Page) => lootCount(page);
 /** Loot keys in the saved game. */
 const lootKeys = (page: Page) =>
   page.evaluate(() => {
@@ -32,7 +32,7 @@ async function seed(page: Page, state: Record<string, unknown>) {
 async function openTerminal(page: Page, path = "/en") {
   await page.goto(path);
   await ready(page);
-  await page.locator(".strip .tools button").nth(3).click();
+  await tool(page, 3);
   await expect(input(page)).toBeVisible({ timeout: 20_000 });
   await expect(page.locator(".term-log")).toContainText("KazeOS 2.0");
 }
@@ -170,7 +170,7 @@ test.describe("shell and editor", () => {
     await run(page, "echo remember me");
     await run(page, "exit");
     await expect(page.locator(".frame")).toBeHidden();
-    await page.locator(".strip .tools button").nth(3).click();
+    await tool(page, 3);
     await expect(page.locator(".term-log")).toContainText("remember me");
     await input(page).press("ArrowUp");
     await expect(input(page)).toHaveValue("exit");

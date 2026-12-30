@@ -23,6 +23,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 import { usePathname, useRouter } from "@/i18n/link";
 import type { Locale } from "@/i18n/locales";
 import { reducedMotion, viewport } from "@/engine/signals";
@@ -85,6 +86,7 @@ import { Desk, Dungeon, Roof } from "./Floors";
 import { useBusEvent, useSignal } from "./hooks";
 import { PixelIcon } from "./PixelIcon";
 import { ShellContext, type ShellApi } from "./shell-context";
+import { MoreSheet } from "./MoreSheet";
 import { Strip } from "./Strip";
 import { BotNav, TopBar } from "./TopBar";
 import { WorldMeter } from "./WorldMeter";
@@ -125,6 +127,33 @@ const focusEl = (el: Element | null | undefined) =>
 
 const visible = (el: Element) => el.isConnected && el.getClientRects().length;
 
+/** The least gap Alba fits in, in px. */
+const CAT_W = 200;
+
+/** A phone on its side: Alba has the Desk right of its words. */
+function besideWords(floor: number): number {
+  const { small, w, h } = viewport.get();
+  return small && w > h && floor === 1 ? w * 0.56 : 0;
+}
+
+/** The empty stretch of the top bar, or null when there is no room in it. */
+function barGap(): { left: number; right: number } | null {
+  const boxes = [
+    ...document.querySelectorAll(".topbar :is(a, button), .lift button"),
+  ]
+    .map((el) => el.getBoundingClientRect())
+    .filter((r) => r.width)
+    .sort((a, b) => a.left - b.left);
+  let best: { left: number; right: number } | null = null;
+  let end = boxes[0]?.right ?? 0;
+  for (const r of boxes) {
+    if (r.left - end > (best ? best.right - best.left : CAT_W))
+      best = { left: end, right: r.left };
+    end = Math.max(end, r.right);
+  }
+  return best;
+}
+
 export function Shell({
   copy,
   views,
@@ -147,6 +176,9 @@ export function Shell({
   );
   const [floor, setFloor] = useState<Floor>(() => initialFloor(pathname));
   const [toy, setToyState] = useState<ToyMode>("laser");
+  /** Phones: Alba's toys are out (she was tapped). */
+  const [playing, setPlaying] = useState(false);
+  const sheetRef = useRef<HTMLDialogElement>(null);
   const [say, setSay] = useState(copy.status.initial);
   const [lit, setLit] = useState<ReadonlySet<string>>(() => new Set());
   /** Alba's stage once her (lazy) engine has mounted. */
@@ -503,18 +535,22 @@ export function Shell({
     };
   }, [catalog, questIds, store, ready]);
 
-  /* the calm state persists: the toy follows it after rehydration */
+  /* the calm state persists: the toy follows it after rehydration. On a phone
+     she rests until somebody taps her. */
+  const vp = useSignal(viewport);
+  const phone = vp.small;
   useEffect(() => {
     void ready.promise.then(() => {
-      if (useGame.getState().calm) setToy("nap");
+      if (phone || useGame.getState().calm) setToy("nap");
     });
-  }, [ready, setToy]);
+  }, [ready, phone, setToy]);
 
   /* self-play: the laser wakes her even for visitors who do not move */
   useEffect(() => {
     const t = setTimeout(() => {
       if (
         !useGame.getState().calm &&
+        !viewport.get().small &&
         !store.getState().tabs.length &&
         floorRef.current === 1
       )
@@ -536,7 +572,8 @@ export function Shell({
       !(d < 0 && s.scrollTop < 4) &&
       !(d > 0 && s.scrollTop + s.clientHeight > s.scrollHeight - 4);
     const onWheel = (e: WheelEvent) => {
-      if ((e.target as Element | null)?.closest?.(".win,.panic,.dice")) return;
+      if ((e.target as Element | null)?.closest?.(".win,.panic,.dice,.more"))
+        return;
       const t = performance.now();
       const d = Math.sign(e.deltaY);
       if (Math.abs(e.deltaY) < 12 || t - wheelAt.current < 1000) return;
@@ -552,6 +589,8 @@ export function Shell({
       go(n as Floor);
     };
     const onKey = (e: KeyboardEvent) => {
+      // the sheet has its own Esc, and the floors wait behind it
+      if (sheetRef.current?.open) return;
       const open = store.getState().tabs.length > 0;
       if (e.key === "Escape" && open) {
         closeAll();
@@ -576,7 +615,9 @@ export function Shell({
       if (
         e.touches.length !== 1 ||
         !p ||
-        el?.closest?.(".win,.panic,.dice,.eclipse,.moon,.bowl,.md-boot,.boot")
+        el?.closest?.(
+          ".win,.panic,.dice,.more,.eclipse,.moon,.bowl,.md-boot,.boot",
+        )
       ) {
         touch = null;
         return;
@@ -641,7 +682,6 @@ export function Shell({
     const t = activeTab(s);
     return !!(t?.kind === "route" && t.href && views.routes[t.href]?.read);
   });
-  const vp = useSignal(viewport);
   useEffect(() => {
     const st = stage;
     if (!st) return;
@@ -652,10 +692,18 @@ export function Shell({
     const r = frameRect(vp.w, vp.h, activeRead, vp.small);
     const left = pos && !vp.small ? pos.left : r.left;
     const top = pos && !vp.small ? pos.top : r.top;
+    // She sits where the top bar has nothing to press, if the window is there.
+    const right = left + r.width;
+    const bar = vp.small ? null : barGap();
+    const seat = bar && {
+      left: Math.max(left, bar.left),
+      right: Math.min(right, bar.right),
+    };
     st.surfaces.setWindow({
       key: "frame",
       left,
-      right: left + r.width,
+      right,
+      seat: seat && seat.right - seat.left >= CAT_W ? seat : undefined,
       top,
       bottom: top + r.height,
       el: frameRef.current,
@@ -678,6 +726,7 @@ export function Shell({
   useBusEvent("cat", ({ name }) => {
     const line = (copy.alba.events as Record<string, string | undefined>)[name];
     if (line) setSay(line);
+    if (name === "pet" && viewport.get().small) setPlaying(true);
   });
   useBusEvent("open", ({ id }) => {
     if (questIds.has(id) || id === "friend")
@@ -697,7 +746,11 @@ export function Shell({
     } else if (level === 5) setLit(new Set(rooms.map((r) => r.key)));
     if (level === 0) setLit(new Set());
   });
-  useBusEvent("calm", ({ calm }) => setToy(calm ? "nap" : "laser"));
+  useBusEvent("calm", ({ calm }) =>
+    setToy(calm || viewport.get().small ? "nap" : "laser"),
+  );
+  /* back (or a link) moved the page under the open sheet */
+  useEffect(() => sheetRef.current?.close(), [pathname]);
   const quake = () => {
     qa(".f1 .hero, .pile").forEach((e) => {
       e.classList.remove("quake");
@@ -750,14 +803,23 @@ export function Shell({
   });
 
   /* ── Alba (geometry from v2-b-wild.html, read live) ── */
+  /** The bottom nav's top edge (it grows by the phone's safe area). */
+  const navRef = useRef({ h: 0, y: 0 });
+  const navTop = (h: number) => {
+    const m = navRef.current;
+    if (m.h !== h) {
+      const y = q(".botnav")?.getBoundingClientRect().top;
+      navRef.current = { h: y ? h : 0, y: y || h - 64 };
+    }
+    return navRef.current.y;
+  };
   const [geo] = useState(() => ({
     unit: () => {
       const s = floorRef.current;
       const { small, h } = viewport.get();
+      // phones: small enough to sleep under the Desk's words
       return small
-        ? s === 2
-          ? 1.35
-          : 1.6
+        ? Math.min(1.6, Math.max(1, h / 530))
         : s === 2
           ? Math.min(1.6, Math.max(1.2, h / 600))
           : Math.min(2.2, Math.max(1.7, h / 420));
@@ -765,15 +827,15 @@ export function Shell({
     floor: () => {
       const s = floorRef.current;
       const { small, h } = viewport.get();
-      return (
-        h -
-        (small ? 126 : 58) -
-        (s === 0 ? 66 : s > 1 && !small ? (s === 3 ? 18 : 26) : 0)
-      );
+      if (small) return navTop(h) - (s === 0 ? 66 : 0);
+      return h - 58 - (s === 0 ? 66 : s > 1 ? (s === 3 ? 18 : 26) : 0);
     },
+    floorX: () => besideWords(floorRef.current),
     bowlX: () => {
       const { small, w } = viewport.get();
-      return small ? 58 : w * (floorRef.current === 2 ? 0.5 : 0.56);
+      // beside the words she sleeps where they end: the bowl goes to the edge
+      if (small) return besideWords(floorRef.current) ? w - 56 : 48;
+      return w * (floorRef.current === 2 ? 0.5 : 0.56);
     },
     bowlShow: () => floorRef.current === 1,
     low: () => floorRef.current === 2,
@@ -898,13 +960,22 @@ export function Shell({
 
   const { chrome } = copy;
   const meterFn = () => meterRef.current;
-  /* phones: Alba leaves with the head of a post's window */
-  const riseRef = useRef(0);
-  const onRise = useCallback((px: number) => {
-    riseRef.current = px;
-    stageRef.current?.rise(px);
-  }, []);
-  useEffect(() => stage?.rise(riseRef.current), [stage]);
+  /* phones: Alba lives on the Roof and the Desk. Over a window or the rooms
+     she would only sit on words, as she would on the Lab's posts at any size. */
+  const albaAway =
+    (phone && (tabsOpen || floor > 1)) || (floor === 3 && !tabsOpen);
+  useEffect(() => stage?.away(albaAway), [stage, albaAway]);
+  /** Phones: her meal is served where she is. */
+  const feedHere = () => {
+    if (store.getState().tabs.length) closeAll();
+    go(1);
+    void feedAlba();
+  };
+  const openLoot = () => {
+    if (!store.getState().tabs.length)
+      openerRef.current = document.activeElement;
+    nav("/inventory", "push");
+  };
   const windowOpen = useCallback(() => {
     const s = store.getState();
     return s.tabs.length > 0 && !s.closing;
@@ -939,11 +1010,11 @@ export function Shell({
           <main className="os-main">
             <WindowHost
               frameRef={frameRef}
-              onRise={onRise}
               labels={{
                 tabs: chrome.window.tabsLabel,
                 close: chrome.window.close,
                 closeTab: chrome.window.closeTab,
+                short: copy.ui.phone.close,
               }}
               renderApp={(id) => {
                 const App = APP_PANES[id as AppId];
@@ -974,18 +1045,29 @@ export function Shell({
                 <Desk
                   copy={copy}
                   toy={toy}
-                  onToy={setToy}
+                  onToy={(m) => {
+                    setToy(m);
+                    // phones: back to her nap, and the toys go away
+                    if (phone && m === "nap") {
+                      flushSync(() => setPlaying(false));
+                      rootRef.current
+                        ?.querySelector<HTMLElement>(".alba-toys")
+                        ?.focus();
+                    }
+                  }}
                   heroRef={heroRef}
                   line1Ref={line1Ref}
                   say={say}
-                  world={
-                    <WorldMeter
-                      copy={copy.world}
-                      hints={copy.ui.world}
-                      meter={meterFn}
-                      className="w-hero"
-                    />
-                  }
+                  playing={playing}
+                  onPlay={() => {
+                    // the button gives way to the toys, and so does focus
+                    flushSync(() => setPlaying(true));
+                    rootRef.current
+                      ?.querySelector<HTMLElement>(
+                        '#alba-toys [aria-pressed="true"]',
+                      )
+                      ?.focus();
+                  }}
                 />
               </section>
               <section
@@ -1023,7 +1105,62 @@ export function Shell({
               </button>
             ))}
           </nav>
-          <BotNav chrome={chrome} current={activeNav} />
+          <BotNav
+            chrome={chrome}
+            current={activeNav}
+            more={copy.ui.phone.more}
+            onMore={() => sheetRef.current?.showModal()}
+          />
+          <MoreSheet
+            sheetRef={sheetRef}
+            copy={copy}
+            floor={tabsOpen ? null : floor}
+            total={loot.length}
+            onFloor={(n) => {
+              if (n !== floorRef.current) go(n);
+              else if (store.getState().tabs.length) closeAll();
+            }}
+            tools={[
+              {
+                icon: "bowl",
+                label: chrome.strip.feed.full,
+                onClick: feedHere,
+              },
+              {
+                icon: "d20",
+                label: chrome.strip.roll.full,
+                onClick: () => void throwDie(),
+              },
+              {
+                icon: "adforge",
+                label: chrome.strip.forge.full,
+                onClick: () => openApp("adforge"),
+              },
+              {
+                icon: "terminal",
+                label: chrome.strip.terminal.full,
+                onClick: () => openApp("terminal"),
+              },
+              {
+                icon: "loot",
+                label: chrome.strip.loot.full,
+                onClick: openLoot,
+              },
+              {
+                icon: "paw",
+                label: copy.tour.restart,
+                onClick: () => bus.emit("tour", {}),
+              },
+            ]}
+            world={
+              <WorldMeter
+                copy={copy.world}
+                hints={copy.ui.world}
+                meter={meterFn}
+                className="w-sheet"
+              />
+            }
+          />
           <div className="crt" />
           <Strip
             copy={chrome.strip}
@@ -1040,17 +1177,14 @@ export function Shell({
             onRoll={() => void throwDie()}
             onForge={(el) => openApp("adforge", el)}
             onTerminal={(el) => openApp("terminal", el)}
-            onLoot={() => {
-              if (!store.getState().tabs.length)
-                openerRef.current = document.activeElement;
-              nav("/inventory", "push");
-            }}
+            onLoot={openLoot}
             tourLabel={copy.tour.restart}
             onTour={() => bus.emit("tour", {})}
           />
           <LazyAlba
             unit={geo.unit}
             floor={geo.floor}
+            floorX={geo.floorX}
             bowlX={geo.bowlX}
             bowlShow={geo.bowlShow}
             low={geo.low}

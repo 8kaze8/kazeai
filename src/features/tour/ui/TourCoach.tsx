@@ -55,7 +55,9 @@ const findFrame = (root: ParentNode) => first(root, ".win.frame");
 /** What a stop points at, inside this shell. */
 function findTarget(root: ParentNode, plan: StopPlan): HTMLElement | null {
   if (plan.route || plan.app) return findFrame(root);
-  if (plan.strip) return first(root, ".strip .tools");
+  // phones keep the tools behind "More"
+  if (plan.strip)
+    return first(root, ".strip .tools") ?? first(root, ".more-btn");
   if (plan.floor === 0) return first(root, ".moon") ?? first(root, ".f0 .sign");
   if (plan.floor === 3) return first(root, ".f3 .pile") ?? first(root, ".f3");
   return plan.floor === null ? null : first(root, `.f${plan.floor}`);

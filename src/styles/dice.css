@@ -275,7 +275,7 @@
     transform: translateY(-46px);
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 480px) {
   .moon {
     --s: min(48vw, 25vh);
     left: 68vw;

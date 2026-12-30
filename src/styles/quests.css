@@ -504,7 +504,7 @@
   image-rendering: pixelated;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 480px) {
   .pipe {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

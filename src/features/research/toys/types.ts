@@ -78,6 +78,8 @@ export interface Handle {
 
 export interface ToyModule {
   handles: readonly Handle[];
+  /** The handle that hops once on open; the first one if not said. */
+  nudge?: string;
   /** Room above the toy for things in flight; nothing may rest there. */
   air?: number;
   make(ctx: ToyCtx): Toy;

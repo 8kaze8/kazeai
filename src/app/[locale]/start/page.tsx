@@ -48,9 +48,8 @@ export default async function StartPage({
 }: PageProps<"/[locale]/start">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  const [tour, agent, quests, posts, loot] = await Promise.all([
+  const [tour, quests, posts, loot] = await Promise.all([
     getBlock(locale, "tour"),
-    getBlock(locale, "agent"),
     getQuests(locale),
     getPosts(locale),
     getLoot(locale),
@@ -99,10 +98,6 @@ export default async function StartPage({
         </Link>
         <h1 className={s.title}>{tour.start.title}</h1>
         <p className={s.lead}>{tour.start.lead}</p>
-        <p className={s.agent}>
-          {agent.line} <a href="/kaze.md">{agent.linkLabel}</a>.{" "}
-          {agent.skillLead} <a href="/skill.md">{agent.skillLabel}</a>
-        </p>
         <h2 className={s.h2}>{tour.start.stopsHeading}</h2>
         <ol className={s.stops}>{tour.stops.map(stop)}</ol>
         <h2 className={s.h2}>{tour.start.bonusHeading}</h2>

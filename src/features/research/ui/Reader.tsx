@@ -70,6 +70,7 @@ export function Reader({
   minutes,
   copy,
   header,
+  tags,
   around,
   children,
 }: {
@@ -78,6 +79,7 @@ export function Reader({
   minutes: number;
   copy: ReaderCopy;
   header: ReactNode;
+  tags: ReactNode;
   around: ReactNode;
   children: ReactNode;
 }) {
@@ -281,6 +283,7 @@ export function Reader({
             </Link>
             <p role="status">{shared}</p>
           </div>
+          {tags}
           {around}
           {!copy.toy ? null : copy.toy.id === "paper" ? (
             <PaperToss copy={copy.toy.text} />

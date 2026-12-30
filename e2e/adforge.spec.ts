@@ -10,12 +10,15 @@ import {
   recordToasts,
   settled,
   test,
+  tool,
+  toFloor,
+  lootCount,
 } from "./helpers";
 
 async function openForge(page: Page): Promise<Locator> {
   await page.goto("/en");
   await settled(page);
-  await page.locator(".strip .tools button").nth(2).click();
+  await tool(page, 2);
   const pane = page.locator("#pane-adforge");
   await expect(pane.locator("h2").first()).toHaveText("Ad Forge");
   return pane;
@@ -88,7 +91,7 @@ test("pick, forge, read the tags, other homes, another take, PNG", async ({
     "Generated ad for The Red Dot. Headline: You will never catch it.",
   );
   await expect.poll(toasts).toContain("Your First Creative");
-  await expect(page.locator(".strip .tools b")).toHaveText("1/27");
+  await expect(lootCount(page)).toHaveText("1/27");
 
   // Creative DNA (P-AD-13)
   const tags = pane.locator(".tags button");
@@ -196,7 +199,7 @@ test("the Roof's second button opens the Ad Forge (P-AD-02)", async ({
 }) => {
   await page.goto("/en");
   await settled(page);
-  await page.locator(".lift button").first().click();
+  await toFloor(page, 0);
   await expect(page.locator(".os")).toHaveAttribute("data-scene", "0");
   await page.getByRole("button", { name: "Project an ad on it" }).click();
   await expect(page.locator("#pane-adforge h2").first()).toHaveText("Ad Forge");
@@ -231,7 +234,7 @@ test("the Creative Factory's buttons and the Loot curio open it too", async ({
 test("Turkish Ad Forge forges with Turkish words", async ({ page }) => {
   await page.goto("/tr");
   await settled(page);
-  await page.locator(".strip .tools button").nth(2).click();
+  await tool(page, 2);
   const pane = page.locator("#pane-adforge");
   await expect(pane.locator(".forge fieldset .meta")).toHaveText(
     "“Gece 3'te canın mı sıkıldı?”",

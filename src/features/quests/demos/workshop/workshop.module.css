@@ -156,7 +156,7 @@
   background: transparent;
   cursor: progress;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 480px) {
   .panes {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -99,16 +99,30 @@ export function TopBar({
   );
 }
 
+/** Phones: the four pages and one door to everything else (MoreSheet). */
 export function BotNav({
   chrome,
   current,
+  more,
+  onMore,
 }: {
   chrome: Block<"os.chrome">;
   current: NavKey | null;
+  more: string;
+  onMore: () => void;
 }) {
   return (
     <nav className="botnav" aria-label={chrome.navLabel}>
       <NavLinks labels={chrome.nav} current={current} />
+      <button
+        type="button"
+        className="more-btn"
+        aria-haspopup="dialog"
+        onClick={onMore}
+      >
+        <PixelIcon name="more" />
+        <span>{more}</span>
+      </button>
     </nav>
   );
 }

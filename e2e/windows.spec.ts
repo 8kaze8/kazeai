@@ -4,7 +4,7 @@
  * limit is 5 (4 on phones), Esc closes and focus goes back to the opener,
  * the tab list is a roving tablist.
  */
-import { expect, isMobile, ready, tabTitles, test } from "./helpers";
+import { expect, isMobile, ready, tabTitles, test, tool } from "./helpers";
 import type { Page } from "@playwright/test";
 
 const nav = (page: Page, key: string) =>
@@ -58,8 +58,8 @@ test("closing a tab shows its neighbour and updates the URL; × closes all", asy
   await nav(page, "about").click();
   await nav(page, "cv").click();
   await expect(page).toHaveURL(/\/en\/cv$/);
-  // Close the active tab (mobile: P-DEC-05 keeps the × on the current tab).
-  await page.locator(".frame .tab.on .tx").click();
+  // Phones have one close: it takes the tab in front, then the window.
+  await page.locator(isMobile(page) ? ".fr-x" : ".frame .tab.on .tx").click();
   await expect(page).toHaveURL(/\/en\/about$/);
   expect(await tabTitles(page)).toEqual(["About"]);
   await page.locator(".fr-x").click();
@@ -105,7 +105,7 @@ test("tab limit: 5 on desktop, 4 on phones, the oldest goes", async ({
   page,
 }) => {
   // Loot first: on phones the window covers the tool strip (prototype).
-  await page.locator(".strip .tools button").nth(4).click();
+  await tool(page, 4);
   await expect(page).toHaveURL(/\/en\/inventory$/);
   await page
     .locator("#pane-inventory a", { hasText: "The Creative Factory" })
@@ -142,7 +142,7 @@ test("tab limit: 5 on desktop, 4 on phones, the oldest goes", async ({
 test("app tabs have no URL: the floor's URL while they are in front", async ({
   page,
 }) => {
-  await page.locator(".strip .tools button").nth(3).click(); // Terminal
+  await tool(page, 3); // Terminal
   await expect(activeTab(page)).toHaveAttribute("id", "tab-terminal");
   await expect(page).toHaveURL(/\/en$/);
   await nav(page, "about").click();
@@ -188,7 +188,7 @@ test("reduced motion: no paw, the window just appears and goes", async ({
   const page = await ctx.newPage();
   await page.goto("/en");
   await ready(page);
-  await page.locator(".strip .tools button").nth(4).click();
+  await tool(page, 4);
   await expect(frame(page)).toBeVisible();
   await expect(page.locator(".frame .arm")).toHaveCount(0);
   await expect(frame(page)).not.toHaveClass(/paw-in/);
@@ -214,7 +214,7 @@ test("with motion, Alba's paw pushes a new window in", async ({ page }) => {
       attributeFilter: ["class"],
     });
   });
-  await page.locator(".strip .tools button").nth(4).click();
+  await tool(page, 4);
   await expect(frame(page)).toBeVisible();
   await expect
     .poll(() =>

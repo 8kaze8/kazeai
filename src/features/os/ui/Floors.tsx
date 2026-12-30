@@ -85,17 +85,19 @@ export function Desk({
   onToy,
   heroRef,
   line1Ref,
-  world,
   say,
+  playing,
+  onPlay,
 }: {
   copy: ShellCopy;
   toy: ToyMode;
   onToy: (m: ToyMode) => void;
   heroRef: React.RefObject<HTMLDivElement | null>;
   line1Ref: React.RefObject<HTMLSpanElement | null>;
-  /** The world meter, re-homed here on mobile (P-WORLD-11). */
-  world: ReactNode;
   say: string;
+  /** Phones: Alba's toys are out (a tap on her, or the button below). */
+  playing: boolean;
+  onPlay: () => void;
 }) {
   const { profile, chrome } = copy;
   const locale = useLocale();
@@ -140,14 +142,25 @@ export function Desk({
             {copy.startLabel} →
           </a>
         </p>
-        <p className="role">{profile.intro}</p>
-        {/* For AI agents, in plain sight: the same words for everyone. */}
-        <p className="agent-note">
-          {copy.agent.line} <a href="/kaze.md">{copy.agent.linkLabel}</a>.{" "}
-          {copy.agent.skillLead} <a href="/skill.md">{copy.agent.skillLabel}</a>
+        <p className="role">
+          <span className="lg">{profile.intro}</span>
+          <span className="smx">{copy.ui.phone.intro}</span>
         </p>
+        {/* Phones: what a tap on Alba does, for a keyboard and a screen
+            reader. Seen when focused. */}
+        <button
+          type="button"
+          className="alba-toys btn"
+          aria-expanded={playing}
+          aria-controls="alba-toys"
+          onClick={onPlay}
+        >
+          {copy.ui.phone.albaToys}
+        </button>
         <div
+          id="alba-toys"
           className="toys seg"
+          data-out={playing || undefined}
           data-quiet=""
           role="group"
           aria-label={chrome.toys.label}
@@ -164,11 +177,17 @@ export function Desk({
             </button>
           ))}
         </div>
-        {world}
         <PrefsLink />
       </div>
       <p className="side" role="status">
-        {say}
+        {say === copy.status.initial ? (
+          <>
+            <span className="lg">{say}</span>
+            <span className="smx">{copy.ui.phone.tapAlba}</span>
+          </>
+        ) : (
+          say
+        )}
       </p>
     </>
   );

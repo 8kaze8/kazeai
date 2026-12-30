@@ -158,10 +158,6 @@ export async function loadShell(locale: Locale) {
     road: mordor.road,
     adforge,
     agent: {
-      line: agent.line,
-      linkLabel: agent.linkLabel,
-      skillLead: agent.skillLead,
-      skillLabel: agent.skillLabel,
       terminal: agent.terminal.map((l) =>
         fill(l, { site: env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "") }),
       ),
@@ -200,6 +196,17 @@ export async function loadShell(locale: Locale) {
         done: t("reset.done"),
       },
       soon: t("soon"),
+      phone: {
+        more: t("phone.more"),
+        close: t("phone.close"),
+        floors: t("phone.floors"),
+        tools: t("phone.tools"),
+        settings: t("phone.settings"),
+        blog: t("phone.blog"),
+        intro: t("phone.intro"),
+        tapAlba: t("phone.tapAlba"),
+        albaToys: t("phone.albaToys"),
+      },
       world: {
         label: fix("world.label"),
         openAllHint: fix("world.openAllHint"),

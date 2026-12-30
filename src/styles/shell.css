@@ -331,7 +331,7 @@ a.btn {
   font: 400 24px/1.1 var(--display);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 480px) {
   .topbar nav {
     display: none;
   }
@@ -342,11 +342,12 @@ a.btn {
     padding-bottom: env(safe-area-inset-bottom);
     z-index: 1000;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    /* by the words' own width: "Daha fazla" fits beside "CV" at 320px */
+    grid-template-columns: repeat(5, minmax(44px, auto));
     background: var(--deep);
     border-top: 2px solid var(--line);
   }
-  .botnav a {
+  .botnav :is(a, button) {
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -1031,7 +1032,7 @@ body {
 /* The meter's buttons say what they do ("Wake the whole world"): on a
    narrower strip they wrap to two lines instead of pushing the tools off
    screen (up to 1480px since the strip got its Tour button). */
-@media (min-width: 761px) and (max-width: 1480px) {
+@media (min-width: 761px) and (min-height: 481px) and (max-width: 1480px) {
   .strip .world button {
     white-space: normal;
     text-wrap: balance;
@@ -1040,7 +1041,7 @@ body {
     text-align: left;
   }
 }
-@media (min-width: 761px) and (max-width: 1000px) {
+@media (min-width: 761px) and (min-height: 481px) and (max-width: 1000px) {
   .strip .tools button > span {
     position: absolute;
     width: 1px;
@@ -1053,7 +1054,7 @@ body {
     padding: 0 10px !important;
   }
 }
-@media (min-width: 761px) and (max-width: 1100px) {
+@media (min-width: 761px) and (min-height: 481px) and (max-width: 1100px) {
   .strip .tools button {
     padding: 0 8px;
   }
@@ -1061,85 +1062,74 @@ body {
     gap: 6px;
   }
 }
-@media (max-width: 760px) {
-  .strip {
-    bottom: calc(64px + env(safe-area-inset-bottom));
-  }
-  .botnav {
-    height: calc(64px + env(safe-area-inset-bottom));
-  }
-  .strip .tools {
-    flex: 1;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .strip .tools button {
-    flex-direction: column;
-    justify-content: center;
-    gap: 2px;
-    padding: 0;
-    font-size: 14px;
-    line-height: 1.1;
-    border-left: 0;
-  }
-  .strip .tools button + button {
-    border-left: 2px solid var(--line);
-  }
-  .strip .tools b {
+@media (max-width: 760px), (max-height: 480px) {
+  /* the tools and the floors are behind "More" (MoreSheet) */
+  .strip,
+  .topbar .clock {
     display: none;
   }
-  .strip .tools .lg {
-    display: none;
+  .topbar .lang {
+    margin-left: auto;
   }
-  /* six tools on the narrowest phones: "Terminal" (TR) still fits */
-  @media (max-width: 340px) {
-    .strip .tools button {
-      font-size: 12px;
-    }
+  .topbar .lang a {
+    min-width: 64px;
   }
   .frame {
-    top: 172px !important;
+    top: var(--bar) !important;
     height: calc(
-      100dvh - 172px - 64px - env(safe-area-inset-bottom)
+      100dvh - var(--bar) - var(--nav) - env(safe-area-inset-bottom)
     ) !important;
     z-index: 1001 !important;
   }
-  .frame .ear {
-    top: -22px;
-    width: 42px;
-    height: 24px;
+  .frame > :is(.ear, .fr-paws),
+  .eyes {
+    display: none;
   }
-  /* A post: the sign, the ears and Alba leave with the first --rise px of
-     reading (WindowHost sets --up from the scroll). The window's box never
-     changes: its head and the visible part of its body move over a pane that
-     already has its full height, so the text scrolls as on any page. */
+  .fr-top > .tabs {
+    flex: 1;
+  }
+  .fr-x {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    width: auto;
+    padding: 0 var(--s4);
+    font: 600 var(--t-sm) / 1 var(--body);
+  }
+  /* A post has the whole screen: no page behind it, no nav. The top bar
+     folds into the window's own head, where only the language is left. */
   .frame.read {
-    --rise: 124px;
-    --drop: calc(var(--rise) - var(--up, 0px));
-    top: var(--bar) !important;
-    height: calc(
-      100dvh - var(--bar) - 64px - env(safe-area-inset-bottom)
-    ) !important;
-    pointer-events: none;
+    top: 0 !important;
+    height: 100dvh !important;
+    border-top: 0;
+    padding-top: env(safe-area-inset-top);
   }
-  .frame.read > :is(.fr-top, .fr-body) {
-    pointer-events: auto;
+  .os:has(.frame.read:not([hidden])) .botnav {
+    display: none;
   }
-  .frame.read > :is(.fr-top, .ear) {
-    transform: translateY(var(--drop));
+  .os:has(.frame.read:not([hidden])) .topbar {
+    display: contents;
   }
-  .frame.read > .fr-top {
-    z-index: 1;
+  .os:has(.frame.read:not([hidden])) .topbar .logo {
+    display: none;
   }
-  .frame.read > .ear {
-    clip-path: inset(max(0px, 22px - var(--drop)) 0 0);
+  .os:has(.frame.read:not([hidden])) .topbar .lang {
+    position: fixed;
+    top: env(safe-area-inset-top);
+    right: 104px;
+    height: 48px;
+    z-index: 1002;
   }
-  .frame.read > .ear.r {
-    transform: translateY(var(--drop)) scaleX(-1);
+  .os:has(.frame.read:not([hidden])) .topbar .lang a {
+    min-width: 44px;
+    color: var(--on-cyan);
   }
-  .frame.read > .fr-body {
-    clip-path: inset(var(--drop) 0 0);
+  .os:has(.frame.read:not([hidden])) .topbar .lang a:hover {
+    background: none;
+    text-decoration: underline;
+  }
+  .frame.read .tabs {
+    margin-right: 48px;
   }
   .fr-top {
     cursor: default;
@@ -1147,19 +1137,13 @@ body {
   .fr-body {
     border-width: 0;
   }
-  .fr-paws {
-    border-width: 2px 0 0;
-    box-shadow: none;
-    height: 20px;
-  }
   .tab:not(.on) .tl-n,
   .tab .tx {
     display: none;
   }
-  /* P-DEC-05: on mobile each tab can be closed on its own (the current
-     tab keeps its ×; the others are icons, tap one to bring it forward) */
-  .tab.on .tx {
-    display: grid;
+  /* one close for all: the head's (WindowHost) */
+  .tab {
+    height: 44px;
   }
   .tab > [role="tab"] {
     padding: 0 14px;
@@ -1169,13 +1153,6 @@ body {
     overflow: hidden;
     text-overflow: ellipsis;
     line-height: 1.2;
-  }
-  .eyes {
-    min-width: 60px;
-    gap: 6px;
-  }
-  .eyes i {
-    width: 22px;
   }
   .world {
     flex-wrap: wrap;
@@ -1223,9 +1200,12 @@ body {
 .smx {
   display: none;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 480px) {
   .smx {
     display: inline;
+  }
+  .lg {
+    display: none;
   }
 }
 .cvlinks {
@@ -1233,7 +1213,7 @@ body {
 }
 
 /* ───────── lab.css: chrome rules that are not about posts ───────── */
-@media (min-width: 761px) {
+@media (min-width: 761px) and (min-height: 481px) {
   .tab.on .tl-n {
     max-width: 320px;
     overflow: hidden;
@@ -1253,20 +1233,6 @@ body {
 .frame[data-id^="post-"] .fr-paws > * {
   display: none;
 }
-@media (max-width: 760px) {
-  .lift button {
-    min-width: 44px;
-  }
-}
-@media (max-width: 380px) {
-  .topbar .clock {
-    display: none;
-  }
-  .lift {
-    right: 0 !important;
-  }
-}
-
 /* ───────── shell additions (not in the prototype) ───────── */
 /* EN/TR switch: right after the main nav. Up to 900px only the other
    language is offered (one 44px link), so the bar never runs into the lift:
@@ -1300,17 +1266,12 @@ body {
     margin-left: 0;
   }
 }
-@media (min-width: 761px) and (max-width: 900px) {
+@media (min-width: 761px) and (min-height: 481px) and (max-width: 900px) {
   .topbar nav .od-icon {
     display: none;
   }
   .topbar nav a {
     padding: 0 var(--s3);
-  }
-}
-@media (max-width: 760px) {
-  .topbar .logo {
-    padding-right: 10px;
   }
 }
 /* "Reset progress" (P-DEC-03) at the foot of the Loot window */
@@ -1330,28 +1291,164 @@ body {
 .frame[data-app] .fr-body .pane[data-route] {
   display: none;
 }
-/* the world meter lives in the strip on desktop and in the Desk hero on
-   mobile (play.js `home()`); both are rendered, CSS shows one */
-.hero .world {
-  display: none;
+/* ───────── "More" on phones (MoreSheet) ───────── */
+.more {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: 640px;
+  max-height: calc(100dvh - 24px);
+  margin: 0 auto;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-bottom: 0;
+  background: var(--surface);
+  color: var(--ink);
+  overflow: hidden;
 }
-@media (max-width: 760px) {
-  .hero .world {
-    display: flex;
+.more[open] {
+  animation: more-in var(--mid) var(--out);
+}
+@keyframes more-in {
+  from {
+    transform: translateY(40%);
   }
-  .strip .world {
-    display: none;
+}
+.more::backdrop {
+  background: rgba(3, 10, 10, 0.72);
+}
+.more-in {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 26px);
+}
+.more header {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  min-height: 48px;
+  padding-left: var(--s4);
+  border-bottom: 2px solid var(--line);
+}
+.more h2 {
+  align-self: center;
+  font: 400 28px/1 var(--display);
+}
+.more h3 {
+  margin: var(--s4) 0 var(--s2);
+  font: 600 var(--t-sm) / 1.2 var(--body);
+  color: var(--dim);
+}
+.more-x {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 0 var(--s4);
+  font-weight: 600;
+}
+.more-body {
+  padding: var(--s3) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.more nav,
+.more-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+}
+.more :is(nav, .more-tools) button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 60px;
+  padding: var(--s2) 4px;
+  border: 2px solid var(--line);
+  background: var(--deep);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 1.15;
+  --od-icon-size: 22px;
+}
+.more .more-blog {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  gap: var(--s3);
+  min-height: 52px;
+  border-color: var(--cyan);
+}
+.more-blog b {
+  margin-right: 6px;
+  color: var(--cyan);
+}
+.more nav [aria-current="true"] {
+  box-shadow: inset 0 -4px 0 var(--cyan);
+}
+.more-tools b {
+  font: 500 var(--t-sm) / 1 var(--mono);
+  color: var(--amber);
+}
+.more-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  min-height: 44px;
+}
+.more-foot .clock {
+  min-height: 44px;
+  font: 500 var(--t-sm) / 1 var(--mono);
+  color: var(--dim);
+}
+@media (max-height: 480px) {
+  .more nav {
+    grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
+  }
+  .more .more-blog {
+    grid-column: auto;
+  }
+  .more-tools {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .more[open] {
+    animation: none;
+  }
+}
+.w-sheet {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+}
+.more .w-sheet button {
+  grid-column: 1 / -1;
+  min-height: 44px;
+  margin: 0;
+  text-align: left;
+}
+@media (min-width: 480px) {
+  .more .w-sheet button {
+    grid-column: auto;
+  }
+  .w-sheet {
+    display: flex;
   }
 }
 
-/* A post on a phone on its side: the window starts right under the top bar
-   and ends at the bottom one (LOW_MAX in features/windows/model/frame.ts). */
-@media (min-width: 761px) and (max-height: 480px) {
-  .frame.read {
-    top: var(--bar) !important;
-    height: calc(100dvh - var(--bar) - var(--bot));
-  }
-  .frame.read > :is(.ear, .fr-paws) {
-    display: none;
+/* a post is open: the room behind it goes dark and quiet, so the text and
+   the toy beside it are what there is to look at */
+@media (min-width: 761px) and (min-height: 481px) {
+  .frame.read::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--night);
+    opacity: 0.8;
+    pointer-events: none;
   }
 }

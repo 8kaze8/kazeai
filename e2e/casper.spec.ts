@@ -5,9 +5,18 @@
  * reduced motion and Turkish. Desktop and phone.
  */
 import type { Locator, Page } from "@playwright/test";
-import { expect, recordToasts, scene, settled, test } from "./helpers";
+import {
+  expect,
+  recordToasts,
+  scene,
+  settled,
+  test,
+  tool,
+  toFloor,
+  lootCount,
+} from "./helpers";
 
-const counter = (page: Page) => page.locator(".strip .tools b");
+const counter = (page: Page) => lootCount(page);
 const stars = (page: Page) => page.locator(".casper-btn");
 const caption = (page: Page) => page.locator(".casper-cap");
 const input = (page: Page) => page.locator("#term-cmd");
@@ -34,13 +43,13 @@ const savedLoot = (page: Page) =>
   });
 
 async function toRoof(page: Page) {
-  await page.locator(".lift button").first().click();
+  await toFloor(page, 0);
   await expect.poll(() => scene(page)).toBe("0");
   await expect(stars(page)).toBeVisible();
 }
 
 async function openTerminal(page: Page) {
-  await page.locator(".strip .tools button").nth(3).click();
+  await tool(page, 3);
   await expect(input(page)).toBeVisible({ timeout: 20_000 });
   await expect(page.locator(".term-log")).toContainText("KazeOS 2.0");
 }

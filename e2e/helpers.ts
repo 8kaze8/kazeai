@@ -124,8 +124,64 @@ export async function settled(page: Page) {
   });
 }
 
-export const isMobile = (page: Page) =>
-  (page.viewportSize()?.width ?? 0) <= 760;
+/** The phone shell (src/engine/signals.ts): narrow, or on its side. */
+export const isMobile = (page: Page) => {
+  const v = page.viewportSize();
+  return !!v && (v.width <= 760 || v.height <= 480);
+};
+
+/** Phones: opens "More", which holds the floors, the tools and the world. */
+export async function openMore(page: Page) {
+  const sheet = page.locator("dialog.more");
+  if (!(await sheet.evaluate((d) => (d as HTMLDialogElement).open)))
+    await page.locator(".botnav .more-btn").click();
+  await expect(sheet).toBeVisible();
+  return sheet;
+}
+
+export async function closeMore(page: Page) {
+  await page.locator("dialog.more .more-x").click();
+  await expect(page.locator("dialog.more")).toBeHidden();
+}
+
+/** Tools, in their order: feed, roll, forge, terminal, loot, tour. */
+export async function tool(page: Page, n: number) {
+  if (isMobile(page))
+    await (await openMore(page)).locator(".more-tools button").nth(n).click();
+  else await page.locator(".strip .tools button").nth(n).click();
+}
+
+/** To a floor as a visitor goes: 0 Roof, 1 Desk, 2 Dungeon, 3 Lab. */
+export async function toFloor(page: Page, n: number) {
+  if (isMobile(page)) {
+    const names = ["roof", "desk", "dungeon", "lab"];
+    await (
+      await openMore(page)
+    )
+      .locator(`[data-floor="${names[n] ?? ""}"]`)
+      .click();
+  } else await page.locator(".lift button").nth(n).click();
+}
+
+/** Phones: her toys come out when she is tapped, or with this button. */
+export async function albaToys(page: Page) {
+  const open = page.locator("button.alba-toys");
+  if ((await open.getAttribute("aria-expanded")) === "true") return;
+  await open.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".toys")).toBeVisible();
+}
+
+/** The world meter; on phones in "More", which this opens. */
+export async function worldMeter(page: Page) {
+  return isMobile(page)
+    ? (await openMore(page)).locator(".world")
+    : page.locator(".strip .world");
+}
+
+/** The loot counter; on phones it is in "More" (its text is there closed). */
+export const lootCount = (page: Page) =>
+  page.locator(isMobile(page) ? ".more-tools b" : ".strip .tools b");
 
 /** The window's tab titles, in order. */
 export const tabTitles = (page: Page) =>

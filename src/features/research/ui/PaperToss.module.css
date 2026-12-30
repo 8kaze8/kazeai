@@ -35,6 +35,18 @@
   align-items: flex-end;
   z-index: 1;
 }
+/* on open: one small lift of the top page (the kit's toys: kit.ts) */
+@media (prefers-reduced-motion: no-preference) {
+  .pile canvas {
+    animation: lift 620ms 900ms steps(5);
+  }
+}
+@keyframes lift {
+  30%,
+  60% {
+    translate: 3px -6px;
+  }
+}
 .page {
   z-index: 1;
   width: 44px;

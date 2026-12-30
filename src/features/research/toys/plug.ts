@@ -51,6 +51,7 @@ const AWAKE = 1.9;
 
 export const toy: ToyModule = {
   // The plug comes last: where it sits on a device, it is on top.
+  nudge: "plug",
   handles: [
     ...Array.from({ length: COUNT }, (_, i) => ({
       id: `device${i + 1}`,

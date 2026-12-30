@@ -12,6 +12,7 @@ import type { Locale } from "@/i18n/locales";
 import { PrefsLink } from "@/features/analytics/ui/ConsentProvider";
 import { RouteHeading } from "@/features/os/ui/Floors";
 import { categories, tagsOf, type PileEntry } from "../model/pile";
+import { LabFilter } from "./LabFilter";
 import { LabLive } from "./LabLive";
 
 const IN = [0, 5, 1.5, 7];
@@ -85,6 +86,7 @@ export function LabFloor({
   copy,
   found,
   onlyIn,
+  filter,
   locale,
 }: {
   pile: readonly PileEntry[];
@@ -92,6 +94,8 @@ export function LabFloor({
   /** The unfiltered "found" line, counted from the data. */
   found: string;
   onlyIn: Record<Locale, string>;
+  /** Phones: the button that shows the tags. */
+  filter: string;
   locale: Locale;
 }) {
   return (
@@ -100,7 +104,8 @@ export function LabFloor({
       <div className="rl-lab">
         <div className="index" data-scroll>
           <RouteHeading route="/research">{copy.heading}</RouteHeading>
-          <p>{copy.lead}</p>
+          <LabFilter label={filter} />
+          <p className="lead">{copy.lead}</p>
           <div className="by" role="group" aria-label={copy.byCategory}>
             {[["", pile.length] as const, ...categories(pile)].map(([c, n]) => (
               <button
@@ -114,7 +119,12 @@ export function LabFloor({
               </button>
             ))}
           </div>
-          <div className="rl-tags" role="group" aria-label={copy.byTag}>
+          <div
+            id="lab-tags"
+            className="rl-tags"
+            role="group"
+            aria-label={copy.byTag}
+          >
             {tagsOf(pile).map((t) => (
               <button key={t} type="button" data-tag={t} aria-pressed={false}>
                 {t}

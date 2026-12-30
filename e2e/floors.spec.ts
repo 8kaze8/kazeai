@@ -3,23 +3,42 @@
  * screens (P-DEC-06), floor URLs, deep links landing where the content
  * lives, and the status line on every screen size (P-DEC-04).
  */
-import { expect, isMobile, ready, scene, test } from "./helpers";
+import {
+  expect,
+  isMobile,
+  ready,
+  scene,
+  test,
+  toFloor,
+  openMore,
+  closeMore,
+} from "./helpers";
 
 test("lift buttons move the camera and the URL follows the floor", async ({
   page,
 }) => {
   await page.goto("/en");
   await ready(page);
-  const lift = page.locator(".lift button");
-  await lift.nth(2).click();
+  await toFloor(page, 2);
   await expect(page.locator(".os")).toHaveAttribute("data-scene", "2");
   await expect(page).toHaveURL(/\/en\/quests$/);
-  await expect(lift.nth(2)).toHaveAttribute("aria-current", "true");
+  if (isMobile(page)) {
+    const sheet = await openMore(page);
+    await expect(sheet.locator('[data-floor="dungeon"]')).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    await closeMore(page);
+  } else
+    await expect(page.locator(".lift button").nth(2)).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
   await expect(page.locator("section.f2")).not.toHaveAttribute("inert");
   await expect(page.locator("section.f1")).toHaveAttribute("inert", "");
-  await lift.nth(3).click();
+  await toFloor(page, 3);
   await expect(page).toHaveURL(/\/en\/research$/);
-  await lift.nth(0).click();
+  await toFloor(page, 0);
   expect(await scene(page)).toBe("0");
   await expect(page).toHaveURL(/\/en$/);
 });

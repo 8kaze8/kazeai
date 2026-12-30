@@ -5,7 +5,7 @@
  * supabase/seed/posts.json (a normal build).
  */
 import type { Page } from "@playwright/test";
-import { expect, isMobile, ready, test } from "./helpers";
+import { expect, isMobile, ready, test, toFloor, lootCount } from "./helpers";
 
 /** 7 chapters, 5 min, `:cmd[open workshop]` + `:cmd[whoami]`. */
 const POST = "/en/research/ai-coding-agent-guardrails-hooks-code-review";
@@ -113,6 +113,15 @@ test.describe("the Lab floor", () => {
     );
     // a tag combines with the category: no agents post is about n8n
     const build = page.locator('.index [data-tag="#N8N"]');
+    // phones keep the tags behind one button
+    if (isMobile(page)) {
+      await expect(build).toBeHidden();
+      await page.locator(".filt-btn").click();
+      await expect(page.locator(".filt-btn")).toHaveAttribute(
+        "aria-expanded",
+        "true",
+      );
+    }
     await build.click();
     await expect(build).toHaveAttribute("aria-pressed", "true");
     await expect(found).toHaveText(`0 of ${total} on the bench.`);
@@ -161,7 +170,7 @@ test.describe("the Lab floor", () => {
       return [c?.width, c?.height];
     });
     expect(before).toEqual([300, 150]);
-    await page.locator('.lift button[aria-label="Lab"]').click();
+    await toFloor(page, 3);
     await labLive(page);
     const after = await page.evaluate(
       () => document.querySelector<HTMLCanvasElement>(".rl-wall")?.height,
@@ -358,7 +367,7 @@ test.describe("the reading view", () => {
       .poll(() => page.evaluate(() => localStorage.getItem("kazeos:game")))
       .toContain('"c8"');
     if (!isMobile(page)) {
-      await expect(page.locator(".strip .tools b")).toHaveText("1/27");
+      await expect(lootCount(page)).toHaveText("1/27");
     }
     await expect(p.locator(".toc li .seen")).toHaveCount(7);
   });
@@ -388,7 +397,7 @@ test.describe("the reading view", () => {
         new RegExp(`${POST}$`),
       );
     }
-    await p.locator("header .rl-tags a", { hasText: "#CODE" }).click();
+    await p.locator(".rl-tags a", { hasText: "#CODE" }).click();
     await expect(page).toHaveURL(/\/en\/research$/);
     await expect(page.locator('.index [data-tag="#CODE"]')).toHaveAttribute(
       "aria-pressed",
@@ -442,60 +451,56 @@ for (const [width, height, least] of [
   [320, 568, 330],
   [390, 844, 560],
 ] as const) {
-  test(`phone ${width}×${height}: the head of the window makes room for the text`, async ({
+  test(`phone ${width}×${height}: a post has the whole screen, and one way out`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/en/research/what-is-mcp-model-context-protocol");
     const pane = page.locator(".pane:has(article.read)");
-    const alba = page.locator("#alba-layer");
-    await expect(alba).toBeVisible();
-    const h2 = pane.locator(".prose h2").first();
-    const topOf = () => h2.evaluate((e) => e.getBoundingClientRect().top);
-    const before = await topOf();
-    // The text moves exactly as far as the finger, also while the head leaves.
-    await pane.evaluate((e) => (e.scrollTop = 90));
+    const alba = page.locator("#alba-layer canvas");
+    await expect(pane).toBeVisible();
+    await ready(page);
+    await expect(page.locator(".botnav")).toBeHidden();
+    await expect(page.locator(".topbar")).not.toBeInViewport();
+    await expect(alba).toBeHidden();
+    // once it has come up
     await expect
-      .poll(async () => Math.round(before - (await topOf())))
-      .toBe(90);
+      .poll(async () => {
+        const f = await page.locator(".frame.read").boundingBox();
+        return f && [f.y, f.y + f.height];
+      })
+      .toEqual([0, height]);
+
+    // One progress: the road, with the minutes; the contents are closed.
+    await expect(page.locator(".toc .left:visible")).toHaveCount(0);
+    await expect(page.locator(".toc ol")).toBeHidden();
 
     await pane.evaluate((e) => (e.scrollTop = 1500));
-    await expect(alba).toBeHidden();
+    await expect(page.locator(".rl-road")).toBeInViewport();
     const area = () =>
       pane.evaluate(
         (e) =>
           e.getBoundingClientRect().bottom -
-          e.querySelector(".toc")!.getBoundingClientRect().bottom,
+          e.querySelector(".rl-road")!.getBoundingClientRect().bottom,
       );
     await expect.poll(area).toBeGreaterThanOrEqual(least);
 
-    // Focus never lands under the chapter line.
+    // Focus never lands under the road.
     const link = pane.locator(".prose a").first();
     await link.focus();
     await expect(link).toBeInViewport();
+    const under = await link.evaluate(
+      (e) =>
+        document.querySelector(".rl-road")!.getBoundingClientRect().bottom -
+        e.getBoundingClientRect().top,
+    );
+    expect(under).toBeLessThanOrEqual(0);
 
-    // Back at the top everything is as it was.
-    await pane.evaluate((e) => (e.scrollTop = 0));
-    await expect(alba).toBeVisible();
-    expect(Math.round(await topOf())).toBe(Math.round(before));
-
-    // Another tab has its head; back in the post it is as she left it.
-    await pane.evaluate((e) => (e.scrollTop = 1500));
-    await expect(alba).toBeHidden();
-    await pane
-      .locator(".prose button.cmd")
-      .first()
-      .evaluate((e: HTMLElement) => e.click());
-    // The command opens the terminal, and then the quest it names.
-    await expect(page).toHaveURL(/\/quests\//);
-    await expect(alba).toBeVisible();
-    await page.locator(".frame [role=tab]").first().click();
-    await expect(alba).toBeHidden();
-    await expect.poll(area).toBeGreaterThanOrEqual(least);
-
-    // Closed from the middle of the text: she is back on the floor.
-    await page.locator(".frame .fr-top > button").last().click();
+    // Closed from the middle of the text: the list, and the menu is back.
+    await expect(page.locator(".frame .tx:visible")).toHaveCount(0);
+    await page.locator(".fr-x").click();
     await expect(page.locator(".frame.read")).toHaveCount(0);
-    await expect(alba).toBeVisible();
+    await expect(page.locator(".botnav")).toBeVisible();
+    await expect(page).toHaveURL(/\/en\/research$/);
   });
 }

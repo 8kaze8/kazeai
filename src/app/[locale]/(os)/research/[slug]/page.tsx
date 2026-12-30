@@ -228,12 +228,14 @@ export default async function PostPage({
                   {postDate(post.dated, locale)}
                 </time>
               ) : null}
-              <span>{fill(lab.readTime, { n: minutes })}</span>
+              <span className="r-min">
+                {fill(lab.readTime, { n: minutes })}
+              </span>
               <span>{post.category}</span>
             </p>
-            <Tags post={post} />
           </header>
         }
+        tags={<Tags post={post} />}
         around={
           <nav className="around" aria-label={lab.around.label}>
             {card(near.previous, false)}

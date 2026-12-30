@@ -51,6 +51,7 @@ const START = [
 
 export const toy: ToyModule = {
   // The plugs come last: where they meet a cable, the plug is on top.
+  nudge: "plug1",
   handles: [
     { id: "cable1", label: "cable", n: 1 },
     { id: "cable2", label: "cable", n: 2 },

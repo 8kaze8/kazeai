@@ -11,9 +11,15 @@ import {
   scene,
   settled,
   test,
+  tool,
+  toFloor,
+  lootCount,
+  worldMeter,
+  closeMore,
+  albaToys,
 } from "./helpers";
 
-const counter = (page: Page) => page.locator(".strip .tools b");
+const counter = (page: Page) => lootCount(page);
 const wall = (page: Page) => page.locator(".wordwall .ww-btn");
 const hint = (page: Page) => page.locator(".wordwall .ww-hint");
 const input = (page: Page) => page.locator("#term-cmd");
@@ -54,7 +60,7 @@ async function recordBubbles(page: Page): Promise<() => Promise<string[]>> {
 
 /** Up to the Roof with the lift. */
 async function toRoof(page: Page) {
-  await page.locator(".lift button").first().click();
+  await toFloor(page, 0);
   await expect.poll(() => scene(page)).toBe("0");
   await expect(wall(page)).toBeVisible();
 }
@@ -311,7 +317,7 @@ test.describe("fusrodah in the terminal", () => {
     const toasts = await recordToasts(page);
     const bubbles = await recordBubbles(page);
     await toRoof(page);
-    await page.locator(".strip .tools button").nth(3).click();
+    await tool(page, 3);
     await expect(input(page)).toBeVisible({ timeout: 20_000 });
     await expect(page.locator(".term-log")).toContainText("KazeOS 2.0");
 
@@ -375,7 +381,7 @@ test.describe("fusrodah in the terminal", () => {
     await page.goto("/en");
     await settled(page);
     const bubbles = await recordBubbles(page);
-    await page.locator(".strip .tools button").nth(3).click();
+    await tool(page, 3);
     await expect(input(page)).toBeVisible({ timeout: 20_000 });
     await input(page).fill("fusrodah");
     await input(page).press("Enter");
@@ -431,7 +437,7 @@ test.describe("reduced motion", () => {
     expect(seen).toEqual([".shout-flash"]);
 
     // the terminal just clears
-    await page.locator(".strip .tools button").nth(3).click();
+    await tool(page, 3);
     await expect(input(page)).toBeVisible({ timeout: 20_000 });
     await input(page).fill("fusrodah");
     await input(page).press("Enter");
@@ -464,7 +470,7 @@ test("Turkish: the wall, the cooldown, the curio and the terminal", async ({
   await expect(hint(page)).toHaveText(
     "Alba'nın biraz soluklanması lazım. Bağırmak zor iş.",
   );
-  await page.locator(".strip .tools button").nth(3).click();
+  await tool(page, 3);
   await expect(input(page)).toBeVisible({ timeout: 20_000 });
   await input(page).fill("/fus");
   await expect(page.locator("#term-pal")).toContainText(
@@ -503,12 +509,16 @@ test("Alba's hiss (three quick clicks) is over in 2.5 s", async ({ page }) => {
   await page.goto("/en");
   await settled(page);
   // a quiet world and the laser: nothing else to chase
-  const world = page.locator(isMobile(page) ? ".hero .world" : ".strip .world");
+  const world = await worldMeter(page);
   await world.locator("button[aria-pressed]").click();
   await expect(world.locator("button[aria-pressed]")).toHaveAttribute(
     "aria-pressed",
     "true",
   );
+  if (isMobile(page)) {
+    await closeMore(page);
+    await albaToys(page);
+  }
   await page.getByRole("button", { name: "Laser" }).click();
   await page.locator("#alba-layer canvas").evaluate((c) => {
     const w = window as unknown as { __aura: number[] };

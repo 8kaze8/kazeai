@@ -37,6 +37,8 @@ export interface WindowRect {
   right: number;
   top: number;
   bottom: number;
+  /** The part of its top she may sit on; all of it when absent. */
+  seat?: { left: number; right: number };
   /** Shaken when she bonks into it. */
   el?: HTMLElement | null;
 }
@@ -83,6 +85,8 @@ export interface AlbaStageOptions {
   at?: number;
   dir?: number;
   start?: CatState;
+  /** Where the floor starts (a phone on its side: right of the words). */
+  floorX?: () => number;
   mode?: ToyMode;
   coat?: CoatName;
   /** Pointer over these does not move the laser. */
@@ -134,11 +138,11 @@ export interface AlbaStage extends Engine {
   trick(): void;
   recoat(c: CoatName): void;
   /**
-   * The window she sits on went up by `px` (phones, while reading): she goes
-   * with it and is soon gone, so she never sits on the text. `recoat`
-   * (the coat joke in a post) shows her for a moment.
+   * Phones: she is out of the picture (a window, the rooms or the posts are
+   * in front), so she never sits on words. `recoat` (the coat joke in a
+   * post) shows her for a moment.
    */
-  rise(px: number): void;
+  away(on: boolean): void;
 }
 
 interface Lure {
@@ -166,8 +170,7 @@ interface Prop {
   moved: boolean;
 }
 
-/** Risen this far she is out of sight; a new coat shows her this long. */
-const GONE_PX = 64;
+/** Away, a new coat shows her this long. */
 const PEEK_MS = 2600;
 const QUIET = ".win,.topbar,.botnav,[data-quiet]";
 const YARN_R = 20;
@@ -238,7 +241,9 @@ export function createAlbaStage(
     if (key === memoKey && ls === memoLedges) return memo;
     memoKey = key;
     memoLedges = ls;
-    const s: Surface[] = [{ key: "floor", x1: 0, x2: VW, y: fy }];
+    const s: Surface[] = [
+      { key: "floor", x1: o.floorX?.() ?? 0, x2: VW, y: fy },
+    ];
     if (!small || !win)
       ls.forEach((r) => {
         if (r.y > 110 && r.y < fy - 30) s.push(r);
@@ -246,8 +251,8 @@ export function createAlbaStage(
     if (win && win.top > 60)
       s.push({
         key: win.key,
-        x1: Math.max(0, win.left),
-        x2: Math.min(VW, win.right),
+        x1: Math.max(0, win.seat?.left ?? win.left),
+        x2: Math.min(VW, win.seat?.right ?? win.right),
         y: win.top + 1,
         y2: win.bottom,
         el: win.el ?? null,
@@ -433,7 +438,8 @@ export function createAlbaStage(
       );
     },
     layer(z) {
-      layerEl.style.zIndex = String(z);
+      // a variable, so alba.css can keep her behind words and buttons
+      layerEl.style.setProperty("--z", String(z));
     },
     rnd,
   };
@@ -477,18 +483,15 @@ export function createAlbaStage(
   let suppressClickUntil = 0;
   let curiousAt = -1e9;
   let stopAura: (() => void) | null = null;
-  let up = 0;
+  let gone = false;
   let stopPeek: (() => void) | null = null;
-  const seen = () => (stopPeek ? 1 : clamp(1 - up / GONE_PX, 0, 1));
   const place = () => {
-    const a = seen();
-    layerEl.style.transform =
-      up && !stopPeek ? `translateY(${-Math.min(up, GONE_PX)}px)` : "";
-    layerEl.style.opacity = a === 1 ? "" : String(a);
-    layerEl.style.visibility = a ? "" : "hidden";
+    const hide = gone && !stopPeek;
+    layerEl.style.visibility = hide ? "hidden" : "";
+    fxc.style.visibility = hide ? "hidden" : "";
   };
   const peek = () => {
-    if (up < GONE_PX) return;
+    if (!gone) return;
     stopPeek?.();
     stopPeek = scope.timeout(() => {
       stopPeek = null;
@@ -498,10 +501,9 @@ export function createAlbaStage(
   };
   const inBox = (x: number, y: number) => {
     // Taps go to the text while she is away or only peeking.
-    if (stopPeek || seen() < 0.5) return false;
+    if (gone) return false;
     const b = cat.box();
-    const y0 = y + up;
-    return x > b.x1 && x < b.x2 && y0 > b.y1 && y0 < b.y2;
+    return x > b.x1 && x < b.x2 && y > b.y1 && y < b.y2;
   };
   const aura = (ms: number) => {
     stopAura?.();
@@ -804,9 +806,14 @@ export function createAlbaStage(
     const on = s.key !== "floor";
     const { w, h } = bowlSize.get();
     bw.key = s.key;
-    bw.x = on
-      ? lerp(s.x1, s.x2, view().small ? 0.3 : 0.68)
-      : (o.bowlX?.() ?? VW * 0.56);
+    bw.x =
+      on && win
+        ? clamp(
+            lerp(win.left, win.right, view().small ? 0.3 : 0.68),
+            s.x1 + w / 2,
+            s.x2 - w / 2,
+          )
+        : (o.bowlX?.() ?? VW * 0.56);
     const show = on || !!cat.meal || !o.bowlShow || o.bowlShow();
     bowlEl.style.visibility = show ? "" : "hidden";
     bowlEl.style.zIndex = on || !win ? "1051" : "14";
@@ -1123,10 +1130,10 @@ export function createAlbaStage(
       cat.recoat(c);
       o.bus?.emit("coat", { coat: c });
     },
-    rise(px) {
-      if (px === up) return;
-      up = px;
-      if (up < GONE_PX) {
+    away(on) {
+      if (on === gone) return;
+      gone = on;
+      if (!gone) {
         stopPeek?.();
         stopPeek = null;
       }

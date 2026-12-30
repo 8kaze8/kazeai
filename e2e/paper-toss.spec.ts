@@ -150,7 +150,7 @@ const room = (page: Page) =>
       document.querySelector(s)?.getBoundingClientRect();
     const t = box("[data-paper]");
     const body = box(".fr-body");
-    const toc = box(".toc-b");
+    const road = box(innerWidth <= 760 ? ".rl-road" : ".toc-b");
     const nav = box(".botnav");
     if (!t || !body) return null;
     const small = [
@@ -165,7 +165,7 @@ const room = (page: Page) =>
         Math.min(t.bottom, body.bottom) - Math.max(t.top, body.top) > 1,
       overNav: !!nav?.height && t.bottom > nav.top + 1,
       inView: t.bottom <= innerHeight && t.right <= innerWidth && t.left >= 0,
-      reading: body.bottom - (toc?.height ? toc.bottom : body.top),
+      reading: body.bottom - Math.max(body.top, road?.bottom ?? 0),
       overflow: document.documentElement.scrollWidth - innerWidth,
     };
   });
@@ -214,13 +214,13 @@ test("a phone held sideways: the text has all of it", async ({ page }) => {
     await page
       .locator(".pane:has(article.read)")
       .evaluate((e) => (e.scrollTop = 1600));
-    // What is in view of the text, without the contents bar.
+    // What is in view of the text, without the road.
     return page.evaluate(() => {
       const rect = (s: string) =>
         document.querySelector(s)?.getBoundingClientRect();
       const body = rect(".fr-body");
       return body
-        ? body.bottom - Math.max(body.top, rect(".toc-b")?.bottom ?? 0)
+        ? body.bottom - Math.max(body.top, rect(".rl-road")?.bottom ?? 0)
         : 0;
     });
   };

@@ -128,6 +128,23 @@ export function ToyFrame({
       } as CSSProperties)
     : undefined;
 
+  /* the label goes with the first touch, tap or key on any of its pieces */
+  const [touched, setTouched] = useState(false);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || touched) return;
+    const done = (e: Event) => {
+      if (e.target instanceof Element && e.target.closest("button"))
+        setTouched(true);
+    };
+    root.addEventListener("pointerdown", done);
+    root.addEventListener("click", done);
+    return () => {
+      root.removeEventListener("pointerdown", done);
+      root.removeEventListener("click", done);
+    };
+  }, [rootRef, touched]);
+
   useEffect(() => {
     if (focus)
       rootRef.current
@@ -136,49 +153,61 @@ export function ToyFrame({
   }, [focus, rootRef]);
 
   return (
-    <div
-      ref={rootRef}
-      className={`${css.toy} ${side ? css.side : css.strip} ${className} noprint`}
-      style={place}
-      role="group"
-      aria-label={text.name}
-      data-toy
-      data-place={side ? "side" : "strip"}
-      data-quiet
-      {...mark}
-    >
-      {children(side)}
-      <div className={css.tools}>
-        <button
-          type="button"
-          data-hide
-          aria-label={text.hide}
-          title={text.hide}
-          onClick={docked.onHide}
+    <>
+      {/* outside the toy's box: the toy keeps its size when this goes */}
+      {touched ? null : (
+        <p
+          className={`${css.hint} ${side ? css.over : css.row} noprint`}
+          style={place}
+          data-hint
         >
-          <PixelIcon name="x" />
-        </button>
-        <button
-          type="button"
-          data-reset
-          className={dirty ? undefined : css.idle}
-          aria-label={text.back}
-          title={text.back}
-          onClick={onReset}
-        >
-          <svg
-            className="od-icon"
-            viewBox="0 0 12 12"
-            shapeRendering="crispEdges"
-            aria-hidden="true"
+          {text.hint}
+        </p>
+      )}
+      <div
+        ref={rootRef}
+        className={`${css.toy} ${side ? css.side : css.strip} ${className} noprint`}
+        style={place}
+        role="group"
+        aria-label={text.name}
+        data-toy
+        data-place={side ? "side" : "strip"}
+        data-quiet
+        {...mark}
+      >
+        {children(side)}
+        <div className={css.tools}>
+          <button
+            type="button"
+            data-hide
+            aria-label={text.hide}
+            title={text.hide}
+            onClick={docked.onHide}
           >
-            <path
-              fill="currentColor"
-              d="M4 0h1v2h4v1h1v1h1v5h-1v1H9v1H3V9h5V8h1V5H8V4H5v2H4V5H3V4H2V3H1V2h2V1h1z"
-            />
-          </svg>
-        </button>
+            <PixelIcon name="x" />
+          </button>
+          <button
+            type="button"
+            data-reset
+            className={dirty ? undefined : css.idle}
+            aria-label={text.back}
+            title={text.back}
+            onClick={onReset}
+          >
+            <svg
+              className="od-icon"
+              viewBox="0 0 12 12"
+              shapeRendering="crispEdges"
+              aria-hidden="true"
+            >
+              <path
+                fill="currentColor"
+                d="M4 0h1v2h4v1h1v1h1v5h-1v1H9v1H3V9h5V8h1V5H8V4H5v2H4V5H3V4H2V3H1V2h2V1h1z"
+              />
+            </svg>
+          </button>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

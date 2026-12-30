@@ -121,16 +121,16 @@ describe("frame placement (P-WM-12)", () => {
     });
     expect(frameRect(1280, 720, false, false).top).toBe(150);
     // a phone on its side: the text gets every line it can
-    expect(frameRect(844, 390, true, false)).toMatchObject({
+    expect(frameRect(844, 390, true, true)).toMatchObject({
       top: 48,
-      height: 286,
+      height: 342,
     });
     expect(frameRect(844, 390, false, false).top).toBe(110);
     expect(frameRect(390, 844, false, true)).toEqual({
       left: 0,
-      top: 172,
+      top: 48,
       width: 390,
-      height: 608,
+      height: 732,
     });
   });
 

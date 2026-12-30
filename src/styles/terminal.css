@@ -729,7 +729,7 @@
   background: var(--bp-deep);
   border-color: color-mix(in srgb, var(--cyan) 35%, transparent);
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 480px) {
   .term-log,
   .term-keys,
   .term-in {

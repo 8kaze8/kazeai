@@ -23,7 +23,18 @@
       "cancel": "Kalsın",
       "done": "İlerleme sıfırlandı. Dünya yine uykuda."
     },
-    "soon": "Bu araç hâlâ tezgâhta. Bir sonraki güncellemeyle geliyor."
+    "soon": "Bu araç hâlâ tezgâhta. Bir sonraki güncellemeyle geliyor.",
+    "phone": {
+      "more": "Daha fazla",
+      "close": "Kapat",
+      "floors": "Katlar",
+      "tools": "Oynanacak şeyler",
+      "settings": "Ayarlar",
+      "blog": "Blog yazıları",
+      "intro": "Creative Technologist & MarTech AI Engineer. Kreatiften lansmana AI pipeline'ları kuruyorum.",
+      "tapAlba": "Alba'ya dokun.",
+      "albaToys": "Alba'nın oyuncakları"
+    }
   },
   "research": {
     "found": "{total, plural, one {Tezgâhta tek bir tane var} other {Tezgâhta # tane var}}, {state, select, none {{total, plural, one {o da bitmemiş} other {hiçbiri bitmemiş}}} all {{total, plural, one {o da bitmiş} other {hepsi bitmiş}}} other {{finished, plural, one {biri bitmiş} other {# tanesi bitmiş}}}}.",
@@ -49,70 +60,85 @@
         "bin": "Sepetten bir sayfa çıkar (içinde {n} var)",
         "back": "Sayfaları desteye geri koy",
         "hide": "Kağıt destesini gizle",
-        "show": "Kağıt destesini göster"
+        "show": "Kağıt destesini göster",
+        "hint": "Kâğıdı kovaya at"
       },
       "stretch": {
         "name": "Lastik düğme",
         "right": "Düğmenin sağ kenarı",
-        "left": "Düğmenin sol kenarı"
+        "left": "Düğmenin sol kenarı",
+        "hint": "Düğmeyi çekiştir"
       },
       "windup": {
         "name": "Kurmalı robot",
         "robot": "Robot",
         "key": "Kurma anahtarı",
-        "brake": "Fren kolu"
+        "brake": "Fren kolu",
+        "hint": "Anahtarı kur, bırak"
       },
       "wall": {
         "name": "Tuğla duvar",
         "commit": "Zararsız commit {n}",
-        "risky": "Tehlikeli commit {n}"
+        "risky": "Tehlikeli commit {n}",
+        "hint": "Commit'i duvara fırlat"
       },
       "flipbook": {
         "name": "Çevirmeli kitapçık",
-        "book": "Sayfaları çevir"
+        "book": "Sayfaları çevir",
+        "hint": "Sayfaları çevir"
       },
       "stamp": {
         "name": "Lastik damga",
         "stamp": "Lastik damga",
-        "sheet": "Plan kağıdı"
+        "sheet": "Plan kağıdı",
+        "hint": "Damgayı plana bas"
       },
       "tags": {
         "name": "Etiketler ve küçük bir reklam",
-        "tag": "Etiket {n}"
+        "tag": "Etiket {n}",
+        "hint": "Etiketi reklama yapıştır"
       },
       "domino": {
         "name": "Domino dizisi",
-        "row": "Domino dizisi"
+        "row": "Domino dizisi",
+        "hint": "İlk taşı devir"
       },
       "ghosts": {
         "name": "Hayaletli defter",
         "ledger": "Defter",
-        "ghost": "Hayalet satır {n}"
+        "ghost": "Hayalet satır {n}",
+        "hint": "Defteri salla"
       },
       "magnet": {
         "name": "Mıknatıs ve notlar",
-        "magnet": "At nalı mıknatıs"
+        "magnet": "At nalı mıknatıs",
+        "hint": "Mıknatısı gezdir"
       },
       "dial": {
         "name": "Bütçe düğmesi",
         "knob": "Bütçe düğmesi",
-        "tube": "Jeton tüpü"
+        "tube": "Jeton tüpü",
+        "hint": "Bütçe düğmesini çevir"
       },
       "pigeon": {
         "name": "Zarflar ve posta gözleri",
-        "envelope": "Zarf {n}"
+        "envelope": "Zarf {n}",
+        "hint": "Zarfı göze fırlat"
       },
       "cables": {
         "name": "Bağlantı kabloları",
         "cable": "Kablo {n}",
-        "plug": "Fiş {n}"
+        "plug": "Fiş {n}",
+        "hint": "Bir fişin yerini değiştir"
       },
       "plug": {
         "name": "Tek fiş, birçok cihaz",
         "device": "Cihaz {n}",
-        "plug": "Ağır fiş"
+        "plug": "Ağır fiş",
+        "hint": "Fişi bir cihaza tak"
       }
-    }
+    },
+    "filter": "Filtrele"
   },
   "twin": {
     "author": "Yazar",

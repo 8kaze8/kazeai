@@ -22,8 +22,13 @@ const toys = posts.flatMap((p) => {
 });
 
 const toy = (page: Page) => page.locator("[data-toy]");
-const still = (page: Page) =>
-  expect(toy(page)).not.toHaveAttribute("data-moving", { timeout: 14_000 });
+const still = async (page: Page) => {
+  // the one hop on open, then whatever was set going
+  await expect(toy(page)).not.toHaveAttribute("data-nudge");
+  await expect(toy(page)).not.toHaveAttribute("data-moving", {
+    timeout: 14_000,
+  });
+};
 
 async function open(page: Page, url: string) {
   await page.goto(url);
@@ -110,9 +115,9 @@ const reading = (page: Page) =>
     const rect = (s: string) =>
       document.querySelector(s)?.getBoundingClientRect();
     const body = rect(".fr-body");
-    const toc = rect(".toc-b");
-    // the contents bar counts only while it is in view
-    return body ? body.bottom - Math.max(body.top, toc?.bottom ?? 0) : 0;
+    // what stays above the text: on a phone the road, else the contents bar
+    const road = rect(innerWidth <= 760 ? ".rl-road" : ".toc-b");
+    return body ? body.bottom - Math.max(body.top, road?.bottom ?? 0) : 0;
   });
 
 const SIZES = {
@@ -143,7 +148,7 @@ for (const { id, en, tr } of toys) {
         await expect
           .poll(() => faults(page), { message: `${url} ${width}x${height}` })
           .toEqual([]);
-        // Further down the contents bar stays at the top of the text.
+        // Further down the road stays at the top of the text.
         await page
           .locator(".pane:has(article.read)")
           .evaluate((e) => (e.scrollTop = 1600));
@@ -278,6 +283,70 @@ for (const { id, en, tr } of toys) {
     expect(await top()).toBe(before);
   });
 }
+
+const hint = (page: Page) => page.locator("[data-hint]");
+
+for (const { id, en, tr } of toys)
+  test(`${id}: says what to do, in both languages, until it is touched`, async ({
+    page,
+  }) => {
+    const said: string[] = [];
+    for (const url of [en, tr]) {
+      await open(page, url);
+      await expect(hint(page)).toBeVisible();
+      said.push(await hint(page).innerText());
+      // beside the pieces and the text, never on them
+      const over = await page.evaluate(() => {
+        const h = document
+          .querySelector("[data-hint]")!
+          .getBoundingClientRect();
+        return [
+          ...document.querySelectorAll<HTMLElement>(
+            "[data-toy] button, .fr-body",
+          ),
+        ]
+          .filter((e) => {
+            const r = e.getBoundingClientRect();
+            return (
+              !e.inert &&
+              Math.min(h.right, r.right) - Math.max(h.left, r.left) > 1 &&
+              Math.min(h.bottom, r.bottom) - Math.max(h.top, r.top) > 1
+            );
+          })
+          .map((e) => e.dataset.handle ?? e.className);
+      });
+      expect(over).toEqual([]);
+      const size = () =>
+        toy(page).evaluate((e) => [e.clientWidth, e.clientHeight].join());
+      const was = await size();
+      const [part = ""] = await usable(page);
+      const { x, y } = await centre(page, part);
+      await page.mouse.click(x, y);
+      await expect(hint(page)).toHaveCount(0);
+      expect(await size()).toBe(was);
+    }
+    expect(said[0]).not.toBe(said[1]);
+  });
+
+test("one hop on open, none with reduced motion", async ({ browser }) => {
+  for (const reducedMotion of ["no-preference", "reduce"] as const) {
+    const ctx = await browser.newContext({ reducedMotion });
+    const page = await ctx.newPage();
+    await page.goto(toys[0]?.en ?? "");
+    await expect(page.locator("[data-toy][data-ready]")).toBeVisible({
+      timeout: 15_000,
+    });
+    const first = await look(page);
+    let moved = false;
+    for (let i = 0; i < 25; i++) {
+      moved ||= (await look(page)) !== first;
+      await page.waitForTimeout(60);
+    }
+    expect(moved, reducedMotion).toBe(reducedMotion === "no-preference");
+    expect(await look(page)).toBe(first);
+    await ctx.close();
+  }
+});
 
 test("hidden once, hidden beside every post, and shown again", async ({
   page,

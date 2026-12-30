@@ -71,6 +71,9 @@ function lazySignal<T>(
 
 /** Viewport width at or below which the prototype's `KOS.small()` is true. */
 export const SMALL_MAX = 760;
+/** A phone on its side is still a phone: this short, it gets the phone's
+ *  shell too. Same rule in CSS: `(max-width: 760px), (max-height: 480px)`. */
+export const LOW_MAX = 480;
 
 /** `prefers-reduced-motion: reduce`, live (follows OS changes). */
 export const reducedMotion: Signal<boolean> = lazySignal(
@@ -89,13 +92,13 @@ export interface Viewport {
   small: boolean;
 }
 
-/** `innerWidth`/`innerHeight` and `small = innerWidth <= 760`. */
+/** `innerWidth`/`innerHeight` and `small`: a phone, upright or on its side. */
 export const viewport: Signal<Viewport> = lazySignal<Viewport>(
   { w: 1280, h: 800, small: false },
   () => ({
     w: innerWidth,
     h: innerHeight,
-    small: innerWidth <= SMALL_MAX,
+    small: innerWidth <= SMALL_MAX || innerHeight <= LOW_MAX,
   }),
   (update) => addEventListener("resize", update, { passive: true }),
   (a, b) => a.w === b.w && a.h === b.h,

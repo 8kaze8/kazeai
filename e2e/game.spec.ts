@@ -2,14 +2,14 @@
  * Progress lives in the browser (P-DEC-03): loot, world level and the door
  * survive a reload; "Reset progress" forgets them.
  */
-import { expect, ready, test } from "./helpers";
+import { expect, ready, test, lootCount } from "./helpers";
 
 test("loot and the world level persist across reloads and reset clears them", async ({
   page,
 }) => {
   await page.goto("/en/quests/watchtower");
   await ready(page);
-  const counter = page.locator(".strip .tools b");
+  const counter = lootCount(page);
   await expect(counter).toHaveText("1/27"); // Boots of Haste
   await expect(page.locator(".toast")).toContainText("Boots of Haste");
   const pip = page.locator(".world .pips i.on").first();

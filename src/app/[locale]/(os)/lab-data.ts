@@ -49,6 +49,7 @@ export async function loadLab(locale: Locale, posts?: readonly Post[]) {
       finished,
       state: finishedState(pile.length, finished),
     }),
+    filter: t("filter"),
     onlyIn: { en: t("onlyIn.en"), tr: t("onlyIn.tr") },
   };
 }

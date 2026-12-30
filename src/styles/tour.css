@@ -118,7 +118,7 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 480px) {
   /* a bottom sheet above the bottom nav (above Alba with no window open:
      the coach sets `bottom` itself) */
   .tour {

@@ -7,7 +7,15 @@
  */
 import { gunzipSync } from "node:zlib";
 import type { Page, Request } from "@playwright/test";
-import { expect, isMobile, ready, settled, test } from "./helpers";
+import {
+  expect,
+  isMobile,
+  openMore,
+  ready,
+  settled,
+  test,
+  tool,
+} from "./helpers";
 
 const POST = "/en/research/ai-coding-agent-guardrails-hooks-code-review";
 const banner = (page: Page) => page.locator(".consent");
@@ -220,18 +228,17 @@ test.describe("with a key", () => {
     // the playground, each twice
     await page.goto("/en");
     await settled(page);
-    const tool = page.locator(".strip .tools button");
-    await tool.nth(0).click();
-    await tool.nth(1).click();
+    await tool(page, 0);
+    await tool(page, 1);
     await expect.poll(() => of("playground_used").length).toBe(2);
     // a rolled 1 ends in the pretend crash: go on from a fresh page
     await page.goto("/en");
     await settled(page);
-    await tool.nth(1).click();
+    await tool(page, 1);
     await page.waitForTimeout(4000);
     await page.goto("/en");
     await settled(page);
-    await tool.nth(3).click();
+    await tool(page, 3);
     const input = page.locator("#term-cmd");
     await expect(input).toBeVisible({ timeout: 20_000 });
     for (const secret of ["echo topsecret", "whoami"]) {
@@ -242,7 +249,7 @@ test.describe("with a key", () => {
     // on phones the terminal covers the strip
     await page.goto("/en");
     await settled(page);
-    await tool.nth(2).click();
+    await tool(page, 2);
     const go = page.locator("#pane-adforge .forge .btn.main");
     await go.click();
     await expect(go).toHaveText("Forge another", { timeout: 10_000 });
@@ -250,7 +257,7 @@ test.describe("with a key", () => {
     await ready(page);
     await page.goto("/en");
     await settled(page);
-    await tool.nth(5).click();
+    await tool(page, 5);
     await expect(page.locator(".tour")).toBeVisible();
     await page.waitForTimeout(4000);
     expect(
@@ -333,8 +340,7 @@ test.describe("with a key", () => {
     await page.locator('a[href="/en/contact"]:visible').first().click();
     await expect(page).toHaveURL(/contact$/);
     // on phones the open window covers the strip
-    if (!isMobile(page))
-      await page.locator(".strip .tools button").nth(1).click();
+    if (!isMobile(page)) await tool(page, 1);
     await page.waitForTimeout(5000);
     expect(urls.length).toBe(before);
     expect(await kept(page)).toEqual([]);
@@ -406,11 +412,14 @@ test.describe("with a key", () => {
       const res = await page.goto(`/en${p}`);
       if (res?.status() === 404) continue;
       if (p !== "/start") await ready(page);
-      // the open window's link, else the floor's or the plain page's
+      // the open window's link, else the floor's or the plain page's; the
+      // Desk and the Roof keep it in "More" on phones
       const inPane = page.locator(".pane .prefs-link:visible");
       const link = (await inPane.count())
         ? inPane.first()
-        : page.locator(".prefs-link:not([inert] *):visible").first();
+        : isMobile(page) && (p === "" || p === "/roof")
+          ? (await openMore(page)).locator(".prefs-link")
+          : page.locator(".prefs-link:not([inert] *):visible").first();
       await link.scrollIntoViewIfNeeded();
       await link.click();
       await expect(banner(page), p).toContainText("Right now: rejected.");
@@ -431,7 +440,7 @@ test.describe("with a key", () => {
         const b = document.querySelector(".consent")?.getBoundingClientRect();
         if (!b) return ["no banner"];
         const sel =
-          ".topbar a, .topbar button, .strip button, .start-link, .agent-note a, .dock a, .moon";
+          ".topbar a, .topbar button, .strip button, .botnav a, .botnav button, .start-link, .dock a, .moon";
         return [...document.querySelectorAll(sel)]
           .filter((el) => {
             const r = el.getBoundingClientRect();

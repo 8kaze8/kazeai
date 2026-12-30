@@ -25,6 +25,18 @@ export interface ShellUiCopy {
   soon: string;
   /** The world meter's label and what its two buttons do (E-04). */
   world: { label: string; openAllHint: string; calmHint: string };
+  /** The phone's shell: the sheet, the short intro, the close word. */
+  phone: {
+    more: string;
+    close: string;
+    floors: string;
+    tools: string;
+    settings: string;
+    blog: string;
+    intro: string;
+    tapAlba: string;
+    albaToys: string;
+  };
   /** An unfound result of a quest with several: "result {i} of {n}". */
   resultOf: string;
   /** Ad Forge format names: "4:5 Feed", "9:16 Reels · TikTok" (C-20). */
@@ -58,14 +70,10 @@ export interface ShellCopy {
     mottoLines: string[];
   };
   /**
-   * What the site says to AI agents, visible to everyone (Desk, terminal
-   * `agent`). `terminal` lines are filled ({site}).
+   * What the terminal's `agent` command says to AI agents; lines are filled
+   * ({site}).
    */
   agent: {
-    line: string;
-    linkLabel: string;
-    skillLead: string;
-    skillLabel: string;
     terminal: string[];
   };
   /** The Desk's link to /start, in that page's own title. */

@@ -31,6 +31,8 @@ export const toyOf = (key: string): ToyId | null =>
 /** Every toy has these; its handles' names come on top. */
 export interface ToyText {
   name: string;
+  /** What to do with it, in a few words; gone after the first touch. */
+  hint: string;
   back: string;
   hide: string;
   show: string;
