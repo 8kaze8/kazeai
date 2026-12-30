@@ -428,6 +428,28 @@ test.describe("with a key", () => {
     }
   });
 
+  test("a phone's banner sits on the nav, or on the edge without one", async ({
+    page,
+  }) => {
+    test.skip(!isMobile(page), "phones only");
+    await capture(page);
+    for (const p of ["/en", POST, "/en/start"]) {
+      await page.goto(p);
+      if (p !== "/en/start") await ready(page);
+      await expect(banner(page)).toBeVisible();
+      const gap = () =>
+        page.evaluate(() => {
+          const b = document.querySelector(".consent")?.getBoundingClientRect();
+          const nav = document
+            .querySelector(".botnav")
+            ?.getBoundingClientRect();
+          const floor = nav?.height ? nav.top : innerHeight;
+          return Math.round(floor - (b?.bottom ?? 0));
+        });
+      await expect.poll(gap, p).toBe(0);
+    }
+  });
+
   test("the banner leaves the die and the main links free", async ({
     page,
   }) => {
