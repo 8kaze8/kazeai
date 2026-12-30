@@ -329,23 +329,43 @@ for (const { id, en, tr } of toys)
   });
 
 test("one hop on open, none with reduced motion", async ({ browser }) => {
+  const rests: string[] = [];
   for (const reducedMotion of ["no-preference", "reduce"] as const) {
     const ctx = await browser.newContext({ reducedMotion });
     const page = await ctx.newPage();
+    // Watched from inside, every frame from the first: on a busy machine a
+    // look from out here can come after the hop.
+    await page.addInitScript(() => {
+      const seen: string[] = [];
+      Object.assign(window, { seen });
+      const watch = () => {
+        const c = document.querySelector<HTMLCanvasElement>(
+          "[data-toy][data-ready] [data-stage]",
+        );
+        const now = c?.toDataURL();
+        if (now && now !== seen.at(-1)) seen.push(now);
+        requestAnimationFrame(watch);
+      };
+      requestAnimationFrame(watch);
+    });
     await page.goto(toys[0]?.en ?? "");
     await expect(page.locator("[data-toy][data-ready]")).toBeVisible({
       timeout: 15_000,
     });
-    const first = await look(page);
-    let moved = false;
-    for (let i = 0; i < 25; i++) {
-      moved ||= (await look(page)) !== first;
-      await page.waitForTimeout(60);
-    }
-    expect(moved, reducedMotion).toBe(reducedMotion === "no-preference");
-    expect(await look(page)).toBe(first);
+    await page.waitForTimeout(1500);
+    await expect(page.locator("[data-toy][data-nudge]")).toHaveCount(0);
+    const seen = await page.evaluate(
+      () => (window as unknown as { seen: string[] }).seen,
+    );
+    if (reducedMotion === "reduce") expect(seen).toHaveLength(1);
+    else expect(seen.length).toBeGreaterThan(2);
+    // up and back: it ends as it began
+    expect(seen.at(-1)).toBe(seen[0]);
+    rests.push(seen.at(-1) ?? "");
     await ctx.close();
   }
+  // and that is where the toy lies when nothing moves
+  expect(rests[0]).toBe(rests[1]);
 });
 
 test("hidden once, hidden beside every post, and shown again", async ({
