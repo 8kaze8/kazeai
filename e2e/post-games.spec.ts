@@ -296,14 +296,35 @@ test("hidden once, hidden beside every post, and shown again", async ({
   await expect(toy(page)).toBeVisible();
 });
 
-test("makes way for the cookie banner", async ({ page }) => {
+test("shares the screen with the cookie banner, a phone waits", async ({
+  page,
+}) => {
   await open(page, toys[0]?.en ?? "");
   await page.evaluate(() => {
     const s = document.createElement("section");
     s.className = "consent";
+    s.style.height = "200px";
     document.body.append(s);
   });
-  await expect(toy(page)).toBeHidden();
+  if (isMobile(page)) await expect(toy(page)).toBeHidden();
+  else
+    for (const width of [1280, 1024, 768]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect(toy(page)).toBeVisible();
+      await expect
+        .poll(async () => {
+          const a = await toy(page).boundingBox();
+          const b = await page.locator(".consent").boundingBox();
+          if (!a || !b) return "missing";
+          const apart =
+            a.x >= b.x + b.width ||
+            b.x >= a.x + a.width ||
+            a.y >= b.y + b.height ||
+            b.y >= a.y + a.height;
+          return apart ? "apart" : "overlap";
+        })
+        .toBe("apart");
+    }
   await page.evaluate(() => document.querySelector(".consent")?.remove());
   await expect(toy(page)).toBeVisible();
 });

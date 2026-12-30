@@ -44,6 +44,21 @@ body:not(:has(.strip)) .consent {
 body:has(.consent) :is(.pane, main) {
   padding-bottom: 260px;
 }
+/* beside a post the right corner is the toy's: the banner takes the left one,
+   over the contents, and stands above a toy that lies under the text */
+@media (min-width: 761px) {
+  body:has(article.read) .consent {
+    right: auto;
+    left: 16px;
+  }
+  body:has([data-place="strip"]) .consent {
+    bottom: calc(var(--bot) + 104px);
+    max-height: calc(100dvh - var(--bar) - var(--bot) - 120px);
+  }
+  body:has(.consent):has([data-place="strip"]) .pane {
+    padding-bottom: 350px;
+  }
+}
 .prefs-link {
   display: inline-block;
   padding: 12px 0;

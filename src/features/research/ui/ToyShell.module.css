@@ -107,9 +107,12 @@
     color: var(--ink);
   }
 }
-/* the cookie banner asks first, in the same corner */
-:global(body):has(:global(.consent)) .toy {
-  display: none;
+/* on a phone the cookie banner asks first, in the same place; on a wider
+   screen it moves aside instead (styles/consent.css) */
+@media (max-width: 760px) {
+  :global(body):has(:global(.consent)) .toy {
+    display: none;
+  }
 }
 /* a phone on its side: every line of it is for the text */
 @media (max-height: 480px) {
